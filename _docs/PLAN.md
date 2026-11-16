@@ -451,7 +451,15 @@ Settled on 14 November 2026.
 | Website | In this repository, running on Newsforge itself |
 | Demo | Separate install at `demo.newsforge.eu`, reset nightly |
 
-Still open (decide in Phase 1): block editor choice; content-per-edition model (proposed above); ad-server driver list; ESP drivers at 1.0.
+Settled on 17 November 2026:
+
+| Decision | Outcome |
+| --- | --- |
+| Block editor | TipTap (MIT core and open-source extensions only, no Pro/cloud packages); bodies stored as TipTap JSON and rendered server-side with `ueberdosis/tiptap-php`. CKEditor 5 was rejected: GPL/commercial licence, HTML storage |
+| Content per edition | An article in each language is its own record, linked by a translation group; menus, categories, tags and pages are translatable fields |
+| Added dependencies | `predis/predis`, `typesense/typesense-php`, `meilisearch/meilisearch-php`, `league/flysystem-aws-s3-v3`, `laravel/pulse`, `minishlink/web-push` (1.x) |
+
+Still open (defaults until decided): ad-server drivers at 1.0 = house ads + Google Ad Manager (GPT tags, consent-gated); ESP drivers at 1.0 = SMTP, Amazon SES, Brevo, Mailgun.
 
 ## Claude Code handoff
 

@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 use App\Enums\Permission;
+use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Http\Controllers\DashboardController;
+use App\Modules\Platform\Http\Controllers\IntegrationController;
 use App\Modules\Platform\Http\Controllers\RoleController;
 use App\Modules\Platform\Http\Controllers\SchedulerController;
 use App\Modules\Platform\Http\Controllers\SecurityController;
 use App\Modules\Platform\Http\Controllers\SettingsController;
 use App\Modules\Platform\Http\Controllers\StaffUserController;
+use App\Modules\Platform\Http\Controllers\StorageController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +36,27 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::middleware('can:'.Permission::RolesManage->value)->group(static function (): void {
                 Route::resource('roles', RoleController::class)->except('show');
             });
+
+            // The bucket's access keys are behind a fresh password check.
+            Route::middleware(['can:'.Permission::SettingsManage->value, 'password.confirm'])->prefix('storage')->name('storage.')->controller(StorageController::class)
+                ->group(static function (): void {
+                    Route::get('/', 'index')->name('index');
+                    Route::post('/', 'update')->name('update');
+                    Route::post('/test', 'test')->middleware('throttle:10,1')->name('test');
+                    Route::post('/move', 'move')->name('move');
+                });
+
+            // Outside services; their credentials are behind a fresh password check.
+            Route::middleware('can:'.Permission::SettingsManage->value)->prefix('integrations')->name('integrations.')->controller(IntegrationController::class)
+                ->where(['family' => DriverFamily::pattern(), 'driver' => '[a-z0-9_\-]+'])
+                ->group(static function (): void {
+                    Route::get('/', 'index')->name('index');
+                    Route::middleware('password.confirm')->group(static function (): void {
+                        Route::get('{family}/{driver}', 'edit')->name('edit');
+                        Route::put('{family}/{driver}', 'update')->name('update');
+                        Route::post('{family}/{driver}/test', 'test')->name('test');
+                    });
+                });
 
             Route::middleware('can:'.Permission::SchedulerManage->value)->prefix('scheduler')->name('scheduler.')->controller(SchedulerController::class)
                 ->where(['name' => '[A-Za-z0-9:_.\-]+', 'key' => '[A-Za-z0-9:_.\-]+'])

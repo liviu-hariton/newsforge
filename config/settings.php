@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Platform\Settings\SchedulerSettings;
+use App\Modules\Platform\Settings\StorageSettings;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
 use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
@@ -18,6 +19,7 @@ return [
      */
     'settings' => [
         SchedulerSettings::class,
+        StorageSettings::class,
     ],
 
     /*
