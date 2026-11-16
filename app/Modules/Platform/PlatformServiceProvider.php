@@ -9,19 +9,28 @@ use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Console\CheckEnvironmentCommand;
 use App\Modules\Platform\Console\InstallCommand;
 use App\Modules\Platform\Console\InstallTokenCommand;
+use App\Modules\Platform\Console\MoveMediaCommand;
 use App\Modules\Platform\Console\PreflightCommand;
 use App\Modules\Platform\Console\PruneScheduledRunsCommand;
 use App\Modules\Platform\Console\SyncPermissionsCommand;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Drivers;
+use App\Modules\Platform\Contracts\IntegrationLog;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
+use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
+use App\Modules\Platform\Drivers\DatabaseDrivers;
+use App\Modules\Platform\Drivers\DatabaseIntegrationLog;
 use App\Modules\Platform\Http\Middleware\RedirectToInstaller;
 use App\Modules\Platform\Navigation\Menu;
 use App\Modules\Platform\Navigation\Settings;
 use App\Modules\Platform\Scheduler\Registry;
+use App\Modules\Platform\Storage\S3Disks;
+use App\Modules\Platform\Webhooks\WebhookRegistry;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Routing\Router;
 use Override;
 
@@ -33,6 +42,9 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(AdminMenu::class, Menu::class);
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);
+        $this->app->singleton(Drivers::class, DatabaseDrivers::class);
+        $this->app->singleton(WebhookHandlers::class, WebhookRegistry::class);
+        $this->app->bind(IntegrationLog::class, DatabaseIntegrationLog::class);
     }
 
     #[Override]
@@ -45,13 +57,18 @@ final class PlatformServiceProvider extends ModuleServiceProvider
                 CheckEnvironmentCommand::class,
                 InstallCommand::class,
                 InstallTokenCommand::class,
+                MoveMediaCommand::class,
                 PreflightCommand::class,
                 PruneScheduledRunsCommand::class,
                 SyncPermissionsCommand::class,
             ]);
         }
 
+        // Settings → Storage decides the disks; read once the app is up.
+        $this->app->booted(static fn (Application $app) => $app->make(S3Disks::class)->apply());
+
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
+        $this->loadRoutesFrom($this->path('Routes/webhooks.php'));
         $this->loadRoutesFrom($this->path('Routes/install.php'));
         $this->app->make(Router::class)->pushMiddlewareToGroup('web', RedirectToInstaller::class);
 
@@ -66,6 +83,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $settings = $this->app->make(SettingsSections::class);
         $settings->add(new SettingsSection('platform.settings.users', 'platform.settings.users_text', 'admin.settings.users.index', 'users', Permission::UsersManage->value, 10));
         $settings->add(new SettingsSection('platform.settings.roles', 'platform.settings.roles_text', 'admin.settings.roles.index', 'settings', Permission::RolesManage->value, 20));
+        $settings->add(new SettingsSection('platform.settings.integrations', 'platform.settings.integrations_text', 'admin.settings.integrations.index', 'plug-connected', Permission::SettingsManage->value, 70));
+        $settings->add(new SettingsSection('platform.settings.storage', 'platform.settings.storage_text', 'admin.settings.storage.index', 'cloud', Permission::SettingsManage->value, 80));
         $settings->add(new SettingsSection('platform.settings.scheduler', 'platform.settings.scheduler_text', 'admin.settings.scheduler.index', 'clock', Permission::SchedulerManage->value, 90));
 
         $this->app->make(AdminMenu::class)->add(new MenuItem(
