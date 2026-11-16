@@ -17,6 +17,7 @@ use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\IntegrationLog;
+use App\Modules\Platform\Contracts\MediaDisks;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
@@ -32,6 +33,7 @@ use App\Modules\Platform\Http\Middleware\RedirectToInstaller;
 use App\Modules\Platform\Navigation\Menu;
 use App\Modules\Platform\Navigation\Settings;
 use App\Modules\Platform\Scheduler\Registry;
+use App\Modules\Platform\Storage\ConfiguredMediaDisks;
 use App\Modules\Platform\Storage\S3Disks;
 use App\Modules\Platform\Webhooks\WebhookRegistry;
 use Illuminate\Contracts\Foundation\Application;
@@ -51,6 +53,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->scoped(Newsroom::class, SettingsNewsroom::class);
         $this->app->singleton(WebhookHandlers::class, WebhookRegistry::class);
         $this->app->bind(IntegrationLog::class, DatabaseIntegrationLog::class);
+        $this->app->bind(MediaDisks::class, ConfiguredMediaDisks::class);
     }
 
     #[Override]

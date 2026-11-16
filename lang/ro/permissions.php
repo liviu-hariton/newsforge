@@ -16,6 +16,8 @@ return [
         'settings.manage' => 'Modifică setările redacției',
         'scheduler.manage' => 'Gestionează sarcinile programate',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
+        'media.upload' => 'Încarcă și folosește imagini din bibliotecă',
+        'media.manage' => 'Modifică și șterge orice imagine din bibliotecă',
         'system.view' => 'Vede starea sistemului și cozile',
     ],
 

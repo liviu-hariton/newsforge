@@ -4,9 +4,45 @@ declare(strict_types=1);
 
 namespace App\Modules\Media;
 
+use App\Enums\Permission;
+use App\Modules\Media\Contracts\MediaLibrary;
+use App\Modules\Media\Contracts\MediaUsages;
+use App\Modules\Media\Library\EloquentMediaLibrary;
+use App\Modules\Media\Library\UsageRegistry;
+use App\Modules\Media\Models\MediaItem;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuItem;
+use Illuminate\Support\Facades\Route;
+use Override;
 
 /**
  * The media library, conversions, IPTC and C2PA metadata, galleries.
  */
-final class MediaServiceProvider extends ModuleServiceProvider {}
+final class MediaServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function register(): void
+    {
+        $this->app->bind(MediaLibrary::class, EloquentMediaLibrary::class);
+        $this->app->singleton(MediaUsages::class, UsageRegistry::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        Route::model('item', MediaItem::class);
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        $this->app->make(AdminMenu::class)->add(new MenuItem(
+            label: 'media.menu',
+            route: 'admin.media.index',
+            icon: 'photo',
+            active: 'admin.media.*',
+            order: 40,
+            permissions: [Permission::MediaUpload->value],
+        ));
+    }
+}

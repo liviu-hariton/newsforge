@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Media\Actions;
+
+use App\Modules\Media\Models\MediaItem;
+use App\Modules\Media\Support\Iptc;
+use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Platform\Contracts\MediaDisks;
+use Illuminate\Database\ConnectionInterface;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
+
+/**
+ * Adds an image to the library. The caption, credit, copyright, source and
+ * keywords the photographer embedded (IPTC) fill the record; an embargoed
+ * image goes to the private disk and gets no public URL until it is released.
+ */
+final readonly class UploadMedia
+{
+    public function __construct(private ConnectionInterface $db, private MediaDisks $disks, private Editions $editions) {}
+
+    public function handle(UploadedFile $file, ?int $uploadedBy = null, bool $private = false, ?int $folderId = null): MediaItem
+    {
+        $path = (string) $file->getRealPath();
+        $iptc = Iptc::read($path);
+        $size = @getimagesize($path);
+        $text = static fn (string $field): ?string => is_string($iptc[$field] ?? null) ? mb_substr($iptc[$field], 0, 200) : null;
+        $locale = $this->editions->default();
+        $name = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+
+        return $this->db->transaction(function () use ($file, $uploadedBy, $private, $folderId, $iptc, $size, $text, $locale, $name): MediaItem {
+            $caption = is_string($iptc['caption'] ?? null) ? $iptc['caption'] : null;
+            $keywords = is_array($iptc['keywords'] ?? null) ? $iptc['keywords'] : null;
+
+            $item = MediaItem::query()->create([
+                'folder_id' => $folderId,
+                'uploaded_by' => $uploadedBy,
+                'title' => $text('title') ?? Str::limit($name, 200, ''),
+                'caption' => $caption === null ? null : [$locale => $caption],
+                'credit' => $text('credit') ?? $text('byline'),
+                'copyright' => $text('copyright'),
+                'source' => $text('source'),
+                'keywords' => $keywords,
+                'iptc' => $iptc === [] ? null : $iptc,
+                'width' => is_array($size) ? $size[0] : null,
+                'height' => is_array($size) ? $size[1] : null,
+                'mime_type' => $file->getMimeType(),
+                'is_private' => $private,
+            ]);
+
+            $item->addMedia($file)
+                ->usingName($name)
+                ->usingFileName(self::safeFileName($name, (string) $file->getMimeType()))
+                ->toMediaCollection(MediaItem::COLLECTION, $private ? $this->disks->privateDisk() : $this->disks->publicDisk());
+
+            return $item;
+        });
+    }
+
+    /**
+     * A slug of the original name and the extension of the detected type: an
+     * image that is also valid HTML, named x.html, is never served as a page.
+     */
+    public static function safeFileName(string $name, string $mimeType): string
+    {
+        $extension = match ($mimeType) {
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+            'image/avif' => 'avif',
+            'image/gif' => 'gif',
+            default => 'jpg',
+        };
+        $slug = Str::slug($name);
+
+        return ($slug !== '' ? mb_substr($slug, 0, 80) : 'imagine').'.'.$extension;
+    }
+}

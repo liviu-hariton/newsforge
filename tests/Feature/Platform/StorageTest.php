@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\SystemRole;
+use App\Modules\Media\Actions\UploadMedia;
 use App\Modules\Platform\Actions\Storage\TestStorageConnection;
 use App\Modules\Platform\Data\CheckStep;
 use App\Modules\Platform\Settings\StorageSettings;
@@ -14,6 +15,7 @@ use Aws\Command;
 use Aws\S3\Exception\S3Exception;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Client\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
@@ -229,4 +231,27 @@ it('keeps new uploads on this server until a bucket is set up', function (): voi
 
     expect(config('media-library.disk_name'))->toBe('media')
         ->and(config('newsforge.storage.private_disk'))->toBe('private');
+});
+
+it('moves library images and their sizes to the bucket, checked, and back again', function (): void {
+    $item = resolve(UploadMedia::class)->handle(UploadedFile::fake()->image('faleza.jpg', 900, 600));
+    $file = $item->file();
+    $files = Storage::disk('media')->allFiles((string) $file?->id);
+    expect($files)->not->toBeEmpty();
+
+    $this->artisan('media:move', ['--to' => 's3'])->expectsOutputToContain('No bucket is set up yet')->assertFailed();
+
+    saveBucket(['bucket' => 'newsroom-media', 'key' => 'k', 'secret' => 's', 'public_url' => 'https://cdn.newsroom.test', 'driver' => 's3']);
+    $this->artisan('media:move', ['--to' => 's3'])->assertSuccessful();
+
+    $file?->refresh();
+    expect($file?->disk)->toBe(S3Disks::MEDIA)
+        ->and($file?->getUrl('card-480-webp'))->toStartWith('https://cdn.newsroom.test/media/'.$file?->id.'/conversions/')
+        ->and(Storage::disk(S3Disks::MEDIA)->allFiles((string) $file?->id))->toEqualCanonicalizing($files)
+        ->and(Storage::disk('media')->allFiles((string) $file?->id))->toBe([]);
+
+    $this->artisan('media:move', ['--to' => 'local', '--keep' => true])->assertSuccessful();
+
+    expect($file?->refresh()->disk)->toBe('media')
+        ->and(Storage::disk('media')->allFiles((string) $file?->id))->toEqualCanonicalizing($files);
 });

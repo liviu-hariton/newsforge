@@ -16,6 +16,8 @@ return [
         'settings.manage' => 'Change the newsroom settings',
         'scheduler.manage' => 'Manage scheduled tasks',
         'taxonomy.manage' => 'Manage categories, tags and topics',
+        'media.upload' => 'Upload and use images from the library',
+        'media.manage' => 'Change and delete any image in the library',
         'system.view' => 'See system health and queues',
     ],
 
