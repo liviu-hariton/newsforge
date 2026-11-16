@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'admin' => [
+        // Two-factor authentication for every staff account (PLAN › Admin, roles
+        // and permissions). Turn off only on a development machine: the preflight
+        // refuses a production install without it.
+        'two_factor_required' => (bool) env('ADMIN_TWO_FACTOR_REQUIRED', true),
+    ],
+
+    'scheduler' => [
+        // Scheduled tasks defined in the admin may run shell commands only when the
+        // server owner allows it: off by default for installs of every skill level.
+        'allow_shell' => (bool) env('SCHEDULER_ALLOW_SHELL', false),
+
+        // Artisan commands a task defined in the admin may run, besides those the
+        // built-in tasks use. An allowlist: anything else is refused. Add a
+        // command here only if running it on a schedule cannot destroy data.
+        'allowed_commands' => [
+            'activitylog:clean',
+            'auth:clear-resets',
+            'cache:prune-stale-tags',
+            'horizon:snapshot',
+            'model:prune',
+            'queue:prune-batches',
+            'sanctum:prune-expired',
+        ],
+    ],
+
+    'storage' => [
+        // Embargoed media, tips, contacts' files and invoices (PLAN › Media storage).
+        'private_disk' => 'private',
+    ],
+
+    'editions' => [
+        // Interface languages shipped at 1.0 (PLAN › Language editions). The default
+        // edition is at the bare URL, the others under /{locale}.
+        'locales' => ['ro', 'en'],
+    ],
+
+    'seo' => [
+        // AI crawlers by group (PLAN › SEO & AI discoverability). Kept here so the
+        // list can change without a release; the install wizard and Settings decide
+        // per group whether they may read the site, and TDMRep follows that choice.
+        'bots' => [
+            // They cite and link the newsroom in their answers.
+            'search' => ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'],
+            // They collect pages to train models.
+            'training' => ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider'],
+        ],
+    ],
+];

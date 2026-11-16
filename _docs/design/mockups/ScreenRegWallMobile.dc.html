@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Registration wall (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+@keyframes nfPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 6px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes nfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2500px; box-sizing: border-box; background: #FAF9F7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif">
+<header style="background: #FAF9F7">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 16px; border-bottom: 1px solid #DCDEE2">
+    <a href="#" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 24px; color: #15191F; text-decoration: none; letter-spacing: -0.01em">Gazeta Deltei</a>
+    <div style="display: flex"><button type="button" aria-label="Caută" style="width: 44px; height: 44px; border: 0; background: transparent; color: #15191F; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6"></path></svg></button><button type="button" aria-label="Contul meu" style="width: 44px; height: 44px; border: 0; background: transparent; color: #15191F; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path></svg></button><button type="button" aria-label="Meniu" style="width: 44px; height: 44px; border: 0; background: transparent; color: #15191F; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div>
+  </div>
+  <nav aria-label="Secțiuni" style="display: flex; gap: 20px; padding: 0 16px; overflow: hidden; border-bottom: 1px solid #DCDEE2; font-size: 15px; font-weight: 500; white-space: nowrap"><a href="#" style="color: #454D59; text-decoration: none; padding: 12px 0 12px;">Acasă</a><a href="#" aria-current="page" style="color: #15191F; text-decoration: none; padding: 12px 0 10px; border-bottom: 3px solid #0D6B65;">Local</a><a href="#" style="color: #454D59; text-decoration: none; padding: 12px 0 12px;">Delta</a><a href="#" style="color: #454D59; text-decoration: none; padding: 12px 0 12px;">Economie</a><a href="#" style="color: #454D59; text-decoration: none; padding: 12px 0 12px;">Opinii</a><a href="#" style="color: #454D59; text-decoration: none; padding: 12px 0 12px;">Sport</a></nav>
+</header>
+<main style="padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+  <span style="font-size: 13px; font-weight: 600; color: #0D6B65">Local · Date</span>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 600">Harta caselor nelocuite din Tulcea</h1>
+  <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.45; color: #454D59">Am numărat, stradă cu stradă, casele în care nu mai locuiește nimeni.</p>
+  <div style="font-size: 13px; color: #5B6470">Cristian Toma · 10 nov. 2026 · 7 min</div>
+  <div role="img" aria-label="Fotografie" style="aspect-ratio: 4 / 3; background: #CFCBC2; position: relative"></div>
+  <div style="position: relative"><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.65">Rezultatul ne-a surprins: aproape una din opt locuințe din centrul vechi este goală. Pe strada Isaccei, unde am început, am găsit…</p><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(rgba(0,0,0,0), #FAF9F7)"></div></div>
+  <section aria-labelledby="rw" style="border-top: 2px solid #15191F; padding-top: 18px; display: flex; flex-direction: column; gap: 12px">
+    <div role="status" style="font-size: 14px; color: #454D59">Ai citit <strong style="color: #15191F">5 din 5</strong> articole gratuite în noiembrie.</div>
+    <h2 id="rw" style="margin: 0; font-size: 22px; font-weight: 600">Continuă gratuit, cu un cont</h2>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #454D59">Contul e gratuit și nu cere card. Îl folosești ca să-ți salvezi articolele și să primești newsletterul, doar dacă vrei.</p>
+    <label for="rwe" style="font-size: 14px; font-weight: 600">Adresa de e-mail</label>
+    <input id="rwe" type="email" autocomplete="email" style="height: 48px; border: 1px solid #8A919C; border-radius: 2px; padding: 0 12px; font: 400 16px 'IBM Plex Sans', sans-serif; background: #FFFFFF; color: #15191F">
+    <button type="button" style="height: 48px; background: #0D6B65; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 16px 'IBM Plex Sans', sans-serif">Trimite-mi linkul de acces</button>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5B6470"><span style="flex: 1; height: 1px; background: #DCDEE2"></span>sau<span style="flex: 1; height: 1px; background: #DCDEE2"></span></div>
+    <button type="button" style="height: 48px; background: transparent; color: #15191F; border: 1px solid #15191F; border-radius: 2px; font: 600 15px 'IBM Plex Sans', sans-serif">Continuă cu Google</button>
+    <button type="button" style="height: 48px; background: transparent; color: #15191F; border: 1px solid #15191F; border-radius: 2px; font: 600 15px 'IBM Plex Sans', sans-serif">Continuă cu Apple</button>
+    <div style="font-size: 14px; color: #454D59">Ai deja cont? <a href="#">Intră în cont</a> · Vrei tot? <a href="#">Devino membru</a></div>
+    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6470">Prin creare cont accepți <a href="#" style="color: #5B6470">termenii</a>. Nu vindem date și nu folosim reclame țintite.</p>
+  </section>
+</main>
+<footer style="background: #15191F; color: #E9EBEE">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 32px 16px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: grid; grid-template-columns: 1fr; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 28px">Gazeta Deltei</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #BAC0C8">Redacție independentă din Tulcea, finanțată de cititori. Fondată în 2019.</p>
+        <form style="display: flex; flex-direction: column; gap: 8px"><label for="nlf1" style="font-size: 14px; font-weight: 600">Newsletterul de dimineață</label><div style="display: flex; gap: 8px"><input id="nlf1" type="email" placeholder="adresa@exemplu.ro" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #69717D; background: #0E1116; color: #E9EBEE; border-radius: 2px; font: 400 14px 'IBM Plex Sans', sans-serif"><button type="submit" style="height: 44px; padding: 0 16px; background: #5BC4B9; color: #0E1116; border: 0; border-radius: 2px; font: 600 14px 'IBM Plex Sans', sans-serif">Abonează-mă</button></div></form>
+      </div>
+      <nav aria-label="Transparență" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA2AD">Transparență</div><a href="#" style="color: #E9EBEE">Proprietate și finanțare</a><a href="#" style="color: #E9EBEE">Corecturi</a><a href="#" style="color: #E9EBEE">Codul etic</a><a href="#" style="color: #E9EBEE">Cum folosim AI</a><a href="#" style="color: #E9EBEE">Politica de comentarii</a></nav><nav aria-label="Redacția" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA2AD">Redacția</div><a href="#" style="color: #E9EBEE">Echipa</a><a href="#" style="color: #E9EBEE">Contact și ponturi</a><a href="#" style="color: #E9EBEE">Trimite un anunț</a><a href="#" style="color: #E9EBEE">Locuri de muncă</a></nav><nav aria-label="Membri" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA2AD">Membri</div><a href="#" style="color: #E9EBEE">Devino membru</a><a href="#" style="color: #E9EBEE">Contul meu</a><a href="#" style="color: #E9EBEE">Setări cookie</a><a href="#" style="color: #E9EBEE">Termeni și confidențialitate</a></nav>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; border-top: 1px solid #2B313B; padding-top: 18px; font-size: 13px; color: #9AA2AD"><span>© 2026 Gazeta Deltei SRL · Tulcea</span><a href="https://newsforge.eu" style="display: inline-flex; align-items: center; gap: 6px; color: #9AA2AD; text-decoration: none"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#9AA2AD"></rect><path d="M3 12V5h2v1c.6-.7 1.4-1 2.3-1C9 5 10 6.1 10 8v4H8V8.3C8 7.5 7.6 7 6.8 7S5 7.6 5 8.6V12z" fill="#15191F"></path><rect x="11" y="10" width="2" height="2" fill="#15191F"></rect></svg>Publicat cu Newsforge</a></div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

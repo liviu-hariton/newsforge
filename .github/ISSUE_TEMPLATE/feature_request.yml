@@ -1,0 +1,22 @@
+name: Feature request
+description: Something Newsforge should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What a newsroom, its staff or its readers can't do today, and how they work around it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Legal or provider rules
+      description: Romanian or EU rules (EMFA, DSA, AI Act, GDPR, EAA) or provider requirements that apply, with links if you have them.

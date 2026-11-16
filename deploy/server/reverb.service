@@ -1,0 +1,19 @@
+# /etc/systemd/system/newsforge-reverb.service: WebSockets (Laravel Reverb)
+# for live chat and live admin updates. Replace <user> and <deploy_path>.
+# Reverb listens on REVERB_SERVER_HOST:REVERB_SERVER_PORT (127.0.0.1:8080 by
+# default); nginx proxies the public domain to it (see docs/deployment.md).
+# Two installs on one server need different REVERB_SERVER_PORT values.
+[Unit]
+Description=Newsforge WebSockets (Reverb)
+After=network.target redis-server.service
+
+[Service]
+User=<user>
+Group=<user>
+WorkingDirectory=<deploy_path>/current
+ExecStart=/usr/bin/php8.5 artisan reverb:start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

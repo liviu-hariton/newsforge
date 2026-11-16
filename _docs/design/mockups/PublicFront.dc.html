@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public theme — front-page blocks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#15191F;text-decoration:none}a:hover{color:#09524D;text-decoration:underline}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1980px; box-sizing: border-box; background: #ECEBE7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Front-page blocks</h1>
+    <div style="font-size: 14px; color: #454D59">Every block is a “fronts” slot type in the admin · headlines link, whole card is not one giant link</div>
+  </div>
+
+  <div style="background: #FAF9F7; border-radius: 12px; padding: 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px" lang="ro">
+    <article style="display: flex; flex-direction: column; gap: 14px">
+      <div style="aspect-ratio: 16 / 9; background: #CFCBC2; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #454D59">hero · 16:9 · srcset 640–1600</div>
+      <div style="display: flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #C8161F; color: #FFFFFF; padding: 3px 8px; border-radius: 2px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>Live</span><span style="font-size: 13px; font-weight: 600; color: #0D6B65">Delta</span></div>
+      <h2 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em"><a href="#">Apele Dunării au crescut cu 40 cm într-o noapte. Trei sate, izolate</a></h2>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 1.45; color: #454D59; max-width: 40em">Pompierii au început evacuarea preventivă la Mila 23 și Crișan. Hidrologii spun că vârful viiturii vine abia marți.</p>
+      <div style="font-size: 14px; color: #5B6470">Ioana Marin, Radu Pavel · actualizat acum 4 min</div>
+    </article>
+    <div style="display: flex; flex-direction: column; gap: 0; border-left: 1px solid #DCDEE2; padding-left: 32px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59; padding-bottom: 10px; border-bottom: 2px solid #15191F">Hero companions · title only</div>
+      <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 600"><a href="#">Ce trebuie să știi dacă locuiești pe malul brațului Sulina</a></h3><div style="font-size: 13px; color: #5B6470">Explicativ · 3 min</div></article>
+      <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 600"><a href="#">Hartă: zonele cu risc de inundație, actualizată la 14:00</a></h3><div style="font-size: 13px; color: #5B6470">Date · Cristian Toma</div></article>
+      <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1F5590; margin-bottom: 4px">Analiză</div><h3 style="margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 600"><a href="#">De ce digurile din 1970 nu mai fac față</a></h3><div style="font-size: 13px; color: #5B6470">Elena Dobre</div></article>
+      <article style="padding: 14px 0"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #7E2A6E; margin-bottom: 4px">Opinie</div><h3 style="margin: 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; font-weight: 600"><a href="#">Delta nu are nevoie de mai mult beton</a></h3><div style="font-size: 13px; color: #5B6470">Mihai Stan</div></article>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px" lang="ro">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Card · with image</div>
+      <article style="background: #FAF9F7; padding: 20px; border-radius: 2px; display: flex; flex-direction: column; gap: 10px">
+        <div style="aspect-ratio: 3 / 2; background: #CFCBC2; display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #454D59">3:2</div>
+        <div style="font-size: 13px; font-weight: 600; color: #0D6B65">Economie</div>
+        <h3 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600"><a href="#">Fabrica de conserve din Babadag angajează 80 de oameni</a></h3>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.5; color: #454D59">Primele locuri se ocupă în ianuarie; salariul de pornire e peste media județului.</p>
+        <div style="font-size: 13px; color: #5B6470; display: flex; align-items: center; gap: 6px">Andrei Lungu · 2 h <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: #7F5C00; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 1 1 8 0v4"></path></svg>Membri</span></div>
+      </article>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Card · without image</div>
+      <article style="background: #FAF9F7; padding: 20px; border-radius: 2px; display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #15191F">
+        <div style="font-size: 13px; font-weight: 600; color: #0D6B65">Local</div>
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.22; font-weight: 600"><a href="#">Consiliul Local a aprobat a doua linie de autobuz spre Mahmudia</a></h3>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.5; color: #454D59">Cursele pornesc din martie, de patru ori pe zi. Abonamentul pentru elevi rămâne gratuit.</p>
+        <div style="font-size: 13px; color: #5B6470">Maria Ionescu · 5 h · 4 min de citit</div>
+      </article>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Card · title only (list)</div>
+      <div style="background: #FAF9F7; padding: 4px 20px; border-radius: 2px">
+        <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 600"><a href="#">Școlile din Sulina rămân închise luni</a></h3><div style="font-size: 13px; color: #5B6470">Educație · 12:10</div></article>
+        <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 600"><a href="#">Prețul pâinii a crescut cu 8% în trei luni</a></h3><div style="font-size: 13px; color: #5B6470">Economie · 11:42</div></article>
+        <article style="padding: 14px 0"><div style="display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #F5ECD2; color: #5E4710; padding: 2px 6px; border-radius: 2px; margin-bottom: 4px">Sponsorizat · Portul Tulcea</div><h3 style="margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 600"><a href="#">Cum arată noul terminal de pasageri</a></h3><div style="font-size: 13px; color: #5B6470">Conținut partener</div></article>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px" lang="ro">
+    <section aria-labelledby="latest-h" style="background: #FAF9F7; padding: 24px; border-radius: 2px">
+      <h2 id="latest-h" style="margin: 0 0 4px; font-size: 18px; font-weight: 600; padding-bottom: 10px; border-bottom: 2px solid #15191F; display: flex; justify-content: space-between; align-items: baseline">Cele mai noi <a href="#" style="font-size: 14px; font-weight: 500; color: #0D6B65">Toate știrile →</a></h2>
+      <sc-for list="{{latest}}" as="l" hint-placeholder-count="5">
+        <article style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #DCDEE2">
+          <time style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5B6470; padding-top: 2px">{{l.t}}</time>
+          <div><h3 style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500"><a href="#">{{l.h}}</a></h3><div style="font-size: 13px; color: #5B6470; margin-top: 2px">{{l.s}}</div></div>
+        </article>
+      </sc-for>
+    </section>
+    <section aria-labelledby="mr-h" style="background: #FAF9F7; padding: 24px; border-radius: 2px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #15191F">
+        <h2 id="mr-h" style="margin: 0; font-size: 18px; font-weight: 600">Cele mai citite</h2>
+        <div role="tablist" aria-label="Perioadă" style="display: flex; border: 1px solid #8A919C; border-radius: 2px; overflow: hidden">
+          <sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{p.sel}}" onClick="{{p.pick}}" style="{{p.style}}; border: 0; padding: 6px 12px; font: 500 13px 'IBM Plex Sans', sans-serif; min-height: 32px">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{mostRead}}" as="m" hint-placeholder-count="5">
+          <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #DCDEE2">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1; color: #0D6B65">{{m.n}}</span>
+            <h3 style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500"><a href="#">{{m.h}}</a></h3>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+  </div>
+
+  <section aria-labelledby="cat-h" lang="ro" style="background: #FAF9F7; padding: 24px 24px 20px; border-radius: 2px">
+    <h2 id="cat-h" style="margin: 0 0 20px; font-size: 24px; font-weight: 600; padding-bottom: 10px; border-bottom: 2px solid #15191F; display: flex; justify-content: space-between; align-items: baseline"><a href="#">Mediu</a><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Category block · 3 + 2 + link</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 300px; gap: 24px">
+      <article style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 3 / 2; background: #CFCBC2"></div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600"><a href="#">Pelicanii creți s-au întors mai devreme pe Lacul Nuntași</a></h3><div style="font-size: 13px; color: #5B6470">Sorin Vlad · ieri</div></article>
+      <article style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 3 / 2; background: #CFCBC2"></div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600"><a href="#">Amenzi record pentru braconaj în Rezervația Biosferei</a></h3><div style="font-size: 13px; color: #5B6470">Ioana Marin · ieri</div></article>
+      <article style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 3 / 2; background: #CFCBC2"></div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600"><a href="#">Cât plastic scoate Dunărea în Marea Neagră</a></h3><div style="font-size: 13px; color: #5B6470">Date · 2 zile</div></article>
+      <div style="display: flex; flex-direction: column; border-left: 1px solid #DCDEE2; padding-left: 24px">
+        <article style="padding: 0 0 14px; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 4px; font-size: 16px; line-height: 1.35; font-weight: 600"><a href="#">Calitatea aerului în Tulcea, în noiembrie</a></h3><div style="font-size: 13px; color: #5B6470">3 zile</div></article>
+        <article style="padding: 14px 0; border-bottom: 1px solid #DCDEE2"><h3 style="margin: 0 0 4px; font-size: 16px; line-height: 1.35; font-weight: 600"><a href="#">Ghid: ce faci cu uleiul uzat</a></h3><div style="font-size: 13px; color: #5B6470">4 zile</div></article>
+        <a href="#" style="margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 15px; color: #0D6B65">Toate articolele din Mediu →</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ser-h" lang="ro" style="background: #15191F; color: #E9EBEE; padding: 24px; border-radius: 2px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5BC4B9">Serie · 4 părți</div><h2 id="ser-h" style="margin: 4px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 600">Ultimii pescari din Sfântu Gheorghe</h2></div>
+      <a href="#" style="color: #5BC4B9; font-weight: 600; font-size: 15px">Urmărește seria</a>
+    </div>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <li style="border-top: 3px solid #5BC4B9; padding-top: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9AA2AD">01 · citit</div><a href="#" style="color: #E9EBEE; font-size: 16px; font-weight: 600; line-height: 1.3">Bărcile</a></li>
+      <li style="border-top: 3px solid #5BC4B9; padding-top: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9AA2AD">02 · nou</div><a href="#" style="color: #E9EBEE; font-size: 16px; font-weight: 600; line-height: 1.3">Cotele de pescuit</a></li>
+      <li style="border-top: 3px solid #69717D; padding-top: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9AA2AD">03 · 21 nov</div><span style="color: #BAC0C8; font-size: 16px; font-weight: 600; line-height: 1.3">Copiii care pleacă</span></li>
+      <li style="border-top: 3px solid #69717D; padding-top: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9AA2AD">04 · 28 nov</div><span style="color: #BAC0C8; font-size: 16px; font-weight: 600; line-height: 1.3">Ce rămâne</span></li>
+    </ol>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1980}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { period: 'day' }; }
+  renderVals() {
+    var self = this;
+    var sets = {
+      day: ['Apele Dunării au crescut cu 40 cm într-o noapte', 'Lista satelor evacuate, actualizată', 'Fabrica din Babadag angajează 80 de oameni', 'Școlile din Sulina rămân închise luni', 'Ce spune prefectul despre diguri'],
+      week: ['Bugetul rectificat: unde se duc banii', 'Noua linie de autobuz spre Mahmudia', 'Pelicanii creți s-au întors mai devreme', 'Prețul pâinii, +8% în trei luni', 'Interviu: directorul spitalului județean'],
+      month: ['Ancheta: cine deține pontoanele din Deltă', 'Ultimii pescari din Sfântu Gheorghe (1)', 'Harta caselor nelocuite din Tulcea', 'Bugetul rectificat: unde se duc banii', 'Ghid de iarnă pentru drumurile județene']
+    };
+    var labels = { day: '24 ore', week: '7 zile', month: '30 zile' };
+    return {
+      latest: [
+        { t: '14:32', h: 'Prefectura a deschis un al doilea centru de cazare la Tulcea', s: 'Live · Delta' },
+        { t: '14:05', h: 'CFR suspendă trenul de seară spre Medgidia', s: 'Transport' },
+        { t: '13:48', h: 'Rezultatele preliminare ale recensământului agricol', s: 'Economie' },
+        { t: '13:20', h: 'Corectură: numărul corect al locuitorilor evacuați este 412', s: 'Corectură' },
+        { t: '12:55', h: 'Echipa de handbal a Tulcei câștigă în deplasare', s: 'Sport' }
+      ],
+      periods: ['day', 'week', 'month'].map(function (k) {
+        var sel = self.state.period === k;
+        return { label: labels[k], sel: sel ? 'true' : 'false', pick: function () { self.setState({ period: k }); }, style: sel ? 'background: #15191F; color: #FFFFFF; font-weight: 600' : 'background: #FFFFFF; color: #15191F' };
+      }),
+      mostRead: sets[this.state.period].map(function (h, i) { return { n: i + 1, h: h }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

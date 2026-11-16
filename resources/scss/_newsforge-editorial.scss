@@ -1,0 +1,42 @@
+// Editorial components shared by the public theme and admin previews.
+// Rule: every label carries its word; colour is the second signal (WCAG 1.4.1).
+@use "sass:map";
+
+.nf-label {
+  display: inline-flex; align-items: center; gap: .375rem;
+  font: 600 .75rem/1 var(--nf-font-ui, #{$nf-font-ui});
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .1875rem .5rem; border-radius: $nf-radius-public;
+}
+@each $name, $c in $nf-editorial {
+  .nf-label--#{$name} { color: map.get($c, fg); background: map.get($c, tint); }
+  [data-bs-theme="dark"] .nf-label--#{$name} { color: map.get($c, fg-dark); background: map.get($c, tint-dark); }
+}
+// Solid variants: white text on breaking/live/opinion fills.
+.nf-label--breaking, .nf-label--live { color: #fff; }
+.nf-label--opinion.nf-label--solid { color: #fff; background: map.get(map.get($nf-editorial, "opinion"), fg); }
+.nf-label--live::before {
+  content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: currentColor;
+  animation: nf-pulse 2s $nf-ease 3;
+}
+@keyframes nf-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70% { box-shadow: 0 0 0 6px rgba(255,255,255,0); } 100% { box-shadow: none; } }
+
+// Opinion headlines: same scale, serif italic.
+.nf-genre-opinion .nf-headline { font-family: $nf-font-text; font-style: italic; font-weight: 600; }
+
+// Article body
+.nf-article__body { font: 400 1.1875rem/1.65 $nf-font-text; max-width: $nf-article-measure; }
+@media (min-width: 992px) { .nf-article__body { font-size: 1.25rem; } }
+.nf-article__body a { color: var(--bs-link-color); text-underline-offset: .15em; }
+.nf-pullquote { border-top: 3px solid var(--bs-primary); padding-top: 1rem; font: italic 600 2rem/1.25 $nf-font-text; }
+
+// The full stop: closes every article, in the newsroom's own accent.
+.nf-end-mark::after {
+  content: ""; display: inline-block; width: .4em; height: .4em; margin-left: .3em;
+  background: var(--bs-primary); vertical-align: baseline;
+}
+
+// Boxes
+.nf-box--correction { border-top: 3px solid var(--nf-correction); background: var(--nf-correction-tint); padding: 1rem 1.125rem; }
+.nf-box--ai         { background: var(--nf-ai-tint); padding: .75rem .875rem; }
+.nf-box--sponsored  { background: var(--nf-sponsored-bg); border: 2px solid var(--nf-sponsored); }

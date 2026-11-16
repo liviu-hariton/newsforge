@@ -1,0 +1,160 @@
+// =============================================================================
+// Newsforge admin stylesheet.
+// Order (_docs/design/README.md › Implementing it): fonts → tokens → Tabler
+// Sass sources configured with the tokens → overrides → editorial components.
+// Tabler is configured only through the variables below; anything a variable
+// cannot reach goes in _newsforge-admin.scss, never in Blade or vendor files.
+// =============================================================================
+@use '../newsforge-fonts';
+@use '../newsforge-tokens' as nf;
+
+@use '@tabler/core/scss/tabler' with (
+    // Tabler derives every grey from this ramp: ink-and-paper neutrals.
+    $gray-50: nf.$nf-bg,
+    $gray-100: nf.$nf-surface-sunken,
+    $gray-200: #EBEAE6,
+    $gray-300: nf.$nf-border,
+    $gray-400: nf.$nf-border-strong,
+    $gray-500: nf.$nf-text-muted,
+    $gray-600: nf.$nf-text-secondary,
+    $gray-700: nf.$nf-border-dark,
+    $gray-800: nf.$nf-surface-raised-dark,
+    $gray-900: nf.$nf-text,
+    $gray-950: nf.$nf-bg-dark,
+    $blue: nf.$nf-info,
+    $azure: nf.$nf-info,
+    $green: nf.$nf-success,
+    $red: nf.$nf-danger,
+    $yellow: nf.$nf-warning,
+    $teal: nf.$nf-accent,
+
+    // One accent, verdigris. Semantic colours keep their meanings.
+    $primary: nf.$nf-accent,
+    $secondary: nf.$nf-text-secondary,
+    $success: nf.$nf-success,
+    $info: nf.$nf-info,
+    $warning: nf.$nf-warning,
+    $danger: nf.$nf-danger,
+    $light: nf.$nf-surface-sunken,
+    $dark: nf.$nf-text,
+    $muted: nf.$nf-text-muted,
+    $theme-colors: (
+        'primary': nf.$nf-accent,
+        'secondary': nf.$nf-text-secondary,
+        'success': nf.$nf-success,
+        'info': nf.$nf-info,
+        'warning': nf.$nf-warning,
+        'danger': nf.$nf-danger,
+        'light': nf.$nf-surface-sunken,
+        'dark': nf.$nf-text,
+        'muted': nf.$nf-text-muted,
+    ),
+    $min-contrast-ratio: 4.5,
+    $color-contrast-dark: nf.$nf-text,
+    $color-contrast-light: #FFFFFF,
+
+    // Status text and subtle backgrounds (light, then dark).
+    $primary-text-emphasis: nf.$nf-accent-hover,
+    $success-text-emphasis: nf.$nf-success,
+    $warning-text-emphasis: nf.$nf-warning,
+    $danger-text-emphasis: nf.$nf-danger,
+    $info-text-emphasis: nf.$nf-info,
+    $primary-bg-subtle: nf.$nf-accent-subtle,
+    $success-bg-subtle: nf.$nf-success-subtle,
+    $warning-bg-subtle: nf.$nf-warning-subtle,
+    $danger-bg-subtle: nf.$nf-danger-subtle,
+    $info-bg-subtle: nf.$nf-info-subtle,
+    $primary-text-emphasis-dark: nf.$nf-accent-hover-dark,
+    $success-text-emphasis-dark: nf.$nf-success-dark,
+    $warning-text-emphasis-dark: nf.$nf-warning-dark,
+    $danger-text-emphasis-dark: nf.$nf-danger-dark,
+    $info-text-emphasis-dark: nf.$nf-info-dark,
+    $primary-bg-subtle-dark: nf.$nf-accent-subtle-dark,
+    $success-bg-subtle-dark: nf.$nf-success-subtle-dark,
+    $warning-bg-subtle-dark: nf.$nf-warning-subtle-dark,
+    $danger-bg-subtle-dark: nf.$nf-danger-subtle-dark,
+    $info-bg-subtle-dark: nf.$nf-info-subtle-dark,
+
+    // Body, text and links.
+    $body-bg: nf.$nf-surface-sunken,
+    $body-color: nf.$nf-text,
+    $body-emphasis-color: nf.$nf-text,
+    $text-secondary: nf.$nf-text-secondary,
+    $body-bg-dark: nf.$nf-bg-dark,
+    $body-color-dark: nf.$nf-text-dark,
+    $body-emphasis-color-dark: nf.$nf-text-dark,
+    $text-secondary-dark: nf.$nf-text-secondary-dark,
+    $link-color: nf.$nf-accent,
+    $link-hover-color: nf.$nf-accent-hover,
+    $link-color-dark: nf.$nf-accent-dark,
+    $link-hover-color-dark: nf.$nf-accent-hover-dark,
+    $link-decoration: underline,
+
+    // Controls: borders reach 3:1 against the surface (the divider would not).
+    $input-border-color: light-dark(nf.$nf-border-strong, nf.$nf-border-strong-dark),
+    $input-focus-border-color: light-dark(nf.$nf-accent, nf.$nf-accent-hover-dark),
+    $focus-ring-color: light-dark(nf.$nf-accent, nf.$nf-accent-hover-dark),
+
+    // Type: IBM Plex Sans for UI at a 14 px base, Plex Mono for IDs and timecodes.
+    $font-family-sans-serif: ('IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, 'Segoe UI', roboto, sans-serif),
+    $font-family-monospace: ('IBM Plex Mono', ui-monospace, sfmono-regular, menlo, monospace),
+    $font-size-base: 0.875rem,
+    $headings-font-weight: 600,
+
+    // Spacing utilities on the 4 px base. Tabler's own component rhythm is kept.
+    $spacers: nf.$nf-spacers,
+
+    // Radius: 4 px controls, 8 px cards and dialogs.
+    $border-radius-sm: 0.1875rem,
+    $border-radius: nf.$nf-radius-admin,
+    $border-radius-lg: nf.$nf-radius-card,
+    $border-radius-xl: nf.$nf-radius-card,
+    $border-radius-xxl: nf.$nf-radius-card,
+
+    // Elevation: shadows in light mode only (dark separates layers by surface).
+    $box-shadow-xs: nf.$nf-shadow-1,
+    $box-shadow-sm: nf.$nf-shadow-1,
+    $box-shadow-md: nf.$nf-shadow-2,
+    $box-shadow-lg: nf.$nf-shadow-3,
+    $box-shadow-card: nf.$nf-shadow-1,
+    $box-shadow-card-hover: nf.$nf-shadow-2,
+    $box-shadow-dropdown: nf.$nf-shadow-2,
+    $box-shadow-overlay: nf.$nf-shadow-3,
+
+    // Flat buttons: no highlight gradient or bevel.
+    $btn-gradient: none,
+    $btn-highlight-color: transparent,
+    $btn-shade-color: transparent,
+    $btn-font-weight: 600,
+
+    // Tabular figures for counts, times and IDs: .nf-num.
+    $utilities: (
+        'nf-numeric': (
+            property: font-variant-numeric,
+            class: nf,
+            values: (
+                num: tabular-nums,
+            ),
+        ),
+    ),
+
+    // Page title 24/32.
+    $page-title-font-size: 1.5rem,
+    $page-title-line-height: 2rem,
+
+    // Frame: the sidebar is 248 px wide.
+    $sidebar-width: 15.5rem,
+
+    // Motion: 200 ms on the house easing.
+    $transition-time: 0.2s,
+
+    // Deprecated 1.x aliases are not used by new code.
+    $enable-deprecated: false,
+    $enable-deprecation-messages: false
+);
+
+@use 'newsforge-admin';
+
+// Editorial labels, boxes and the end mark for previews, with the tokens as globals.
+@import '../newsforge-tokens';
+@import '../newsforge-editorial';

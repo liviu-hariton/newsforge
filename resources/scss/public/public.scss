@@ -1,0 +1,63 @@
+// =============================================================================
+// Newsforge public theme.
+// Order (_docs/design/README.md › Implementing it): tokens → the newsroom's
+// overrides ($nf-accent, fonts) → tokens mapped to Bootstrap → only the
+// Bootstrap parts in use → editorial components → print.
+// Bootstrap 5.3 has no module entry points per component, so this file uses
+// @import (the deprecation is silenced in vite.config.js).
+// =============================================================================
+@use 'sass:map';
+@import '../newsforge-fonts';
+@import '../newsforge-tokens';
+
+// A newsroom's theme overrides the !default tokens here (Phase 1: Settings → Theme).
+
+@import '../../../_docs/design/tokens/newsforge-bootstrap';
+
+$font-family-sans-serif: ('IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, 'Segoe UI', roboto, sans-serif);
+$border-radius: $nf-radius-public;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+
+@import '../newsforge-editorial';
+@import '../newsforge-print';
+@import 'holding';
+
+// Browser surfaces carry the palette: selection, caret, focus, link underlines.
+:root {
+    accent-color: var(--bs-primary);
+    caret-color: var(--bs-link-color);
+}
+
+::selection {
+    background-color: $nf-accent-subtle;
+    color: $nf-text;
+}
+
+[data-bs-theme='dark'] ::selection {
+    background-color: $nf-accent-subtle-dark;
+    color: $nf-text-dark;
+}
+
+:focus-visible {
+    outline: 2px solid var(--bs-link-color);
+    outline-offset: 2px;
+}
+
+a {
+    text-underline-offset: 0.15em;
+}
+
+// Solid editorial labels keep white text in dark mode (see _newsforge-admin.scss).
+:root[data-bs-theme='dark'] .nf-label--breaking,
+:root[data-bs-theme='dark'] .nf-label--live {
+    color: #FFFFFF;
+}

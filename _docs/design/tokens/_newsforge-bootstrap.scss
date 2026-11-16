@@ -1,0 +1,55 @@
+// Map Newsforge tokens onto Bootstrap 5.3 variables.
+// Import order: _newsforge-tokens → (newsroom overrides) → this file → bootstrap/scss/variables (or @tabler/core).
+@use "sass:map";
+
+$primary:   $nf-accent;
+$success:   $nf-success;
+$warning:   $nf-warning;
+$danger:    $nf-danger;
+$info:      $nf-info;
+$light:     $nf-surface-sunken;
+$dark:      $nf-text;
+
+$body-bg:              $nf-bg;
+$body-color:           $nf-text;
+$body-secondary-color: $nf-text-secondary;
+$text-muted:           $nf-text-muted;
+$border-color:         $nf-border;
+$input-border-color:   $nf-border-strong;
+$link-color:           $nf-accent;
+$link-hover-color:     $nf-accent-hover;
+$link-decoration:      underline;
+$link-underline-offset: .15em;
+
+$body-bg-dark:              $nf-bg-dark;
+$body-color-dark:           $nf-text-dark;
+$body-secondary-color-dark: $nf-text-secondary-dark;
+$border-color-dark:         $nf-border-dark;
+$primary-text-emphasis-dark: $nf-accent-hover-dark;
+$link-color-dark:           $nf-accent-dark;
+$link-hover-color-dark:     $nf-accent-hover-dark;
+
+$font-family-sans-serif: $nf-font-ui;
+$font-family-monospace:  $nf-font-mono;
+$headings-font-weight:   600;
+$font-weight-bold:       600;
+
+$spacer:  1rem;
+$spacers: $nf-spacers;
+$grid-gutter-width: 1.5rem;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: $nf-container-public);
+
+$box-shadow-sm: $nf-shadow-1;
+$box-shadow:    $nf-shadow-2;
+$box-shadow-lg: $nf-shadow-3;
+
+$focus-ring-width:   2px;
+$focus-ring-opacity: 1;
+$focus-ring-color:   $nf-accent;
+$input-btn-focus-width: 2px;
+$input-btn-focus-box-shadow: 0 0 0 2px $nf-bg, 0 0 0 4px $nf-accent;
+
+$transition-base: all $nf-dur-base $nf-ease;
+$enable-dark-mode: true;
+$color-mode-type:  data; // [data-bs-theme="dark"]
+$enable-reduced-motion: true;

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin kit — shell, status, controls, feedback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2140px; box-sizing: border-box; background: {{t.page}}; color: {{t.text}}; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; padding: 56px 80px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid {{t.text}}; padding-bottom: 14px">
+    <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em">Admin kit · {{modeLabel}}</h1>
+    <div style="font-size: 14px; color: {{t.text2}}">Tabler 1.x on Bootstrap 5.3 · 14 px base · <span style="font-family: 'IBM Plex Mono', monospace">[data-bs-theme="{{mode}}"]</span></div>
+  </div>
+
+  <div style="border: 1px solid {{t.border}}; border-radius: 8px; overflow: hidden; display: flex; height: 600px; background: {{t.surface}}">
+    <nav aria-label="Main" style="width: 248px; flex: none; background: {{t.side}}; border-right: 1px solid {{t.border}}; display: flex; flex-direction: column; padding: 14px 12px; gap: 2px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="{{t.text}}"></rect><path transform="translate(-1 0)" d="M6.5 25V11h4.6v2c1.2-1.5 3-2.4 5.1-2.4c3.8 0 5.8 2.5 5.8 6.4V25h-4.7v-7.4c0-1.9-.9-3-2.6-3s-3.6 1.2-3.6 3.4V25z" fill="{{t.side}}"></path><rect x="22.8" y="20.6" width="4.4" height="4.4" fill="{{t.side}}"></rect></svg>
+        <div style="display: flex; flex-direction: column; line-height: 1.2"><strong style="font-size: 14px">Gazeta Deltei</strong><span style="font-size: 12px; color: {{t.muted}}">Newsroom · Tulcea</span></div>
+      </div>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="10">
+        <a href="#" aria-current="{{n.cur}}" style="{{n.style}}; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 4px; text-decoration: none; font-size: 14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <sc-if value="{{n.count}}" hint-placeholder-val="{{ false }}"><span style="{{n.countStyle}}; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; font-variant-numeric: tabular-nums">{{n.count}}</span></sc-if>
+        </a>
+      </sc-for>
+      <div style="margin-top: auto; font-size: 12px; color: {{t.muted}}; padding: 8px 10px; border-top: 1px solid {{t.border}}">Newsforge 0.9.2 · <span style="font-family: 'IBM Plex Mono', monospace">RO / EN</span></div>
+    </nav>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <header style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid {{t.border}}; background: {{t.surface}}">
+        <label style="display: flex; align-items: center; gap: 8px; width: 380px; height: 36px; padding: 0 10px; border: 1px solid {{t.borderS}}; border-radius: 4px; background: {{t.sunken}}; color: {{t.muted}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M21 21l-6-6"></path></svg>
+          <input type="search" aria-label="Search stories, people, media" placeholder="Search stories, people, media" style="flex: 1; border: 0; background: transparent; color: {{t.text}}; font: 400 14px 'IBM Plex Sans', sans-serif; outline: none">
+          <kbd style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; border: 1px solid {{t.borderS}}; border-radius: 3px; padding: 0 5px; color: {{t.text2}}">⌘K</kbd>
+        </label>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 6px">
+          <span style="font-size: 13px; color: {{t.text2}}">Also here</span>
+          <div style="display: flex">
+            <span title="Radu Pavel — editing “Buget rectificat”" style="width: 28px; height: 28px; border-radius: 50%; background: #CBBFA8; color: #15191F; border: 2px solid {{t.surface}}; box-shadow: 0 0 0 2px #1F5590; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">RP</span>
+            <span title="Elena Dobre" style="width: 28px; height: 28px; border-radius: 50%; background: #B8C9C6; color: #15191F; border: 2px solid {{t.surface}}; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">ED</span>
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: {{t.sunken}}; color: {{t.text2}}; border: 2px solid {{t.surface}}; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">+4</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Notifications, 3 new" style="position: relative; width: 36px; height: 36px; border: 0; background: transparent; color: {{t.text}}; border-radius: 4px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"></path><path d="M9 17v1a3 3 0 0 0 6 0v-1"></path></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; border-radius: 999px; background: {{t.danger}}; color: {{t.onDanger}}; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></button>
+        <a href="#" style="{{s.btnPrimary}}; display: inline-flex; align-items: center; gap: 6px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New story</a>
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #B8C9C6; color: #15191F; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">AP</span>
+      </header>
+      <div style="flex: 1; overflow: hidden; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; background: {{t.page}}">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Stories</h2>
+          <span style="font-size: 13px; color: {{t.muted}}">412 · 23 today</span>
+          <div style="margin-left: auto; display: flex; gap: 8px">
+            <button type="button" style="{{s.btnSecondary}}">Export CSV</button>
+            <button type="button" style="{{s.btnSecondary}}; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters · 3</button>
+          </div>
+        </div>
+        <div role="group" aria-label="Active filters" style="display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+            <span style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px; border: 1px solid {{t.borderS}}; border-radius: 999px; background: {{t.surface}}; font-size: 13px"><span style="color: {{t.muted}}">{{f.k}}:</span> {{f.v}}<button type="button" aria-label="Remove filter {{f.k}}" style="width: 22px; height: 22px; border: 0; background: transparent; color: {{t.text2}}; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></span>
+          </sc-for>
+          <button type="button" style="height: 28px; border: 0; background: transparent; color: {{t.accent}}; font: 500 13px 'IBM Plex Sans', sans-serif">Clear all</button>
+        </div>
+        <div style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 8px; overflow: hidden">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+            <thead><tr style="background: {{t.sunken}}; text-align: left; font-size: 12px; color: {{t.text2}}; text-transform: uppercase; letter-spacing: 0.04em"><th scope="col" style="padding: 9px 12px; width: 28px"><input type="checkbox" aria-label="Select all" style="width: 16px; height: 16px; accent-color: {{t.accent}}"></th><th scope="col" style="padding: 9px 12px; font-weight: 600">Headline</th><th scope="col" style="padding: 9px 12px; font-weight: 600">Desk</th><th scope="col" style="padding: 9px 12px; font-weight: 600">Status</th><th scope="col" style="padding: 9px 12px; font-weight: 600">Owner</th><th scope="col" style="padding: 9px 12px; font-weight: 600; text-align: right">Updated ↓</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                <tr style="{{r.rowStyle}}; border-top: 1px solid {{t.border}}">
+                  <td style="padding: 8px 12px"><input type="checkbox" aria-label="Select {{r.h}}" style="width: 16px; height: 16px; accent-color: {{t.accent}}"></td>
+                  <td style="padding: 8px 12px"><a href="#" style="color: {{t.text}}; text-decoration: none; font-weight: 500">{{r.h}}</a><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">{{r.id}}</div></td>
+                  <td style="padding: 8px 12px; color: {{t.text2}}">{{r.desk}}</td>
+                  <td style="padding: 8px 12px"><span style="{{r.badge}}; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap"><span style="{{r.dot}}; width: 6px; height: 6px; border-radius: 50%"></span>{{r.status}}</span></td>
+                  <td style="padding: 8px 12px; color: {{t.text2}}">{{r.owner}}</td>
+                  <td style="padding: 8px 12px; text-align: right; color: {{t.muted}}; font-variant-numeric: tabular-nums">{{r.time}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Workflow status badges</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{stages}}" as="b" hint-placeholder-count="12">
+          <span style="{{b.badge}}; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 4px; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</span>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: {{t.text2}}">Every badge = icon + word (RO strings: Idee, Atribuit, În lucru, Depus, Editare, Avizare, Gata, Programat, Embargo, Publicat, Actualizat, Retras). Order and names are configurable per newsroom; colours follow the stage’s <em>kind</em> (draft, review, ready, scheduled, live, stopped).</p>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Lock notice &amp; presence</h2>
+      <div role="status" style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 6px; background: {{t.warningBg}}; color: {{t.text}}; border: 1px solid {{t.warning}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.warning}}" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 1 1 8 0v4"></path></svg>
+        <div style="flex: 1; line-height: 1.45"><strong>Radu Pavel is editing the body.</strong> You can edit headline, SEO and media. Lock releases after 2 min idle.</div>
+        <button type="button" style="{{s.btnSecondary}}">Request edit</button>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 6px; background: {{t.surface}}; border: 1px solid {{t.border}}">
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #CBBFA8; color: #15191F; box-shadow: 0 0 0 2px #1F5590; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">RP</span>
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #B8C9C6; color: #15191F; box-shadow: 0 0 0 2px #7E2A6E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; margin-left: -8px">ED</span>
+        <div style="line-height: 1.45"><strong>Also editing:</strong> Radu (body, ¶ 4) · Elena (viewing)</div>
+        <span style="margin-left: auto; font-size: 12px; color: {{t.muted}}">Each person keeps one presence colour; their caret and selection use it.</span>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Revision diff</h2><span style="font-size: 13px; color: {{t.text2}}">v14 (Ana P., 10:02) → v15 (Radu P., 10:15) · inline view; side-by-side at ≥xl</span></div>
+    <div style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 8px; padding: 18px 20px; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.7" lang="ro">
+      Gheorghe Ivanov, <del style="background: {{t.dangerBg}}; color: {{t.danger}}; text-decoration: line-through">73</del><ins style="background: {{t.successBg}}; color: {{t.success}}; text-decoration: underline">71</ins> de ani, își bea cafeaua pe ponton și numără scândurile pe care le va schimba <ins style="background: {{t.successBg}}; color: {{t.success}}; text-decoration: underline">înainte de iarnă</ins><del style="background: {{t.dangerBg}}; color: {{t.danger}}; text-decoration: line-through">în primăvară</del>.
+      <div style="margin-top: 10px; display: flex; gap: 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; color: {{t.text2}}"><span><strong style="color: {{t.success}}">+ 4 words</strong> inserted (underlined)</span><span><strong style="color: {{t.danger}}">− 3 words</strong> removed (struck)</span><a href="#" style="color: {{t.accent}}; margin-left: auto">Restore v14</a><a href="#" style="color: {{t.accent}}">Mark as correction</a></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Form controls</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px">
+        <div style="display: flex; flex-direction: column; gap: 5px"><label for="k1" style="font-weight: 600; font-size: 13px">Headline</label><input id="k1" type="text" value="Apele Dunării au crescut" style="{{s.input}}"><span style="font-size: 12px; color: {{t.muted}}">58 / 90 characters</span></div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><label for="k2" style="font-weight: 600; font-size: 13px">Focused</label><input id="k2" type="text" value="Delta" style="{{s.input}}; box-shadow: 0 0 0 2px {{t.surface}}, 0 0 0 4px {{t.focus}}; border-color: {{t.accent}}"><span style="font-size: 12px; color: {{t.muted}}">2 px ring + 2 px offset, ≥3:1</span></div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><label for="k3" style="font-weight: 600; font-size: 13px">Desk</label><select id="k3" style="{{s.input}}"><option>Local</option><option>Delta</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><label for="k4" style="font-weight: 600; font-size: 13px">Slug</label><input id="k4" type="text" value="apele-dunarii-au-crescut-" aria-invalid="true" aria-describedby="k4e" style="{{s.input}}; border: 2px solid {{t.danger}}; padding: 0 9px"><span id="k4e" style="font-size: 12px; color: {{t.danger}}; display: flex; gap: 5px; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Slug can’t end with a hyphen.</span></div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><label for="k5" style="font-weight: 600; font-size: 13px">Publish at</label><input id="k5" type="datetime-local" value="2026-11-15T06:00" style="{{s.input}}; font-variant-numeric: tabular-nums"></div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600; font-size: 13px">Tags</span><div style="{{s.input}}; display: flex; align-items: center; gap: 6px; height: auto; min-height: 34px; padding: 3px 6px; flex-wrap: wrap"><span style="background: {{t.sunken}}; border: 1px solid {{t.border}}; border-radius: 3px; padding: 1px 6px; font-size: 13px">Mila 23 ×</span><span style="background: {{t.sunken}}; border: 1px solid {{t.border}}; border-radius: 3px; padding: 1px 6px; font-size: 13px">Inundații ×</span><input aria-label="Add tag" style="border: 0; background: transparent; color: {{t.text}}; flex: 1; min-width: 60px; font: 400 14px 'IBM Plex Sans', sans-serif; outline: none"></div></div>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><legend style="font-weight: 600; font-size: 13px; padding: 0; margin-bottom: 4px">Access</legend><label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="acc" checked style="width: 16px; height: 16px; accent-color: {{t.accent}}">Free</label><label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="acc" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Registration</label><label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="acc" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Members only</label></fieldset>
+        <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 600; font-size: 13px">Options</span><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: {{t.accent}}">Allow comments</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" role="switch" style="width: 32px; height: 18px; accent-color: {{t.accent}}">Breaking banner</label><label style="display: flex; gap: 8px; align-items: center; color: {{t.muted}}"><input type="checkbox" disabled style="width: 16px; height: 16px">Syndicate (no licence)</label></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px">
+        <button type="button" style="{{s.btnPrimary}}">Primary</button>
+        <button type="button" style="{{s.btnSecondary}}">Secondary</button>
+        <button type="button" style="{{s.btnGhost}}">Ghost</button>
+        <button type="button" style="{{s.btnDanger}}">Delete</button>
+        <button type="button" style="{{s.btnPrimary}}; opacity: .5" disabled>Disabled</button>
+        <button type="button" aria-label="More actions" style="{{s.btnSecondary}}; width: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
+        <button type="button" style="{{s.btnPrimary}}; box-shadow: 0 0 0 2px {{t.page}}, 0 0 0 4px {{t.focus}}">Focus-visible</button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Toasts, dialog, empty state</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{toasts}}" as="x" hint-placeholder-count="4">
+          <div role="status" style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 6px; background: {{t.raised}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+            <span style="{{x.iconStyle}}; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.icon}}"></path></svg></span>
+            <span style="flex: 1"><strong>{{x.title}}</strong> <span style="color: {{t.text2}}">{{x.body}}</span></span>
+            <a href="#" style="color: {{t.accent}}; font-weight: 600; font-size: 13px">{{x.action}}</a>
+          </div>
+        </sc-for>
+      </div>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="dlg-h" aria-describedby="dlg-d" style="background: {{t.raised}}; border: 1px solid {{t.border}}; border-radius: 8px; padding: 20px; box-shadow: {{t.shadowLg}}; display: flex; flex-direction: column; gap: 10px">
+        <h3 id="dlg-h" style="margin: 0; font-size: 16px; font-weight: 600">Unpublish “Apele Dunării au crescut…”?</h3>
+        <p id="dlg-d" style="margin: 0; line-height: 1.5; color: {{t.text2}}">The URL will show a “retracted” notice and the story leaves all fronts. 2 newsletters already linked it. This is logged with your name.</p>
+        <label for="why" style="font-weight: 600; font-size: 13px">Reason (shown publicly)</label>
+        <input id="why" type="text" style="{{s.input}}">
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px"><button type="button" style="{{s.btnSecondary}}">Cancel</button><button type="button" style="{{s.btnDanger}}">Unpublish</button></div>
+      </div>
+      <div style="border: 1px dashed {{t.borderS}}; border-radius: 8px; padding: 22px; display: flex; gap: 16px; align-items: center">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        <div style="flex: 1"><strong style="font-size: 15px">No ideas for Saturday yet</strong><div style="color: {{t.text2}}; margin-top: 2px">Pitches from reporters and readers land here.</div></div>
+        <button type="button" style="{{s.btnPrimary}}">Add an idea</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var dark = this.props.dark ?? false;
+    var L = { page: '#F2F1EE', side: '#FFFFFF', surface: '#FFFFFF', raised: '#FFFFFF', sunken: '#F2F1EE', text: '#15191F', text2: '#454D59', muted: '#5B6470', border: '#DCDEE2', borderS: '#8A919C', accent: '#0D6B65', accentH: '#09524D', onAccent: '#FFFFFF', accentSubtle: '#E3F2F0', accentText: '#09524D', focus: '#0D6B65', success: '#1A7536', successBg: '#E6F4EA', warning: '#8A5A00', warningBg: '#FFF4D6', danger: '#BB2219', dangerBg: '#FDECEA', onDanger: '#FFFFFF', info: '#0B5CB8', infoBg: '#E7F0FB', ai: '#4A45A3', aiBg: '#EEEDFA', neutralBg: '#EBEAE6', shadow: '0 4px 12px rgba(21,25,31,.10), 0 1px 3px rgba(21,25,31,.06)', shadowLg: '0 16px 40px rgba(21,25,31,.18), 0 2px 6px rgba(21,25,31,.08)' };
+    var D = { page: '#0E1116', side: '#0A0C10', surface: '#161A21', raised: '#1D222B', sunken: '#0A0C10', text: '#E9EBEE', text2: '#BAC0C8', muted: '#9AA2AD', border: '#2B313B', borderS: '#69717D', accent: '#5BC4B9', accentH: '#86D6CD', onAccent: '#0E1116', accentSubtle: '#12302E', accentText: '#86D6CD', focus: '#86D6CD', success: '#5BC27A', successBg: '#11291A', warning: '#E8B53A', warningBg: '#2E2410', danger: '#FF7A70', dangerBg: '#341614', onDanger: '#0E1116', info: '#6EAEFF', infoBg: '#102438', ai: '#A9A5F5', aiBg: '#1D1C38', neutralBg: '#232832', shadow: 'none', shadowLg: 'none' };
+    var t = dark ? D : L;
+    var base = "height: 32px; padding: 0 12px; border-radius: 4px; font: 600 14px 'IBM Plex Sans', sans-serif; cursor: pointer";
+    var s = {
+      btnPrimary: base + '; background: ' + t.accent + '; color: ' + t.onAccent + '; border: 1px solid ' + t.accent,
+      btnSecondary: base + '; background: ' + t.surface + '; color: ' + t.text + '; border: 1px solid ' + t.borderS,
+      btnGhost: base + '; background: transparent; color: ' + t.accent + '; border: 1px solid transparent',
+      btnDanger: base + '; background: ' + t.danger + '; color: ' + t.onDanger + '; border: 1px solid ' + t.danger,
+      input: "height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid " + t.borderS + "; border-radius: 4px; background: " + t.surface + "; color: " + t.text + "; font: 400 14px 'IBM Plex Sans', sans-serif"
+    };
+    var kinds = {
+      draft: 'background: ' + t.neutralBg + '; color: ' + t.text,
+      review: 'background: ' + t.infoBg + '; color: ' + t.info,
+      signoff: 'background: ' + t.warningBg + '; color: ' + t.warning,
+      ready: 'background: ' + t.accentSubtle + '; color: ' + t.accentText,
+      live: 'background: ' + t.successBg + '; color: ' + t.success,
+      stopped: 'background: ' + t.dangerBg + '; color: ' + t.danger
+    };
+    var I = {
+      bulb: 'M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3',
+      user: 'M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2',
+      pen: 'M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4M13.5 6.5l4 4',
+      inbox: 'M4 4h16v16H4zM4 13h3l3 3h4l3-3h3',
+      eye: 'M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0M21 12c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6',
+      shield: 'M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3M9 12l2 2l4-4',
+      check: 'M5 12l5 5l10-10',
+      clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 7v5l3 3',
+      embargo: 'M13.5 19.2A7 7 0 1 1 17 11M10 8v4l2 1.5M15 15.5h6v5h-6z',
+      globe: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18',
+      refresh: 'M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4',
+      ban: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M5.7 5.7l12.6 12.6'
+    };
+    var stages = [['Idea', 'draft', 'bulb'], ['Assigned', 'draft', 'user'], ['In progress', 'draft', 'pen'], ['Filed', 'review', 'inbox'], ['Editing', 'review', 'eye'], ['Sign-off', 'signoff', 'shield'], ['Ready', 'ready', 'check'], ['Scheduled', 'review', 'clock'], ['Embargo 06:00', 'signoff', 'embargo'], ['Published', 'live', 'globe'], ['Updated', 'live', 'refresh'], ['Spiked', 'stopped', 'ban']].map(function (x) { return { label: x[0], badge: kinds[x[1]], icon: I[x[2]] }; });
+    var dotC = { draft: t.muted, review: t.info, signoff: t.warning, ready: t.accent, live: t.success, stopped: t.danger };
+    var rows = [
+      ['Apele Dunării au crescut cu 40 cm într-o noapte', '2026-11-14-0381', 'Delta', 'Published', 'live', 'Ioana Marin', '14:32'],
+      ['Bugetul rectificat: unde se duc banii', '2026-11-14-0377', 'Local', 'Editing', 'review', 'Radu Pavel', '14:15'],
+      ['Interviu: directorul spitalului județean', '2026-11-14-0369', 'Local', 'Sign-off', 'signoff', 'Maria Ionescu', '13:58'],
+      ['Ancheta pontoanelor, partea a 2-a', '2026-11-13-0352', 'Investigații', 'Embargo 06:00', 'signoff', 'Elena Dobre', '12:40'],
+      ['Handbal: Tulcea câștigă în deplasare', '2026-11-14-0366', 'Sport', 'Ready', 'ready', 'Sorin Vlad', '12:31'],
+      ['Ce s-a votat în consiliul local', '2026-11-14-0360', 'Local', 'In progress', 'draft', 'Andrei Lungu', '11:02']
+    ].map(function (r, i) { return { h: r[0], id: r[1], desk: r[2], status: r[3], badge: kinds[r[4]], dot: 'background: ' + dotC[r[4]], owner: r[5], time: r[6], rowStyle: i === 1 ? 'background: ' + t.accentSubtle : 'background: transparent' }; });
+    var navI = {
+      dash: 'M4 4h6v8H4zM14 4h6v4h-6zM4 16h6v4H4zM14 12h6v8h-6z', story: 'M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h6', plan: 'M4 4h6v16H4zM14 4h6v10h-6z', live: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6', fronts: 'M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z', media: 'M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 16l5-5c.9-.9 2.1-.9 3 0l5 5M14 14l1-1c.9-.9 2.1-.9 3 0l3 3', mod: 'M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3', list: 'M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01', members: 'M9 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M3 21v-2a4 4 0 0 1 4-4h4M16 19h6M19 16v6', settings: 'M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 3 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.4-1.8-3 0-3.4a1.7 1.7 0 0 0 1-2.6c-.9-1.5.9-3.3 2.4-2.4c1 .6 2.3.1 2.6-1M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0'
+    };
+    var nav = [['Dashboard', 'dash', ''], ['Stories', 'story', '412'], ['Planning', 'plan', ''], ['Live blogs', 'live', '1'], ['Fronts', 'fronts', ''], ['Media', 'media', ''], ['Moderation', 'mod', '17'], ['Listings', 'list', '4'], ['Members', 'members', ''], ['Settings', 'settings', '']].map(function (n) {
+      var cur = n[0] === 'Stories';
+      var hot = n[0] === 'Moderation' || n[0] === 'Live blogs';
+      return { label: n[0], icon: navI[n[1]], count: n[2], cur: cur ? 'page' : 'false', style: cur ? 'background: ' + t.accentSubtle + '; color: ' + t.accentText + '; font-weight: 600' : 'background: transparent; color: ' + t.text, countStyle: hot ? 'background: ' + t.danger + '; color: ' + t.onDanger : 'background: ' + t.sunken + '; color: ' + t.text2 };
+    });
+    var toasts = [
+      { title: 'Published.', body: 'Live on 3 fronts and the RO edition.', action: 'View', icon: 'M5 12l5 5l10-10', iconStyle: 'background: ' + t.success + '; color: ' + (dark ? '#0E1116' : '#FFFFFF') },
+      { title: 'Saved as draft.', body: 'Auto-saved 4 s ago.', action: 'Undo', icon: 'M12 8h.01M11 12h1v4h1', iconStyle: 'background: ' + t.info + '; color: ' + (dark ? '#0E1116' : '#FFFFFF') },
+      { title: 'Embargo set.', body: 'Goes live 15 nov., 06:00 EET.', action: 'Change', icon: 'M12 9v4M12 17h.01', iconStyle: 'background: ' + t.warning + '; color: ' + (dark ? '#0E1116' : '#FFFFFF') },
+      { title: 'Upload failed.', body: 'IMG_2231.jpg is over 40 MB.', action: 'Retry', icon: 'M18 6L6 18M6 6l12 12', iconStyle: 'background: ' + t.danger + '; color: ' + (dark ? '#0E1116' : '#FFFFFF') }
+    ];
+    return { t: t, s: s, mode: dark ? 'dark' : 'light', modeLabel: dark ? 'dark' : 'light', stages: stages, rows: rows, nav: nav, toasts: toasts, filters: [{ k: 'Desk', v: 'Local, Delta' }, { k: 'Status', v: 'not Published' }, { k: 'Updated', v: 'Today' }] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+// The holding page shown at / until Phase 1 brings fronts: the newsroom's name,
+// one sentence in the reading serif, closed by the square end mark.
+.nf-holding {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: calc(#{$nf-article-measure} + 2rem);
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    p {
+        margin: 0;
+    }
+}
+
+.nf-holding__masthead {
+    padding-block: 1.5rem 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.nf-holding__newsroom {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.nf-holding__main {
+    align-self: center;
+    padding-block: 4rem 6rem;
+}
+
+.nf-holding__title {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.nf-holding__text {
+    max-width: 34ch;
+    color: var(--bs-secondary-color);
+    font-family: $nf-font-text;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+
+    @include media-breakpoint-up(lg) {
+        font-size: 1.25rem;
+    }
+}
+
+.nf-holding__footer {
+    padding-block: 1rem 1.5rem;
+    border-top: 1px solid var(--bs-border-color);
+    color: var(--bs-secondary-color);
+    font-size: 0.8125rem;
+}

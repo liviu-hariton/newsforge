@@ -1,0 +1,21 @@
+# /etc/systemd/system/newsforge-horizon.service: queues (Laravel Horizon).
+# Replace <user> and <deploy_path> (see deploy/hosts.yml). A deploy runs
+# `artisan reload`: Horizon finishes its jobs and exits; systemd starts it
+# again on the new `current` release.
+[Unit]
+Description=Newsforge queues (Horizon)
+After=network.target redis-server.service postgresql.service
+
+[Service]
+User=<user>
+Group=<user>
+WorkingDirectory=<deploy_path>/current
+ExecStart=/usr/bin/php8.5 artisan horizon
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+# Longer than the longest job, so a restart lets running jobs finish.
+TimeoutStopSec=330
+
+[Install]
+WantedBy=multi-user.target

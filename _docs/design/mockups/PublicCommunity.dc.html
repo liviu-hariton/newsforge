@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public theme — comments, polls, listings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1960px; box-sizing: border-box; background: #ECEBE7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Comments, polls, listings</h1>
+    <div style="font-size: 14px; color: #454D59">Poll is interactive · comment actions are real buttons, 44 px on touch</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start" lang="ro">
+    <section aria-labelledby="cm-h" style="background: #FAF9F7; border-radius: 12px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 10px"><h2 id="cm-h" style="margin: 0; font-size: 20px; font-weight: 600">Comentarii (38)</h2><label style="font-size: 14px; display: flex; gap: 8px; align-items: center">Ordonează <select style="font: 500 14px 'IBM Plex Sans', sans-serif; border: 1px solid #8A919C; border-radius: 2px; padding: 4px 8px; background: #FFFFFF"><option>Recomandate</option><option>Cele mai noi</option></select></label></div>
+      <div role="note" style="display: flex; gap: 10px; background: #E7F0FB; padding: 12px 14px; font-size: 14px; line-height: 1.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5CB8" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg><span>Comentariile sunt moderate înainte de publicare între 22:00 și 07:00. <a href="#">Regulile comunității</a></span></div>
+
+      <article style="background: #FFFFFF; border: 1px solid #DCDEE2; border-top: 3px solid #0D6B65; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0D6B65">Ales de redacție</div>
+        <div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 50%; background: #CBBFA8; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">CP</span><div style="font-size: 14px"><strong>Costel Petrov</strong> <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #FAF1D6; color: #7F5C00; padding: 2px 6px; border-radius: 2px">Membru</span><br><time style="color: #5B6470; font-size: 13px">acum 2 h</time></div></div>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55">Sunt din Mila 23. Pilonii din 1998 i-am pus cu tatăl meu, din lemn de salcâm. Au ținut mai bine decât cei de beton de la școală.</p>
+        <div style="display: flex; gap: 4px; align-items: center; font-size: 14px">
+          <button type="button" aria-pressed="true" style="height: 36px; padding: 0 10px; border: 1px solid #0D6B65; background: #E3F2F0; color: #09524D; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Util · 24</button>
+          <button type="button" aria-pressed="false" style="height: 36px; padding: 0 10px; border: 1px solid #8A919C; background: #FFFFFF; color: #15191F; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Informativ · 9</button>
+          <button type="button" style="height: 36px; padding: 0 10px; border: 0; background: transparent; color: #15191F; font: 500 14px 'IBM Plex Sans', sans-serif">Răspunde</button>
+          <button type="button" style="margin-left: auto; height: 36px; padding: 0 10px; border: 0; background: transparent; color: #5B6470; font: 500 14px 'IBM Plex Sans', sans-serif; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1-7 0a5 5 0 0 0-7 0V5zM5 21v-7"></path></svg>Raportează</button>
+        </div>
+        <div style="margin-left: 24px; padding-left: 16px; border-left: 2px solid #DCDEE2; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #15191F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">IM</span><div style="font-size: 14px"><strong>Ioana Marin</strong> <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #15191F; color: #FFFFFF; padding: 2px 6px; border-radius: 2px">Redacție · autoare</span><br><time style="color: #5B6470; font-size: 13px">acum 1 h</time></div></div>
+          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55">Mulțumim, domnule Petrov. Ne puteți scrie la redactie@[DOMAIN]? Am vrea să aflăm mai multe.</p>
+        </div>
+      </article>
+
+      <article style="padding: 4px 0 12px; border-bottom: 1px solid #DCDEE2; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 50%; background: #B8C9C6; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">LG</span><div style="font-size: 14px"><strong>Lavinia G.</strong><br><time style="color: #5B6470; font-size: 13px">acum 3 h</time></div></div>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55">Unde se pot dona lucruri pentru cei evacuați?</p>
+      </article>
+      <div role="status" style="display: flex; gap: 10px; align-items: center; background: #F2F1EE; border: 1px dashed #8A919C; padding: 12px 14px; font-size: 14px; color: #454D59"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.7 5.7l12.6 12.6"></path></svg>Comentariu eliminat de moderatori: atac la persoană. <a href="#">De ce?</a></div>
+      <form style="display: flex; flex-direction: column; gap: 8px">
+        <label for="cmt" style="font-size: 14px; font-weight: 600">Scrie un comentariu ca <span style="color: #0D6B65">Ana Vasile</span></label>
+        <textarea id="cmt" rows="3" style="border: 1px solid #8A919C; border-radius: 2px; padding: 10px 12px; font: 400 16px 'Source Serif 4', serif; resize: vertical; background: #FFFFFF"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5B6470"><span>Folosește numele real. 0 / 1500</span><button type="submit" style="height: 40px; padding: 0 16px; background: #15191F; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 14px 'IBM Plex Sans', sans-serif">Publică</button></div>
+      </form>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section aria-labelledby="poll-h" style="background: #FAF9F7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454D59">Sondaj · nereprezentativ</div>
+        <h2 id="poll-h" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">Ar trebui consolidate digurile sau mutate casele?</h2>
+        <sc-if value="{{notVoted}}" hint-placeholder-val="{{ true }}">
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Alege un răspuns</legend>
+            <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.vote}}" style="text-align: left; min-height: 48px; padding: 0 14px; border: 1px solid #8A919C; border-radius: 4px; background: #FFFFFF; color: #15191F; font: 500 15px 'IBM Plex Sans', sans-serif">{{o.label}}</button>
+            </sc-for>
+          </fieldset>
+          <div style="font-size: 13px; color: #5B6470">1 vot / cont · închis la 20 nov.</div>
+        </sc-if>
+        <sc-if value="{{voted}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px" role="status">
+            <sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="{{r.labelStyle}}">{{r.label}}{{r.mine}}</span><span style="font-variant-numeric: tabular-nums; font-weight: 600">{{r.pct}}%</span></div>
+                <div style="height: 10px; background: #DCDEE2; border-radius: 1px"><div style="{{r.bar}}; height: 10px; border-radius: 1px"></div></div>
+              </div>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B6470"><span>1.284 voturi · nereprezentativ statistic</span><button type="button" onClick="{{reset}}" style="border: 0; background: transparent; color: #0D6B65; font: 500 13px 'IBM Plex Sans', sans-serif; text-decoration: underline">Resetează demo</button></div>
+          </div>
+        </sc-if>
+      </section>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Event card</div>
+        <article style="background: #FAF9F7; border-radius: 2px; padding: 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px">
+          <div style="border: 1px solid #15191F; text-align: center; padding: 6px 0; align-self: start"><div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #C8161F">Noi</div><div style="font-size: 26px; font-weight: 600; line-height: 1.1">22</div><div style="font-size: 12px; color: #5B6470">sâm.</div></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600"><a href="#" style="color: #15191F; text-decoration: none">Concert caritabil pentru familiile din Crișan</a></h3><div style="font-size: 14px; color: #454D59">19:00 · Casa de Cultură Tulcea · intrare liberă</div><div style="display: flex; gap: 12px; font-size: 14px; margin-top: 4px"><a href="#">Adaugă în calendar (.ics)</a><a href="#">Hartă</a></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start" lang="ro">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Classified card</div>
+      <article style="background: #FAF9F7; border-radius: 2px; padding: 16px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px">
+        <div style="aspect-ratio: 1 / 1; background: #CFCBC2"></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6470">Imobiliare · Vânzare</span><h3 style="margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600"><a href="#" style="color: #15191F; text-decoration: none">Casă cu ponton, Murighiol, 80 m²</a></h3><div style="font-size: 17px; font-weight: 600">[PRICE] €</div><div style="font-size: 13px; color: #5B6470">Persoană fizică · 2 zile · <a href="#" style="color: #5B6470">Raportează</a></div></div>
+      </article>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Job card</div>
+      <article style="background: #FAF9F7; border-radius: 2px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; gap: 10px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 4px; background: #15191F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">FB</span><div style="font-size: 14px; color: #454D59">Fabrica de conserve Babadag</div></div>
+        <h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600"><a href="#" style="color: #15191F; text-decoration: none">Operator linie de producție (80 posturi)</a></h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="border: 1px solid #8A919C; border-radius: 999px; padding: 3px 10px">Babadag</span><span style="border: 1px solid #8A919C; border-radius: 999px; padding: 3px 10px">Normă întreagă</span><span style="border: 1px solid #8A919C; border-radius: 999px; padding: 3px 10px">Salariu afișat</span></div>
+        <div style="font-size: 13px; color: #5B6470">Aplicări până la 15 dec.</div>
+      </article>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Submission form (listing)</div>
+      <form style="background: #FAF9F7; border-radius: 2px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-t" style="font-size: 14px; font-weight: 600">Titlul anunțului</label><input id="s-t" type="text" style="height: 44px; border: 1px solid #8A919C; border-radius: 2px; padding: 0 12px; font: 400 15px 'IBM Plex Sans', sans-serif; background: #FFFFFF"></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-c" style="font-size: 14px; font-weight: 600">Categorie</label><select id="s-c" style="height: 44px; border: 1px solid #8A919C; border-radius: 2px; padding: 0 10px; font: 400 15px 'IBM Plex Sans', sans-serif; background: #FFFFFF"><option>Eveniment</option><option>Mică publicitate</option><option>Loc de muncă</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-e" style="font-size: 14px; font-weight: 600">E-mail de contact</label><input id="s-e" type="email" aria-invalid="true" aria-describedby="s-e-err" value="ana@" style="height: 44px; border: 2px solid #BB2219; border-radius: 2px; padding: 0 11px; font: 400 15px 'IBM Plex Sans', sans-serif; background: #FFFFFF"><span id="s-e-err" style="font-size: 13px; color: #BB2219; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Adresa nu e completă.</span></div>
+        <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.4"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0D6B65; flex: none">Confirm că anunțul respectă regulile. Va fi verificat de un moderator înainte de publicare.</label>
+        <button type="submit" style="height: 44px; background: #0D6B65; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 15px 'IBM Plex Sans', sans-serif">Trimite spre aprobare</button>
+      </form>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vote: null }; }
+  renderVals() {
+    var self = this;
+    var o = [{ k: 'a', label: 'Consolidate digurile', pct: 41 }, { k: 'b', label: 'Ajutor pentru mutarea caselor', pct: 37 }, { k: 'c', label: 'Ambele, în etape', pct: 22 }];
+    var v = this.state.vote;
+    return {
+      notVoted: v === null,
+      voted: v !== null,
+      opts: o.map(function (x) { return { label: x.label, vote: function () { self.setState({ vote: x.k }); } }; }),
+      results: o.map(function (x) { var me = x.k === v; return { label: x.label, pct: x.pct, mine: me ? ' · votul tău' : '', labelStyle: me ? 'font-weight: 600' : 'font-weight: 400', bar: 'width: ' + x.pct + '%; background: ' + (me ? '#0D6B65' : '#5B6470') }; }),
+      reset: function () { self.setState({ vote: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
