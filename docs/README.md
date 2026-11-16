@@ -22,6 +22,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
+- [Media library](admin/media.md)
 - [Integrations](admin/integrations.md)
 - [Storage](admin/storage.md)
 
