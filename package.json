@@ -25,6 +25,6 @@
     },
     "dependencies": {
         "@tabler/core": "1.7.5",
-        "bootstrap": "5.3.8"
+        "bootstrap": "5.3.9"
     }
 }
