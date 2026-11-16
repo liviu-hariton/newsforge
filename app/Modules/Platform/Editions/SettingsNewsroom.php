@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Platform\Editions;
+
+use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Platform\Data\NewsroomIdentity;
+use App\Modules\Platform\Settings\NewsroomSettings;
+use Illuminate\Contracts\Filesystem\Factory as Storage;
+
+final readonly class SettingsNewsroom implements Newsroom
+{
+    public function __construct(private NewsroomSettings $settings, private Storage $storage) {}
+
+    public function identity(): NewsroomIdentity
+    {
+        $s = $this->settings;
+
+        return new NewsroomIdentity(
+            name: $s->name,
+            tagline: $s->tagline,
+            legalName: $s->legal_name,
+            email: $s->email,
+            phone: $s->phone,
+            address: $s->address,
+            foundingYear: $s->founding_year,
+            logoUrl: $s->logo_path === null ? null : $this->storage->disk('public')->url($s->logo_path),
+            profiles: $s->profiles,
+            showPoweredBy: $s->show_powered_by,
+        );
+    }
+}

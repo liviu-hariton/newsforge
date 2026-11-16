@@ -4,9 +4,56 @@ declare(strict_types=1);
 
 namespace App\Modules\Taxonomy;
 
+use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Taxonomy\Contracts\SlugHandlers;
+use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Modules\Taxonomy\Contracts\Terms;
+use App\Modules\Taxonomy\Contracts\TermUsages;
+use App\Modules\Taxonomy\Slugs\DatabaseSlugRegistry;
+use App\Modules\Taxonomy\Slugs\EloquentTerms;
+use App\Modules\Taxonomy\Slugs\HandlerRegistry;
+use App\Modules\Taxonomy\Slugs\UsageRegistry;
+use Illuminate\Contracts\Foundation\Application;
+use Override;
 
 /**
  * Categories (ltree), tags, topics, entities and the slug registry.
  */
-final class TaxonomyServiceProvider extends ModuleServiceProvider {}
+final class TaxonomyServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function register(): void
+    {
+        $this->app->bind(SlugRegistry::class, DatabaseSlugRegistry::class);
+        $this->app->singleton(SlugHandlers::class, HandlerRegistry::class);
+        $this->app->singleton(TermUsages::class, UsageRegistry::class);
+        $this->app->bind(Terms::class, EloquentTerms::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        // The catch-all comes last, once every module has registered its own routes.
+        $this->app->booted(function (Application $app): void {
+            if (! $app->routesAreCached()) {
+                $this->loadRoutesFrom($this->path('Routes/public.php'));
+            }
+        });
+
+        $this->app->make(AdminMenu::class)->add(new MenuItem(
+            label: 'taxonomy.menu',
+            route: 'admin.taxonomy.categories.index',
+            icon: 'category',
+            active: 'admin.taxonomy.*',
+            order: 30,
+            permissions: [Permission::TaxonomyManage->value],
+        ));
+    }
+}

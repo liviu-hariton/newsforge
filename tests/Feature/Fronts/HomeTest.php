@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Modules\Platform\Settings\NewsroomSettings;
+
 it('shows a holding page that names the newsroom and stays out of search indexes', function (): void {
-    config(['app.name' => 'Gazeta Deltei']);
+    resolve(NewsroomSettings::class)->fill(['name' => 'Gazeta Deltei'])->save();
 
     $this->get('/')
         ->assertOk()
@@ -14,8 +16,10 @@ it('shows a holding page that names the newsroom and stays out of search indexes
         ->assertSee('Publicat cu Newsforge');
 });
 
-it('shows the holding page in English', function (): void {
-    app()->setLocale('en');
+it('shows the English edition under /en once it is switched on', function (): void {
+    $this->get('/en')->assertNotFound();
 
-    $this->get('/')->assertOk()->assertSee('The site is on its way')->assertSee('Published with Newsforge');
+    enableEditions('ro', 'en');
+
+    $this->get('/en')->assertOk()->assertSee('<html lang="en"', false)->assertSee('The site is on its way')->assertSee('Published with Newsforge');
 });

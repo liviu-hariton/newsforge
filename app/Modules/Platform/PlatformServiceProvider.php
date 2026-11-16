@@ -15,7 +15,9 @@ use App\Modules\Platform\Console\PruneScheduledRunsCommand;
 use App\Modules\Platform\Console\SyncPermissionsCommand;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
+use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\IntegrationLog;
+use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Contracts\WebhookHandlers;
@@ -24,6 +26,8 @@ use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
 use App\Modules\Platform\Drivers\DatabaseDrivers;
 use App\Modules\Platform\Drivers\DatabaseIntegrationLog;
+use App\Modules\Platform\Editions\SettingsEditions;
+use App\Modules\Platform\Editions\SettingsNewsroom;
 use App\Modules\Platform\Http\Middleware\RedirectToInstaller;
 use App\Modules\Platform\Navigation\Menu;
 use App\Modules\Platform\Navigation\Settings;
@@ -43,6 +47,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);
         $this->app->singleton(Drivers::class, DatabaseDrivers::class);
+        $this->app->scoped(Editions::class, SettingsEditions::class);
+        $this->app->scoped(Newsroom::class, SettingsNewsroom::class);
         $this->app->singleton(WebhookHandlers::class, WebhookRegistry::class);
         $this->app->bind(IntegrationLog::class, DatabaseIntegrationLog::class);
     }

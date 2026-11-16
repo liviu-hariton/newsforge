@@ -24,6 +24,9 @@ enum Permission: string
     case SettingsManage = 'settings.manage';
     case SchedulerManage = 'scheduler.manage';
 
+    // Content
+    case TaxonomyManage = 'taxonomy.manage';
+
     // System
     case SystemView = 'system.view';
 
@@ -32,6 +35,7 @@ enum Permission: string
         return match ($this) {
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
+            self::TaxonomyManage => PermissionGroup::Content,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -46,6 +50,7 @@ enum Permission: string
     {
         return match ($this) {
             self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView => [],
+            self::TaxonomyManage => [SystemRole::EditorInChief, SystemRole::DeskEditor],
         };
     }
 

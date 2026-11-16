@@ -6,6 +6,7 @@ return [
     'groups' => [
         'access' => 'Access',
         'settings' => 'Settings',
+        'content' => 'Content',
         'system' => 'System',
     ],
 
@@ -14,6 +15,7 @@ return [
         'roles.manage' => 'Manage roles',
         'settings.manage' => 'Change the newsroom settings',
         'scheduler.manage' => 'Manage scheduled tasks',
+        'taxonomy.manage' => 'Manage categories, tags and topics',
         'system.view' => 'See system health and queues',
     ],
 

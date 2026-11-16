@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Fronts;
 
+use App\Modules\Fronts\Http\Controllers\HomeController;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use Override;
 
 /**
@@ -17,6 +19,6 @@ final class FrontsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
 
-        $this->loadRoutesFrom($this->path('Routes/web.php'));
+        $this->app->make(SlugHandlers::class)->register(SlugHandlers::HOME, HomeController::class);
     }
 }
