@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public theme — paywall and membership</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1560px; box-sizing: border-box; background: #ECEBE7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Paywall, membership, newsletter</h1>
+    <div style="font-size: 14px; color: #454D59">Honest and calm: no countdowns, no dark patterns, cancel as easy as join</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start" lang="ro">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Metered counter</div>
+      <div role="status" style="background: #FFFFFF; border: 1px solid #DCDEE2; border-radius: 2px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Ai citit <strong>3 din 5</strong> articole gratuite în noiembrie</span></div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-hidden="true"><span style="height: 6px; background: #0D6B65"></span><span style="height: 6px; background: #0D6B65"></span><span style="height: 6px; background: #0D6B65"></span><span style="height: 6px; background: #DCDEE2"></span><span style="height: 6px; background: #DCDEE2"></span></div>
+        <div style="display: flex; gap: 16px; font-size: 14px"><a href="#" style="font-weight: 600">Devino membru</a><a href="#">Am deja cont</a></div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #454D59">Shown from article 3, at the end of the article (never on top of it). Segments + words: not a progress bar alone.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Member badge &amp; premium label</div>
+      <div style="background: #FFFFFF; border: 1px solid #DCDEE2; border-radius: 2px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #B8C9C6; display: flex; align-items: center; justify-content: center; font-weight: 600">AV</span><div style="font-size: 15px"><strong>Ana Vasile</strong> <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #FAF1D6; color: #7F5C00; padding: 2px 6px; border-radius: 2px; margin-left: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.5l6 .9l-4.4 4.2l1 6l-5.3-2.8l-5.3 2.8l1-6l-4.4-4.2l6-.9z"></path></svg>Membru din 2024</span></div></div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="display: inline-flex; align-items: center; gap: 4px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7F5C00; font-size: 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 1 1 8 0v4"></path></svg>Pentru membri</span><span style="color: #5B6470">on cards &amp; article top</span></div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #454D59">Premium gold is reserved for paywalled content and members. Labels are “Pentru membri” / “Members”, never just a lock.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Newsletter · inline</div>
+      <form style="background: #E3F2F0; border-radius: 2px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 17px; font-weight: 600">Delta, în fiecare dimineață la 7</div>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; line-height: 1.45; color: #15191F">Cinci știri care contează, scrise de oameni. Te poți dezabona dintr-un clic.</p>
+        <label for="nl-in" style="font-size: 13px; font-weight: 600">Adresa de e-mail</label>
+        <div style="display: flex; gap: 8px"><input id="nl-in" type="email" autocomplete="email" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #8A919C; border-radius: 2px; padding: 0 12px; font: 400 15px 'IBM Plex Sans', sans-serif; background: #FFFFFF"><button type="submit" style="height: 44px; padding: 0 16px; background: #0D6B65; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 15px 'IBM Plex Sans', sans-serif">Abonează-mă</button></div>
+        <span style="font-size: 12px; color: #454D59">Confirmăm prin e-mail (double opt-in). <a href="#">Confidențialitate</a></span>
+      </form>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start" lang="ro">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Registration wall · inline (free article, account required)</div>
+      <article style="background: #FAF9F7; border-radius: 12px; padding: 32px 40px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 600">Harta caselor nelocuite din Tulcea</h2>
+        <div style="position: relative">
+          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.65">Am numărat, stradă cu stradă, casele în care nu mai locuiește nimeni. Rezultatul ne-a surprins: aproape una din opt locuințe din centrul vechi este goală…</p>
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(rgba(250,249,247,0), #FAF9F7)"></div>
+        </div>
+        <section aria-labelledby="rw-h" style="border-top: 2px solid #15191F; padding-top: 18px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+          <h3 id="rw-h" style="margin: 0; font-size: 21px; font-weight: 600">Continuă gratuit, cu un cont</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #454D59">Contul e gratuit. Îl folosim ca să-ți salvezi articolele și să primești newsletterul, doar dacă vrei. Nu cerem card.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a href="#" style="height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: #0D6B65; color: #FFFFFF; text-decoration: none; font-weight: 600; border-radius: 2px">Creează cont cu e-mail</a>
+            <a href="#" style="height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #15191F; color: #15191F; text-decoration: none; font-weight: 600; border-radius: 2px">Intră în cont</a>
+          </div>
+          <span style="font-size: 13px; color: #5B6470">Link magic pe e-mail, fără parolă.</span>
+        </section>
+      </article>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Subscribe prompt · overlay (premium article)</div>
+      <div style="background: #FAF9F7; border-radius: 12px; overflow: hidden; position: relative; height: 560px">
+        <div aria-hidden="true" style="padding: 32px 40px; display: flex; flex-direction: column; gap: 12px; opacity: .55">
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7F5C00">Pentru membri · Anchetă</div>
+          <div style="font-size: 30px; line-height: 1.12; font-weight: 600">Cine deține pontoanele din Deltă</div>
+          <div style="font-family: 'Source Serif 4', serif; font-size: 19px; line-height: 1.6">Timp de patru luni am urmărit actele a 63 de pontoane…</div>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(21,25,31,.45)"></div>
+        <div role="dialog" aria-modal="true" aria-labelledby="sp-h" style="position: absolute; left: 28px; right: 28px; bottom: 28px; background: #FFFFFF; border-radius: 8px; padding: 24px; box-shadow: 0 16px 40px rgba(21,25,31,.18); display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: start"><h3 id="sp-h" style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2">Această anchetă e posibilă datorită membrilor</h3><button type="button" aria-label="Închide" style="width: 40px; height: 40px; border: 0; background: transparent; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15191F" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <label style="border: 2px solid #0D6B65; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; background: #E3F2F0"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="plan" checked style="accent-color: #0D6B65; width: 18px; height: 18px">Lunar</span><span style="font-size: 20px; font-weight: 600">[PRICE] lei<span style="font-size: 13px; font-weight: 400; color: #454D59"> / lună</span></span></label>
+            <label style="border: 1px solid #8A919C; border-radius: 4px; padding: 13px 15px; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="plan" style="accent-color: #0D6B65; width: 18px; height: 18px">Anual</span><span style="font-size: 20px; font-weight: 600">[PRICE] lei<span style="font-size: 13px; font-weight: 400; color: #454D59"> / an</span></span></label>
+          </div>
+          <a href="#" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #0D6B65; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 2px">Devino membru</a>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #454D59"><span>Anulezi oricând, din cont, în 2 clicuri.</span><a href="#">Sunt deja membru</a></div>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #454D59">Overlay is a true modal (focus trapped, Esc closes, returns focus); headline and standfirst stay visible above it. On phones it is a bottom sheet. Inline variant = same card without scrim, placed after paragraph 2. Content behind is not shipped in the HTML.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

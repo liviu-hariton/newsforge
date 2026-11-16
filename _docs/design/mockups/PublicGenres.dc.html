@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public theme — genre variants and print</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1660px; box-sizing: border-box; background: #ECEBE7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Genre variants</h1>
+    <div style="font-size: 14px; color: #454D59">Four signals each: label word, colour, headline treatment, a disclosure line. Shown at mobile width.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start" lang="ro">
+    <article style="background: #FAF9F7; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+      <div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 14px">
+        <span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #15191F; border: 1px solid #15191F; padding: 2px 7px; border-radius: 2px">Știre</span>
+        <h2 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">Consiliul Județean a aprobat bugetul rectificat</h2>
+        <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.45; color: #454D59">Spitalul primește 12 milioane de lei în plus; drumurile, mai puțin.</p>
+        <div style="font-size: 13px; color: #5B6470">Maria Ionescu · 14 nov., 12:40</div>
+      </div>
+      <div style="aspect-ratio: 16 / 9; background: #CFCBC2"></div>
+      <div style="padding: 16px 20px; font-size: 13px; line-height: 1.5; color: #454D59; border-top: 1px solid #DCDEE2"><strong style="color: #15191F">News (baseline).</strong> Ink outline label, sans headline, no extra framing.</div>
+    </article>
+
+    <article style="background: #FAF9F7; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border-top: 6px solid #7E2A6E">
+      <div style="background: #F6E9F3; padding: 24px 20px; display: flex; flex-direction: column; gap: 14px">
+        <span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: #7E2A6E; padding: 3px 8px; border-radius: 2px">Opinie</span>
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 32px; line-height: 1.12; font-weight: 600">Delta nu are nevoie de mai mult beton</h2>
+        <div style="display: flex; gap: 12px; align-items: center">
+          <span style="width: 56px; height: 56px; border-radius: 50%; background: #CBBFA8; display: flex; align-items: center; justify-content: center; font-weight: 600">MS</span>
+          <div style="font-size: 14px; line-height: 1.4"><strong>Mihai Stan</strong><br><span style="color: #454D59">Biolog, cercetător la ICEM Tulcea</span></div>
+        </div>
+      </div>
+      <div style="padding: 18px 20px; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.6">Fiecare viitură aduce aceeași reacție: mai înalte, mai lungi, mai scumpe. Dar Delta a trăit milenii fără diguri…</div>
+      <div style="margin: 0 20px 18px; font-size: 13px; line-height: 1.45; color: #454D59; border-top: 1px solid #DCDEE2; padding-top: 10px">Acesta este un text de opinie. Autorul își exprimă punctul de vedere, nu pe cel al redacției.</div>
+      <div style="padding: 16px 20px; font-size: 13px; line-height: 1.5; color: #454D59; border-top: 1px solid #DCDEE2"><strong style="color: #15191F">Opinion.</strong> Solid plum label, plum top rule + tint band, serif-italic headline, large author photo with credentials, disclaimer.</div>
+    </article>
+
+    <article style="background: #FAF9F7; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+      <div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 14px">
+        <span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1F5590; border: 1px solid #1F5590; padding: 2px 7px; border-radius: 2px">Analiză</span>
+        <h2 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; border-top: 3px solid #1F5590; padding-top: 12px">De ce digurile din 1970 nu mai fac față</h2>
+        <div style="font-size: 13px; color: #5B6470">Elena Dobre, editor Mediu · surse: INHGA, ANAR</div>
+        <div style="background: #E8EFF8; padding: 14px 16px; border-radius: 2px">
+          <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1F5590; margin-bottom: 6px">Pe scurt</div>
+          <ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5">
+            <li>Au fost proiectate pentru o viitură la 50 de ani.</li>
+            <li>Nivelul mediu a crescut de atunci.</li>
+            <li>Reabilitarea are finanțare doar pentru 30%.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding: 16px 20px; font-size: 13px; line-height: 1.5; color: #454D59; border-top: 1px solid #DCDEE2"><strong style="color: #15191F">Analysis.</strong> Blue outline label, blue rule above headline, sources on the byline, “Pe scurt” key-points box.</div>
+    </article>
+
+    <article style="background: #F5ECD2; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 2px solid #5E4710">
+      <div style="background: #5E4710; color: #FFFFFF; padding: 10px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; display: flex; justify-content: space-between"><span style="text-transform: uppercase">Conținut sponsorizat</span><a href="#" style="color: #FFFFFF; font-weight: 500; letter-spacing: 0">Ce înseamnă?</a></div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; color: #5E4710">Plătit de <strong>Portul Tulcea SA</strong></div>
+        <h2 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600">Cum arată noul terminal de pasageri</h2>
+        <div style="aspect-ratio: 3 / 2; background: #E2D4AE; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5E4710">partner image</div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E4710">Realizat de echipa comercială. Redacția Gazeta Deltei nu a scris și nu a editat acest material.</p>
+      </div>
+      <div style="padding: 16px 20px; font-size: 13px; line-height: 1.5; color: #5E4710; border-top: 1px solid #C9B47A"><strong>Sponsored / partner.</strong> Whole card on sand, header bar names the payer, no newsroom byline, never in “most read”, <span style="font-family: 'IBM Plex Mono', monospace">rel="sponsored"</span>.</div>
+    </article>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: start">
+    <div style="background: #FFFFFF; box-shadow: 0 4px 12px rgba(21,25,31,.12); aspect-ratio: 210 / 297; padding: 40px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; font-family: 'Source Serif 4', Georgia, serif; color: #000" lang="ro">
+      <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Sans', sans-serif; font-size: 9px; color: #333; border-bottom: 1px solid #000; padding-bottom: 6px"><strong style="font-family: 'Source Serif 4', serif; font-size: 13px">Gazeta Deltei</strong><span>gazetadeltei.ro/delta/mila-23-case · 14.11.2026</span></div>
+      <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 8px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Reportaj</div>
+      <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 19px; line-height: 1.12; font-weight: 600">La Mila 23, oamenii își mută casele cu un metru mai sus în fiecare deceniu</div>
+      <div style="font-size: 11px; line-height: 1.4; color: #333">Satul pescăresc trăiește de un secol cu apa la prag.</div>
+      <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 8px; color: #333">Ioana Marin, Radu Pavel · Publicat 12.11.2026 08:00 · Actualizat 14.11.2026 10:15</div>
+      <div style="aspect-ratio: 16 / 9; background: #DDD"></div>
+      <div style="font-size: 9.5px; line-height: 1.5; columns: 2; column-gap: 14px">Dimineața, la Mila 23, apa e atât de liniștită încât casele par așezate pe o oglindă. Gheorghe Ivanov își bea cafeaua pe ponton și numără scândurile pe care le va schimba înainte de iarnă. În ultimii cincizeci de ani, nivelul mediu al apei a crescut constant, iar familiile s-au adaptat: piloni noi, praguri înalte, <span style="text-decoration: underline">grădini pe pontoane</span> [1]. Primăria nu are bani pentru diguri noi…</div>
+      <div style="margin-top: auto; font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5px; color: #333; border-top: 1px solid #000; padding-top: 6px">[1] gazetadeltei.ro/mediu/pontoane · Corectură 14.11: vârsta corectă este 71 de ani.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600">Article print style</h2>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #454D59">
+        <li>Hides header nav, banners, paywall, comments, share, related, newsletter, consent and video players (poster + URL stay).</li>
+        <li>Body serif 11 pt / 1.45, two columns on A4 portrait; headline sans 20 pt; black on white, no tints.</li>
+        <li>Genre label, all bylines, both dates, credits, AI disclosure and corrections always print.</li>
+        <li>Links print as numbered footnotes with the URL; the canonical URL and print date in the running head.</li>
+        <li>Images max 50% page height, <span style="font-family: 'IBM Plex Mono', monospace">break-inside: avoid</span> on figures, quotes and boxes; orphans/widows 3.</li>
+      </ul>
+      <pre style="margin: 0; background: #0E1116; color: #E9EBEE; border-radius: 8px; padding: 18px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.6; white-space: pre">@media print {
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  .nf-site-header, .nf-banner, .nf-paywall, .nf-comments,
+  .nf-share, .nf-related, .nf-newsletter, .nf-consent { display: none !important; }
+  body { font: 11pt/1.45 var(--nf-font-text); color: #000; background: #fff; }
+  .nf-article__body { columns: 2; column-gap: 7mm; orphans: 3; widows: 3; }
+  .nf-article__body a { text-decoration: underline; }
+  .nf-article__body a::after { content: " [" counter(nf-link) "]"; counter-increment: nf-link; }
+  figure, blockquote, .nf-box { break-inside: avoid; }
+}</pre>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1660}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

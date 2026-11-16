@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+# Level max on our own code. config/ and database/ hold files published by
+# vendors (env() is mixed there), so they are left to Pint and Rector.
+# Module migrations live under app/Modules and are analysed.
+parameters:
+    level: max
+    paths:
+        - app
+        - routes
+    tmpDir: storage/framework/cache/phpstan
+    checkModelProperties: true
+    treatPhpDocTypesAsCertain: false

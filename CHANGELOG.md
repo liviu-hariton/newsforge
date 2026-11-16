@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes to Newsforge, newest first. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org) from 1.0.
+
+## Unreleased
+
+### Added
+
+- Laravel 13 application on PHP 8.5 and PostgreSQL 18, with the `citext`, `unaccent`, `pg_trgm` and `ltree` extensions.
+- The 23 business modules as skeletons (Platform, Content, Taxonomy, Media, Editorial, Planning, Live, Fronts, Audience, Membership, Newsletters, Comments, Engagement, Listings, Ads, Search, Distribution, Trust, Tips, Contacts, Ai, Analytics, Import), with architecture tests that enforce their boundaries.
+- Quality gates in one command, `composer check`, run by git hooks before every push and before every release.
+- The admin interface: Tabler compiled with Newsforge's design tokens (verdigris accent, ink-and-paper neutrals, IBM Plex Sans), light and dark themes, and the component kit at `/admin/kit` in development.
+- Self-hosted fonts (IBM Plex Sans, IBM Plex Mono, Source Serif 4), subset with the Romanian comma-below letters.
+- Roles and permissions: a fixed permission catalog, twelve default newsroom roles the owner can adjust, and protection against handing out more access than you hold.
+- The install wizard at `/install` (setup token, server check, database, owner account) and `php artisan newsforge:install`; `php artisan newsforge:check` reports what a server still needs.
+- Settings → Scheduled tasks: every recurring task with its next and last run, history, run now, pause all, change or reset a schedule, and tasks of your own. The dashboard warns when the scheduler isn't running.
+- Settings → Users and Roles: invite staff by email, assign roles, reset a colleague's two-factor authentication, and adjust what each role may do.
+- Staff sign-in at `/admin` with two-factor authentication required, password reset, and an account and security page.
+- A holding page at `/` until the public theme arrives, kept out of search indexes.

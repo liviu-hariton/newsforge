@@ -1,0 +1,354 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-11-14T15:20:41Z"
+},
+"title": "Newsforge Design System",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1040,
+"title": "00 · Identity overview"
+},
+"Logo.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1660,
+"title": "01 · Logo & symbol"
+},
+"Color.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 2920,
+"title": "02 · Colour tokens & contrast"
+},
+"Type.dc.html": {
+"x": 4560,
+"y": 0,
+"w": 1440,
+"h": 2240,
+"title": "03 · Typography"
+},
+"Layout.dc.html": {
+"x": 6080,
+"y": 0,
+"w": 1440,
+"h": 2060,
+"title": "04 · Spacing, grid & SCSS map"
+},
+"IconsMotion.dc.html": {
+"x": 7600,
+"y": 0,
+"w": 1440,
+"h": 1320,
+"title": "05 · Icons & motion"
+},
+"PublicChrome.dc.html": {
+"x": 0,
+"y": 3320,
+"w": 1440,
+"h": 1800,
+"title": "10 · Public: header, footer, banners"
+},
+"PublicFront.dc.html": {
+"x": 1520,
+"y": 3320,
+"w": 1440,
+"h": 1980,
+"title": "11 · Public: front-page blocks",
+"is_interactive": true
+},
+"PublicArticle.dc.html": {
+"x": 3040,
+"y": 3320,
+"w": 1440,
+"h": 4060,
+"title": "12 · Public: article anatomy"
+},
+"PublicGenres.dc.html": {
+"x": 4560,
+"y": 3320,
+"w": 1440,
+"h": 1660,
+"title": "13 · Public: genre variants & print"
+},
+"PublicLive.dc.html": {
+"x": 6080,
+"y": 3320,
+"w": 1440,
+"h": 2100,
+"title": "14 · Public: live coverage",
+"is_interactive": true
+},
+"PublicPaywall.dc.html": {
+"x": 7600,
+"y": 3320,
+"w": 1440,
+"h": 1560,
+"title": "15 · Public: paywall & membership"
+},
+"PublicCommunity.dc.html": {
+"x": 9120,
+"y": 3320,
+"w": 1440,
+"h": 1960,
+"title": "16 · Public: comments, polls, listings",
+"is_interactive": true
+},
+"PublicPages.dc.html": {
+"x": 10640,
+"y": 3320,
+"w": 1440,
+"h": 1900,
+"title": "17 · Public: pages & account"
+},
+"AdminKit.dc.html": {
+"x": 0,
+"y": 7780,
+"w": 1440,
+"h": 2140,
+"title": "20 · Admin kit — light"
+},
+"AdminKitDark.dc.html": {
+"x": 1520,
+"y": 7780,
+"w": 1440,
+"h": 2140,
+"title": "20 · Admin kit — dark"
+},
+"AdminEditorial.dc.html": {
+"x": 3040,
+"y": 7780,
+"w": 1440,
+"h": 2000,
+"title": "21 · Admin editorial — light",
+"is_interactive": true
+},
+"AdminEditorialDark.dc.html": {
+"x": 4560,
+"y": 7780,
+"w": 1440,
+"h": 2000,
+"title": "21 · Admin editorial — dark",
+"is_interactive": true
+},
+"AdminOps.dc.html": {
+"x": 6080,
+"y": 7780,
+"w": 1440,
+"h": 1800,
+"title": "22 · Admin ops — light"
+},
+"AdminOpsDark.dc.html": {
+"x": 7600,
+"y": 7780,
+"w": 1440,
+"h": 1800,
+"title": "22 · Admin ops — dark"
+},
+"Site.dc.html": {
+"x": 0,
+"y": 10320,
+"w": 1440,
+"h": 2300,
+"title": "30 · newsforge.eu components"
+},
+"LogoExplorations.dc.html": {
+"x": 9120,
+"y": 0,
+"w": 1440,
+"h": 2040,
+"title": "01b · Logo explorations"
+},
+"ScreenHome.dc.html": {
+"x": 0,
+"y": 13020,
+"w": 1440,
+"h": 3500,
+"title": "40 · Home — desktop"
+},
+"ScreenHomeMobile.dc.html": {
+"x": 1520,
+"y": 13020,
+"w": 390,
+"h": 3300,
+"title": "41 · Home — mobile"
+},
+"ScreenHomeMobileDark.dc.html": {
+"x": 1990,
+"y": 13020,
+"w": 390,
+"h": 3300,
+"title": "41b · Home — mobile, dark variant"
+},
+"ScreenArticle.dc.html": {
+"x": 2460,
+"y": 13020,
+"w": 1440,
+"h": 3600,
+"title": "42 · Standard article — desktop"
+},
+"ScreenOpinionMobile.dc.html": {
+"x": 3980,
+"y": 13020,
+"w": 390,
+"h": 2900,
+"title": "43 · Opinion article — mobile"
+},
+"ScreenLive.dc.html": {
+"x": 4450,
+"y": 13020,
+"w": 1440,
+"h": 3300,
+"title": "44 · Live article — desktop"
+},
+"ScreenLiveMobile.dc.html": {
+"x": 5970,
+"y": 13020,
+"w": 390,
+"h": 3100,
+"title": "44b · Live article — mobile"
+},
+"ScreenPaywall.dc.html": {
+"x": 6440,
+"y": 13020,
+"w": 1440,
+"h": 1600,
+"title": "45 · Paywall overlay — desktop"
+},
+"ScreenRegWallMobile.dc.html": {
+"x": 7960,
+"y": 13020,
+"w": 390,
+"h": 2500,
+"title": "45b · Registration wall — mobile"
+},
+"ScreenEditor.dc.html": {
+"x": 0,
+"y": 17040,
+"w": 1440,
+"h": 900,
+"title": "46 · Story editor — light"
+},
+"ScreenEditorDark.dc.html": {
+"x": 1520,
+"y": 17040,
+"w": 1440,
+"h": 900,
+"title": "46b · Story editor — dark"
+},
+"ScreenPlanning.dc.html": {
+"x": 3040,
+"y": 17040,
+"w": 1440,
+"h": 900,
+"title": "47 · Planning board — light"
+},
+"ScreenPlanningDark.dc.html": {
+"x": 4560,
+"y": 17040,
+"w": 1440,
+"h": 900,
+"title": "47b · Planning board — dark"
+},
+"ScreenSite.dc.html": {
+"x": 6080,
+"y": 17040,
+"w": 1440,
+"h": 4300,
+"title": "48 · newsforge.eu homepage"
+}
+},
+"order": [
+"Main.dc.html",
+"Logo.dc.html",
+"LogoExplorations.dc.html",
+"Color.dc.html",
+"Type.dc.html",
+"Layout.dc.html",
+"IconsMotion.dc.html",
+"PublicChrome.dc.html",
+"PublicFront.dc.html",
+"PublicArticle.dc.html",
+"PublicGenres.dc.html",
+"PublicLive.dc.html",
+"PublicPaywall.dc.html",
+"PublicCommunity.dc.html",
+"PublicPages.dc.html",
+"AdminKit.dc.html",
+"AdminKitDark.dc.html",
+"AdminEditorial.dc.html",
+"AdminEditorialDark.dc.html",
+"AdminOps.dc.html",
+"AdminOpsDark.dc.html",
+"Site.dc.html",
+"ScreenHome.dc.html",
+"ScreenHomeMobile.dc.html",
+"ScreenHomeMobileDark.dc.html",
+"ScreenArticle.dc.html",
+"ScreenOpinionMobile.dc.html",
+"ScreenLive.dc.html",
+"ScreenLiveMobile.dc.html",
+"ScreenPaywall.dc.html",
+"ScreenRegWallMobile.dc.html",
+"ScreenEditor.dc.html",
+"ScreenEditorDark.dc.html",
+"ScreenPlanning.dc.html",
+"ScreenPlanningDark.dc.html",
+"ScreenSite.dc.html"
+],
+"notes": {
+"t_found": {
+"x": 0,
+"y": -300,
+"text": "Foundations",
+"kind": "title1",
+"maxW": 10560
+},
+"t_public": {
+"x": 0,
+"y": 3020,
+"text": "Public news theme — neutral default, re-skinned by tokens",
+"kind": "title1",
+"maxW": 12080
+},
+"t_admin": {
+"x": 0,
+"y": 7480,
+"text": "Admin (newsroom) — Tabler / Bootstrap 5.3",
+"kind": "title1",
+"maxW": 9040
+},
+"t_site": {
+"x": 0,
+"y": 10020,
+"text": "newsforge.eu",
+"kind": "title1",
+"maxW": 1440
+},
+"t_screens": {
+"x": 0,
+"y": 12720,
+"text": "Screens — public theme (light first, dark variant)",
+"kind": "title1",
+"maxW": 12000
+},
+"t_screens2": {
+"x": 0,
+"y": 16740,
+"text": "Screens — admin (light + dark) and newsforge.eu",
+"kind": "title1",
+"maxW": 7120
+}
+},
+"designSystems": []
+}

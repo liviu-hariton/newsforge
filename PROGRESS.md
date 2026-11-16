@@ -1,0 +1,81 @@
+# Newsforge — Progress
+
+Plan: `_docs/PLAN.md` (Roadmap and Claude Code handoff sections). Tick items as they land; a phase is done only when its gate runs on a fresh install from `main`.
+
+**Current phase: 0 — Foundation (in progress).** Bootstrap done 2026-11-17; the gate waits for the demo newsroom (content modules, Phase 1).
+
+## Before the first session
+
+Done 2026-11-17.
+
+This folder already holds `CLAUDE.md`, `CLAUDE.local.md`, `PROGRESS.md`, `_docs/` and `.gitignore`, so the Laravel installer cannot create the app in place. Create it in a temporary folder and move its files in, keeping these. Then merge Laravel's `.gitignore` with ours (keep the `CLAUDE.local.md` line).
+
+The GitHub repository `liviu-hariton/newsforge` already exists with a README: `git init`, `git remote add origin git@github.com:liviu-hariton/newsforge.git`, `git pull origin main`, then commit and push.
+
+Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved result is in `_docs/design/` (start with its README). Its tokens (`_docs/design/tokens/`) feed the Tabler admin variables and the public theme in Phase 0–1.
+
+## Phase 0 — Foundation
+
+- [x] Laravel 13 / PHP 8.5 app with Pest, no starter kit; PostgreSQL 18 with `citext`, `unaccent`, `pg_trgm`, `ltree`; repo pushed to `liviu-hariton/newsforge` (`main`) — done 2026-11-17 (Laravel 13.42; PG 18 locally on port 5433, databases `newsforge` and `newsforge_test`; Redis DBs 6/7)
+- [x] Packages: Fortify, Livewire 4, Horizon, Scout, Sanctum, Socialite, Reverb, laravel/ai, Spatie (permission, medialibrary, activitylog, translatable, sluggable, settings, model-states, data), `brick/money`, Deployer, CaptainHook — done 2026-11-17, plus `predis/predis` (approved 2026-11-17: no phpredis on the Mac) and the quality tooling SyncSHOP uses (Larastan, Rector + rector-laravel, Pest type coverage; axe, Lighthouse, Playwright in npm). Pest is 5.x
+- [x] Vite with Bootstrap 5.3 SCSS and Alpine; Tabler admin layout compiled from its Sass sources; `x-form.*` component kit modelled on Harmoniq's — done 2026-11-17, ported from SyncSHOP and re-skinned from `_docs/design/tokens` (copied byte for byte, a test checks it): Tabler 1.7.5, light sidebar per AdminKit, `<x-wordmark>`, `<x-stage-badge>`, editorial labels, kit at `/admin/kit` (local only) with newsroom samples; public theme entry `resources/scss/public/public.scss` (only the Bootstrap parts in use) with a holding page at `/` (Fronts, noindex) until Phase 1. Fonts self-hosted and subset (Plex Sans, Plex Mono, Source Serif 4 roman + italic; opsz/wdth pinned), favicons and web-app icons rendered by `npm run assets`
+- [x] `app/Modules/{Platform,Content,Taxonomy,Media,Editorial,Planning,Live,Fronts,Audience,Membership,Newsletters,Comments,Engagement,Listings,Ads,Search,Distribution,Trust,Tips,Contacts,Ai,Analytics,Import}` with a service provider each, plus `Contracts/` and `Data/`; arch tests for module boundaries — done 2026-11-17
+- [x] Quality gates: Pint, Larastan, Rector, Pest + arch tests, `composer check`, CaptainHook pre-commit and pre-push hooks, `deploy.php` with the check-first task — done 2026-11-17 (`composer check` also runs type coverage, axe on `/` and the admin sign-in, and the audits; it needs the site at `APP_URL` or `QUALITY_URL`)
+- [x] `CONTRIBUTING.md`, `SECURITY.md` (security@newsforge.eu), `LICENSE` (MIT), code of conduct; `docs/` started — done 2026-11-17, plus README, CHANGELOG, issue/PR templates and Dependabot. security@ needs mail on newsforge.eu (no MX yet)
+- [x] Platform: install wizard skeleton (setup token, environment check, database steps; `newsforge:check`) — done 2026-11-17 with the owner step and `newsforge:install`; newsroom identity, languages, email, services, AI crawler/TDM and background-work steps come later
+- [x] Platform: settings, roles and permissions (`Permission` enum, `permissions:sync`, `RoleGuard`), admin layout — done 2026-11-17: the 12 newsroom roles from the plan; Phase 0 permissions only (users, roles, settings, scheduler, system); modules add theirs with default roles
+- [x] Platform: scheduler manager ported from Harmoniq (`ScheduledTaskRegistry` + `ScheduledRuns`, run history, heartbeat) — done 2026-11-17 (via SyncSHOP)
+- [ ] **Gate:** `composer check` green; the wizard installs a demo newsroom end to end — `composer check` green 2026-11-17 and the wizard installs an empty newsroom; the demo newsroom (and the wizard's "empty or demo" step) needs the content modules
+- [ ] Not yet ported from SyncSHOP (land with the features that need them): driver registry with encrypted credentials and the integration log, webhooks in (store raw, process on queue), S3 storage settings and `media:move`, the Money cast
+
+## Phase 1 — Publishing
+
+- [ ] Taxonomy: categories (`ltree`), tags, slug registry with reserved paths and 301 history
+- [ ] Content: articles with genres, block editor (choose in this phase), authors, revisions, corrections; pages
+- [ ] Language editions: translation groups for articles, translatable menus/categories/tags/pages, hreflang
+- [ ] Media library: conversions (AVIF/WebP), IPTC metadata, crops, galleries, private disk
+- [ ] Fronts: slots, pinned items, auto-fill rules, breaking banner; topic pages
+- [ ] Public theme: home, category, tag, article, author, search, trust pages (design tokens from Claude Design)
+- [ ] Search contract: PostgreSQL driver first, then Typesense; outbox, alias-swap reindex, reconciliation
+- [ ] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep
+- [ ] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page
+- [ ] **Gate:** demo site browsable; Lighthouse and axe budgets pass
+
+## Phase 2 — Newsroom
+
+- [ ] Editorial: desks, configurable stages and transitions, sign-off, notes, state machine
+- [ ] Locks and presence over Reverb; revision diff and restore
+- [ ] Planning: ideas, daily budget, assignments, coverage linked to events
+- [ ] Embargo and scheduled publish/unpublish
+- [ ] Live articles with Reverb updates and LiveBlogPosting markup
+- [ ] Staff notifications (in-app, email, browser)
+- [ ] Contacts directory; tip line
+- [ ] **Gate:** a story runs from idea to assignment, review, publish and correction
+
+## Phase 3 — Readers and revenue
+
+- [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups
+- [ ] Newsletters: lists, digests, scheduling, double opt-in, ESP drivers
+- [ ] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts
+- [ ] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report
+- [ ] Polls
+- [ ] Ad slots and campaigns with consent-aware loading; sponsored genre
+- [ ] Analytics: page counts, most read, author and section reports
+- [ ] **Gate:** a reader registers, subscribes, pays, comments and reports a comment
+
+## Phase 4 — Listings and launch
+
+- [ ] Listings: events, classifieds, jobs; submission, payment, moderation, expiry, markup
+- [ ] WordPress importer (WXR and REST)
+- [ ] REST API v1 and webhooks
+- [ ] `Ai\Assistant` gate, Article 50 records and labels
+- [ ] Security review
+- [ ] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset
+- [ ] **Release 1.0:** the first newsroom runs on Newsforge
+
+## 1.x
+
+- [ ] Web push, ActivityPub, reader questions, UGC submissions
+- [ ] Wire ingest, syndication, legal archive, IPTC Media Topics, podcasts
+- [ ] AI editing aids, translation, transcription, text-to-speech, headline tests
+- [ ] C2PA preservation, gift links, group plans, Slack/Teams notifications

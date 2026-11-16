@@ -1,0 +1,151 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "newsforge/newsforge",
+    "type": "project",
+    "description": "Open-source Laravel news publishing platform for one newsroom per install: newsroom workflow, a server-rendered public site, reader revenue and EU compliance built in.",
+    "keywords": [
+        "newsforge",
+        "news",
+        "newsroom",
+        "cms",
+        "publishing",
+        "laravel"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "brick/money": "^0.15.2",
+        "laravel/ai": "^1.4",
+        "laravel/fortify": "^1.42",
+        "laravel/framework": "^13.17",
+        "laravel/horizon": "^5.51",
+        "laravel/reverb": "^1.13",
+        "laravel/sanctum": "^4.4",
+        "laravel/scout": "^11.10",
+        "laravel/socialite": "^5.32",
+        "laravel/tinker": "^3.0",
+        "livewire/livewire": "^4.0",
+        "predis/predis": "^3.7",
+        "spatie/laravel-activitylog": "^5.1",
+        "spatie/laravel-data": "^4.23",
+        "spatie/laravel-medialibrary": "^11.23",
+        "spatie/laravel-model-states": "^2.14",
+        "spatie/laravel-permission": "^8.5",
+        "spatie/laravel-settings": "^3.10",
+        "spatie/laravel-sluggable": "^6.0",
+        "spatie/laravel-translatable": "^6.15"
+    },
+    "require-dev": {
+        "captainhook/captainhook": "^5.29",
+        "deployer/deployer": "^8.0",
+        "driftingly/rector-laravel": "^2.7",
+        "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.15",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "pestphp/pest": "^5.3",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "pestphp/pest-plugin-type-coverage": "^5.1",
+        "rector/rector": "^2.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan storage:link",
+            "@php artisan migrate --force",
+            "@php artisan permissions:sync",
+            "@hooks",
+            "npm install --ignore-scripts",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan dev"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan test --parallel"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "hooks": "captainhook install --force --skip-existing --no-interaction",
+        "lint": "pint",
+        "lint:check": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=2G --no-progress",
+        "refactor": "rector process",
+        "refactor:check": "rector process --dry-run --no-progress-bar",
+        "test:types": "@php -d memory_limit=1G vendor/bin/pest --type-coverage --min=100",
+        "check": [
+            "@lint:check",
+            "@analyse",
+            "@refactor:check",
+            "@php artisan config:clear --ansi",
+            "@php artisan test --parallel",
+            "@test:types",
+            "@a11y",
+            "@composer audit --locked --abandoned=report",
+            "npm audit --audit-level=moderate"
+        ],
+        "post-install-cmd": [
+            "@php artisan newsforge:install-token --where --ansi"
+        ],
+        "a11y": "node scripts/quality/a11y.mjs",
+        "lighthouse": "node scripts/quality/lighthouse.mjs"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts-descriptions": {
+        "check": "Run every quality gate: Pint, Larastan, Rector, Pest (parallel), type coverage, accessibility (axe), Composer and npm audits.",
+        "hooks": "Install the CaptainHook git hooks.",
+        "a11y": "Check the public pages and the admin sign-in for WCAG 2.1 AA violations (axe, in the local Chrome). Needs the site running at APP_URL or QUALITY_URL.",
+        "lighthouse": "Check the Core Web Vitals budget (LCP, CLS, TBT) and Lighthouse scores on the key public pages. Stop the Vite dev server and build first."
+    },
+    "homepage": "https://newsforge.eu",
+    "support": {
+        "issues": "https://github.com/liviu-hariton/newsforge/issues",
+        "source": "https://github.com/liviu-hariton/newsforge",
+        "security": "https://github.com/liviu-hariton/newsforge/security/policy"
+    }
+}

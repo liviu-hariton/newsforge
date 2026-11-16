@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin editorial — editor, planning, live console, fronts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2000px; box-sizing: border-box; background: {{t.page}}; color: {{t.text}}; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; padding: 56px 80px; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid {{t.text}}; padding-bottom: 14px">
+    <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em">Editorial components · {{mode}}</h1>
+    <div style="font-size: 14px; color: {{t.text2}}">Story editor parts, planning card, live console, fronts slots</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; border: 1px solid {{t.border}}; border-radius: 8px; overflow: hidden; background: {{t.surface}}">
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid {{t.border}}">
+        <a href="#" style="color: {{t.text2}}; text-decoration: none; font-size: 13px">Stories</a><span style="color: {{t.muted}}">/</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">2026-11-14-0381</span>
+        <span style="{{k.review}}; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600">Editing</span>
+        <span style="font-size: 12px; color: {{t.muted}}">Saved 4 s ago</span>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+          <span style="width: 26px; height: 26px; border-radius: 50%; background: #CBBFA8; color: #15191F; box-shadow: 0 0 0 2px #1F5590; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600" title="Radu Pavel is editing paragraph 4">RP</span>
+          <button type="button" style="{{s.btnSecondary}}">Preview</button>
+          <button type="button" style="{{s.btnPrimary}}">Send to sign-off</button>
+        </div>
+      </div>
+      <div style="padding: 28px 40px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 760px" lang="ro">
+        <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: {{t.muted}}; letter-spacing: 0.04em; text-transform: uppercase">Headline</span><textarea rows="2" style="border: 0; border-bottom: 1px solid {{t.border}}; background: transparent; color: {{t.text}}; resize: none; padding: 0 0 6px; font: 600 30px/1.15 'IBM Plex Sans', sans-serif; outline: none">Apele Dunării au crescut cu 40 cm într-o noapte. Trei sate, izolate</textarea><span style="font-size: 12px; color: {{t.muted}}; text-align: right">68 / 90 · fits hero in 3 lines</span></label>
+        <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: {{t.muted}}; letter-spacing: 0.04em; text-transform: uppercase">Standfirst</span><textarea rows="2" style="border: 0; border-bottom: 1px solid {{t.border}}; background: transparent; color: {{t.text2}}; resize: none; padding: 0 0 6px; font: 400 18px/1.45 'Source Serif 4', serif; outline: none">Pompierii au început evacuarea preventivă la Mila 23 și Crișan. Vârful viiturii vine abia marți.</textarea></label>
+        <div style="display: flex; flex-direction: column; gap: 2px; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.6">
+          <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 6px 0"><span aria-hidden="true" style="color: {{t.muted}}; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.8">⠿</span><p style="margin: 0">Hidrologii INHGA au anunțat vineri seara o creștere bruscă a nivelului apei pe brațul Sulina.</p></div>
+          <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 8px 8px 8px 0; background: {{t.accentSubtle}}; border-radius: 4px; outline: 2px solid {{t.focus}}; outline-offset: 0"><span aria-hidden="true" style="color: {{t.accentText}}; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.8; padding-left: 6px">⠿</span>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="aspect-ratio: 16 / 9; background: {{t.sunken}}; border: 1px solid {{t.border}}; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">image block · 16:9 crop · IMG_2214.jpg</div><div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; color: {{t.text2}}">Caption: Pontonul de la Mila 23, vineri seara · Credit: Dan Ursu · <span style="color: {{t.success}}">alt ✓</span></div></div></div>
+          <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 6px 0; position: relative"><span aria-hidden="true" style="color: {{t.muted}}; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.8">⠿</span><p style="margin: 0; color: {{t.muted}}">/emb<span style="display: inline-block; width: 2px; height: 1em; background: {{t.text}}; vertical-align: text-bottom"></span></p>
+            <div role="listbox" aria-label="Insert block" style="position: absolute; left: 36px; top: 36px; width: 280px; background: {{t.raised}}; border: 1px solid {{t.border}}; border-radius: 6px; box-shadow: {{t.shadow}}; padding: 4px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; z-index: 2">
+              <div role="option" aria-selected="true" style="padding: 7px 10px; border-radius: 4px; background: {{t.accentSubtle}}; color: {{t.accentText}}; display: flex; justify-content: space-between"><span>Embed (X, YouTube, map)</span><kbd style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">↵</kbd></div>
+              <div role="option" aria-selected="false" style="padding: 7px 10px">Embargoed note</div>
+              <div role="option" aria-selected="false" style="padding: 7px 10px">Behind the story</div>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 70px 0 6px; border-left: 2px solid #1F5590; margin-left: -2px"><span aria-hidden="true" style="color: {{t.muted}}; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.8">⠿</span><p style="margin: 0">„Nu am mai văzut așa ceva din 2006”, spune <span style="background: rgba(31,85,144,.25)">primarul comunei Crișan</span><span style="display: inline-block; position: relative; width: 2px; height: 1em; background: #1F5590; vertical-align: text-bottom"><span style="position: absolute; left: 0; top: -18px; background: #1F5590; color: #FFFFFF; font: 600 10px 'IBM Plex Sans', sans-serif; padding: 1px 4px; border-radius: 2px; white-space: nowrap">Radu</span></span>.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <aside aria-label="Story settings" style="border-left: 1px solid {{t.border}}; background: {{t.side}}; display: flex; flex-direction: column">
+      <div role="tablist" style="display: flex; border-bottom: 1px solid {{t.border}}; font-size: 13px; font-weight: 600">
+        <button type="button" role="tab" aria-selected="true" style="flex: 1; height: 44px; border: 0; border-bottom: 2px solid {{t.accent}}; background: transparent; color: {{t.text}}; font: 600 13px 'IBM Plex Sans', sans-serif">Publish</button>
+        <button type="button" role="tab" aria-selected="false" style="flex: 1; height: 44px; border: 0; background: transparent; color: {{t.text2}}; font: 500 13px 'IBM Plex Sans', sans-serif">SEO</button>
+        <button type="button" role="tab" aria-selected="false" style="flex: 1; height: 44px; border: 0; background: transparent; color: {{t.text2}}; font: 500 13px 'IBM Plex Sans', sans-serif">AI · 2</button>
+        <button type="button" role="tab" aria-selected="false" style="flex: 1; height: 44px; border: 0; background: transparent; color: {{t.text2}}; font: 500 13px 'IBM Plex Sans', sans-serif">History</button>
+      </div>
+      <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+        <ol aria-label="Workflow" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 4px">
+          <sc-for list="{{steps}}" as="st" hint-placeholder-count="6"><li style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="{{st.bar}}; height: 4px; border-radius: 2px"></span><span style="{{st.label}}; font-size: 11px">{{st.n}}</span></li></sc-for>
+        </ol>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600">Desk<select style="{{s.input}}"><option>Delta</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600">Genre<select style="{{s.input}}"><option>News</option><option>Opinion</option><option>Analysis</option><option>Sponsored</option></select></label>
+        </div>
+        <fieldset style="border: 1px solid {{t.border}}; border-radius: 6px; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 12px; font-weight: 600; padding: 0 4px">Sign-off</legend>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: {{t.accent}}">Desk editor — Ana Popescu</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Legal check (names minors? no)</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Photo rights confirmed</label>
+        </fieldset>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 600">Schedule</span>
+          <div role="radiogroup" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid {{t.borderS}}; border-radius: 4px; overflow: hidden; font-size: 13px">
+            <button type="button" role="radio" aria-checked="false" style="height: 30px; border: 0; background: transparent; color: {{t.text}}; font: 500 13px 'IBM Plex Sans', sans-serif">Now</button>
+            <button type="button" role="radio" aria-checked="false" style="height: 30px; border: 0; border-left: 1px solid {{t.borderS}}; background: transparent; color: {{t.text}}; font: 500 13px 'IBM Plex Sans', sans-serif">At time</button>
+            <button type="button" role="radio" aria-checked="true" style="height: 30px; border: 0; border-left: 1px solid {{t.borderS}}; background: {{t.warningBg}}; color: {{t.warning}}; font: 600 13px 'IBM Plex Sans', sans-serif">Embargo</button>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: {{t.warning}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 19.2A7 7 0 1 1 17 11M10 8v4l2 1.5"></path><rect x="15" y="15.5" width="6" height="5" rx="1"></rect></svg><span>Embargo until <strong style="font-variant-numeric: tabular-nums">15.11.2026 06:00 EET</strong> · hidden from search, feeds &amp; API</span></div>
+        </div>
+        <label style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid {{t.border}}; border-bottom: 1px solid {{t.border}}"><span style="display: flex; flex-direction: column"><strong style="font-size: 13px">Members only</strong><span style="font-size: 12px; color: {{t.muted}}">Paywall after paragraph 2</span></span><input type="checkbox" role="switch" style="width: 32px; height: 18px; accent-color: {{t.accent}}"></label>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 600">Search preview</span>
+          <div style="border: 1px solid {{t.border}}; border-radius: 6px; padding: 10px 12px; background: {{t.surface}}"><div style="font-size: 12px; color: {{t.muted}}">gazetadeltei.ro › delta</div><div style="font-size: 15px; color: {{t.info}}; line-height: 1.3">Apele Dunării au crescut cu 40 cm într-o noapte</div><div style="font-size: 12px; color: {{t.text2}}; line-height: 1.4">Pompierii au început evacuarea preventivă la Mila 23…</div></div>
+        </div>
+        <section aria-labelledby="ai-h" style="border: 1px solid {{t.ai}}; border-radius: 6px; overflow: hidden">
+          <div style="background: {{t.aiBg}}; color: {{t.ai}}; padding: 8px 12px; display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.5 16l2.5-8h1l2.5 8M8.4 13.2h4.2M16.5 8v8"></path></svg><span id="ai-h">AI suggestions · 2</span></div>
+          <sc-for list="{{ai}}" as="a" hint-placeholder-count="2">
+            <div style="padding: 10px 12px; border-top: 1px solid {{t.border}}; display: flex; flex-direction: column; gap: 6px">
+              <div style="font-size: 12px; color: {{t.muted}}">{{a.kind}}</div>
+              <div style="font-size: 13px; line-height: 1.45" lang="ro">{{a.text}}</div>
+              <sc-if value="{{a.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 6px"><button type="button" onClick="{{a.accept}}" style="{{s.btnSecondary}}; height: 28px; font-size: 13px">Accept</button><button type="button" onClick="{{a.reject}}" style="{{s.btnGhost}}; height: 28px; font-size: 13px">Reject</button></div></sc-if>
+              <sc-if value="{{a.done}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 600; color: {{a.doneColor}}">{{a.doneLabel}}</div></sc-if>
+            </div>
+          </sc-for>
+          <div style="padding: 8px 12px; border-top: 1px solid {{t.border}}; font-size: 12px; color: {{t.muted}}">Accepting adds an “AI-assisted” disclosure. Model and prompt are logged.</div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Planning column + assignment card</h2>
+      <div style="background: {{t.sunken}}; border: 1px solid {{t.border}}; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px"><strong style="font-size: 13px">Assigned <span style="color: {{t.muted}}; font-weight: 500">· 6</span></strong><button type="button" aria-label="Add to Assigned" style="{{s.btnGhost}}; height: 26px; padding: 0 6px">+</button></div>
+        <article tabindex="0" style="background: {{t.surface}}; border: 1px solid {{t.borderS}}; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 2px {{t.page}}, 0 0 0 4px {{t.focus}}">
+          <div style="display: flex; gap: 6px; align-items: center"><span style="font-size: 11px; font-weight: 600; color: {{t.accentText}}; background: {{t.accentSubtle}}; padding: 1px 6px; border-radius: 3px">Delta</span><span style="font-size: 11px; font-weight: 600; color: {{t.warning}}; background: {{t.warningBg}}; padding: 1px 6px; border-radius: 3px">Due 16:00</span><span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: {{t.muted}}">800 w</span></div>
+          <div style="font-size: 14px; font-weight: 600; line-height: 1.35" lang="ro">Centrele de cazare: cine are nevoie de ce</div>
+          <div style="font-size: 12px; color: {{t.text2}}; line-height: 1.4">Angle: list of needs from ISU + Red Cross; call 3 families.</div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{t.muted}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #B8C9C6; color: #15191F; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600">MI</span>Maria Ionescu<span style="margin-left: auto; display: inline-flex; gap: 4px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"></path></svg>Photo: Dan U.</span></div>
+        </article>
+        <article style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 14px; font-weight: 600; line-height: 1.35" lang="ro">Harta zonelor inundate, v3</div><div style="font-size: 12px; color: {{t.muted}}">Cristian Toma · Data desk</div></article>
+        <div style="border: 1px dashed {{t.borderS}}; border-radius: 6px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: {{t.muted}}">Drop here · or press M to move</div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Live blog console</h2>
+      <div style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 8px; overflow: hidden">
+        <div style="padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid {{t.border}}"><span style="display: inline-flex; align-items: center; gap: 6px; background: #C8161F; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>Live</span><strong style="font-size: 13px">Inundații în Deltă</strong><span style="margin-left: auto; font-size: 12px; color: {{t.muted}}">48 posts · 1.9k reading</span></div>
+        <form style="padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid {{t.border}}">
+          <label for="lc" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">New post</label>
+          <textarea id="lc" rows="3" style="border: 1px solid {{t.borderS}}; border-radius: 4px; background: {{t.surface}}; color: {{t.text}}; padding: 8px 10px; font: 400 15px/1.5 'Source Serif 4', serif; resize: vertical" lang="ro">Al doilea centru de cazare, deschis la Liceul „Grigore Moisil”.</textarea>
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+            <button type="button" aria-label="Add image" style="{{s.btnSecondary}}; width: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 16l5-5c.9-.9 2.1-.9 3 0l5 5"></path></svg></button>
+            <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Key moment</label>
+            <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" style="width: 16px; height: 16px; accent-color: {{t.accent}}">Important</label>
+            <span style="margin-left: auto; font-size: 12px; color: {{t.muted}}">⌘↵ to post</span>
+            <button type="submit" style="{{s.btnPrimary}}">Post 14:33</button>
+          </div>
+        </form>
+        <ul style="list-style: none; margin: 0; padding: 0">
+          <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px 12px; border-bottom: 1px solid {{t.border}}; background: {{t.accentSubtle}}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">pinned</span><span style="font-size: 13px; line-height: 1.4" lang="ro">Numere utile: ISU Delta, Primăria Crișan…</span><button type="button" aria-pressed="true" aria-label="Unpin" style="{{s.btnGhost}}; height: 26px; padding: 0 6px; color: {{t.accentText}}">Unpin</button></li>
+          <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px 12px; border-bottom: 1px solid {{t.border}}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">14:18</span><span style="font-size: 13px; line-height: 1.4" lang="ro">ANAR: „Debitul Dunării este în creștere.” <span style="color: {{t.muted}}">· Elena D.</span></span><button type="button" aria-pressed="false" style="{{s.btnGhost}}; height: 26px; padding: 0 6px">Pin</button></li>
+          <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px 12px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">13:05</span><span style="font-size: 13px; line-height: 1.4" lang="ro"><strong style="color: {{t.danger}}">Important ·</strong> Prefectul anunță evacuarea <span style="color: {{t.muted}}">· key moment</span></span><button type="button" aria-pressed="false" style="{{s.btnGhost}}; height: 26px; padding: 0 6px">Pin</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Fronts editor slots</h2>
+      <div style="background: {{t.surface}}; border: 1px solid {{t.border}}; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 13px">Homepage · Hero block</strong><span style="font-size: 12px; color: {{t.muted}}">Edition: Tulcea</span></div>
+        <sc-for list="{{slots}}" as="sl" hint-placeholder-count="4">
+          <div style="{{sl.box}}; display: grid; grid-template-columns: 20px 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 6px">
+            <span aria-hidden="true" style="color: {{t.muted}}">⠿</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.muted}}">{{sl.n}}</span>
+            <div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis" lang="ro">{{sl.h}}</div><div style="font-size: 12px; color: {{t.muted}}">{{sl.meta}}</div></div>
+            <span style="{{sl.tag}}; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap">{{sl.kind}}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: {{t.text2}}; line-height: 1.45; border-top: 1px solid {{t.border}}; padding-top: 8px">Pinned slots hold until unpinned or the expiry time. Automatic slots fill from the rule: <span style="font-family: 'IBM Plex Mono', monospace">desk=Delta, newest, no sponsored</span>.</div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ai: {} }; }
+  renderVals() {
+    var self = this;
+    var dark = this.props.dark ?? false;
+    var L = { page: '#F2F1EE', side: '#FAF9F7', surface: '#FFFFFF', raised: '#FFFFFF', sunken: '#F2F1EE', text: '#15191F', text2: '#454D59', muted: '#5B6470', border: '#DCDEE2', borderS: '#8A919C', accent: '#0D6B65', onAccent: '#FFFFFF', accentSubtle: '#E3F2F0', accentText: '#09524D', focus: '#0D6B65', success: '#1A7536', successBg: '#E6F4EA', warning: '#8A5A00', warningBg: '#FFF4D6', danger: '#BB2219', dangerBg: '#FDECEA', info: '#0B5CB8', infoBg: '#E7F0FB', ai: '#4A45A3', aiBg: '#EEEDFA', neutralBg: '#EBEAE6', shadow: '0 4px 12px rgba(21,25,31,.10), 0 1px 3px rgba(21,25,31,.06)' };
+    var D = { page: '#0E1116', side: '#12161C', surface: '#161A21', raised: '#1D222B', sunken: '#0A0C10', text: '#E9EBEE', text2: '#BAC0C8', muted: '#9AA2AD', border: '#2B313B', borderS: '#69717D', accent: '#5BC4B9', onAccent: '#0E1116', accentSubtle: '#12302E', accentText: '#86D6CD', focus: '#86D6CD', success: '#5BC27A', successBg: '#11291A', warning: '#E8B53A', warningBg: '#2E2410', danger: '#FF7A70', dangerBg: '#341614', info: '#6EAEFF', infoBg: '#102438', ai: '#A9A5F5', aiBg: '#1D1C38', neutralBg: '#232832', shadow: '0 0 0 1px #2B313B' };
+    var t = dark ? D : L;
+    var base = "height: 32px; padding: 0 12px; border-radius: 4px; font: 600 14px 'IBM Plex Sans', sans-serif";
+    var s = {
+      btnPrimary: base + '; background: ' + t.accent + '; color: ' + t.onAccent + '; border: 1px solid ' + t.accent,
+      btnSecondary: base + '; background: ' + t.surface + '; color: ' + t.text + '; border: 1px solid ' + t.borderS,
+      btnGhost: base + '; background: transparent; color: ' + t.accent + '; border: 1px solid transparent',
+      input: "height: 32px; box-sizing: border-box; padding: 0 8px; border: 1px solid " + t.borderS + "; border-radius: 4px; background: " + t.surface + "; color: " + t.text + "; font: 400 14px 'IBM Plex Sans', sans-serif"
+    };
+    var k = { review: 'background: ' + t.infoBg + '; color: ' + t.info };
+    var stepNames = ['Filed', 'Editing', 'Sign-off', 'Ready', 'Sched.', 'Live'];
+    var steps = stepNames.map(function (n, i) { return { n: n, bar: 'background: ' + (i < 1 ? t.success : (i === 1 ? t.info : t.border)), label: i === 1 ? 'color: ' + t.text + '; font-weight: 600' : 'color: ' + t.muted }; });
+    var aiItems = [
+      { id: 'h', kind: 'Headline, shorter for social (≤70)', text: 'Dunărea a crescut 40 cm într-o noapte: trei sate izolate' },
+      { id: 't', kind: 'Tags from text', text: 'Mila 23 · Crișan · ISU Delta · INHGA' }
+    ].map(function (a) {
+      var st = self.state.ai[a.id];
+      return Object.assign({}, a, {
+        open: !st, done: !!st, doneLabel: st === 'a' ? '✓ Accepted by you · 14:31' : '✕ Rejected', doneColor: st === 'a' ? t.success : t.muted,
+        accept: function () { var n = Object.assign({}, self.state.ai); n[a.id] = 'a'; self.setState({ ai: n }); },
+        reject: function () { var n = Object.assign({}, self.state.ai); n[a.id] = 'r'; self.setState({ ai: n }); }
+      });
+    });
+    var pin = 'background: ' + t.accentSubtle + '; color: ' + t.accentText;
+    var auto = 'background: ' + t.neutralBg + '; color: ' + t.text2;
+    var slots = [
+      { n: '1', h: 'Apele Dunării au crescut cu 40 cm într-o noapte', meta: 'Pinned by Ana P. · until 20:00', kind: 'Pinned', tag: pin, box: 'border: 1px solid ' + t.accent + '; background: ' + t.surface },
+      { n: '2', h: 'Hartă: zonele cu risc de inundație', meta: 'Pinned by Ana P.', kind: 'Pinned', tag: pin, box: 'border: 1px solid ' + t.accent + '; background: ' + t.surface },
+      { n: '3', h: 'Ce trebuie să știi dacă locuiești pe malul brațului Sulina', meta: 'Rule: desk=Delta · newest', kind: 'Auto', tag: auto, box: 'border: 1px dashed ' + t.borderS + '; background: ' + t.sunken },
+      { n: '4', h: 'Pelicanii creți s-au întors mai devreme', meta: 'Rule: desk=Delta · newest', kind: 'Auto', tag: auto, box: 'border: 1px dashed ' + t.borderS + '; background: ' + t.sunken }
+    ];
+    return { t: t, s: s, k: k, mode: dark ? 'dark' : 'light', steps: steps, ai: aiItems, slots: slots };
+  }
+}
+</script>
+</body>
+</html>

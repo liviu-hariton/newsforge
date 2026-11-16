@@ -1,0 +1,4 @@
+# /etc/sudoers.d/newsforge (root:root 0440; check with `visudo -cf`).
+# The deploy user may reload PHP-FPM and nothing else. Horizon and Reverb
+# restart themselves after `artisan reload` (systemd Restart=always).
+<user> ALL=(root) NOPASSWD: /usr/bin/systemctl reload php8.5-fpm

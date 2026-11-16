@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newsforge — spacing, grid and SCSS map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2060px; box-sizing: border-box; background: #FAF9F7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 48px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Spacing, shape, grid</h1>
+    <div style="font-size: 14px; color: #5B6470">4 px base · one token set, two densities (public / admin)</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0 0 10px; font-size: 20px; font-weight: 600">Spacing</h2>
+      <sc-for list="{{space}}" as="s" hint-placeholder-count="10">
+        <div style="display: grid; grid-template-columns: 90px 70px 150px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 14px; padding: 4px 0">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{s.t}}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #454D59">{{s.px}}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5B6470">{{s.bs}}</span>
+          <span style="display: flex; align-items: center; gap: 12px"><span style="{{s.bar}}; height: 16px; background: #0D6B65; border-radius: 1px; flex: none"></span><span style="color: #5B6470; font-size: 13px">{{s.use}}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Radius</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #FFFFFF; border: 1px solid #8A919C; border-radius: 0"></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">0 · images</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #FFFFFF; border: 1px solid #8A919C; border-radius: 2px"></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">2 · public, chips</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #FFFFFF; border: 1px solid #8A919C; border-radius: 4px"></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">4 · admin controls</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #FFFFFF; border: 1px solid #8A919C; border-radius: 8px"></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">8 · cards, dialogs</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #FFFFFF; border: 1px solid #8A919C; border-radius: 999px"></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">pill · avatars, “new posts”</span></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Borders &amp; rules</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: 13px; color: #454D59">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 40px; border-top: 1px solid #DCDEE2"></div>1 px border · dividers</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 40px; border-top: 1px solid #8A919C"></div>1 px strong · inputs</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 40px; border-top: 2px solid #15191F"></div>2 px ink · section heads</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 40px; border-top: 3px solid #0D6B65"></div>3 px accent · pull quote, active tab</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Elevation</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 13px; color: #454D59">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; background: #FFFFFF; border: 1px solid #DCDEE2; border-radius: 8px"></div><strong style="color: #15191F">0</strong> flat + border</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 1px 2px rgba(21,25,31,.08), 0 1px 1px rgba(21,25,31,.04)"></div><strong style="color: #15191F">1</strong> cards (admin)</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 4px 12px rgba(21,25,31,.10), 0 1px 3px rgba(21,25,31,.06)"></div><strong style="color: #15191F">2</strong> menus, pill, toasts</div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 16px 40px rgba(21,25,31,.18), 0 2px 6px rgba(21,25,31,.08)"></div><strong style="color: #15191F">3</strong> dialogs, overlays</div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #5B6470">Dark theme: no shadows; elevation = lighter surface (sunken → bg → surface → raised) + 1 px border.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-size: 20px; font-weight: 600">Grid &amp; breakpoints (Bootstrap 5.3 defaults kept)</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{bps}}" as="b" hint-placeholder-count="6">
+        <div style="background: #FFFFFF; border: 1px solid #DCDEE2; border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 16px">{{b.n}}</strong><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #454D59">≥{{b.w}}</span></div>
+          <div style="display: flex; gap: 2px; height: 28px"><sc-for list="{{b.cols}}" as="c" hint-placeholder-count="4"><span style="flex: 1; background: #E3F2F0; border-radius: 1px"></span></sc-for></div>
+          <span style="font-size: 12px; color: #454D59; line-height: 1.45">{{b.d}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; font-size: 14px; line-height: 1.55; color: #454D59">
+      <div style="border-top: 1px solid #15191F; padding-top: 12px"><strong style="color: #15191F">Public container</strong> max 1240 px, 12 columns, gutter 24 px (16 px below md). Article column 680 px + 300 px rail at ≥lg.</div>
+      <div style="border-top: 1px solid #15191F; padding-top: 12px"><strong style="color: #15191F">Admin</strong> fluid; sidebar 248 px (collapses to 64 px icon rail at &lt;xl), editor canvas max 760 px, side panel 360 px.</div>
+      <div style="border-top: 1px solid #15191F; padding-top: 12px"><strong style="color: #15191F">Image ratios</strong> 16:9 (lead, hero), 3:2 (cards), 1:1 (avatars, square crops), 4:5 (portrait gallery). Always <span style="font-family: 'IBM Plex Mono', monospace">aspect-ratio</span> + width/height attrs.</div>
+      <div style="border-top: 1px solid #15191F; padding-top: 12px"><strong style="color: #15191F">Touch</strong> targets ≥44×44 px on public; admin controls 32 px tall (36 px “comfortable” density toggle) with 44 px hit area on touch devices.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 600">_newsforge-tokens.scss → Bootstrap / Tabler</h2>
+      <pre style="margin: 0; background: #0E1116; color: #E9EBEE; border-radius: 8px; padding: 20px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow: auto; white-space: pre">// 1. Newsforge tokens (a newsroom overrides these)
+$nf-accent:          #0D6B65 !default;
+$nf-accent-dark:     #5BC4B9 !default;
+$nf-font-text:  "Source Serif 4", Georgia, serif !default;
+$nf-font-ui:    "IBM Plex Sans", system-ui, sans-serif !default;
+$nf-font-mono:  "IBM Plex Mono", ui-monospace, monospace !default;
+
+// 2. Map onto Bootstrap 5.3 (before bootstrap/scss/variables)
+$primary:              $nf-accent;
+$success:  #1A7536;  $warning: #8A5A00;
+$danger:   #BB2219;  $info:    #0B5CB8;
+$body-bg:              #FAF9F7;
+$body-color:           #15191F;
+$border-color:         #DCDEE2;
+$input-border-color:   #8A919C;
+$font-family-sans-serif: $nf-font-ui;
+$font-family-monospace:  $nf-font-mono;
+$spacer: 1rem;
+$spacers: (0:0, 1:.25rem, 2:.5rem, 3:.75rem, 4:1rem,
+           5:1.5rem, 6:2rem, 7:3rem, 8:4rem, 9:6rem);
+$grid-gutter-width:    1.5rem;
+$container-max-widths: (sm:540px, md:720px, lg:960px,
+                        xl:1140px, xxl:1240px);</pre>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 600">Shape, focus, motion &amp; dark mode</h2>
+      <pre style="margin: 0; background: #0E1116; color: #E9EBEE; border-radius: 8px; padding: 20px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow: auto; white-space: pre">$border-radius:      .25rem;  // admin 4px
+$border-radius-sm:   .125rem; // public 2px
+$border-radius-lg:   .5rem;   // cards 8px
+$box-shadow-sm: 0 1px 2px rgba(21,25,31,.08);
+$box-shadow:    0 4px 12px rgba(21,25,31,.10);
+$box-shadow-lg: 0 16px 40px rgba(21,25,31,.18);
+$focus-ring-width:   2px;
+$focus-ring-opacity: 1;
+$focus-ring-color:   $nf-accent;
+$input-btn-focus-box-shadow:
+  0 0 0 2px $body-bg, 0 0 0 4px $nf-accent;
+$transition-base: all .2s cubic-bezier(.2,0,0,1);
+$enable-dark-mode: true;
+$color-mode-type: data;          // [data-bs-theme="dark"]
+
+// Tabler: same values reach --tblr-* vars
+$theme-colors: map-merge($theme-colors,
+  ("breaking": #B42318, "live": #C8161F,
+   "opinion": #7E2A6E, "analysis": #1F5590,
+   "premium": #7F5C00, "ai": #4A45A3));
+@import "@tabler/core/src/scss/tabler";</pre>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var sp = [
+      ['space-0','0','$spacers.0','—'],
+      ['space-1','4','$spacers.1 · .25rem','icon ↔ label'],
+      ['space-2','8','$spacers.2 · .5rem','chip padding, dense rows'],
+      ['space-3','12','$spacers.3 · .75rem','admin field gap'],
+      ['space-4','16','$spacers.4 · 1rem','card padding (mobile)'],
+      ['space-5','24','$spacers.5 · 1.5rem','gutter, card padding'],
+      ['space-6','32','$spacers.6 · 2rem','block gap (mobile)'],
+      ['space-7','48','$spacers.7 · 3rem','front-page block gap'],
+      ['space-8','64','$spacers.8 · 4rem','section gap (desktop)'],
+      ['space-9','96','$spacers.9 · 6rem','site hero padding']
+    ].map(function (r) { return { t: r[0], px: r[1] + ' px', bs: r[2], use: r[3], bar: 'width: ' + (r[1] === '0' ? 1 : r[1] * 2) + 'px' }; });
+    function cols(n) { var a = []; for (var i = 0; i < n; i++) a.push({ i: i }); return a; }
+    return {
+      space: sp,
+      bps: [
+        { n: 'xs', w: '0', cols: cols(4), d: 'Phone. 4-col, 16 px margins, one-column article.' },
+        { n: 'sm', w: '576', cols: cols(4), d: 'Large phone. Cards 2-up in “latest”.' },
+        { n: 'md', w: '768', cols: cols(8), d: 'Tablet. Header shows full search.' },
+        { n: 'lg', w: '992', cols: cols(12), d: 'Article rail appears; admin side panel docks.' },
+        { n: 'xl', w: '1200', cols: cols(12), d: 'Front-page 3-column blocks; full sidebar.' },
+        { n: 'xxl', w: '1400', cols: cols(12), d: 'Container caps at 1240 px.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+// Article print style (A4). Hides chrome, keeps every trust signal.
+@media print {
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  .nf-site-header, .nf-banner, .nf-paywall, .nf-comments, .nf-share,
+  .nf-related, .nf-newsletter, .nf-consent, .nf-video__player { display: none !important; }
+  body { font: 11pt/1.45 $nf-font-text; color: #000; background: #fff; }
+  .nf-headline { font: 600 20pt/1.12 $nf-font-ui; }
+  .nf-article__body { columns: 2; column-gap: 7mm; orphans: 3; widows: 3; max-width: none; font-size: 11pt; }
+  .nf-article__body { counter-reset: nf-link; }
+  .nf-article__body a { color: #000; text-decoration: underline; }
+  .nf-article__body a::after { content: " [" counter(nf-link) "]"; counter-increment: nf-link; font-size: 8pt; }
+  figure, blockquote, .nf-box { break-inside: avoid; }
+  figure img { max-height: 50vh; width: auto; }
+  // Always print: genre label, bylines, both dates, credits, AI disclosure, corrections.
+}

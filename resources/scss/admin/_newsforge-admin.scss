@@ -1,0 +1,178 @@
+// =============================================================================
+// Newsforge admin overrides: the only place the admin departs from Tabler
+// (CLAUDE.md › Rules). Tabler 1.7 derives its surfaces and text roles from its
+// grey ramp in layout/_root.scss after the Sass variables apply, so the roles
+// from _docs/design/tokens are pinned here as custom properties.
+// =============================================================================
+@use 'sass:list';
+@use '../newsforge-tokens' as nf;
+
+$neutral-badge: #EBEAE6;
+$neutral-badge-dark: #232832;
+
+:root {
+    // Surfaces and text (light / dark). The page is paper-sunken, cards are white.
+    --body-bg: light-dark(#{nf.$nf-surface-sunken}, #{nf.$nf-bg-dark});
+    --body-color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    --headings-color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    --bg-surface: light-dark(#{nf.$nf-surface}, #{nf.$nf-surface-dark});
+    --bg-surface-secondary: light-dark(#{nf.$nf-surface-sunken}, #{nf.$nf-surface-raised-dark});
+    --bg-forms: light-dark(#{nf.$nf-surface}, #{nf.$nf-surface-dark});
+    --border-color: light-dark(#{nf.$nf-border}, #{nf.$nf-border-dark});
+    --secondary: light-dark(#{nf.$nf-text-secondary}, #{nf.$nf-text-secondary-dark});
+    --muted: light-dark(#{nf.$nf-text-muted}, #{nf.$nf-text-muted-dark});
+    --secondary-color: light-dark(#{nf.$nf-text-secondary}, #{nf.$nf-text-secondary-dark});
+    --link-color: light-dark(#{nf.$nf-accent}, #{nf.$nf-accent-dark});
+    --link-hover-color: light-dark(#{nf.$nf-accent-hover}, #{nf.$nf-accent-hover-dark});
+    --primary: light-dark(#{nf.$nf-accent}, #{nf.$nf-accent-dark});
+    --primary-fg: light-dark(#{nf.$nf-on-accent}, #{nf.$nf-on-accent-dark});
+
+    // Focus ring: 2 px plus a 2 px offset in the accent.
+    --focus-ring-color: light-dark(#{nf.$nf-accent}, #{nf.$nf-accent-hover-dark});
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+    --focus-ring-opacity: 1;
+    --focus-ring-opacity-dark: 1;
+
+    // Motion tokens, for components that animate on their own.
+    --nf-dur-fast: #{nf.$nf-dur-fast};
+    --nf-dur-base: #{nf.$nf-dur-base};
+    --nf-ease: #{nf.$nf-ease};
+}
+
+// Dark theme: elevation comes from surface steps and a 1 px border, not shadows.
+[data-bs-theme='dark'] {
+    --shadow-card: 0 0 0 1px #{nf.$nf-border-dark};
+    --shadow-dropdown: 0 0 0 1px #{nf.$nf-border-dark};
+}
+
+// In dark mode the accent fill carries ink text, not white (8.34:1).
+[data-bs-theme='dark'] .btn-primary {
+    --tblr-btn-color: #{nf.$nf-on-accent-dark};
+    --tblr-btn-hover-color: #{nf.$nf-on-accent-dark};
+    --tblr-btn-active-color: #{nf.$nf-on-accent-dark};
+}
+
+// Every interactive element shows the same ring, whatever its variant.
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+}
+
+// Browser surfaces carry the palette too: selection, caret, native controls,
+// scrollbars and the underline under links.
+:root {
+    accent-color: var(--primary);
+    caret-color: var(--link-color);
+    scrollbar-color: light-dark(#{nf.$nf-border-strong}, #{nf.$nf-border-strong-dark}) transparent;
+}
+
+::selection {
+    color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    background-color: light-dark(#{nf.$nf-accent-subtle}, #{nf.$nf-accent-subtle-dark});
+}
+
+a {
+    text-underline-offset: 0.15em;
+}
+
+// The admin frame (mockups/AdminKit): a quiet surface beside the page, the
+// current item in the accent tint. Same specificity as Tabler's .navbar rules,
+// and later, so these win.
+.navbar.nf-frame {
+    --navbar-bg: light-dark(#{nf.$nf-surface}, #{nf.$nf-surface-sunken-dark});
+    --navbar-color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    --navbar-hover-color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    --navbar-active-color: light-dark(#{nf.$nf-accent-hover}, #{nf.$nf-accent-hover-dark});
+    --navbar-active-bg: light-dark(#{nf.$nf-accent-subtle}, #{nf.$nf-accent-subtle-dark});
+    --navbar-border-color: light-dark(#{nf.$nf-border}, #{nf.$nf-border-dark});
+    --navbar-brand-color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    --nav-link-icon-color: currentColor;
+
+    .nav-link.active,
+    .nav-item.active > .nav-link {
+        font-weight: 600;
+    }
+}
+
+// Sign-in and install screens sit on the paper background.
+body.nf-auth {
+    --body-bg: light-dark(#{nf.$nf-bg}, #{nf.$nf-bg-dark});
+}
+
+// Workflow badges by stage kind (stage names come from each desk's
+// configuration). Each badge is icon + word; colour is the second signal.
+$stage-kinds: (
+    'draft': ($neutral-badge, nf.$nf-text, $neutral-badge-dark, nf.$nf-text-dark),
+    'review': (nf.$nf-info-subtle, nf.$nf-info, nf.$nf-info-subtle-dark, nf.$nf-info-dark),
+    'signoff': (nf.$nf-warning-subtle, nf.$nf-warning, nf.$nf-warning-subtle-dark, nf.$nf-warning-dark),
+    'ready': (nf.$nf-accent-subtle, nf.$nf-accent-hover, nf.$nf-accent-subtle-dark, nf.$nf-accent-hover-dark),
+    'published': (nf.$nf-success-subtle, nf.$nf-success, nf.$nf-success-subtle-dark, nf.$nf-success-dark),
+    'stopped': (nf.$nf-danger-subtle, nf.$nf-danger, nf.$nf-danger-subtle-dark, nf.$nf-danger-dark),
+);
+
+@each $kind, $c in $stage-kinds {
+    .nf-stage--#{$kind} {
+        color: light-dark(#{list.nth($c, 2)}, #{list.nth($c, 4)});
+        background-color: light-dark(#{list.nth($c, 1)}, #{list.nth($c, 3)});
+    }
+}
+
+// Alpine: panels and other hidden parts stay hidden until Alpine has started.
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+// The lockup (<x-wordmark>): symbol and wordmark. The symbol swaps with the theme;
+// the wordmark is lowercase Plex Sans SemiBold at −3 % tracking with a square
+// period, the dot one stem wide on the baseline, always verdigris.
+.nf-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--nf-lockup-size) * 0.3);
+    color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+    text-decoration: none;
+}
+
+.nf-lockup__symbol--dark,
+[data-bs-theme='dark'] .nf-lockup__symbol--light {
+    display: none;
+}
+
+[data-bs-theme='dark'] .nf-lockup__symbol--dark {
+    display: block;
+}
+
+.nf-wordmark {
+    font-size: calc(var(--nf-lockup-size) * 0.66);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+
+    &::after {
+        content: '';
+        display: inline-block;
+        width: 0.17em;
+        height: 0.17em;
+        margin-left: 0.06em;
+        background: light-dark(#{nf.$nf-accent}, #{nf.$nf-accent-dark});
+    }
+}
+
+// Solid editorial labels keep white text in dark mode too. _newsforge-editorial's
+// dark rule outranks its own solid rule (pink on red, under 3:1); fixed here until
+// the design source is corrected. Higher specificity, so load order does not matter.
+:root[data-bs-theme='dark'] .nf-label--breaking,
+:root[data-bs-theme='dark'] .nf-label--live {
+    color: #FFFFFF;
+}

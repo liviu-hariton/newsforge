@@ -1,0 +1,16 @@
+# Copy to deploy/hosts.yml (not committed) and fill in. One entry per install;
+# deploy with `vendor/bin/dep deploy <name>`.
+#
+# deploy_path holds releases/, shared/ (with .env and storage/) and the
+# `current` symlink; point the web server's document root at current/public.
+hosts:
+  production:
+    hostname: news.example.eu         # SSH host or alias
+    remote_user: newsforge             # owns the app and runs PHP-FPM, Horizon and Reverb
+    deploy_path: /home/newsforge/app
+    repository: git@github.com:liviu-hariton/newsforge.git
+    branch: main
+    env_name: prod                    # prod: pg_dump before migrations
+    http_user: newsforge
+    php_fpm_service: php8.5-fpm
+    bin/php: /usr/bin/php8.5

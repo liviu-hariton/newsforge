@@ -1,0 +1,28 @@
+# Signing in and two-factor authentication
+
+The admin is at `/admin` on your site's address. Staff accounts are created by the newsroom's owner or an administrator; there is no public sign-up.
+
+## Signing in
+
+Enter your email address and password. If you tick *Remember me on this device*, the browser stays signed in until you sign out.
+
+Forgot your password? Choose *Forgot your password?* on the sign-in page and enter your email. If the address has an account, you receive a link to set a new password. Passwords have at least 12 characters.
+
+## Two-factor authentication
+
+Every admin account uses two-factor authentication: besides your password, signing in asks for a 6-digit code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password or any other app that supports TOTP codes).
+
+The first time you sign in, the admin opens **Account and security** and asks you to turn it on:
+
+1. Choose *Turn on two-factor authentication*.
+2. Scan the QR code with your app, or type the key shown next to it.
+3. Enter the 6-digit code the app shows and choose *Confirm and turn on*.
+4. Save the **recovery codes** somewhere safe, away from your phone. Each one signs you in once if you don't have your phone with you.
+
+From then on, every sign-in asks for a code from the app. On the code screen, *Use a recovery code* lets you enter a recovery code instead.
+
+You can see your recovery codes, or create new ones (the old ones stop working), in **Account and security**. The same page changes your name, email address and password. It asks for your password again if you haven't entered it recently.
+
+## Lost your phone?
+
+Sign in with a recovery code, then set up two-factor authentication again on your new phone. If you have no recovery codes left, ask the newsroom's owner or an administrator to reset your access.

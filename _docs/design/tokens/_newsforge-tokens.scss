@@ -1,0 +1,68 @@
+// Newsforge design tokens — single source for the admin (Tabler) and the public theme.
+// A newsroom re-skins its public site by overriding the !default values in its theme.
+// Values and contrast ratios: tokens.json. Visual reference: ../mockups/Color.dc.html
+
+// ---------- Brand (re-skinnable) ----------
+$nf-accent:            #0D6B65 !default; // verdigris 700, 6.35:1 on white
+$nf-accent-hover:      #09524D !default;
+$nf-accent-subtle:     #E3F2F0 !default;
+$nf-on-accent:         #FFFFFF !default;
+$nf-accent-dark:       #5BC4B9 !default; // dark theme, 8.34:1 on #161A21
+$nf-accent-hover-dark: #86D6CD !default;
+$nf-accent-subtle-dark:#12302E !default;
+$nf-on-accent-dark:    #0E1116 !default;
+
+$nf-font-text: "Source Serif 4", Georgia, "Times New Roman", serif !default;
+$nf-font-ui:   "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif !default;
+$nf-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !default;
+
+// ---------- Neutrals ----------
+$nf-bg:             #FAF9F7;  $nf-bg-dark:             #0E1116;
+$nf-surface:        #FFFFFF;  $nf-surface-dark:        #161A21;
+$nf-surface-raised: #FFFFFF;  $nf-surface-raised-dark: #1D222B;
+$nf-surface-sunken: #F2F1EE;  $nf-surface-sunken-dark: #0A0C10;
+$nf-text:           #15191F;  $nf-text-dark:           #E9EBEE;
+$nf-text-secondary: #454D59;  $nf-text-secondary-dark: #BAC0C8;
+$nf-text-muted:     #5B6470;  $nf-text-muted-dark:     #9AA2AD; // ≥12px only
+$nf-border:         #DCDEE2;  $nf-border-dark:         #2B313B; // dividers only (decorative)
+$nf-border-strong:  #8A919C;  $nf-border-strong-dark:  #69717D; // controls, ≥3:1
+
+// ---------- Semantic (admin/system) ----------
+$nf-success: #1A7536; $nf-success-subtle: #E6F4EA; $nf-success-dark: #5BC27A; $nf-success-subtle-dark: #11291A;
+$nf-warning: #8A5A00; $nf-warning-subtle: #FFF4D6; $nf-warning-dark: #E8B53A; $nf-warning-subtle-dark: #2E2410;
+$nf-danger:  #BB2219; $nf-danger-subtle:  #FDECEA; $nf-danger-dark:  #FF7A70; $nf-danger-subtle-dark:  #341614;
+$nf-info:    #0B5CB8; $nf-info-subtle:    #E7F0FB; $nf-info-dark:    #6EAEFF; $nf-info-subtle-dark:    #102438;
+
+// ---------- Editorial (fixed meanings; not re-skinned by default) ----------
+$nf-editorial: (
+  "breaking":   (fg: #B42318, tint: #B42318, fg-dark: #FF6B61, tint-dark: #B42318),  // solid banner, white text 6.57:1
+  "live":       (fg: #C8161F, tint: #C8161F, fg-dark: #FF5A5F, tint-dark: #B42318),  // solid chip, white text
+  "opinion":    (fg: #7E2A6E, tint: #F6E9F3, fg-dark: #E28BD0, tint-dark: #2B1528),
+  "analysis":   (fg: #1F5590, tint: #E8EFF8, fg-dark: #7FB2F0, tint-dark: #14233A),
+  "sponsored":  (fg: #5E4710, tint: #F5ECD2, fg-dark: #E3C77A, tint-dark: #2A2414),
+  "correction": (fg: #A04306, tint: #FCEEE3, fg-dark: #F59A55, tint-dark: #2E1A0D),
+  "premium":    (fg: #7F5C00, tint: #FAF1D6, fg-dark: #E2BE4E, tint-dark: #2A2210),
+  "ai":         (fg: #4A45A3, tint: #EEEDFA, fg-dark: #A9A5F5, tint-dark: #1D1C38),
+) !default;
+
+// ---------- Space, shape, elevation ----------
+$nf-spacers: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem, 7: 3rem, 8: 4rem, 9: 6rem);
+$nf-radius-public: .125rem; // 2px
+$nf-radius-admin:  .25rem;  // 4px
+$nf-radius-card:   .5rem;   // 8px
+$nf-shadow-1: 0 1px 2px rgba(21,25,31,.08), 0 1px 1px rgba(21,25,31,.04);
+$nf-shadow-2: 0 4px 12px rgba(21,25,31,.10), 0 1px 3px rgba(21,25,31,.06);
+$nf-shadow-3: 0 16px 40px rgba(21,25,31,.18), 0 2px 6px rgba(21,25,31,.08);
+
+// ---------- Layout ----------
+$nf-container-public: 1240px;
+$nf-article-measure:  68ch;  // ≈680px at 20px Source Serif
+$nf-article-rail:     300px;
+$nf-admin-sidebar:    248px;
+$nf-admin-rail:       64px;
+$nf-editor-panel:     360px;
+
+// ---------- Motion ----------
+$nf-dur-fast: 120ms; $nf-dur-base: 200ms; $nf-dur-slow: 320ms;
+$nf-ease: cubic-bezier(.2, 0, 0, 1);
+$nf-ease-exit: cubic-bezier(.4, 0, 1, 1);

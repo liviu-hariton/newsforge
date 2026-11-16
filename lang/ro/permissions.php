@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'groups' => [
+        'access' => 'Acces',
+        'settings' => 'Setări',
+        'system' => 'Sistem',
+    ],
+
+    'names' => [
+        'users.manage' => 'Gestionează conturile echipei',
+        'roles.manage' => 'Gestionează rolurile',
+        'settings.manage' => 'Modifică setările redacției',
+        'scheduler.manage' => 'Gestionează sarcinile programate',
+        'system.view' => 'Vede starea sistemului și cozile',
+    ],
+
+    'roles' => [
+        'owner' => 'Proprietar',
+        'administrator' => 'Administrator',
+        'editor_in_chief' => 'Redactor-șef',
+        'desk_editor' => 'Editor de secție',
+        'copy_editor' => 'Corector',
+        'reporter' => 'Reporter',
+        'photographer' => 'Fotoreporter',
+        'contributor' => 'Colaborator',
+        'moderator' => 'Moderator',
+        'audience_manager' => 'Manager audiență',
+        'ad_manager' => 'Manager publicitate',
+        'accountant' => 'Contabil',
+    ],
+];

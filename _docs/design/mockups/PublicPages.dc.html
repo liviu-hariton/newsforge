@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public theme — pages and account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0D6B65}a:hover{color:#09524D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1900px; box-sizing: border-box; background: #ECEBE7; color: #15191F; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15191F; padding-bottom: 16px">
+    <h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Pages &amp; account</h1>
+    <div style="font-size: 14px; color: #454D59">Page heads and the one component each page needs · lists reuse front-page cards</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start" lang="ro">
+    <section style="background: #FAF9F7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Author page</div>
+      <div style="display: flex; gap: 16px; align-items: center"><span style="width: 88px; height: 88px; border-radius: 50%; background: #B8C9C6; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; flex: none">IM</span><div><h2 style="margin: 0; font-size: 26px; font-weight: 600">Ioana Marin</h2><div style="font-size: 15px; color: #454D59">Reporteră, Delta și mediu · din 2020</div></div></div>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55">Scrie despre comunitățile din Deltă, pescuit și schimbări climatice. Vorbește română, engleză și ucraineană.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; background: #0D6B65; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 14px 'IBM Plex Sans', sans-serif">Urmărește</button><a href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #8A919C; color: #15191F; text-decoration: none; border-radius: 2px; font-size: 14px">Trimite un pont securizat</a></div>
+      <div style="font-size: 13px; color: #5B6470; border-top: 1px solid #DCDEE2; padding-top: 10px">142 articole · Declarație de interese: <a href="#">niciuna</a></div>
+    </section>
+    <section style="background: #FAF9F7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Topic page</div>
+      <h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; border-top: 2px solid #15191F; padding-top: 12px">Delta Dunării</h2>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.5; color: #454D59">Tot ce scriem despre rezervație, satele ei și oamenii care trăiesc din apă.</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filtrează">
+        <button type="button" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #15191F; background: #15191F; color: #FFFFFF; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Toate</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8A919C; background: #FFFFFF; color: #15191F; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Știri</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8A919C; background: #FFFFFF; color: #15191F; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Analize</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8A919C; background: #FFFFFF; color: #15191F; border-radius: 999px; font: 500 14px 'IBM Plex Sans', sans-serif">Opinii</button>
+      </div>
+      <a href="#" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #DCDEE2; padding: 12px; text-decoration: none; color: #15191F"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0D6B65; flex: none">Ghid</span><span style="font-size: 15px; font-weight: 600">Delta pe înțelesul tuturor: 10 întrebări</span></a>
+    </section>
+    <section style="background: #FAF9F7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Search results</div>
+      <form role="search" style="display: flex; gap: 8px"><label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Caută</label><input id="q" type="search" value="pontoane" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #8A919C; border-radius: 2px; padding: 0 12px; font: 400 16px 'IBM Plex Sans', sans-serif; background: #FFFFFF"><button type="submit" style="height: 44px; padding: 0 16px; background: #15191F; color: #FFFFFF; border: 0; border-radius: 2px; font: 600 15px 'IBM Plex Sans', sans-serif">Caută</button></form>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B6470"><span role="status">27 rezultate pentru „pontoane”</span><span>Relevanță · <a href="#">Dată</a></span></div>
+      <article style="border-top: 1px solid #DCDEE2; padding-top: 10px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7F5C00">Pentru membri · Anchetă</div><h3 style="margin: 2px 0 4px; font-size: 17px; font-weight: 600"><a href="#" style="color: #15191F">Cine deține <mark style="background: #FFF4D6; color: #15191F">pontoanele</mark> din Deltă</a></h3><p style="margin: 0; font-size: 14px; color: #454D59; line-height: 1.45">…actele a 63 de <mark style="background: #FFF4D6; color: #15191F">pontoane</mark> arată că…</p><div style="font-size: 13px; color: #5B6470; margin-top: 4px">3 oct. 2026</div></article>
+      <article style="border-top: 1px solid #DCDEE2; padding-top: 10px"><h3 style="margin: 0 0 4px; font-size: 17px; font-weight: 600"><a href="#" style="color: #15191F">Grădini pe <mark style="background: #FFF4D6; color: #15191F">pontoane</mark>, la Crișan</a></h3><div style="font-size: 13px; color: #5B6470">Mediu · 12 aug. 2026</div></article>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start" lang="ro">
+    <section style="background: #FAF9F7; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Corrections page</div>
+      <h2 style="margin: 0; font-size: 30px; font-weight: 600">Corecturi</h2>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #454D59">Când greșim, corectăm vizibil și notăm aici. Ai găsit o eroare? <a href="#">Scrie-ne</a>.</p>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <li style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid #DCDEE2"><time style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A04306">14.11.2026</time><div style="font-size: 15px; line-height: 1.5"><a href="#" style="color: #15191F; font-weight: 600">La Mila 23, oamenii își mută casele…</a><br><span style="color: #454D59">Vârsta lui Gheorghe Ivanov: 71 de ani, nu 73.</span></div></li>
+        <li style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid #DCDEE2"><time style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A04306">14.11.2026</time><div style="font-size: 15px; line-height: 1.5"><a href="#" style="color: #15191F; font-weight: 600">Live: Inundații în Delta Dunării</a><br><span style="color: #454D59">ISU a trimis 14 bărci, nu 18.</span></div></li>
+        <li style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid #DCDEE2"><time style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A04306">02.11.2026</time><div style="font-size: 15px; line-height: 1.5"><a href="#" style="color: #15191F; font-weight: 600">Bugetul rectificat: unde se duc banii</a><br><span style="color: #454D59">Graficul inversa sumele pentru drumuri și spital. Graficul a fost înlocuit.</span></div></li>
+      </ol>
+    </section>
+    <section style="background: #FAF9F7; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59">Ownership &amp; funding page</div>
+      <h2 style="margin: 0; font-size: 30px; font-weight: 600">Cine ne deține și cine ne plătește</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #DCDEE2; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Proprietari</div><div style="font-size: 14px; line-height: 1.6; color: #454D59">[NAME], fondatoare — [XX]%<br>[NAME], redactor-șef — [XX]%<br>Asociația „[NAME]” — [XX]%</div><a href="#" style="font-size: 13px">Extras ONRC (PDF)</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #DCDEE2; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600">Venituri 2025</div>
+          <div style="display: flex; height: 14px; gap: 2px" aria-hidden="true"><span style="flex: 5; background: #0D6B65"></span><span style="flex: 3; background: #1F5590"></span><span style="flex: 2; background: #8A919C"></span></div>
+          <div style="font-size: 14px; line-height: 1.6; color: #454D59"><span style="display: inline-block; width: 10px; height: 10px; background: #0D6B65; margin-right: 6px"></span>Membri — [XX]%<br><span style="display: inline-block; width: 10px; height: 10px; background: #1F5590; margin-right: 6px"></span>Granturi — [XX]%<br><span style="display: inline-block; width: 10px; height: 10px; background: #8A919C; margin-right: 6px"></span>Conținut sponsorizat — [XX]%</div></div>
+      </div>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55">Niciun finanțator nu vede articolele înainte de publicare. Lista completă a granturilor peste [AMOUNT] €, cu perioadă și scop, e mai jos.</p>
+      <div style="font-size: 13px; color: #5B6470">Actualizat anual · ultima dată 31 martie 2026</div>
+    </section>
+  </div>
+
+  <section lang="ro" style="background: #FAF9F7; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px">
+    <nav aria-label="Contul meu" style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #454D59; margin-bottom: 8px">Account</div>
+      <a href="#" style="padding: 10px 12px; color: #15191F; text-decoration: none">Lista de citit <span style="color: #5B6470">· 12</span></a>
+      <a href="#" style="padding: 10px 12px; color: #15191F; text-decoration: none">Urmăresc</a>
+      <a href="#" aria-current="page" style="padding: 10px 12px; color: #09524D; background: #E3F2F0; text-decoration: none; font-weight: 600; border-radius: 2px">Abonament și facturi</a>
+      <a href="#" style="padding: 10px 12px; color: #15191F; text-decoration: none">Newslettere</a>
+      <a href="#" style="padding: 10px 12px; color: #15191F; text-decoration: none">Preferințe</a>
+      <a href="#" style="padding: 10px 12px; color: #15191F; text-decoration: none">Datele mele (GDPR)</a>
+    </nav>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600">Abonament și facturi</h2>
+        <div style="background: #FFFFFF; border: 1px solid #DCDEE2; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <div><div style="font-size: 16px; font-weight: 600">Membru · lunar</div><div style="font-size: 14px; color: #454D59">Următoarea plată: 1 dec. 2026 · [PRICE] lei · card •••• 4821</div></div>
+          <span style="font-size: 12px; font-weight: 600; background: #E6F4EA; color: #1A7536; padding: 3px 8px; border-radius: 2px; display: inline-flex; gap: 4px; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10-10"></path></svg>Activ</span>
+        </div>
+        <div style="display: flex; gap: 10px"><a href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #15191F; color: #15191F; text-decoration: none; border-radius: 2px; font-size: 14px; font-weight: 600">Schimbă planul</a><a href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 14px; color: #BB2219; border: 1px solid #BB2219; text-decoration: none; border-radius: 2px; font-size: 14px; font-weight: 600">Anulează abonamentul</a></div>
+        <table style="border-collapse: collapse; font-size: 14px; width: 100%">
+          <caption style="text-align: left; font-size: 14px; font-weight: 600; padding-bottom: 6px">Facturi</caption>
+          <thead><tr style="text-align: left; color: #5B6470; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase"><th scope="col" style="padding: 8px 0; border-bottom: 1px solid #15191F; font-weight: 600">Dată</th><th scope="col" style="padding: 8px 0; border-bottom: 1px solid #15191F; font-weight: 600">Nr.</th><th scope="col" style="padding: 8px 0; border-bottom: 1px solid #15191F; font-weight: 600; text-align: right">Sumă</th><th scope="col" style="padding: 8px 0; border-bottom: 1px solid #15191F"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Descarcă</span></th></tr></thead>
+          <tbody style="font-variant-numeric: tabular-nums">
+            <tr><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2">01.11.2026</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; font-family: 'IBM Plex Mono', monospace; font-size: 13px">GD-2026-1107</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; text-align: right">[PRICE] lei</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; text-align: right"><a href="#">PDF</a></td></tr>
+            <tr><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2">01.10.2026</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; font-family: 'IBM Plex Mono', monospace; font-size: 13px">GD-2026-0988</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; text-align: right">[PRICE] lei</td><td style="padding: 10px 0; border-bottom: 1px solid #DCDEE2; text-align: right"><a href="#">PDF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 17px; font-weight: 600">Urmăresc</h3><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #8A919C; border-radius: 999px; padding: 4px 4px 4px 12px; font-size: 14px">Delta Dunării<button type="button" aria-label="Nu mai urmări Delta Dunării" style="width: 28px; height: 28px; border: 0; background: transparent; border-radius: 50%"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15191F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></span><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #8A919C; border-radius: 999px; padding: 4px 4px 4px 12px; font-size: 14px">Ioana Marin<button type="button" aria-label="Nu mai urmări Ioana Marin" style="width: 28px; height: 28px; border: 0; background: transparent; border-radius: 50%"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15191F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></span></div></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 17px; font-weight: 600">Preferințe</h3>
+          <label style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; min-height: 44px; border-bottom: 1px solid #DCDEE2">Temă întunecată<input type="checkbox" role="switch" style="width: 40px; height: 22px; accent-color: #0D6B65"></label>
+          <label style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; min-height: 44px; border-bottom: 1px solid #DCDEE2">Text mai mare în articole<input type="checkbox" role="switch" checked style="width: 40px; height: 22px; accent-color: #0D6B65"></label>
+          <label style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; min-height: 44px; border-bottom: 1px solid #DCDEE2">Ediția implicită<select style="font: 500 14px 'IBM Plex Sans', sans-serif; border: 1px solid #8A919C; border-radius: 2px; padding: 4px 8px; background: #FFFFFF"><option>Tulcea</option></select></label>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
