@@ -12,11 +12,17 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Running Newsforge locally](development/local-setup.md): setup, `https://newsforge.test`, `composer dev`, Mailpit
 - [Quality checks](development/quality-checks.md): `composer check`, the accessibility check and the Core Web Vitals budget
 - [Admin interface](development/admin-ui.md): how the admin styles, components, icons and menu fit together
+- [Public addresses](development/urls.md): the slug registry, redirects, editions and how modules render their pages
+- [Drivers](development/drivers.md): registering drivers, credentials, the call log and webhooks
+- [Storage](development/storage.md): the media disks, the bucket settings and moving files
 
 ## For newsroom staff
 
 - [Signing in and two-factor authentication](admin/account-security.md)
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
+- [Categories, tags and topics](admin/categories-and-tags.md)
+- [Integrations](admin/integrations.md)
+- [Storage](admin/storage.md)
 
 More guides are added as the features land.

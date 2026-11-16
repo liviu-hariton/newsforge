@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Taxonomy\Contracts;
+
+use App\Modules\Taxonomy\Data\SlugMatch;
+use App\Modules\Taxonomy\Data\SlugTaken;
+
+/**
+ * Every public path goes through here (CLAUDE.md › Architecture). Modules
+ * claim paths for their records; old paths stay behind as 301s.
+ */
+interface SlugRegistry
+{
+    /**
+     * Makes $path the current address of the record in that edition. Its
+     * previous path stays and redirects here. An old, redirecting path of
+     * another record may be taken over; a current one may not.
+     *
+     * @throws SlugTaken when the path is reserved or another record holds it
+     */
+    public function claim(string $type, int $id, string $locale, string $path): void;
+
+    /** Whether the record could claim $path (reserved paths and other owners' current paths are not). */
+    public function isAvailable(string $locale, string $path, ?string $type = null, ?int $id = null): bool;
+
+    public function resolve(string $locale, string $path): ?SlugMatch;
+
+    /** The record's current path in that edition, without slashes, or null. */
+    public function currentPath(string $type, int $id, string $locale): ?string;
+
+    /** The absolute URL of the record in that edition (with the edition prefix), or null. */
+    public function url(string $type, int $id, string $locale): ?string;
+
+    /**
+     * @return array<string, string> locale => absolute URL, for hreflang
+     */
+    public function urls(string $type, int $id): array;
+
+    /** Drops the record's current paths; old addresses then answer 410 Gone. */
+    public function retire(string $type, int $id): void;
+
+    /** Normalises a path: lowercase, no leading, trailing or doubled slashes. */
+    public function normalise(string $path): string;
+}

@@ -34,6 +34,17 @@ return [
         'private_disk' => 'private',
     ],
 
+    // First path segments no slug may take (PLAN › URL design): the admin, the
+    // API, accounts, search, the installer, feeds, sitemaps and other system paths.
+    'reserved_paths' => [
+        'admin', 'api', 'account', 'cont', 'search', 'cautare', 'install', 'feed', 'feeds', 'rss',
+        'sitemap', 'sitemaps', 'robots.txt', 'llms.txt', 'storage', 'build', 'livewire', 'up', 'horizon',
+        'pulse', 'webhooks', 'newsforge', 'fonts', 'autor', 'author', 'abonare', 'subscribe', 'login',
+        'logout', 'register', 'inregistrare', 'password', 'parola', 'email', 'broadcasting', 'pont', 'tips',
+        'corecturi', 'corrections', 'evenimente', 'events', 'anunturi', 'classifieds', 'joburi', 'jobs',
+        'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'sondaje', 'polls', 'tag', 'subiect', 'topic',
+    ],
+
     'editions' => [
         // Interface languages shipped at 1.0 (PLAN › Language editions). The default
         // edition is at the bare URL, the others under /{locale}.

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Platform\Settings;
+
+use Spatie\LaravelSettings\Settings;
+
+/**
+ * Who publishes the site: the name readers see, the legal entity behind it
+ * and how to reach it. Feeds the public header and footer, e-mails and the
+ * Organization / NewsMediaOrganization markup (only filled values are used).
+ */
+final class NewsroomSettings extends Settings
+{
+    public string $name = 'Newsforge';
+
+    public ?string $tagline = null;
+
+    public ?string $legal_name = null;
+
+    public ?string $email = null;
+
+    public ?string $phone = null;
+
+    public ?string $address = null;
+
+    public ?int $founding_year = null;
+
+    /** Public path of the logo under storage/app/public, e.g. "newsroom/logo.svg". */
+    public ?string $logo_path = null;
+
+    /** @var list<string> profile URLs (sameAs) */
+    public array $profiles = [];
+
+    /** "Publicat cu Newsforge" in the public footer; the newsroom may switch it off. */
+    public bool $show_powered_by = true;
+
+    public static function group(): string
+    {
+        return 'newsroom';
+    }
+}

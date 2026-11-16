@@ -6,6 +6,8 @@ use App\Enums\Permission;
 use App\Enums\SystemRole;
 use App\Models\User;
 use App\Modules\Platform\Actions\Access\SyncPermissions;
+use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Platform\Settings\EditionSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Fortify;
 use PragmaRX\Google2FA\Google2FA;
@@ -56,4 +58,14 @@ function twoFactorCode(User $user): string
     $secret = Fortify::currentEncrypter()->decrypt((string) $user->two_factor_secret);
 
     return resolve(Google2FA::class)->getCurrentOtp(is_string($secret) ? $secret : '');
+}
+
+/**
+ * Switches on language editions, the first one being the default.
+ */
+function enableEditions(string ...$locales): void
+{
+    resolve(EditionSettings::class)->fill(['default_locale' => $locales[0], 'locales' => array_values($locales)])->save();
+    app()->forgetScopedInstances();
+    app()->forgetInstance(Editions::class);
 }

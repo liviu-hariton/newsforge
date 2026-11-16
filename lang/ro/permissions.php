@@ -6,6 +6,7 @@ return [
     'groups' => [
         'access' => 'Acces',
         'settings' => 'Setări',
+        'content' => 'Conținut',
         'system' => 'Sistem',
     ],
 
@@ -14,6 +15,7 @@ return [
         'roles.manage' => 'Gestionează rolurile',
         'settings.manage' => 'Modifică setările redacției',
         'scheduler.manage' => 'Gestionează sarcinile programate',
+        'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
         'system.view' => 'Vede starea sistemului și cozile',
     ],
 

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Modules\Platform\Settings\EditionSettings;
+use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
 use App\Modules\Platform\Settings\StorageSettings;
 use Spatie\LaravelData\Data;
@@ -19,6 +21,8 @@ return [
      */
     'settings' => [
         SchedulerSettings::class,
+        EditionSettings::class,
+        NewsroomSettings::class,
         StorageSettings::class,
     ],
 
