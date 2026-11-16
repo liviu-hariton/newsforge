@@ -233,11 +233,13 @@ it('keeps new uploads on this server until a bucket is set up', function (): voi
         ->and(config('newsforge.storage.private_disk'))->toBe('private');
 });
 
-it('moves library images and their sizes to the bucket, checked, and back again', function (): void {
+it('moves library images to the bucket: originals to the private bucket, sizes to the public one, and back', function (): void {
+    Storage::fake('private');
     $item = resolve(UploadMedia::class)->handle(UploadedFile::fake()->image('faleza.jpg', 900, 600));
     $file = $item->file();
-    $files = Storage::disk('media')->allFiles((string) $file?->id);
-    expect($files)->not->toBeEmpty();
+    $original = Storage::disk('private')->allFiles((string) $file?->id);
+    $sizes = Storage::disk('media')->allFiles((string) $file?->id);
+    expect($original)->toHaveCount(1)->and($sizes)->not->toBeEmpty();
 
     $this->artisan('media:move', ['--to' => 's3'])->expectsOutputToContain('No bucket is set up yet')->assertFailed();
 
@@ -245,13 +247,16 @@ it('moves library images and their sizes to the bucket, checked, and back again'
     $this->artisan('media:move', ['--to' => 's3'])->assertSuccessful();
 
     $file?->refresh();
-    expect($file?->disk)->toBe(S3Disks::MEDIA)
+    expect($file?->disk)->toBe(S3Disks::PRIVATE)
+        ->and($file?->conversions_disk)->toBe(S3Disks::MEDIA)
         ->and($file?->getUrl('card-480-webp'))->toStartWith('https://cdn.newsroom.test/media/'.$file?->id.'/conversions/')
-        ->and(Storage::disk(S3Disks::MEDIA)->allFiles((string) $file?->id))->toEqualCanonicalizing($files)
+        ->and(Storage::disk(S3Disks::MEDIA)->allFiles((string) $file?->id))->toEqualCanonicalizing($sizes)
+        ->and(Storage::disk(S3Disks::PRIVATE)->allFiles((string) $file?->id))->toEqualCanonicalizing($original)
         ->and(Storage::disk('media')->allFiles((string) $file?->id))->toBe([]);
 
     $this->artisan('media:move', ['--to' => 'local', '--keep' => true])->assertSuccessful();
 
-    expect($file?->refresh()->disk)->toBe('media')
-        ->and(Storage::disk('media')->allFiles((string) $file?->id))->toEqualCanonicalizing($files);
+    expect($file?->refresh()->disk)->toBe('private')
+        ->and($file?->conversions_disk)->toBe('media')
+        ->and(Storage::disk('media')->allFiles((string) $file?->id))->toEqualCanonicalizing($sizes);
 });

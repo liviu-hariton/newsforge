@@ -12,8 +12,8 @@ use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\Media\Http\Requests\MediaRequest;
 use App\Modules\Media\Http\Requests\MediaUploadRequest;
 use App\Modules\Media\Models\MediaItem;
-use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,13 +29,13 @@ final class MediaController
         $search = $request->string('q')->trim()->value();
         $filter = $request->string('filter')->value();
         $items = MediaItem::query()->with('media')
-            ->when($search !== '', static fn ($q) => $q->where(static fn (Builder $q) => $q->where('title', 'ILIKE', '%'.$search.'%')
+            ->when($search !== '', static fn (Builder $q): Builder => $q->where(static fn (Builder $q) => $q->where('title', 'ILIKE', '%'.$search.'%')
                 ->orWhere('credit', 'ILIKE', '%'.$search.'%')
                 ->orWhereRaw('caption::text ILIKE ?', ['%'.$search.'%'])
                 ->orWhereRaw('keywords::text ILIKE ?', ['%'.$search.'%'])))
-            ->when($filter === 'private', static fn ($q) => $q->where('is_private', true))
-            ->when($filter === 'expiring', static fn ($q) => $q->whereNotNull('licence_expires_on')->where('licence_expires_on', '<=', now()->addDays(30)))
-            ->when($filter === 'ai', static fn ($q) => $q->where('is_ai_generated', true))
+            ->when($filter === 'private', static fn (Builder $q): Builder => $q->where('is_private', true))
+            ->when($filter === 'expiring', static fn (Builder $q): Builder => $q->whereNotNull('licence_expires_on')->where('licence_expires_on', '<=', now()->addDays(30)))
+            ->when($filter === 'ai', static fn (Builder $q): Builder => $q->where('is_ai_generated', true))
             ->latest('id')
             ->paginate(min(96, max(24, $request->integer('per_page', 48))))->withQueryString();
 
@@ -82,7 +82,7 @@ final class MediaController
     {
         $search = $request->string('q')->trim()->value();
         $items = MediaItem::query()->with('media')
-            ->when($search !== '', static fn ($q) => $q->where(static fn (Builder $q) => $q->where('title', 'ILIKE', '%'.$search.'%')->orWhere('credit', 'ILIKE', '%'.$search.'%')->orWhereRaw('caption::text ILIKE ?', ['%'.$search.'%'])))
+            ->when($search !== '', static fn (Builder $q): Builder => $q->where(static fn (Builder $q) => $q->where('title', 'ILIKE', '%'.$search.'%')->orWhere('credit', 'ILIKE', '%'.$search.'%')->orWhereRaw('caption::text ILIKE ?', ['%'.$search.'%'])))
             ->latest('id')->limit(30)->get();
 
         return response()->json($items->map(static fn (MediaItem $item): array => [

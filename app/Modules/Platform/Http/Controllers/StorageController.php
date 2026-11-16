@@ -10,6 +10,7 @@ use App\Modules\Platform\Actions\Storage\TestStorageConnection;
 use App\Modules\Platform\Data\CheckReport;
 use App\Modules\Platform\Http\Requests\StorageRequest;
 use App\Modules\Platform\Settings\StorageSettings;
+use App\Modules\Platform\Storage\MediaPlacement;
 use App\Modules\Platform\Storage\S3Connection;
 use App\Modules\Platform\Storage\StorageCheckFailed;
 use App\Modules\Platform\Storage\StorageDriver;
@@ -32,7 +33,7 @@ final class StorageController
             'drivers' => StorageDriver::cases(),
             'hasKeys' => $settings->key !== null && $settings->secret !== null,
             'counts' => Media::query()->toBase()->selectRaw('disk, count(*) as files')->groupBy('disk')->pluck('files', 'disk')->map(static fn (mixed $files): int => is_numeric($files) ? (int) $files : 0)->all(),
-            'pending' => QueueMediaMoves::pending($driver->publicDisk())->count(),
+            'pending' => MediaPlacement::misplaced($driver)->count(),
             'report' => is_array($report) ? CheckReport::fromArray($report) : null,
         ]);
     }
@@ -64,7 +65,7 @@ final class StorageController
     public function move(QueueMediaMoves $queue, StorageSettings $settings): RedirectResponse
     {
         $driver = StorageDriver::tryFrom($settings->driver) ?? StorageDriver::Local;
-        $queued = $queue->handle($driver->publicDisk());
+        $queued = $queue->handle($driver);
 
         return to_route('admin.settings.storage.index')->with('status', trans_choice('platform.storage.move_queued', $queued));
     }

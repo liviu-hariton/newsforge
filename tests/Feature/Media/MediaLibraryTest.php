@@ -33,7 +33,7 @@ beforeEach(function (): void {
     Storage::fake('private');
 });
 
-it('uploads an image with the caption, credit and rights it carries, and cuts every crop as AVIF and WebP', function (): void {
+it('uploads an image with the caption, credit and rights it carries, keeps the original private and cuts every crop as AVIF and WebP', function (): void {
     $this->actingAs(adminUser(SystemRole::Photographer))
         ->post(route('admin.media.store'), ['files' => [photoWithIptc()]])
         ->assertRedirect(route('admin.media.index'))
@@ -51,10 +51,12 @@ it('uploads an image with the caption, credit and rights it carries, and cuts ev
         ->and($data?->sources['wide'][0]->type)->toBe('image/avif')
         ->and($data?->sources['wide'][1]->srcset)->toContain('640w')->toContain('1600w')
         ->and($data?->sources['square'][1]->srcset)->toContain('400w')
-        ->and($data?->originalUrl)->toEndWith('/inundatii-tulcea.jpg');
+        ->and($item->file()?->disk)->toBe('private')
+        ->and($item->file()?->conversions_disk)->toBe('media')
+        ->and(Storage::disk('media')->allFiles())->not->toContain($item->file()?->getPathRelativeToRoot());
 
-    [$w, $h] = getimagesize(Storage::disk('media')->path($item->file()?->getPathRelativeToRoot('card-800-webp') ?? '')) ?: [0, 0];
-    expect([$w, $h])->toBe([800, 533]);
+    $card = Storage::disk('media')->path($item->file()?->getPathRelativeToRoot('card-800-webp') ?? '');
+    expect(getimagesize($card) ?: [])->toMatchArray([0 => 800, 1 => 533]);
 });
 
 it('keeps an embargoed image off the public disk until it is published', function (): void {
@@ -62,7 +64,7 @@ it('keeps an embargoed image off the public disk until it is published', functio
     $library = resolve(MediaLibrary::class);
 
     expect($item->file()?->disk)->toBe('private')
-        ->and($library->find($item->id)?->originalUrl)->toBeNull()
+        ->and($item->file()?->conversions_disk)->toBe('private')
         ->and($library->find($item->id)?->sources)->toBe([])
         ->and($library->privateAmong([$item->id]))->toBe([$item->id]);
 
@@ -72,7 +74,9 @@ it('keeps an embargoed image off the public disk until it is published', functio
     $library->publish($item->id);
 
     expect($item->refresh()->is_private)->toBeFalse()
-        ->and($item->file()?->disk)->toBe('media')
+        ->and($item->file()?->disk)->toBe('private')
+        ->and($item->file()?->conversions_disk)->toBe('media')
+        ->and(Storage::disk('media')->allFiles())->not->toBeEmpty()
         ->and($library->find($item->id)?->has('wide'))->toBeTrue();
 });
 

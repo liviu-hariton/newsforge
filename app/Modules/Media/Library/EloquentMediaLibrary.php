@@ -49,7 +49,7 @@ final readonly class EloquentMediaLibrary implements MediaLibrary
         $file = $item->file();
 
         if ($file instanceof Media) {
-            $this->disks->move($file, $this->disks->publicDisk());
+            $this->disks->place($file, embargoed: false);
         }
 
         $item->forceFill(['is_private' => false])->save();
@@ -117,7 +117,6 @@ final readonly class EloquentMediaLibrary implements MediaLibrary
             isAiGenerated: $item->is_ai_generated,
             sources: $sources,
             fallbacks: $fallbacks,
-            originalUrl: $file instanceof Media && ! $item->is_private ? $file->getUrl() : null,
             thumbUrl: $file instanceof Media && ! $item->is_private && $file->hasGeneratedConversion('thumb') ? $file->getUrl('thumb') : null,
         );
     }

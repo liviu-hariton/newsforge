@@ -7,7 +7,8 @@ namespace App\Modules\Media\Data;
 /**
  * An image as other modules see it, ready for a <picture>: per ratio, the
  * AVIF and WebP srcsets and a fallback, plus the newsroom's metadata in the
- * requested edition. A private (embargoed) image has no public URLs.
+ * requested edition. Originals are never public (they keep EXIF and GPS);
+ * a private (embargoed) image has no public URLs at all.
  */
 final readonly class MediaData
 {
@@ -27,7 +28,6 @@ final readonly class MediaData
         public bool $isAiGenerated,
         public array $sources,
         public array $fallbacks,
-        public ?string $originalUrl,
         public ?string $thumbUrl,
     ) {}
 

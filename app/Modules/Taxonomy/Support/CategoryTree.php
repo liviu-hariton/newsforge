@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Taxonomy\Support;
 
 use App\Modules\Taxonomy\Models\Category;
+use Illuminate\Database\Eloquent\Builder;
 
 /** Every category in tree order: parents before children, siblings by position then name. */
 final class CategoryTree
@@ -18,7 +19,7 @@ final class CategoryTree
         /** @var array<int, list<Category>> $children */
         $children = [];
 
-        foreach (Category::query()->when($activeOnly, fn ($q) => $q->where('is_active', true))->get() as $category) {
+        foreach (Category::query()->when($activeOnly, fn (Builder $q): Builder => $q->where('is_active', true))->get() as $category) {
             $children[$category->parent_id ?? 0][] = $category;
         }
 

@@ -51,6 +51,9 @@ final class MediaItem extends Model implements HasMedia
 
     public const string COLLECTION = 'file';
 
+    /** Custom property Platform's MediaDisks reads to keep an embargoed item's sizes private. */
+    public const string EMBARGOED = 'embargoed';
+
     /** @var list<string> */
     public array $translatable = ['alt', 'caption'];
 

@@ -27,8 +27,16 @@ final readonly class ConfiguredMediaDisks implements MediaDisks
         return is_string($disk) ? $disk : 'private';
     }
 
-    public function move(Media $media, string $toDisk): int
+    public function conversionsDisk(bool $embargoed): string
     {
-        return $this->move->handle($media, $toDisk);
+        return $embargoed ? $this->privateDisk() : $this->publicDisk();
+    }
+
+    public function place(Media $media, bool $embargoed): void
+    {
+        $media->setCustomProperty(MediaPlacement::EMBARGOED, $embargoed)->save();
+
+        // The disks in use: the bucket's only once S3Disks has applied a saved bucket.
+        $this->move->handle($media, $this->publicDisk() === S3Disks::MEDIA ? StorageDriver::S3 : StorageDriver::Local);
     }
 }

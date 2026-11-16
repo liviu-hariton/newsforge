@@ -5,27 +5,19 @@ declare(strict_types=1);
 namespace App\Modules\Platform\Actions\Storage;
 
 use App\Modules\Platform\Jobs\MoveMedia;
-use Illuminate\Database\Eloquent\Builder;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use App\Modules\Platform\Storage\MediaPlacement;
+use App\Modules\Platform\Storage\StorageDriver;
 
-/** Puts one move job per media item that is not on the target disk yet. */
+/** Puts one move job per media item whose files are not where they belong yet. */
 final readonly class QueueMediaMoves
 {
-    /** @return Builder<Media> */
-    public static function pending(string $toDisk): Builder
-    {
-        return Media::query()->where(static function (Builder $query) use ($toDisk): void {
-            $query->where('disk', '!=', $toDisk)->orWhere('conversions_disk', '!=', $toDisk);
-        });
-    }
-
     /** @return int the number of jobs queued */
-    public function handle(string $toDisk, bool $keepSource = false): int
+    public function handle(StorageDriver $driver, bool $keepSource = false): int
     {
         $queued = 0;
 
-        foreach (self::pending($toDisk)->select('id')->lazyById(500) as $media) {
-            dispatch(new MoveMedia($media->id, $toDisk, $keepSource));
+        foreach (MediaPlacement::misplaced($driver)->select('id')->lazyById(500) as $media) {
+            dispatch(new MoveMedia($media->id, $driver->value, $keepSource));
             $queued++;
         }
 

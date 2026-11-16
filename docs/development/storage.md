@@ -34,3 +34,7 @@ a normal setup. `StorageErrors` turns the S3 error code into a sentence; keys ne
 
 Tests replace the `s3` driver with local folders (`Storage::extend('s3', …)`) and fake the HTTP checks; see
 `tests/Feature/Platform/StorageTest.php`.
+
+## Where media files go
+
+`Platform\Storage\MediaPlacement`: an item's original always goes to the private disk (it keeps EXIF and GPS data); its sizes go to the public disk, or to the private one while the media carries the custom property `embargoed`. `media:move` and Settings → Storage move every misplaced item; `Platform\Contracts\MediaDisks::place()` re-places one item when its embargo changes.

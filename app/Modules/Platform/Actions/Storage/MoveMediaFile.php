@@ -4,51 +4,57 @@ declare(strict_types=1);
 
 namespace App\Modules\Platform\Actions\Storage;
 
+use App\Modules\Platform\Storage\MediaPlacement;
+use App\Modules\Platform\Storage\StorageDriver;
 use Illuminate\Filesystem\FilesystemManager;
 use RuntimeException;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGeneratorFactory;
 
 /**
- * Moves one media item (the original, its sizes and responsive images) to
- * another disk. Every file is copied and its size checked before the record
- * points at the new disk, so the shop keeps serving it during the move; the
- * old copies go only after that. Moving an item twice does nothing.
+ * Moves one media item to where it belongs on a storage driver: the original
+ * to the private disk, the sizes and responsive images to the public one (or
+ * the private one while embargoed; see MediaPlacement). Every file is copied
+ * and its size checked before the record points at the new disk, so the site
+ * keeps serving it during the move; the old copies go only after that.
+ * Moving an item twice does nothing.
  */
 final readonly class MoveMediaFile
 {
     public function __construct(private FilesystemManager $filesystem) {}
 
     /** @return int the number of files copied */
-    public function handle(Media $media, string $toDisk, bool $keepSource = false): int
+    public function handle(Media $media, StorageDriver $driver, bool $keepSource = false): int
     {
+        [$toOriginals, $toConversions] = MediaPlacement::targets($media, $driver);
         $fromDisk = $media->disk;
         $fromConversions = $media->conversions_disk ?? $fromDisk;
 
-        if ($fromDisk === $toDisk && $fromConversions === $toDisk) {
+        if ($fromDisk === $toOriginals && $fromConversions === $toConversions) {
             return 0;
         }
 
         $paths = PathGeneratorFactory::create($media);
-        $sources = array_unique([
-            $fromDisk.'|'.$paths->getPath($media),
-            $fromConversions.'|'.$paths->getPathForConversions($media),
-            $fromConversions.'|'.$paths->getPathForResponsiveImages($media),
-        ]);
+        // [from disk, directory, to disk]; the original directory holds the
+        // conversions folder too, so only its top-level files are the original.
+        $moves = [
+            [$fromDisk, $paths->getPath($media), $toOriginals, false],
+            [$fromConversions, $paths->getPathForConversions($media), $toConversions, true],
+            [$fromConversions, $paths->getPathForResponsiveImages($media), $toConversions, true],
+        ];
 
-        $target = $this->filesystem->disk($toDisk);
         $copied = [];
 
-        foreach ($sources as $source) {
-            [$disk, $directory] = explode('|', $source, 2);
-
+        foreach ($moves as [$disk, $directory, $toDisk, $recursive]) {
             if ($disk === $toDisk) {
                 continue;
             }
 
             $from = $this->filesystem->disk($disk);
+            $target = $this->filesystem->disk($toDisk);
+            $files = $recursive ? $from->allFiles($directory) : $from->files($directory);
 
-            foreach ($from->allFiles($directory) as $file) {
+            foreach ($files as $file) {
                 if (isset($copied[$disk.'|'.$file])) {
                     continue;
                 }
@@ -68,7 +74,7 @@ final readonly class MoveMediaFile
             }
         }
 
-        $media->forceFill(['disk' => $toDisk, 'conversions_disk' => $toDisk])->save();
+        $media->forceFill(['disk' => $toOriginals, 'conversions_disk' => $toConversions])->save();
 
         if (! $keepSource) {
             foreach ($copied as [$disk, $file]) {

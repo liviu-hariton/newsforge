@@ -6,6 +6,7 @@ namespace App\Modules\Platform\Console;
 
 use App\Modules\Platform\Actions\Storage\MoveMediaFile;
 use App\Modules\Platform\Actions\Storage\QueueMediaMoves;
+use App\Modules\Platform\Storage\MediaPlacement;
 use App\Modules\Platform\Storage\StorageDriver;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -39,23 +40,23 @@ final class MoveMediaCommand extends Command
         $keep = (bool) $this->option('keep');
 
         if ((bool) $this->option('queue')) {
-            $this->components->info(sprintf('%d item(s) queued for the %s disk.', $queue->handle($disk, $keep), $disk));
+            $this->components->info(sprintf('%d item(s) queued for the %s disk.', $queue->handle($driver, $keep), $disk));
 
             return self::SUCCESS;
         }
 
-        $pending = QueueMediaMoves::pending($disk);
+        $pending = MediaPlacement::misplaced($driver);
         $bar = $this->output->createProgressBar((clone $pending)->count());
         $failed = 0;
 
-        $pending->chunkById(100, function (Collection $chunk) use ($move, $disk, $keep, $bar, &$failed): void {
+        $pending->chunkById(100, function (Collection $chunk) use ($move, $driver, $keep, $bar, &$failed): void {
             foreach ($chunk as $media) {
                 if (! $media instanceof Media) {
                     continue;
                 }
 
                 try {
-                    $move->handle($media, $disk, $keep);
+                    $move->handle($media, $driver, $keep);
                 } catch (Throwable $error) {
                     $failed++;
                     $this->newLine();
