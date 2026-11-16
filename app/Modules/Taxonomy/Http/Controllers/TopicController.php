@@ -10,6 +10,7 @@ use App\Modules\Taxonomy\Contracts\TermUsages;
 use App\Modules\Taxonomy\Http\Requests\TermRequest;
 use App\Modules\Taxonomy\Models\Topic;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ final class TopicController
     {
         $search = $request->string('q')->trim()->value();
         $items = Topic::query()
-            ->when($search !== '', static fn ($q) => $q->whereRaw('title::text ILIKE ?', ['%'.$search.'%']))
+            ->when($search !== '', static fn (Builder $q): Builder => $q->whereRaw('title::text ILIKE ?', ['%'.$search.'%']))
             ->latest('id')
             ->paginate(min(100, max(10, $request->integer('per_page', 50))))->withQueryString();
 

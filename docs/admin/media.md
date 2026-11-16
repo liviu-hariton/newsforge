@@ -20,4 +20,7 @@ Tick **Sub embargo** for images that must stay secret until a story is published
 
 ## Sizes and formats
 
+The file you upload is never published. It stays in private storage because it can carry the camera's EXIF data, GPS position included, which could reveal where a photographer or a source was. Readers only ever get the sizes, re-encoded without that metadata.
+
+
 Each crop is made in a few widths (for example 640, 1024 and 1600 px for 16:9) as AVIF and WebP, never wider than the original. Pages pick the right size for the reader's screen, so a phone downloads a small file.

@@ -16,6 +16,12 @@ interface MediaDisks
 
     public function privateDisk(): string;
 
-    /** Moves a media item and its sizes to another disk, verified; returns files copied. */
-    public function move(Media $media, string $toDisk): int;
+    /** The disk new sizes of a media item go to: private while it is embargoed. */
+    public function conversionsDisk(bool $embargoed): string;
+
+    /**
+     * Marks a media item embargoed or not and moves its files where they now
+     * belong (originals always private; sizes public unless embargoed).
+     */
+    public function place(Media $media, bool $embargoed): void;
 }

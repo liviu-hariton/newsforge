@@ -8,7 +8,7 @@
     /** @var \App\Modules\Media\Data\MediaData $media */
     $width = match ($ratio) { 'square' => 400, 'card' => 800, 'portrait' => 1080, default => 1600 };
     $height = \App\Modules\Media\Support\Ratios::height($ratio, $width);
-    $src = $media->fallbacks[$ratio] ?? $media->originalUrl;
+    $src = $media->fallbacks[$ratio] ?? null;
 @endphp
 @if ($src)
     <picture {{ $attributes->class(['nf-picture', 'nf-picture--'.$ratio]) }}>

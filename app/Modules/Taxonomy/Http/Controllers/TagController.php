@@ -10,6 +10,7 @@ use App\Modules\Taxonomy\Contracts\TermUsages;
 use App\Modules\Taxonomy\Http\Requests\TermRequest;
 use App\Modules\Taxonomy\Models\Tag;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ final class TagController
     {
         $search = $request->string('q')->trim()->value();
         $items = Tag::query()
-            ->when($search !== '', static fn ($q) => $q->whereRaw('name::text ILIKE ?', ['%'.$search.'%']))
+            ->when($search !== '', static fn (Builder $q): Builder => $q->whereRaw('name::text ILIKE ?', ['%'.$search.'%']))
             ->orderByRaw('name->>? ASC', [app()->getLocale()])
             ->paginate(min(100, max(10, $request->integer('per_page', 50))))->withQueryString();
 

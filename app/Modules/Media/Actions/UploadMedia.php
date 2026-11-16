@@ -14,8 +14,10 @@ use Illuminate\Support\Str;
 
 /**
  * Adds an image to the library. The caption, credit, copyright, source and
- * keywords the photographer embedded (IPTC) fill the record; an embargoed
- * image goes to the private disk and gets no public URL until it is released.
+ * keywords the photographer embedded (IPTC) fill the record. The original
+ * stays on the private disk (it keeps EXIF and GPS data); only the sizes,
+ * re-encoded without metadata, are public, and an embargoed image's sizes
+ * stay private until it is released.
  */
 final readonly class UploadMedia
 {
@@ -53,7 +55,9 @@ final readonly class UploadMedia
             $item->addMedia($file)
                 ->usingName($name)
                 ->usingFileName(self::safeFileName($name, (string) $file->getMimeType()))
-                ->toMediaCollection(MediaItem::COLLECTION, $private ? $this->disks->privateDisk() : $this->disks->publicDisk());
+                ->withCustomProperties([MediaItem::EMBARGOED => $private])
+                ->storingConversionsOnDisk($this->disks->conversionsDisk($private))
+                ->toMediaCollection(MediaItem::COLLECTION, $this->disks->privateDisk());
 
             return $item;
         });
