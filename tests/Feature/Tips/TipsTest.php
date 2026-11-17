@@ -68,6 +68,11 @@ it('refuses tips without a fresh form token, and keeps settings to those who man
     $this->post('/ponturi', ['t' => FormToken::issue(time() - 200_000), 'message' => 'Un mesaj de pe o pagină veche.'])->assertStatus(422);
     expect(Tip::query()->count())->toBe(0);
 
+    $token = FormToken::issue(time() - 10);
+    $this->post('/ponturi', ['t' => $token, 'message' => 'Primul mesaj cu acest formular.'])->assertRedirect();
+    $this->post('/ponturi', ['t' => $token, 'message' => 'Al doilea mesaj cu același formular.'])->assertStatus(422);
+    expect(Tip::query()->count())->toBe(1);
+
     $reader = adminUser(SystemRole::DeskEditor, [Permission::TipsRead]);
     $this->actingAs($reader)->get(route('admin.tips.index'))->assertOk();
     $this->actingAs($reader)->get(route('admin.tips.settings'))->assertForbidden();
