@@ -41,3 +41,9 @@ too; against `php artisan serve`, set `QUALITY_COMPRESS=1` and the script puts a
 ```bash
 QUALITY_URL=http://127.0.0.1:8000 QUALITY_COMPRESS=1 composer lighthouse
 ```
+
+Measure what production serves: compressed text over HTTP/2. Homebrew Apache ships with the prefork MPM, which
+cannot speak HTTP/2, so over `https://newsforge.test` every parallel request opens its own TLS connection and
+Lighthouse's throttled profile charges each one; the homepage, with its three fonts and several images, comes out
+a few hundred milliseconds slower than it is. Either measure `php artisan serve` with `QUALITY_COMPRESS=1`, or switch
+Apache to the event MPM and load `mod_http2` and `mod_deflate` (the vhost enables both when they are present).
