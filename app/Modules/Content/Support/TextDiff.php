@@ -12,8 +12,12 @@ namespace App\Modules\Content\Support;
  */
 final class TextDiff
 {
-    /** Above this many words in a paragraph pair, it shows as removed and added whole. */
-    private const int WORD_LIMIT = 1500;
+    /**
+     * The largest comparison table built (tokens × tokens, after the shared
+     * start and end are set aside). Bigger differences show as one block
+     * removed and one added: still correct, and the server stays responsive.
+     */
+    private const int MAX_CELLS = 250_000;
 
     /**
      * @return list<list<array{0: 'eq'|'del'|'ins', 1: string}>> one list of pieces per paragraph
@@ -50,10 +54,6 @@ final class TextDiff
     {
         $a = preg_split('/(\s+)/u', $old, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [];
         $b = preg_split('/(\s+)/u', $new, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [];
-
-        if (count($a) > self::WORD_LIMIT || count($b) > self::WORD_LIMIT) {
-            return [['del', $old], ['ins', $new]];
-        }
 
         // Merge neighbouring pieces of the same kind, so a changed phrase reads as one.
         /** @var list<array{0: 'eq'|'del'|'ins', 1: string}> $merged */
@@ -115,6 +115,36 @@ final class TextDiff
      * @return list<array{0: 'eq'|'del'|'ins', 1: string}>
      */
     private static function lcs(array $a, array $b): array
+    {
+        // The shared start and end need no table: most edits touch a small part of a long text.
+        $head = [];
+        $tail = [];
+
+        while ($a !== [] && $b !== [] && $a[0] === $b[0]) {
+            $head[] = ['eq', array_shift($b)];
+            array_shift($a);
+        }
+
+        while ($a !== [] && $b !== [] && $a[count($a) - 1] === $b[count($b) - 1]) {
+            array_unshift($tail, ['eq', array_pop($b)]);
+            array_pop($a);
+        }
+
+        if ((count($a) + 1) * (count($b) + 1) > self::MAX_CELLS) {
+            $middle = [...array_map(static fn (string $token): array => ['del', $token], $a), ...array_map(static fn (string $token): array => ['ins', $token], $b)];
+
+            return [...$head, ...$middle, ...$tail];
+        }
+
+        return [...$head, ...self::table($a, $b), ...$tail];
+    }
+
+    /**
+     * @param  list<string>  $a
+     * @param  list<string>  $b
+     * @return list<array{0: 'eq'|'del'|'ins', 1: string}>
+     */
+    private static function table(array $a, array $b): array
     {
         $n = count($a);
         $m = count($b);
