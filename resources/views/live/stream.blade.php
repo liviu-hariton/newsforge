@@ -40,7 +40,7 @@
     @if ($live->pinned)
         <div class="nf-live__pinned">
             <p class="nf-live__pinned-label"><x-icon name="nf-live" :size="14" class="me-1" />{{ __('live.public.pinned') }}</p>
-            @include('live.posts', ['posts' => [$live->pinned], 'url' => $url, 'pinned' => true])
+            <ol class="nf-live__posts">@include('live.posts', ['posts' => [$live->pinned], 'url' => $url, 'pinned' => true])</ol>
         </div>
     @endif
 
