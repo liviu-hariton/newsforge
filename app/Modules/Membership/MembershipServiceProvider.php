@@ -23,6 +23,7 @@ use App\Modules\Membership\Engine\WelcomeMember;
 use App\Modules\Membership\Invoices\Drivers\DemoInvoiceDriver;
 use App\Modules\Membership\Invoices\Drivers\Fgo\FgoDriver;
 use App\Modules\Membership\Invoices\Drivers\Oblio\OblioDriver;
+use App\Modules\Membership\Invoices\Drivers\Pdf\PdfInvoiceDriver;
 use App\Modules\Membership\Invoices\Drivers\SmartBill\SmartBillDriver;
 use App\Modules\Membership\Jobs\IssueInvoice;
 use App\Modules\Membership\Payments\DatabasePayments;
@@ -154,6 +155,16 @@ final class MembershipServiceProvider extends ModuleServiceProvider
             CredentialField::text('cif', 'membership.invoicing.smartbill.fields.vat_code'),
             CredentialField::text('series', 'membership.invoicing.smartbill.fields.series'),
         ], sandbox: true));
+        $drivers->register(new DriverDefinition(DriverFamily::Invoice, PdfInvoiceDriver::KEY, 'Newsforge PDF', PdfInvoiceDriver::class, [
+            CredentialField::text('seller_name', 'membership.invoicing.pdf.fields.seller_name', help: 'membership.invoicing.pdf.help.seller_name'),
+            CredentialField::textarea('seller_address', 'membership.invoicing.pdf.fields.seller_address', required: true),
+            CredentialField::text('seller_tax_id', 'membership.invoicing.pdf.fields.seller_tax_id', required: false, help: 'membership.invoicing.pdf.help.seller_tax_id'),
+            CredentialField::text('seller_registration', 'membership.invoicing.pdf.fields.seller_registration', required: false),
+            CredentialField::text('seller_email', 'membership.invoicing.pdf.fields.seller_email', required: false),
+            CredentialField::text('series', 'membership.invoicing.smartbill.fields.series', help: 'membership.invoicing.pdf.help.series'),
+            CredentialField::text('language', 'membership.invoicing.pdf.fields.language', required: false, help: 'membership.invoicing.pdf.help.language'),
+            CredentialField::textarea('notes', 'membership.invoicing.pdf.fields.notes', help: 'membership.invoicing.pdf.help.notes'),
+        ]));
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
             if ($payment->payableType === Lifecycle::PAYABLE) {
                 dispatch(new IssueInvoice($payment->paymentId));
