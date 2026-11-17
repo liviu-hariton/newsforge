@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\Permission;
+use App\Modules\Content\Http\Controllers\ArticleController;
+use App\Modules\Content\Http\Controllers\AuthorController;
+use App\Modules\Content\Http\Controllers\PageController;
+use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Admin → Stories (content.create; the controller checks editing, publishing
+| and corrections per article), Authors (authors.manage), Pages (pages.manage).
+*/
+Route::middleware(['web', 'auth', RequireTwoFactor::class])
+    ->prefix('admin/content')
+    ->name('admin.content.')
+    ->group(static function (): void {
+        Route::middleware('can:'.Permission::ContentCreate->value)->group(static function (): void {
+            Route::resource('articles', ArticleController::class)->except('show');
+            Route::post('articles/{article}/unpublish', [ArticleController::class, 'unpublish'])->name('articles.unpublish');
+            Route::post('articles/{article}/updates', [ArticleController::class, 'correct'])->name('articles.correct');
+            Route::post('articles/{article}/revisions/{revision}/restore', [ArticleController::class, 'restore'])->name('articles.restore');
+            Route::post('articles/{article}/translations', [ArticleController::class, 'translate'])->name('articles.translate');
+        });
+
+        Route::middleware('can:'.Permission::AuthorsManage->value)->group(static function (): void {
+            Route::resource('authors', AuthorController::class)->except('show');
+        });
+
+        Route::middleware('can:'.Permission::PagesManage->value)->group(static function (): void {
+            Route::resource('pages', PageController::class)->except('show');
+        });
+    });

@@ -25,6 +25,14 @@ enum Permission: string
     case SchedulerManage = 'scheduler.manage';
 
     // Content
+    case ContentCreate = 'content.create';
+    case ContentEditAny = 'content.edit_any';
+    case ContentPublish = 'content.publish';
+    case ContentPublishOwn = 'content.publish_own';
+    case ContentCorrect = 'content.correct';
+    case ContentUnpublish = 'content.unpublish';
+    case AuthorsManage = 'authors.manage';
+    case PagesManage = 'pages.manage';
     case TaxonomyManage = 'taxonomy.manage';
     case MediaUpload = 'media.upload';
     case MediaManage = 'media.manage';
@@ -37,7 +45,7 @@ enum Permission: string
         return match ($this) {
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
-            self::TaxonomyManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
+            self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TaxonomyManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -52,6 +60,11 @@ enum Permission: string
     {
         return match ($this) {
             self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView => [],
+            self::ContentCreate => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer, SystemRole::Contributor],
+            self::ContentEditAny, self::ContentCorrect => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor],
+            self::ContentPublish, self::ContentUnpublish => [SystemRole::EditorInChief, SystemRole::DeskEditor],
+            self::ContentPublishOwn => [],
+            self::AuthorsManage, self::PagesManage => [SystemRole::EditorInChief],
             self::TaxonomyManage => [SystemRole::EditorInChief, SystemRole::DeskEditor],
             self::MediaUpload => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer, SystemRole::Contributor],
             self::MediaManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::Photographer],

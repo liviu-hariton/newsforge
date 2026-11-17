@@ -22,11 +22,11 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
         private UrlGenerator $url,
     ) {}
 
-    public function claim(string $type, int $id, string $locale, string $path): void
+    public function claim(string $type, int $id, string $locale, string $path, bool $underReserved = false): void
     {
         $path = $this->normalise($path);
 
-        if ($this->isReserved($path)) {
+        if ($path === '' || ($this->isReserved($path) && (! $underReserved || ! str_contains($path, '/')))) {
             throw new SlugTaken($path, reserved: true);
         }
 

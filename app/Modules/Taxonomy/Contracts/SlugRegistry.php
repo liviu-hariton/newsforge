@@ -18,9 +18,12 @@ interface SlugRegistry
      * previous path stays and redirects here. An old, redirecting path of
      * another record may be taken over; a current one may not.
      *
+     * $underReserved lets a module claim below a reserved prefix it owns,
+     * e.g. author pages at "autor/{slug}".
+     *
      * @throws SlugTaken when the path is reserved or another record holds it
      */
-    public function claim(string $type, int $id, string $locale, string $path): void;
+    public function claim(string $type, int $id, string $locale, string $path, bool $underReserved = false): void;
 
     /** Whether the record could claim $path (reserved paths and other owners' current paths are not). */
     public function isAvailable(string $locale, string $path, ?string $type = null, ?int $id = null): bool;

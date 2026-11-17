@@ -44,8 +44,13 @@ it('keeps the accent and its text readable on the surface in both themes', funct
     ['nf-on-accent-dark', 'nf-accent-dark'],
 ]);
 
-it('ships the tokens exactly as the approved design system has them', function (string $file): void {
+it('ships the tokens exactly as the approved design system has them', function (string $copy, string $file): void {
     $root = dirname(__DIR__, 2);
 
-    expect(file_get_contents($root.'/resources/scss/'.$file))->toBe(file_get_contents($root.'/_docs/design/tokens/'.$file));
-})->with(['_newsforge-tokens.scss', '_newsforge-editorial.scss', '_newsforge-print.scss']);
+    expect(file_get_contents($root.'/resources/'.$copy))->toBe(file_get_contents($root.'/_docs/design/tokens/'.$file));
+})->with([
+    ['scss/_newsforge-tokens.scss', '_newsforge-tokens.scss'],
+    ['scss/_newsforge-editorial.scss', '_newsforge-editorial.scss'],
+    ['scss/_newsforge-print.scss', '_newsforge-print.scss'],
+    ['css/newsforge-tokens.css', 'newsforge-tokens.css'],
+]);

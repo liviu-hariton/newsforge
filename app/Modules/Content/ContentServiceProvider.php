@@ -4,9 +4,72 @@ declare(strict_types=1);
 
 namespace App\Modules\Content;
 
+use App\Enums\Permission;
+use App\Modules\Content\Console\PublishDueCommand;
+use App\Modules\Content\Contracts\Articles;
+use App\Modules\Content\Contracts\Pages;
+use App\Modules\Content\Library\ContentUsage;
+use App\Modules\Content\Library\EloquentArticles;
+use App\Modules\Content\Library\EloquentPages;
+use App\Modules\Content\Models\Article;
+use App\Modules\Content\Models\Author;
+use App\Modules\Content\Models\Page;
+use App\Modules\Content\Public\ArticlePage;
+use App\Modules\Content\Public\AuthorPage;
+use App\Modules\Content\Public\StandingPage;
+use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Platform\Data\ScheduledTaskDefinition;
+use App\Modules\Taxonomy\Contracts\SlugHandlers;
+use App\Modules\Taxonomy\Contracts\TermUsages;
+use Override;
 
 /**
  * Articles, genres, revisions, corrections and pages.
  */
-final class ContentServiceProvider extends ModuleServiceProvider {}
+final class ContentServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function register(): void
+    {
+        $this->app->bind(Articles::class, EloquentArticles::class);
+        $this->app->bind(Pages::class, EloquentPages::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([PublishDueCommand::class]);
+        }
+
+        $handlers = $this->app->make(SlugHandlers::class);
+        $handlers->register(Article::TYPE, ArticlePage::class);
+        $handlers->register(Page::TYPE, StandingPage::class);
+        $handlers->register(Author::TYPE, AuthorPage::class);
+
+        $this->app->make(TermUsages::class)->register(ContentUsage::class);
+        $this->app->make(MediaUsages::class)->register(ContentUsage::class);
+
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition(
+            key: 'content:publish-due',
+            command: 'content:publish-due',
+            cron: '* * * * *',
+            group: 'content.scheduler.group',
+            label: 'content.scheduler.publish_due.label',
+            help: 'content.scheduler.publish_due.help',
+        ));
+
+        $menu = $this->app->make(AdminMenu::class);
+        $menu->add(new MenuItem(label: 'content.menu.articles', route: 'admin.content.articles.index', icon: 'news', active: 'admin.content.articles.*', order: 10, permissions: [Permission::ContentCreate->value]));
+        $menu->add(new MenuItem(label: 'content.menu.authors', route: 'admin.content.authors.index', icon: 'user-edit', active: 'admin.content.authors.*', order: 50, permissions: [Permission::AuthorsManage->value]));
+        $menu->add(new MenuItem(label: 'content.menu.pages', route: 'admin.content.pages.index', icon: 'file-text', active: 'admin.content.pages.*', order: 60, permissions: [Permission::PagesManage->value]));
+    }
+}

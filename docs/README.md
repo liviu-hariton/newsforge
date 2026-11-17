@@ -21,6 +21,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Signing in and two-factor authentication](admin/account-security.md)
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
+- [Writing and publishing stories](admin/stories.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
 - [Integrations](admin/integrations.md)
