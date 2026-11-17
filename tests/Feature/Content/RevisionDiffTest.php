@@ -36,3 +36,14 @@ it('keeps the history of other stories private', function (): void {
 
     $this->actingAs($writer)->get(route('admin.content.articles.diff', [$article, $revision]))->assertForbidden();
 });
+
+it('compares very long texts without building a huge table', function (): void {
+    $old = implode("\n", array_map(static fn (int $i): string => 'Rândul '.$i, range(1, 3000)));
+    $new = implode("\n", array_map(static fn (int $i): string => 'Linia '.$i, range(1, 3000)));
+    $started = microtime(true);
+
+    $diff = TextDiff::paragraphs($old, $new);
+
+    expect(microtime(true) - $started)->toBeLessThan(2.0)->and($diff)->not->toBeEmpty();
+    expect(TextDiff::paragraphs("Unu.\n".$old."\nDoi.", "Unu.\n".$old."\nTrei."))->toHaveCount(3002);
+});
