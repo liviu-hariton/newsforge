@@ -166,3 +166,19 @@ it('takes a reader\'s words with their erased account', function (): void {
 
     expect(Comment::query()->sole()->body)->toBe('')->and(Comment::query()->sole()->reader_id)->toBeNull();
 });
+
+it('sends an approved comment back to moderation when its author edits it under pre-moderation', function (): void {
+    commentRules(['premoderation' => 'all', 'edit_minutes' => 15]);
+    $reader = commenter();
+    $this->actingAs($reader, 'reader')->post('/comments/'.$this->story->id, ['body' => 'Text cuminte.']);
+    $comment = Comment::query()->sole();
+    $this->actingAs(adminUser(SystemRole::Moderator))->post(route('admin.comments.approve', $comment));
+    expect($comment->refresh()->status)->toBe('published');
+
+    $this->flushSession();
+    $this->actingAs($reader, 'reader')->put('/comments/edit/'.$comment->id, ['body' => 'Altceva, nemoderat.'])->assertRedirect();
+
+    expect($comment->refresh()->status)->toBe('pending')->and($comment->held_for)->toBe('premoderation')
+        ->and(CommentDecision::query()->where('comment_id', $comment->id)->where('action', 'held')->count())->toBe(2);
+    $this->get('/'.$this->story->slug)->assertDontSee('Altceva, nemoderat.');
+});
