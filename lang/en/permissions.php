@@ -30,6 +30,8 @@ return [
         'readers.manage' => 'Manage readers: groups, closing, deleting',
         'newsletters.manage' => 'Manage newsletters: lists and subscribers',
         'newsletters.send' => 'Write and send newsletter issues',
+        'membership.manage' => 'Manage membership plans and payment retries',
+        'members.view' => 'See members and stop a membership',
         'tips.manage' => 'Configure the tip page and delete tips',
         'tips.read' => 'Read confidential tips',
         'live.post' => 'Post in their desk’s live coverage',

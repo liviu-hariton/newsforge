@@ -78,6 +78,7 @@ export async function pages(base, { admin = true } = {}) {
             { name: 'reader sign-in', url: `${base}/cont/intrare` },
             { name: 'reader sign-up', url: `${base}/cont/inregistrare` },
             { name: 'newsletters', url: `${base}/newslettere` },
+            { name: 'membership plans', url: `${base}/abonare` },
         );
     }
 

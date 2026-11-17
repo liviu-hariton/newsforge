@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Distribution\Settings\DistributionSettings;
+use App\Modules\Membership\Settings\MembershipSettings;
 use App\Modules\Platform\Settings\EditionSettings;
 use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
@@ -31,6 +32,7 @@ return [
         SearchSettings::class,
         OwnershipSettings::class,
         TipSettings::class,
+        MembershipSettings::class,
         StorageSettings::class,
     ],
 
@@ -51,6 +53,7 @@ return [
         app_path('Modules/Search/Database/Settings'),
         app_path('Modules/Trust/Database/Settings'),
         app_path('Modules/Tips/Database/Settings'),
+        app_path('Modules/Membership/Database/Settings'),
     ],
 
     /*

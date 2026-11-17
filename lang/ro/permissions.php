@@ -30,6 +30,8 @@ return [
         'readers.manage' => 'Administrează cititorii: grupuri, închidere, ștergere',
         'newsletters.manage' => 'Administrează newsletterele: liste și abonați',
         'newsletters.send' => 'Scrie și trimite ediții de newsletter',
+        'membership.manage' => 'Administrează planurile de membru și reîncercările plăților',
+        'members.view' => 'Vede membrii și le poate opri abonamentul',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

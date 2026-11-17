@@ -51,6 +51,8 @@ enum Permission: string
     case ReadersManage = 'readers.manage';
     case NewslettersManage = 'newsletters.manage';
     case NewslettersSend = 'newsletters.send';
+    case MembershipManage = 'membership.manage';
+    case MembersView = 'members.view';
 
     // System
     case SystemView = 'system.view';
@@ -61,7 +63,7 @@ enum Permission: string
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
-            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend => PermissionGroup::Readers,
+            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView => PermissionGroup::Readers,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -92,6 +94,8 @@ enum Permission: string
             self::ReadersManage => [SystemRole::AudienceManager],
             self::NewslettersManage => [SystemRole::EditorInChief, SystemRole::AudienceManager],
             self::NewslettersSend => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager],
+            self::MembershipManage => [SystemRole::AudienceManager],
+            self::MembersView => [SystemRole::AudienceManager, SystemRole::Accountant],
         };
     }
 

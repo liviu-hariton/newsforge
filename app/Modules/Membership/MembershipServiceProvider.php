@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 namespace App\Modules\Membership;
 
+use App\Enums\Permission;
 use App\Modules\Membership\Access\DefaultAccessPolicy;
+use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
+use App\Modules\Membership\Data\MembershipStarted;
+use App\Modules\Membership\Data\PaymentSettled;
+use App\Modules\Membership\Engine\DatabaseMemberships;
+use App\Modules\Membership\Engine\Lifecycle;
+use App\Modules\Membership\Engine\WelcomeMember;
 use App\Modules\Membership\Payments\DatabasePayments;
 use App\Modules\Membership\Payments\Drivers\Bpc\BpcDriver;
 use App\Modules\Membership\Payments\Drivers\DemoPaymentDriver;
@@ -17,11 +25,16 @@ use App\Modules\Membership\Payments\Drivers\PayU\PayUDriver;
 use App\Modules\Membership\Payments\Drivers\Stripe\StripeDriver;
 use App\Modules\Membership\Payments\PaymentWebhooks;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
+use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Platform\Data\ScheduledTaskDefinition;
+use Illuminate\Support\Facades\Event;
 use Override;
 
 /**
@@ -36,6 +49,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
     {
         $this->app->bind(AccessPolicy::class, DefaultAccessPolicy::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
+        $this->app->scoped(Memberships::class, DatabaseMemberships::class);
     }
 
     #[Override]
@@ -44,6 +58,23 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->loadRoutesFrom($this->path('Routes/payments.php'));
+        $this->loadRoutesFrom($this->path('Routes/public.php'));
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([RenewMembershipsCommand::class]);
+        }
+
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('memberships:renew', 'memberships:renew', '15 * * * *', 'membership.scheduler.group', 'membership.scheduler.renew.label', 'membership.scheduler.renew.help'));
+        $menu = $this->app->make(AdminMenu::class);
+        $menu->add(new MenuItem(label: 'membership.admin.menu', route: 'admin.membership.members.index', icon: 'star', active: 'admin.membership.*', order: 68, permissions: [Permission::MembersView->value]));
+
+        Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
+            resolve(Lifecycle::class)->paid($payment);
+        });
+        Event::listen(MembershipStarted::class, static function (MembershipStarted $started): void {
+            resolve(WelcomeMember::class)->handle($started);
+        });
 
         $drivers = $this->app->make(Drivers::class);
         $drivers->register(new DriverDefinition(DriverFamily::Payment, DemoPaymentDriver::KEY, 'Demo', DemoPaymentDriver::class, demo: true));
