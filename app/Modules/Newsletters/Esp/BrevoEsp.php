@@ -43,10 +43,11 @@ final readonly class BrevoEsp implements ChecksConnection, EmailServiceProvider,
 
     public function verify(IncomingWebhook $webhook): bool
     {
+        // The secret reaches us only as its hash: the webhook log never keeps it (Platform's WebhookController).
         $token = $webhook->query['token'] ?? null;
         $expected = $this->config->string('webhook_token');
 
-        return $expected !== '' && is_string($token) && hash_equals($expected, $token);
+        return $expected !== '' && is_string($token) && hash_equals('sha256:'.hash('sha256', $expected), $token);
     }
 
     public function problems(IncomingWebhook $webhook): array

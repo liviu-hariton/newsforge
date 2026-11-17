@@ -20,6 +20,9 @@ use Illuminate\Http\Response;
  */
 final class WebhookController
 {
+    /** Query parameters that carry a secret (a provider that cannot sign): kept only as "sha256:<hash>". */
+    public const array HASHED_QUERY = ['token', 'secret', 'key', 'signature'];
+
     /** Headers never kept: they carry our own session or the caller's credentials. */
     private const array DROPPED = ['cookie', 'authorization', 'proxy-authorization'];
 
@@ -40,7 +43,7 @@ final class WebhookController
             'family' => $kind,
             'driver' => $driver,
             'headers' => $headers,
-            'query' => $request->query(),
+            'query' => $this->query($request),
             'body' => mb_substr($request->getContent(), 0, 1_000_000),
             'received_at' => now(),
         ]);
@@ -48,5 +51,25 @@ final class WebhookController
         dispatch(new ProcessWebhook($call->id));
 
         return response($handlers->for($kind)?->acknowledgement($driver) ?? '', 200, ['Content-Type' => 'text/plain']);
+    }
+
+    /** The hash a driver compares a stored secret parameter against. */
+    public static function hashed(string $secret): string
+    {
+        return 'sha256:'.hash('sha256', $secret);
+    }
+
+    /** @return array<array-key, mixed> */
+    private function query(Request $request): array
+    {
+        $query = $request->query();
+
+        foreach (self::HASHED_QUERY as $name) {
+            if (is_string($query[$name] ?? null)) {
+                $query[$name] = self::hashed($query[$name]);
+            }
+        }
+
+        return $query;
     }
 }

@@ -28,7 +28,8 @@ echoed), `number`, `switch`. A driver that implements `Platform\Contracts\Checks
   call.
 - Webhooks: `POST /webhooks/{family}/{driver}` (outside the web group: no session, no CSRF; throttled) stores the
   call in `webhook_calls` as it arrived (headers without cookies or authorization, query, raw body), answers with
-  the family handler's `acknowledgement()`, and queues `ProcessWebhook`, which runs the handler once
+  the family handler's `acknowledgement()` (query parameters named `token`, `secret`, `key` or `signature` are stored
+  only as `sha256:<hash>`, so drivers that take a secret in the address compare hashes), and queues `ProcessWebhook`, which runs the handler once
   (`processed_at`, under a row lock) and records `accepted`, `reference`, `message`. Handlers implement
   `Platform\Contracts\WebhookHandler` and register per family in `WebhookHandlers`; they verify through the driver
   and must be idempotent.
