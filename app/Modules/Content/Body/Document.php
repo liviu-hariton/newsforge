@@ -15,7 +15,7 @@ use App\Support\Romanian;
 final class Document
 {
     /** Blocks allowed at the top level, and inside lists, quotes and fact boxes. */
-    public const array BLOCKS = ['paragraph', 'heading', 'bulletList', 'orderedList', 'listItem', 'blockquote', 'table', 'tableRow', 'tableHeader', 'tableCell', 'horizontalRule', 'hardBreak', 'text', 'nfImage', 'nfGallery', 'nfEmbed', 'nfPullquote', 'nfFactbox'];
+    public const array BLOCKS = ['paragraph', 'heading', 'bulletList', 'orderedList', 'listItem', 'blockquote', 'table', 'tableRow', 'tableHeader', 'tableCell', 'horizontalRule', 'hardBreak', 'text', 'nfImage', 'nfGallery', 'nfEmbed', 'nfPullquote', 'nfFactbox', 'nfPoll'];
 
     public const array MARKS = ['bold', 'italic', 'strike', 'link', 'superscript', 'subscript'];
 
@@ -231,6 +231,7 @@ final class Document
             'nfEmbed' => self::embed($string('url', 500), $string('title', 300)),
             'nfPullquote' => $string('text') === null ? null : array_filter(['text' => $string('text'), 'cite' => $string('cite', 200)]),
             'nfFactbox' => array_filter(['title' => $string('title', 200)]),
+            'nfPoll' => is_numeric($attrs['pollId'] ?? null) && (int) $attrs['pollId'] > 0 ? ['pollId' => (int) $attrs['pollId']] : null,
             default => [],
         };
     }

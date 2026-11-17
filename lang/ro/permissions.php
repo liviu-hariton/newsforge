@@ -34,6 +34,7 @@ return [
         'members.view' => 'Vede membrii și le poate opri abonamentul',
         'comments.moderate' => 'Moderează comentariile și raportările',
         'comments.manage' => 'Stabilește regulile comentariilor',
+        'polls.manage' => 'Creează și închide sondaje',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

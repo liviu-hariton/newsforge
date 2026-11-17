@@ -1,0 +1,1 @@
+<x-poll :id="$pollId" />
