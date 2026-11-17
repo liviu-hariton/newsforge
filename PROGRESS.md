@@ -52,7 +52,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Live articles with Reverb updates and LiveBlogPosting markup — done 2026-11-18 (console, summary, key moments, pinned post, new-updates pill; 20 s poll + Reverb)
 - [x] Staff notifications (in-app, email, browser) — done 2026-11-18 (bell, e-mail, browser alerts over Reverb while the admin is open; Web Push stays in 1.x)
 - [x] Contacts directory; tip line — done 2026-11-18 (encrypted details with logged views, protected sources, export and erasure; tip page without session or IP, encrypted storage, retention)
-- [ ] **Gate:** a story runs from idea to assignment, review, publish and correction
+- [x] **Gate:** a story runs from idea to assignment, review, publish and correction — passed 2026-11-18 (`tests/Feature/Gates/NewsroomGateTest.php`: pitch → assignment with alert → story on the planned desk → editing → sign-off refused to the writer, publish refused before it → signed → published with text and byline in the HTML → correction on the story and /corecturi; every transition logged)
 
 ## Phase 3 — Readers and revenue
 
