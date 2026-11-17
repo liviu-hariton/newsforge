@@ -8,9 +8,11 @@ use App\Models\User;
 use App\Modules\Content\Actions\AddArticleUpdate;
 use App\Modules\Content\Actions\CreateTranslation;
 use App\Modules\Content\Actions\PublishArticle;
+use App\Modules\Content\Actions\RecordRevision;
 use App\Modules\Content\Actions\RestoreRevision;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Actions\UnpublishArticle;
+use App\Modules\Content\Body\Document;
 use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\PublishGate;
@@ -22,6 +24,7 @@ use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\ArticleRevision;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
+use App\Modules\Content\Support\TextDiff;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -152,6 +155,47 @@ final class ArticleController
         $restore->handle($article, $revision, $this->user($request)->id);
 
         return to_route('admin.content.articles.edit', $article)->with('status', __('content.revisions.restored', ['date' => $revision->created_at->translatedFormat('j M Y, H:i')]));
+    }
+
+    /**
+     * What a save changed: the revision against the one before it, or
+     * against the current version (?against=current).
+     */
+    public function diff(Request $request, Article $article, ArticleRevision $revision): View
+    {
+        $user = $this->user($request);
+        abort_unless($revision->article_id === $article->id && (ArticleRules::canEdit($user, $article) || ArticleRules::canCorrect($user)), 403);
+
+        $current = $request->string('against')->value() === 'current';
+        $before = $current ? $revision : ArticleRevision::query()->where('article_id', $article->id)->where('id', '<', $revision->id)->latest('id')->first();
+        $after = $current ? ['snapshot' => RecordRevision::snapshot($article)] : $revision;
+        $old = $before instanceof ArticleRevision ? $before->snapshot : [];
+        $new = is_array($after) ? $after['snapshot'] : $after->snapshot;
+        $text = static fn (array $snapshot, string $field): string => is_string($snapshot[$field] ?? null) ? $snapshot[$field] : '';
+        $body = static fn (array $snapshot): string => Document::text(is_array($snapshot['body'] ?? null) ? $snapshot['body'] : null);
+        $other = [];
+
+        foreach (['slug', 'genre', 'category_id', 'lead_media_id', 'is_premium', 'seo_title', 'seo_description', 'social_title', 'social_description', 'author_ids', 'tag_ids', 'topic_ids', 'genre_data'] as $field) {
+            if (($old[$field] ?? null) !== ($new[$field] ?? null)) {
+                $other[] = $field;
+            }
+        }
+
+        return view('content.articles.diff', [
+            'article' => $article,
+            'revision' => $revision,
+            'before' => $before,
+            'current' => $current,
+            'fields' => array_filter([
+                'headline' => TextDiff::changed($text($old, 'headline'), $text($new, 'headline')) ? TextDiff::words($text($old, 'headline'), $text($new, 'headline')) : null,
+                'subheadline' => TextDiff::changed($text($old, 'subheadline'), $text($new, 'subheadline')) ? TextDiff::words($text($old, 'subheadline'), $text($new, 'subheadline')) : null,
+                'standfirst' => TextDiff::changed($text($old, 'standfirst'), $text($new, 'standfirst')) ? TextDiff::words($text($old, 'standfirst'), $text($new, 'standfirst')) : null,
+            ]),
+            'body' => TextDiff::paragraphs($body($old), $body($new)),
+            'bodyChanged' => TextDiff::changed($body($old), $body($new)),
+            'other' => $other,
+            'canRestore' => ArticleRules::canEdit($user, $article),
+        ]);
     }
 
     public function translate(Request $request, CreateTranslation $translate, Editions $editions, Article $article): RedirectResponse

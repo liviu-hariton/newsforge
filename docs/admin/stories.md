@@ -32,3 +32,8 @@ With several language editions, *Începe varianta EN* creates the story's Englis
 ## Authors and pages
 
 **Autori** holds the bylines: staff with an account, contributors or agencies, each with a page at `/autor/{name}` (bio, expertise, contact and profiles). **Pagini** holds the standing pages. A page with a role (about, contact, masthead, ethics policy, corrections policy, ownership and funding, accessibility statement…) is linked from the site's footer.
+
+## Versions and what changed
+
+Every save is kept as a version (**History** tab). **See the changes** opens what that save changed: removed words struck through, added words underlined, with edited paragraphs compared word by word. Switch between *The version before* and *The current version* to compare it with what came before or with the story as it is now. Other changes (address, section, lead image, bylines, search and social texts) are listed beside the text. **Restore this version** brings it back; the version you replace stays in the history.
+

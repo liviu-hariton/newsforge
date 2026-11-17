@@ -170,3 +170,29 @@ it('refuses a desk change that would skip the sign-offs, and keeps a ready story
     $this->actingAs($reporter)->post(route('admin.editorial.stories.desk', $article->id), ['desk_id' => $strict->id])->assertSessionHasNoErrors();
     expect(StoryWorkflow::query()->find($article->id)?->stage_id)->toBe(stage('signoff')->id);
 });
+
+it('withdraws the sign-offs when the lead image or the search title changes too', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $editor = deskEditor();
+    $article = draftBy($reporter);
+    resolve(Workflows::class)->state($article->id, $reporter);
+    StoryWorkflow::query()->whereKey($article->id)->update(['stage_id' => stage('signoff')->id]);
+    $this->actingAs($editor)->post(route('admin.editorial.stories.sign', [$article->id, Check::query()->firstOrFail()->id]));
+
+    resolve(SaveArticle::class)->handle($article->refresh(), ['headline' => $article->headline, 'body' => $article->body, 'author_ids' => $article->authorIds(), 'seo_title' => 'Titlu nou pentru căutare'], $reporter->id);
+
+    expect(Signoff::query()->where('article_id', $article->id)->count())->toBe(0);
+});
+
+it('keeps the sign-offs when a save changes nothing a reader sees', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $editor = deskEditor();
+    $article = draftBy($reporter);
+    resolve(Workflows::class)->state($article->id, $reporter);
+    StoryWorkflow::query()->whereKey($article->id)->update(['stage_id' => stage('signoff')->id]);
+    $this->actingAs($editor)->post(route('admin.editorial.stories.sign', [$article->id, Check::query()->firstOrFail()->id]));
+
+    resolve(SaveArticle::class)->handle($article->refresh(), ['headline' => $article->headline, 'body' => $article->body, 'author_ids' => $article->authorIds()], $reporter->id);
+
+    expect(Signoff::query()->where('article_id', $article->id)->count())->toBe(1);
+});

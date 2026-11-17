@@ -22,6 +22,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::post('articles/{article}/unpublish', [ArticleController::class, 'unpublish'])->name('articles.unpublish');
             Route::post('articles/{article}/updates', [ArticleController::class, 'correct'])->name('articles.correct');
             Route::post('articles/{article}/revisions/{revision}/restore', [ArticleController::class, 'restore'])->name('articles.restore');
+            Route::get('articles/{article}/revisions/{revision}', [ArticleController::class, 'diff'])->name('articles.diff');
             Route::post('articles/{article}/translations', [ArticleController::class, 'translate'])->name('articles.translate');
         });
 

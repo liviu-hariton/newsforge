@@ -234,6 +234,7 @@
                                 <li>
                                     <div class="small">{{ __('content.revisions.by', ['name' => $revision->user?->name ?? '—', 'date' => $revision->created_at->timezone($timezone)->translatedFormat('j M, H:i')]) }}</div>
                                     @if ($revision->summary)<div class="small fw-medium">{{ $revision->summary }}</div>@endif
+                                    <a href="{{ route('admin.content.articles.diff', [$article, $revision]) }}" class="btn btn-link btn-sm p-0 me-2">{{ __('content.revisions.changes') }}</a>
                                     @if (! $loop->first && $canEdit)
                                         <button type="submit" form="restore-{{ $revision->id }}" class="btn btn-link btn-sm p-0">{{ __('content.revisions.restore') }}</button>
                                     @endif
