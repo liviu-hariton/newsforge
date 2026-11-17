@@ -9,6 +9,7 @@ use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Comments\Actions\PostComment;
 use App\Modules\Comments\Data\CommentRefused;
 use App\Modules\Comments\Models\Comment;
+use App\Modules\Comments\Models\CommentDecision;
 use App\Modules\Comments\Settings\CommentSettings;
 use App\Modules\Comments\Support\Rules;
 use App\Modules\Content\Contracts\Articles;
@@ -59,8 +60,13 @@ final readonly class CommentController
             return $article instanceof ArticleSummary ? $this->back($article, ['body' => __('comments.refused.'.($why ?? 'empty'), ['max' => $this->settings->max_length])]) : back();
         }
 
-        // An edit that now needs a moderator waits like a new comment.
-        $comment->update(['body' => $body, 'edited_at' => now(), ...($outcome === Rules::HOLD && $why === 'suspect_words' ? ['status' => 'pending', 'held_for' => $why] : [])]);
+        // An edit that now needs a moderator, for any reason, waits like a new comment and is logged the same way.
+        $held = $outcome === Rules::HOLD;
+        $comment->update(['body' => $body, 'edited_at' => now(), ...($held ? ['status' => 'pending', 'held_for' => $why, 'is_featured' => false] : [])]);
+
+        if ($held) {
+            CommentDecision::query()->create(['comment_id' => $comment->id, 'reader_id' => $reader->id, 'action' => 'held', 'category' => $why, 'automated' => true, 'created_at' => now()]);
+        }
 
         return redirect()->to(($article instanceof ArticleSummary ? $article->url : url('/')).'#comment-'.$comment->id)->with('comment_status', __('comments.edited'));
     }
