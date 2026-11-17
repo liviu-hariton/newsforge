@@ -36,6 +36,8 @@ enum Permission: string
     case TrustManage = 'trust.manage';
     case DesksManage = 'desks.manage';
     case EditorialOverride = 'editorial.override';
+    case PlanningView = 'planning.view';
+    case PlanningManage = 'planning.manage';
     case TaxonomyManage = 'taxonomy.manage';
     case FrontsManage = 'fronts.manage';
     case MediaUpload = 'media.upload';
@@ -49,7 +51,7 @@ enum Permission: string
         return match ($this) {
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
-            self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
+            self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -69,7 +71,8 @@ enum Permission: string
             self::ContentPublish, self::ContentUnpublish => [SystemRole::EditorInChief, SystemRole::DeskEditor],
             self::ContentPublishOwn => [],
             self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride => [SystemRole::EditorInChief],
-            self::TaxonomyManage, self::FrontsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor],
+            self::TaxonomyManage, self::FrontsManage, self::PlanningManage => [SystemRole::EditorInChief, SystemRole::DeskEditor],
+            self::PlanningView => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer],
             self::MediaUpload => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer, SystemRole::Contributor],
             self::MediaManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::Photographer],
         };

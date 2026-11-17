@@ -11,6 +11,8 @@ use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Editorial\Console\ReleaseLocksCommand;
+use App\Modules\Editorial\Contracts\Desks;
+use App\Modules\Editorial\Library\EloquentDesks;
 use App\Modules\Editorial\Listeners\WithdrawSignoffsOnEdit;
 use App\Modules\Editorial\Panels\WorkflowPanel;
 use App\Modules\Editorial\Support\Locks;
@@ -36,6 +38,7 @@ final class EditorialServiceProvider extends ModuleServiceProvider
     {
         $this->app->bind(PublishGate::class, WorkflowGate::class);
         $this->app->bind(EditLock::class, Locks::class);
+        $this->app->bind(Desks::class, EloquentDesks::class);
     }
 
     #[Override]

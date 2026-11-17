@@ -23,6 +23,8 @@ return [
         'content.unpublish' => 'Retrage articole publicate',
         'authors.manage' => 'Gestionează autorii și paginile lor',
         'pages.manage' => 'Gestionează paginile (despre noi, politici, contact)',
+        'planning.view' => 'Vede planificarea și propune subiecte',
+        'planning.manage' => 'Planifică: atribuie subiecte, termene și fotografi',
         'desks.manage' => 'Configurează secțiile redacției și fluxurile de lucru',
         'editorial.override' => 'Publică fără aprobările cerute de flux (rămâne în istoric)',
         'trust.manage' => 'Gestionează datele despre proprietari și finanțare',

@@ -23,7 +23,8 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
 - [Writing and publishing stories](admin/stories.md)
-- [Desks and workflow](admin/desks-and-workflow.md): stages, sign-off, internal notes
+- [Desks and workflow](admin/desks-and-workflow.md): stages, sign-off, internal notes, who is editing
+- [Planning](admin/planning.md): ideas, the daily budget and assignments
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
