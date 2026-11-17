@@ -21,11 +21,11 @@ use Brick\Math\BigDecimal;
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\Attributes\Backoff;
 use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
@@ -55,17 +55,21 @@ final class IssueInvoice implements ShouldQueue
         }
 
         $membership = Membership::query()->with('plan')->find($payment->payable_id);
-        $invoice = DB::transaction(static function () use ($payment, $membership, $definition): ?Invoice {
-            $existing = Invoice::query()->where('payment_id', $payment->id)->lockForUpdate()->first();
 
-            if ($existing instanceof Invoice && $existing->status === 'issued') {
-                return null;
-            }
+        if (! $membership instanceof Membership) {
+            return;
+        }
 
-            return $existing ?? Invoice::query()->create(['payment_id' => $payment->id, 'reader_id' => $payment->reader_id, 'membership_id' => $membership?->id, 'driver' => $definition->key, 'status' => 'failed', 'amount' => $payment->amount, 'currency' => $payment->currency]);
-        });
+        Invoice::query()->insertOrIgnore(['payment_id' => $payment->id, 'reader_id' => $payment->reader_id, 'membership_id' => $membership->id, 'driver' => $definition->key, 'status' => 'failed', 'amount' => $payment->amount, 'currency' => $payment->currency, 'created_at' => now(), 'updated_at' => now()]);
 
-        if (! $invoice instanceof Invoice || ! $membership instanceof Membership) {
+        // One run at a time: the claim is a single conditional update, so a queued retry and the admin's
+        // "Try again" can never both reach the service. A claim older than 15 minutes was abandoned.
+        $claimed = Invoice::query()->where('payment_id', $payment->id)
+            ->where(static fn (Builder $q): Builder => $q->where('status', 'failed')->orWhere(static fn (Builder $q): Builder => $q->where('status', 'issuing')->where('claimed_at', '<', now()->subMinutes(15))))
+            ->update(['status' => 'issuing', 'claimed_at' => now()]);
+        $invoice = Invoice::query()->where('payment_id', $payment->id)->first();
+
+        if ($claimed === 0 || ! $invoice instanceof Invoice) {
             return;
         }
 
@@ -86,7 +90,7 @@ final class IssueInvoice implements ShouldQueue
         try {
             $issued = $drivers->make(DriverFamily::Invoice, $invoice->driver, InvoiceDriver::class)->issue($draft);
         } catch (Throwable $failed) {
-            $invoice->update(['error' => mb_substr($failed->getMessage(), 0, 1000), 'attempts' => $invoice->attempts + 1]);
+            $invoice->update(['status' => 'failed', 'claimed_at' => null, 'error' => mb_substr($failed->getMessage(), 0, 1000), 'attempts' => $invoice->attempts + 1]);
 
             throw $failed;
         }
@@ -100,6 +104,7 @@ final class IssueInvoice implements ShouldQueue
 
         $invoice->update([
             'status' => 'issued',
+            'claimed_at' => null,
             'series' => $issued->series,
             'number' => $issued->number,
             'issued_on' => $issued->issuedOn,

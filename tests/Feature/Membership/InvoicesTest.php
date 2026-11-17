@@ -95,3 +95,21 @@ it('issues nothing while no invoicing service is switched on', function (): void
 
     expect(Invoice::query()->count())->toBe(0)->and(Membership::query()->sole()->status->value)->toBe('active');
 });
+
+it('never issues two invoices for one payment while a run holds it', function (): void {
+    Integration::query()->create(['family' => DriverFamily::Invoice, 'driver' => 'smartbill', 'is_enabled' => true, 'is_default' => true, 'credentials' => ['username' => 'c@r.test', 'token' => 't', 'vat_code' => 'RO1', 'series' => 'GD']]);
+    Http::fake(['*/invoice' => Http::sequence()->push(['errorText' => 'Indisponibil', 'number' => ''])->push(['errorText' => '', 'number' => '0001', 'series' => 'GD'])]);
+
+    try {
+        joinAndPay();
+    } catch (RuntimeException) {
+    }
+
+    $invoice = Invoice::query()->sole();
+    // Another run is issuing it right now.
+    $invoice->update(['status' => 'issuing', 'claimed_at' => now()]);
+    App\Modules\Membership\Jobs\IssueInvoice::dispatchSync($invoice->payment_id);
+
+    expect($invoice->refresh()->status)->toBe('issuing');
+    Http::assertSentCount(1);
+});

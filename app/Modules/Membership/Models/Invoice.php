@@ -16,7 +16,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $reader_id
  * @property int|null $membership_id
  * @property string $driver
- * @property string $status issued, failed
+ * @property string $status issuing, issued, failed
+ * @property CarbonImmutable|null $claimed_at
  * @property string|null $series
  * @property string|null $number
  * @property CarbonImmutable|null $issued_on
@@ -29,7 +30,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $attempts
  * @property CarbonImmutable $created_at
  */
-#[Fillable(['payment_id', 'reader_id', 'membership_id', 'driver', 'status', 'series', 'number', 'issued_on', 'external_id', 'amount', 'currency', 'pdf_path', 'e_factura_status', 'error', 'attempts'])]
+#[Fillable(['payment_id', 'reader_id', 'membership_id', 'driver', 'status', 'series', 'number', 'issued_on', 'external_id', 'amount', 'currency', 'pdf_path', 'e_factura_status', 'error', 'attempts', 'claimed_at'])]
 final class Invoice extends Model
 {
     public function money(): Money
@@ -49,6 +50,6 @@ final class Invoice extends Model
 
     protected function casts(): array
     {
-        return ['issued_on' => 'immutable_date', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
+        return ['issued_on' => 'immutable_date', 'claimed_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
     }
 }
