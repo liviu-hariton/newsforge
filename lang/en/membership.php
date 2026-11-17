@@ -158,6 +158,8 @@ return [
         'unavailable' => 'Online payment is not switched on yet. Come back soon.',
         'none' => 'No membership plans yet.',
         'not_started' => 'The payment could not start. Try again in a few minutes.',
+        'company_invoice' => 'I need an invoice on a company',
+        'billing' => ['company' => 'Company', 'tax_id' => 'VAT or tax number', 'registration' => 'Registration number', 'street' => 'Address', 'locality' => 'Town', 'county' => 'County or region'],
         'currency' => 'Currency',
     ],
     'thanks' => [
@@ -193,6 +195,9 @@ return [
         'card_forgotten' => 'The card is forgotten. At renewal you will get a payment link.',
         'past_due' => 'The renewal on :date did not go through. Pay now to stay a member.',
         'pay_now' => 'Pay now',
+        'invoices' => 'Invoices',
+        'invoice_number' => 'No.',
+        'download' => 'Download',
         'payments' => 'Payments',
         'date' => 'Date',
         'amount' => 'Amount',
@@ -215,6 +220,17 @@ return [
     ],
     'admin' => [
         'menu' => 'Members',
+        'invoicing' => 'Invoicing',
+        'invoicing_help' => 'Each membership payment is invoiced through the service switched on in Settings → Integrations → Invoicing.',
+        'vat_percent' => 'VAT rate (%)',
+        'vat_percent_help' => 'The rate your publication applies to subscriptions; ask your accountant. 0 if you are not VAT registered.',
+        'invoice_line' => 'Invoice line',
+        'invoice_line_help' => ':plan becomes the plan’s name.',
+        'invoices' => 'Invoices',
+        'no_invoices' => 'No invoices (invoicing is not switched on, or nothing was paid).',
+        'invoice_failed' => 'The invoice was not issued',
+        'invoice_retry' => 'Try again',
+        'invoice_retried' => 'We tried issuing the invoice again.',
         'paywall' => 'Paywall',
         'paywall_intro' => 'Who reads what. Members-only stories show only their first paragraphs to non-members; the others are free unless you turn on the meter or the registration wall.',
         'meter_limit' => 'Free stories a month',
@@ -280,6 +296,60 @@ return [
         'already' => 'I am already a member',
         'cancel_any_time' => 'Cancel any time, from your account, in two clicks.',
         'meter_label' => 'Free stories',
+    ],
+    'invoicing' => [
+        'smartbill' => [
+            'fields' => [
+                'username' => 'Account e-mail',
+                'token' => 'API token',
+                'vat_code' => 'Company CIF',
+                'series' => 'Invoice series',
+                'tax_standard' => '21% rate name',
+                'tax_reduced' => 'Reduced rate name (11%)',
+                'tax_zero' => '0% rate name (SGR deposit)',
+            ],
+            'help' => [
+                'username' => 'The address you sign in to SmartBill with.',
+                'token' => 'In SmartBill: My account → Integrations → API.',
+                'vat_code' => 'The company\'s CIF in the SmartBill account, e.g. RO12345678.',
+                'series' => 'The SmartBill invoice series the newsroom\'s invoices are numbered in.',
+                'taxes' => 'The names must match the VAT list in the SmartBill account exactly. Empty: Normala, Redusa.',
+                'tax_zero' => 'For the SGR deposit line, which is outside the VAT base. Check the name with your accountant. Empty: SDD.',
+            ],
+            'steps' => [
+                'credentials' => 'SmartBill accepts the e-mail, token and CIF',
+                'series' => 'The chosen series exists in the account (the account\'s series)',
+            ],
+        ],
+        'oblio' => [
+            'fields' => [
+                'email' => 'Account e-mail',
+                'secret' => 'API key (secret)',
+            ],
+            'help' => [
+                'secret' => 'In Oblio: Settings → Account details → API.',
+                'taxes' => 'The names must match the VAT list in Oblio exactly. Empty: Normala, Redusa.',
+            ],
+            'steps' => [
+                'credentials' => 'Oblio accepts the e-mail, key and CIF',
+                'series' => 'The chosen series exists in the account (the account\'s series)',
+            ],
+            'auth_failed' => 'Oblio did not accept the e-mail and API key.',
+        ],
+        'fgo' => [
+            'fields' => [
+                'private_key' => 'API private key',
+            ],
+            'help' => [
+                'private_key' => 'In FGO: Settings → Users → API. Test mode uses FGO\'s UAT environment, with a test key.',
+            ],
+            'steps' => [
+                'credentials' => 'FGO accepts the signature with the private key and CIF',
+            ],
+        ],
+        'demo_steps' => [
+            'credentials' => 'The demo service needs no credentials',
+        ],
     ],
     'scheduler' => [
         'group' => 'Members',

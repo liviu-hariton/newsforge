@@ -16,6 +16,11 @@ use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\Membership\Engine\DatabaseMemberships;
 use App\Modules\Membership\Engine\Lifecycle;
 use App\Modules\Membership\Engine\WelcomeMember;
+use App\Modules\Membership\Invoices\Drivers\DemoInvoiceDriver;
+use App\Modules\Membership\Invoices\Drivers\Fgo\FgoDriver;
+use App\Modules\Membership\Invoices\Drivers\Oblio\OblioDriver;
+use App\Modules\Membership\Invoices\Drivers\SmartBill\SmartBillDriver;
+use App\Modules\Membership\Jobs\IssueInvoice;
 use App\Modules\Membership\Payments\DatabasePayments;
 use App\Modules\Membership\Payments\Drivers\Bpc\BpcDriver;
 use App\Modules\Membership\Payments\Drivers\DemoPaymentDriver;
@@ -116,5 +121,36 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         }
 
         $this->app->make(WebhookHandlers::class)->register(DriverFamily::Payment, PaymentWebhooks::class);
+
+        // Invoicing services (SyncSHOP's drivers): each membership payment that comes in is invoiced.
+        $drivers->register(new DriverDefinition(DriverFamily::Invoice, DemoInvoiceDriver::KEY, 'Demo', DemoInvoiceDriver::class, demo: true));
+        $drivers->register(new DriverDefinition(DriverFamily::Invoice, SmartBillDriver::KEY, 'SmartBill', SmartBillDriver::class, [
+            CredentialField::text('username', 'membership.invoicing.smartbill.fields.username', help: 'membership.invoicing.smartbill.help.username'),
+            CredentialField::secret('token', 'membership.invoicing.smartbill.fields.token', help: 'membership.invoicing.smartbill.help.token'),
+            CredentialField::text('vat_code', 'membership.invoicing.smartbill.fields.vat_code', help: 'membership.invoicing.smartbill.help.vat_code'),
+            CredentialField::text('series', 'membership.invoicing.smartbill.fields.series', help: 'membership.invoicing.smartbill.help.series'),
+            CredentialField::text('tax_standard', 'membership.invoicing.smartbill.fields.tax_standard', required: false, help: 'membership.invoicing.smartbill.help.taxes'),
+            CredentialField::text('tax_reduced', 'membership.invoicing.smartbill.fields.tax_reduced', required: false),
+            CredentialField::text('tax_zero', 'membership.invoicing.smartbill.fields.tax_zero', required: false, help: 'membership.invoicing.smartbill.help.tax_zero'),
+        ]));
+        $drivers->register(new DriverDefinition(DriverFamily::Invoice, OblioDriver::KEY, 'Oblio', OblioDriver::class, [
+            CredentialField::text('email', 'membership.invoicing.oblio.fields.email'),
+            CredentialField::secret('secret', 'membership.invoicing.oblio.fields.secret', help: 'membership.invoicing.oblio.help.secret'),
+            CredentialField::text('cif', 'membership.invoicing.smartbill.fields.vat_code'),
+            CredentialField::text('series', 'membership.invoicing.smartbill.fields.series'),
+            CredentialField::text('tax_standard', 'membership.invoicing.smartbill.fields.tax_standard', required: false, help: 'membership.invoicing.oblio.help.taxes'),
+            CredentialField::text('tax_reduced', 'membership.invoicing.smartbill.fields.tax_reduced', required: false),
+            CredentialField::text('tax_zero', 'membership.invoicing.smartbill.fields.tax_zero', required: false, help: 'membership.invoicing.smartbill.help.tax_zero'),
+        ]));
+        $drivers->register(new DriverDefinition(DriverFamily::Invoice, FgoDriver::KEY, 'FGO', FgoDriver::class, [
+            CredentialField::secret('private_key', 'membership.invoicing.fgo.fields.private_key', help: 'membership.invoicing.fgo.help.private_key'),
+            CredentialField::text('cif', 'membership.invoicing.smartbill.fields.vat_code'),
+            CredentialField::text('series', 'membership.invoicing.smartbill.fields.series'),
+        ], sandbox: true));
+        Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
+            if ($payment->payableType === Lifecycle::PAYABLE) {
+                dispatch(new IssueInvoice($payment->paymentId));
+            }
+        });
     }
 }

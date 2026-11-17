@@ -158,6 +158,8 @@ return [
         'unavailable' => 'Plata online nu e pornită încă. Revino curând.',
         'none' => 'Nu sunt planuri de membru încă.',
         'not_started' => 'Plata nu a putut fi pornită. Încearcă din nou peste câteva minute.',
+        'company_invoice' => 'Am nevoie de factură pe firmă',
+        'billing' => ['company' => 'Firma', 'tax_id' => 'CUI', 'registration' => 'Nr. Reg. Com.', 'street' => 'Adresa', 'locality' => 'Localitatea', 'county' => 'Județul'],
         'currency' => 'Moneda',
     ],
     'thanks' => [
@@ -193,6 +195,9 @@ return [
         'card_forgotten' => 'Am uitat cardul. La reînnoire primești un link de plată.',
         'past_due' => 'Reînnoirea din :date nu a trecut. Plătește acum ca să rămâi membru.',
         'pay_now' => 'Plătește acum',
+        'invoices' => 'Facturi',
+        'invoice_number' => 'Nr.',
+        'download' => 'Descarcă',
         'payments' => 'Plăți',
         'date' => 'Data',
         'amount' => 'Suma',
@@ -215,6 +220,17 @@ return [
     ],
     'admin' => [
         'menu' => 'Membri',
+        'invoicing' => 'Facturare',
+        'invoicing_help' => 'Fiecare plată de abonament se facturează prin serviciul pornit în Setări → Integrări → Facturare.',
+        'vat_percent' => 'Cota TVA (%)',
+        'vat_percent_help' => 'Cota pe care o aplică publicația ta abonamentelor; întreabă contabilul. 0 dacă nu ești plătitor de TVA.',
+        'invoice_line' => 'Rândul de pe factură',
+        'invoice_line_help' => ':plan devine numele planului.',
+        'invoices' => 'Facturi',
+        'no_invoices' => 'Nicio factură (facturarea nu e pornită sau nu s-a plătit nimic).',
+        'invoice_failed' => 'Factura nu a fost emisă',
+        'invoice_retry' => 'Încearcă din nou',
+        'invoice_retried' => 'Am încercat din nou să emitem factura.',
         'paywall' => 'Paywall',
         'paywall_intro' => 'Cine citește ce. Articolele pentru membri arată doar primele paragrafe celor care nu sunt membri; celelalte sunt gratuite, dacă nu pornești contorul sau zidul de înregistrare.',
         'meter_limit' => 'Articole gratuite pe lună',
@@ -280,6 +296,60 @@ return [
         'already' => 'Sunt deja membru',
         'cancel_any_time' => 'Anulezi oricând, din cont, în două clicuri.',
         'meter_label' => 'Articole gratuite',
+    ],
+    'invoicing' => [
+        'smartbill' => [
+            'fields' => [
+                'username' => 'E-mail cont',
+                'token' => 'Token API',
+                'vat_code' => 'CIF firmă',
+                'series' => 'Seria facturilor',
+                'tax_standard' => 'Denumire cotă 21%',
+                'tax_reduced' => 'Denumire cotă redusă (11%)',
+                'tax_zero' => 'Denumire cotă 0% (garanție SGR)',
+            ],
+            'help' => [
+                'username' => 'Adresa cu care intri în SmartBill.',
+                'token' => 'Din SmartBill: Contul meu → Integrări → API.',
+                'vat_code' => 'CIF-ul firmei din contul SmartBill, de exemplu RO12345678.',
+                'series' => 'Seria de facturi din SmartBill în care se numerotează facturile redacțiaui.',
+                'taxes' => 'Denumirile trebuie să fie exact ca în lista de cote TVA din contul SmartBill. Goale: Normala, Redusa.',
+                'tax_zero' => 'Pentru linia de garanție SGR, care nu intră în baza de TVA. Verifică denumirea cu contabilul. Gol: SDD.',
+            ],
+            'steps' => [
+                'credentials' => 'SmartBill acceptă e-mailul, tokenul și CIF-ul',
+                'series' => 'Seria aleasă există în cont (seriile contului)',
+            ],
+        ],
+        'oblio' => [
+            'fields' => [
+                'email' => 'E-mail cont',
+                'secret' => 'Cheie API (secret)',
+            ],
+            'help' => [
+                'secret' => 'Din Oblio: Setări → Date cont → API.',
+                'taxes' => 'Denumirile trebuie să fie exact ca în lista de cote TVA din Oblio. Goale: Normala, Redusa.',
+            ],
+            'steps' => [
+                'credentials' => 'Oblio acceptă e-mailul, cheia și CIF-ul',
+                'series' => 'Seria aleasă există în cont (seriile contului)',
+            ],
+            'auth_failed' => 'Oblio nu a acceptat e-mailul și cheia API.',
+        ],
+        'fgo' => [
+            'fields' => [
+                'private_key' => 'Cheie privată API',
+            ],
+            'help' => [
+                'private_key' => 'Din FGO: Setări → Utilizatori → API. Modul test folosește mediul UAT al FGO, cu o cheie de test.',
+            ],
+            'steps' => [
+                'credentials' => 'FGO acceptă semnătura cu cheia privată și CIF-ul',
+            ],
+        ],
+        'demo_steps' => [
+            'credentials' => 'Serviciul demonstrativ nu are nevoie de date de acces',
+        ],
     ],
     'scheduler' => [
         'group' => 'Membri',

@@ -58,6 +58,18 @@
             </div>
         </div>
 
+        @if ($invoices->isNotEmpty())
+            <table class="nf-table nf-table--spaced">
+                <caption>{{ __('membership.account.invoices') }}</caption>
+                <thead><tr><th scope="col">{{ __('membership.account.date') }}</th><th scope="col">{{ __('membership.account.invoice_number') }}</th><th scope="col" class="nf-table__num">{{ __('membership.account.amount') }}</th><th scope="col"><span class="visually-hidden">{{ __('membership.account.download') }}</span></th></tr></thead>
+                <tbody>
+                    @foreach ($invoices as $invoice)
+                        <tr><td>{{ $date($invoice->issued_on?->toImmutable()) }}</td><td class="nf-mono">{{ $invoice->label() }}</td><td class="nf-table__num">{{ MoneyFormat::format($invoice->money(), $locale) }}</td><td class="nf-table__num"><a href="{{ $action }}/invoice/{{ $invoice->id }}">PDF</a></td></tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
+
         <table class="nf-table">
             <caption>{{ __('membership.account.payments') }}</caption>
             <thead><tr><th scope="col">{{ __('membership.account.date') }}</th><th scope="col" class="nf-table__num">{{ __('membership.account.amount') }}</th></tr></thead>

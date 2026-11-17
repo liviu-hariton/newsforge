@@ -7,6 +7,7 @@ namespace App\Modules\Platform;
 use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Console\CheckEnvironmentCommand;
+use App\Modules\Platform\Console\FetchRatesCommand;
 use App\Modules\Platform\Console\InstallCommand;
 use App\Modules\Platform\Console\InstallTokenCommand;
 use App\Modules\Platform\Console\MoveMediaCommand;
@@ -16,6 +17,7 @@ use App\Modules\Platform\Console\SyncPermissionsCommand;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Platform\Contracts\ExchangeRates;
 use App\Modules\Platform\Contracts\IntegrationLog;
 use App\Modules\Platform\Contracts\MediaDisks;
 use App\Modules\Platform\Contracts\Newsroom;
@@ -23,6 +25,7 @@ use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Contracts\StaffNotifier;
 use App\Modules\Platform\Contracts\WebhookHandlers;
+use App\Modules\Platform\Currency\DatabaseExchangeRates;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -47,6 +50,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
     #[Override]
     public function register(): void
     {
+        $this->app->scoped(ExchangeRates::class, DatabaseExchangeRates::class);
         $this->app->bind(StaffNotifier::class, DatabaseStaffNotifier::class);
         $this->app->singleton(AdminMenu::class, Menu::class);
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
@@ -67,6 +71,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 CheckEnvironmentCommand::class,
+                FetchRatesCommand::class,
                 InstallCommand::class,
                 InstallTokenCommand::class,
                 MoveMediaCommand::class,
@@ -84,6 +89,15 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/install.php'));
         $this->app->make(Router::class)->pushMiddlewareToGroup('web', RedirectToInstaller::class);
 
+        // BNR publishes on banking days around 13:00; invoices in another currency need the day's rate.
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition(
+            key: 'currency:fetch-rates',
+            command: 'currency:fetch-rates',
+            cron: '30 13 * * 1-5',
+            group: 'platform.scheduler.groups.money',
+            label: 'platform.scheduler.tasks.fetch_rates.label',
+            help: 'platform.scheduler.tasks.fetch_rates.help',
+        ));
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition(
             key: 'scheduled-runs:prune',
             command: 'scheduled-runs:prune',

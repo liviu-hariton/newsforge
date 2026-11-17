@@ -294,9 +294,11 @@ return [
             'average' => 'Durată medie',
         ],
         'groups' => [
+            'money' => 'Bani',
             'maintenance' => 'Întreținere',
         ],
         'tasks' => [
+            'fetch_rates' => ['label' => 'Cursul BNR', 'help' => 'Preia cursurile de referință publicate de BNR în ultimele zece zile bancare (BNR le publică în jur de 13:00). Facturile în valută folosesc cursul din ziua emiterii, niciodată unul mai nou.'],
             'prune_runs' => [
                 'label' => 'Curăță istoricul sarcinilor',
                 'help' => 'Șterge rulările mai vechi de 30 de zile, păstrând ultimele 20 ale fiecărei sarcini. Rulează noaptea, când site-ul e liniștit.',

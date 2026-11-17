@@ -21,6 +21,7 @@ Route::middleware('web')->group(static function () use ($editions): void {
             Route::post($prefix.$words['account'].'/resume', [AccountController::class, 'resume'])->where($where)->name('membership.resume.'.$language.$suffix);
             Route::post($prefix.$words['account'].'/pay', [AccountController::class, 'pay'])->where($where)->middleware('throttle:10,1')->name('membership.pay.'.$language.$suffix);
             Route::post($prefix.$words['account'].'/card', [AccountController::class, 'forgetCard'])->where($where)->name('membership.card.'.$language.$suffix);
+            Route::get($prefix.$words['account'].'/invoice/{invoice}', [AccountController::class, 'invoice'])->where([...$where, 'invoice' => '[0-9]+'])->middleware('throttle:30,1')->name('membership.invoice.'.$language.$suffix);
         }
     }
 });

@@ -47,6 +47,17 @@
                 @else
                     <p class="nf-auth__note">{{ __('membership.join.manual_renew') }}</p>
                 @endif
+                <details class="nf-billing" @if (old('billing.company')) open @endif>
+                    <summary>{{ __('membership.join.company_invoice') }}</summary>
+                    <div class="nf-billing__fields">
+                        @foreach (['company' => 'organization', 'tax_id' => 'off', 'registration' => 'off', 'street' => 'street-address', 'locality' => 'address-level2', 'county' => 'address-level1'] as $field => $autocomplete)
+                            <div class="nf-field">
+                                <label for="billing-{{ $field }}">{{ __('membership.join.billing.'.$field) }}</label>
+                                <input id="billing-{{ $field }}" name="billing[{{ $field }}]" type="text" maxlength="200" autocomplete="{{ $autocomplete }}" value="{{ old('billing.'.$field) }}" @error('billing.'.$field) aria-invalid="true" @enderror>
+                            </div>
+                        @endforeach
+                    </div>
+                </details>
                 <label class="nf-check">
                     <input type="checkbox" name="terms" value="1" required @checked(old('terms')) @error('terms') aria-invalid="true" @enderror>
                     <span>{!! __('membership.join.terms', [
