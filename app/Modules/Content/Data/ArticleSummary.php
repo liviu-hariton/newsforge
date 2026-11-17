@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Content\Data;
+
+use Carbon\CarbonImmutable;
+
+/**
+ * A published article as fronts, lists, feeds and search see it. It carries
+ * no body text: the full text goes through the access policy.
+ */
+final readonly class ArticleSummary
+{
+    /**
+     * @param  list<array{id: int, name: string, url: string|null}>  $authors
+     * @param  list<int>  $tagIds
+     */
+    public function __construct(
+        public int $id,
+        public string $locale,
+        public Genre $genre,
+        public string $headline,
+        public ?string $standfirst,
+        public string $url,
+        public ?int $categoryId,
+        public ?int $leadMediaId,
+        public array $authors,
+        public array $tagIds,
+        public bool $isPremium,
+        public int $readMinutes,
+        public CarbonImmutable $publishedAt,
+        public ?CarbonImmutable $modifiedAt,
+    ) {}
+}

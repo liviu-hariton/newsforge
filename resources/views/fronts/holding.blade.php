@@ -1,4 +1,4 @@
-<x-layouts.public :title="$newsroom" robots="noindex, follow">
+<x-layouts.public :title="$newsroom" robots="noindex, follow" :chrome="false">
     <div class="nf-holding">
         <header class="nf-holding__masthead">
             <p class="nf-holding__newsroom">{{ $newsroom }}</p>

@@ -7,6 +7,7 @@
 // @import (the deprecation is silenced in vite.config.js).
 // =============================================================================
 @use 'sass:map';
+@use '../../css/newsforge-tokens' as tokens-css;
 @import '../newsforge-fonts';
 @import '../newsforge-tokens';
 
@@ -30,6 +31,7 @@ $border-radius: $nf-radius-public;
 @import '../newsforge-editorial';
 @import '../newsforge-print';
 @import 'holding';
+@import 'theme';
 
 // Browser surfaces carry the palette: selection, caret, focus, link underlines.
 :root {

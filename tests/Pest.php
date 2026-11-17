@@ -21,6 +21,8 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
 
+require_once __DIR__.'/Support/content.php';
+
 /**
  * A staff account with a role (or direct permissions) and, by default,
  * confirmed two-factor authentication, so the admin opens for it.

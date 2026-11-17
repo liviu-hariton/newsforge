@@ -6,6 +6,7 @@
 // cannot reach goes in _newsforge-admin.scss, never in Blade or vendor files.
 // =============================================================================
 @use '../newsforge-fonts';
+@use '../../css/newsforge-tokens' as tokens-css;
 @use '../newsforge-tokens' as nf;
 
 @use '@tabler/core/scss/tabler' with (

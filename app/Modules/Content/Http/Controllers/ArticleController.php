@@ -1,0 +1,218 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Content\Http\Controllers;
+
+use App\Models\User;
+use App\Modules\Content\Actions\AddArticleUpdate;
+use App\Modules\Content\Actions\CreateTranslation;
+use App\Modules\Content\Actions\PublishArticle;
+use App\Modules\Content\Actions\RestoreRevision;
+use App\Modules\Content\Actions\SaveArticle;
+use App\Modules\Content\Actions\UnpublishArticle;
+use App\Modules\Content\Data\ArticleStatus;
+use App\Modules\Content\Data\Genre;
+use App\Modules\Content\Data\UpdateKind;
+use App\Modules\Content\Http\Requests\ArticleRequest;
+use App\Modules\Content\Models\Article;
+use App\Modules\Content\Models\ArticleRevision;
+use App\Modules\Content\Models\Author;
+use App\Modules\Content\Support\ArticleRules;
+use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Modules\Taxonomy\Contracts\Terms;
+use App\Modules\Taxonomy\Data\TermData;
+use Carbon\CarbonImmutable;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+final class ArticleController
+{
+    public function index(Request $request, Terms $terms, Editions $editions): View
+    {
+        $user = $this->user($request);
+        $search = $request->string('q')->trim()->value();
+        $status = ArticleStatus::tryFrom($request->string('status')->value());
+        $genre = Genre::tryFrom($request->string('genre')->value());
+        $category = $request->filled('category') ? $request->integer('category') : null;
+        $locale = $request->filled('locale') && $editions->isEnabled($request->string('locale')->value()) ? $request->string('locale')->value() : null;
+        $mine = $request->boolean('mine') || ! $user->can('content.edit_any');
+
+        $articles = Article::query()->with(['authors', 'creator'])
+            ->when($search !== '', static fn (Builder $q): Builder => $q->where(static fn (Builder $q): Builder => $q->where('headline', 'ILIKE', '%'.$search.'%')->orWhere('slug', 'ILIKE', '%'.$search.'%')))
+            ->when($status instanceof ArticleStatus, static fn (Builder $q): Builder => $q->where('status', $status))
+            ->when($genre instanceof Genre, static fn (Builder $q): Builder => $q->where('genre', $genre))
+            ->when($category !== null, static fn (Builder $q): Builder => $q->whereIn('category_id', $terms->categoryWithDescendants((int) $category)))
+            ->when($locale !== null, static fn (Builder $q): Builder => $q->where('locale', $locale))
+            ->when($mine, static fn (Builder $q): Builder => $q->where(static fn (Builder $q): Builder => $q->where('created_by', $user->id)
+                ->orWhereHas('authors', static fn (Builder $a): Builder => $a->where('user_id', $user->id))))
+            ->latest('updated_at')
+            ->paginate(min(100, max(10, $request->integer('per_page', 25))))->withQueryString();
+
+        $categoryIds = array_values(array_unique(array_filter($articles->getCollection()->map(static fn (Article $a): ?int => $a->category_id)->all())));
+        $categoryNames = [];
+
+        foreach ($terms->many(Terms::CATEGORY, $categoryIds) as $term) {
+            $categoryNames[$term->id] = $term->name;
+        }
+
+        return view('content.articles.index', [
+            'articles' => $articles,
+            'search' => $search,
+            'status' => $status,
+            'genre' => $genre,
+            'category' => $category,
+            'locale' => $locale,
+            'mine' => $mine,
+            'categories' => $terms->categoryTree(),
+            'categoryNames' => $categoryNames,
+            'editions' => $editions->enabled(),
+        ]);
+    }
+
+    public function create(Request $request, Editions $editions): View
+    {
+        $user = $this->user($request);
+        $locale = $editions->isEnabled($request->string('locale')->value()) ? $request->string('locale')->value() : $editions->default();
+        $article = new Article(['genre' => Genre::News, 'status' => ArticleStatus::Draft, 'locale' => $locale, 'headline' => '', 'slug' => '']);
+
+        return $this->editor($article, [Author::query()->where('user_id', $user->id)->value('id')]);
+    }
+
+    public function store(ArticleRequest $request, SaveArticle $save): RedirectResponse
+    {
+        $data = $request->article();
+
+        if ($data['author_ids'] === []) {
+            $own = Author::query()->where('user_id', $this->user($request)->id)->value('id');
+            $data['author_ids'] = is_numeric($own) ? [(int) $own] : [];
+        }
+
+        $article = $save->handle(new Article, $data, $this->user($request)->id);
+
+        return $this->afterSave($request, $article, __('content.articles.created'));
+    }
+
+    public function edit(Request $request, Article $article): View
+    {
+        abort_unless(ArticleRules::canEdit($this->user($request), $article) || ArticleRules::canCorrect($this->user($request)), 403);
+
+        return $this->editor($article);
+    }
+
+    public function update(ArticleRequest $request, SaveArticle $save, Article $article): RedirectResponse
+    {
+        abort_unless(ArticleRules::canEdit($this->user($request), $article), 403);
+        $save->handle($article, $request->article(), $this->user($request)->id);
+
+        return $this->afterSave($request, $article, __('content.articles.saved'));
+    }
+
+    public function unpublish(Request $request, UnpublishArticle $unpublish, Article $article): RedirectResponse
+    {
+        abort_unless(ArticleRules::canUnpublish($this->user($request), $article), 403);
+        $wasLive = $article->isPublished();
+        $unpublish->handle($article, $this->user($request)->id);
+
+        return to_route('admin.content.articles.edit', $article)->with('status', $wasLive ? __('content.articles.unpublished') : __('content.articles.unscheduled'));
+    }
+
+    public function correct(Request $request, AddArticleUpdate $add, Article $article): RedirectResponse
+    {
+        abort_unless(ArticleRules::canCorrect($this->user($request)), 403);
+        $request->validate([
+            'kind' => ['required', Rule::enum(UpdateKind::class)],
+            'note' => ['required', 'string', 'min:10', 'max:2000'],
+        ]);
+
+        $add->handle($article, UpdateKind::from($request->string('kind')->value()), $request->string('note')->value(), $this->user($request)->id);
+
+        return to_route('admin.content.articles.edit', $article)->with('status', __('content.updates.added'));
+    }
+
+    public function restore(Request $request, RestoreRevision $restore, Article $article, ArticleRevision $revision): RedirectResponse
+    {
+        abort_unless(ArticleRules::canEdit($this->user($request), $article) && $revision->article_id === $article->id, 403);
+        $restore->handle($article, $revision, $this->user($request)->id);
+
+        return to_route('admin.content.articles.edit', $article)->with('status', __('content.revisions.restored', ['date' => $revision->created_at->translatedFormat('j M Y, H:i')]));
+    }
+
+    public function translate(Request $request, CreateTranslation $translate, Editions $editions, Article $article): RedirectResponse
+    {
+        abort_unless($this->user($request)->can('content.create'), 403);
+        $request->validate(['locale' => ['required', Rule::in($editions->enabled())]]);
+        $copy = $translate->handle($article, $request->string('locale')->value(), $this->user($request)->id);
+
+        return to_route('admin.content.articles.edit', $copy)->with('status', __('content.translations.created'));
+    }
+
+    public function destroy(Request $request, Article $article): RedirectResponse
+    {
+        abort_unless(ArticleRules::canEdit($this->user($request), $article) && $article->first_published_at === null, 403);
+        $article->delete();
+
+        return to_route('admin.content.articles.index')->with('status', __('content.articles.deleted', ['headline' => $article->headline]));
+    }
+
+    /**
+     * Saving, then publishing, scheduling or just staying in the editor,
+     * depending on the button pressed.
+     */
+    private function afterSave(Request $request, Article $article, string $message): RedirectResponse
+    {
+        $intent = $request->string('intent')->value();
+        $user = $this->user($request);
+
+        if (in_array($intent, ['publish', 'schedule'], true)) {
+            abort_unless(ArticleRules::canPublish($user, $article), 403);
+            $at = $intent === 'schedule' && $request->filled('publish_at') ? CarbonImmutable::parse($request->string('publish_at')->value(), config()->string('app.timezone')) : null;
+            resolve(PublishArticle::class)->handle($article, $at, $user->id);
+            $message = $article->status === ArticleStatus::Scheduled
+                ? __('content.articles.scheduled', ['date' => $article->published_at?->timezone(config()->string('app.timezone'))->translatedFormat('j M Y, H:i')])
+                : __('content.articles.published');
+        }
+
+        return to_route('admin.content.articles.edit', $article)->with('status', $message);
+    }
+
+    /** @param list<int|null|mixed> $defaultAuthors */
+    private function editor(Article $article, array $defaultAuthors = []): View
+    {
+        $terms = resolve(Terms::class);
+        $slugs = resolve(SlugRegistry::class);
+        $editions = resolve(Editions::class);
+        $exists = $article->exists;
+        $translations = $exists ? Article::query()->where('translation_group', $article->translation_group)->whereKeyNot($article->id)->get(['id', 'locale', 'headline', 'status']) : new EloquentCollection;
+
+        return view('content.articles.edit', [
+            'article' => $article,
+            'genres' => Genre::cases(),
+            'categories' => $terms->categoryTree($article->locale),
+            'topics' => $terms->topics($article->locale),
+            'authors' => Author::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'authorIds' => $exists ? $article->authorIds() : array_values(array_filter(array_map(static fn (mixed $id): ?int => is_numeric($id) ? (int) $id : null, $defaultAuthors))),
+            'tags' => $exists ? implode(', ', array_map(static fn (TermData $term): string => $term->name, $terms->many(Terms::TAG, $article->tagIds(), $article->locale))) : '',
+            'topicIds' => $exists ? $article->topicIds() : [],
+            'revisions' => $exists ? $article->revisions()->with('user')->limit(30)->get() : collect(),
+            'updates' => $exists ? $article->updates()->get() : collect(),
+            'translations' => $translations,
+            'missingEditions' => array_values(array_diff($editions->enabled(), [$article->locale, ...$translations->map(static fn (Article $t): string => $t->locale)->all()])),
+            'url' => $exists ? $slugs->url(Article::TYPE, $article->id, $article->locale) : null,
+            'updateKinds' => UpdateKind::cases(),
+        ]);
+    }
+
+    private function user(Request $request): User
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        return $user;
+    }
+}

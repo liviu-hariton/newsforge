@@ -1,0 +1,103 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Content\Http\Requests;
+
+use App\Modules\Content\Data\Genre;
+use App\Modules\Content\Models\Article;
+use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use Closure;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
+final class ArticleRequest extends FormRequest
+{
+    /** @return array<string, mixed> */
+    public function rules(): array
+    {
+        return [
+            'headline' => ['required', 'string', 'max:300'],
+            'subheadline' => ['nullable', 'string', 'max:300'],
+            'standfirst' => ['nullable', 'string', 'max:1000'],
+            'body' => ['nullable', 'json'],
+            'slug' => ['nullable', 'string', 'max:160', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'genre' => ['required', Rule::in(Genre::values())],
+            'genre_data' => ['nullable', 'array'],
+            'genre_data.*' => ['nullable'],
+            'genre_data.rating' => ['nullable', 'numeric', 'between:0,5'],
+            'genre_data.sponsor_name' => [Rule::requiredIf($this->input('genre') === Genre::Sponsored->value), 'nullable', 'string', 'max:200'],
+            'genre_data.sponsor_url' => ['nullable', 'url', 'max:500'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'lead_media_id' => ['nullable', 'integer', 'exists:media_items,id'],
+            'tags' => ['nullable', 'string', 'max:2000'],
+            'topic_ids' => ['nullable', 'array'],
+            'topic_ids.*' => ['integer', 'exists:topics,id'],
+            'author_ids' => ['nullable', 'array'],
+            'author_ids.*' => ['integer', 'exists:authors,id'],
+            'seo_title' => ['nullable', 'string', 'max:70'],
+            'seo_description' => ['nullable', 'string', 'max:170'],
+            'social_title' => ['nullable', 'string', 'max:120'],
+            'social_description' => ['nullable', 'string', 'max:300'],
+            'is_premium' => ['boolean'],
+            'locale' => ['nullable', Rule::in(resolve(Editions::class)->enabled())],
+            'publish_at' => ['nullable', 'date'],
+        ];
+    }
+
+    /** @return list<Closure(Validator): void> */
+    public function after(): array
+    {
+        return [function (Validator $validator): void {
+            $article = $this->route('article');
+            $article = $article instanceof Article ? $article : null;
+            $slug = $this->filled('slug') ? $this->string('slug')->value() : ($article?->slug ?: Str::slug($this->string('headline')->value()));
+            $locale = $article instanceof Article ? $article->locale : ($this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default());
+
+            if ($slug !== '' && ! resolve(SlugRegistry::class)->isAvailable($locale, $slug, Article::TYPE, $article?->id)) {
+                $validator->errors()->add('slug', __('content.articles.slug_taken', ['path' => '/'.$slug]));
+            }
+        }];
+    }
+
+    /**
+     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, locale: string}
+     */
+    public function article(): array
+    {
+        $optional = fn (string $key): ?string => $this->filled($key) ? $this->string($key)->trim()->value() : null;
+        $body = $this->filled('body') ? json_decode($this->string('body')->value(), true) : null;
+        $ints = fn (string $key): array => array_values(array_filter(array_map(static fn (mixed $v): ?int => is_numeric($v) ? (int) $v : null, (array) $this->input($key, []))));
+        $genreData = [];
+
+        foreach ((array) $this->input('genre_data', []) as $key => $value) {
+            if (is_string($value) && trim($value) !== '') {
+                $genreData[(string) $key] = trim($value);
+            }
+        }
+
+        return [
+            'headline' => $this->string('headline')->trim()->value(),
+            'subheadline' => $optional('subheadline'),
+            'standfirst' => $optional('standfirst'),
+            'body' => is_array($body) ? $body : null,
+            'slug' => $optional('slug'),
+            'genre' => $this->string('genre')->value(),
+            'genre_data' => $genreData,
+            'category_id' => $this->filled('category_id') ? $this->integer('category_id') : null,
+            'lead_media_id' => $this->filled('lead_media_id') ? $this->integer('lead_media_id') : null,
+            'tags' => array_values(array_filter(array_map(trim(...), explode(',', $this->string('tags')->value())))),
+            'topic_ids' => $ints('topic_ids'),
+            'author_ids' => $ints('author_ids'),
+            'seo_title' => $optional('seo_title'),
+            'seo_description' => $optional('seo_description'),
+            'social_title' => $optional('social_title'),
+            'social_description' => $optional('social_description'),
+            'is_premium' => $this->boolean('is_premium'),
+            'locale' => $this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default(),
+        ];
+    }
+}
