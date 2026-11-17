@@ -7,6 +7,7 @@ use App\Modules\Platform\Settings\EditionSettings;
 use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
 use App\Modules\Platform\Settings\StorageSettings;
+use App\Modules\Search\Settings\SearchSettings;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
 use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
@@ -25,6 +26,7 @@ return [
         EditionSettings::class,
         NewsroomSettings::class,
         DistributionSettings::class,
+        SearchSettings::class,
         StorageSettings::class,
     ],
 
@@ -42,6 +44,7 @@ return [
         database_path('settings'),
         app_path('Modules/Platform/Database/Settings'),
         app_path('Modules/Distribution/Database/Settings'),
+        app_path('Modules/Search/Database/Settings'),
     ],
 
     /*

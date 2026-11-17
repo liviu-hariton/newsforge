@@ -51,6 +51,17 @@ return [
         'locales' => ['ro', 'en'],
     ],
 
+    // The first search settings (Settings → Search manages them afterwards).
+    'search' => [
+        'driver' => env('SEARCH_DRIVER', 'postgres'),
+        'typesense' => [
+            'nodes' => env('TYPESENSE_NODES'),
+            'api_key' => env('TYPESENSE_API_KEY'),
+            'collection' => env('TYPESENSE_COLLECTION', 'newsforge_articles'),
+            'timeout' => env('TYPESENSE_TIMEOUT', 2.0),
+        ],
+    ],
+
     // Where security reports go (/.well-known/security.txt); empty: the newsroom's email.
     'security_contact' => env('SECURITY_CONTACT'),
 
