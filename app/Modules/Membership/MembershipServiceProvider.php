@@ -6,11 +6,28 @@ namespace App\Modules\Membership;
 
 use App\Modules\Membership\Access\DefaultAccessPolicy;
 use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\Payments;
+use App\Modules\Membership\Payments\DatabasePayments;
+use App\Modules\Membership\Payments\Drivers\Bpc\BpcDriver;
+use App\Modules\Membership\Payments\Drivers\DemoPaymentDriver;
+use App\Modules\Membership\Payments\Drivers\EuPlatesc\EuPlatescDriver;
+use App\Modules\Membership\Payments\Drivers\LibraPay\LibraPayDriver;
+use App\Modules\Membership\Payments\Drivers\Netopia\NetopiaDriver;
+use App\Modules\Membership\Payments\Drivers\PayU\PayUDriver;
+use App\Modules\Membership\Payments\Drivers\Stripe\StripeDriver;
+use App\Modules\Membership\Payments\PaymentWebhooks;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\Drivers;
+use App\Modules\Platform\Contracts\WebhookHandlers;
+use App\Modules\Platform\Data\CredentialField;
+use App\Modules\Platform\Data\DriverDefinition;
+use App\Modules\Platform\Data\DriverFamily;
 use Override;
 
 /**
- * Plans, paywall rules, the access policy, subscriptions, donations, prompts and invoices.
+ * Plans, paywall rules, the access policy, subscriptions, donations, prompts
+ * and invoices (PLAN › Reader revenue). Card payments come from SyncSHOP's
+ * Checkout, adapted to anything payable.
  */
 final class MembershipServiceProvider extends ModuleServiceProvider
 {
@@ -18,5 +35,53 @@ final class MembershipServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(AccessPolicy::class, DefaultAccessPolicy::class);
+        $this->app->singleton(Payments::class, DatabasePayments::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/payments.php'));
+
+        $drivers = $this->app->make(Drivers::class);
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, DemoPaymentDriver::KEY, 'Demo', DemoPaymentDriver::class, demo: true));
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, StripeDriver::KEY, 'Stripe', StripeDriver::class, [
+            CredentialField::secret('secret_key', 'membership.stripe.fields.secret_key', help: 'membership.stripe.help.secret_key'),
+            CredentialField::secret('webhook_secret', 'membership.stripe.fields.webhook_secret', help: 'membership.stripe.help.webhook_secret'),
+        ]));
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, NetopiaDriver::KEY, 'NETOPIA Payments', NetopiaDriver::class, [
+            CredentialField::secret('api_key', 'membership.netopia.fields.api_key', help: 'membership.netopia.help.api_key'),
+            CredentialField::text('pos_signature', 'membership.netopia.fields.pos_signature', help: 'membership.netopia.help.pos_signature'),
+            CredentialField::text('base_url', 'membership.netopia.fields.base_url', help: 'membership.netopia.help.base_url'),
+            CredentialField::textarea('public_key', 'membership.netopia.fields.public_key', help: 'membership.netopia.help.public_key'),
+        ]));
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, PayUDriver::KEY, 'PayU', PayUDriver::class, [
+            CredentialField::text('pos_id', 'membership.payu.fields.pos_id', help: 'membership.payu.help.pos_id'),
+            CredentialField::secret('client_secret', 'membership.payu.fields.client_secret', help: 'membership.payu.help.client_secret'),
+        ], sandbox: true));
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, EuPlatescDriver::KEY, 'EuPlătesc', EuPlatescDriver::class, [
+            CredentialField::text('merchant_id', 'membership.euplatesc.fields.merchant_id', help: 'membership.euplatesc.help.merchant_id'),
+            CredentialField::secret('key', 'membership.euplatesc.fields.key', help: 'membership.euplatesc.help.key'),
+        ]));
+        $drivers->register(new DriverDefinition(DriverFamily::Payment, LibraPayDriver::KEY, 'LibraPay', LibraPayDriver::class, [
+            CredentialField::text('merchant', 'membership.librapay.fields.merchant', help: 'membership.librapay.help.merchant'),
+            CredentialField::text('terminal', 'membership.librapay.fields.terminal'),
+            CredentialField::secret('key', 'membership.librapay.fields.key', help: 'membership.librapay.help.key'),
+            CredentialField::text('merchant_name', 'membership.librapay.fields.merchant_name', help: 'membership.librapay.help.merchant_name'),
+            CredentialField::text('merchant_url', 'membership.librapay.fields.merchant_url'),
+            CredentialField::text('email', 'membership.librapay.fields.email'),
+        ], sandbox: true));
+
+        foreach ([BpcDriver::ING => 'ING WebPay', BpcDriver::BT => 'BT iPay'] as $key => $name) {
+            $drivers->register(new DriverDefinition(DriverFamily::Payment, $key, $name, BpcDriver::class, [
+                CredentialField::text('username', 'membership.bpc.fields.username', help: 'membership.bpc.help.username'),
+                CredentialField::secret('password', 'membership.bpc.fields.password'),
+                CredentialField::text('base_url', 'membership.bpc.fields.base_url', help: 'membership.bpc.help.base_url_'.$key),
+            ]));
+        }
+
+        $this->app->make(WebhookHandlers::class)->register(DriverFamily::Payment, PaymentWebhooks::class);
     }
 }
