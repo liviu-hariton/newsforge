@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Distribution\Settings\DistributionSettings;
+use App\Modules\Membership\Settings\InvoiceSettings;
 use App\Modules\Membership\Settings\MembershipSettings;
 use App\Modules\Membership\Settings\PaywallSettings;
 use App\Modules\Platform\Settings\EditionSettings;
@@ -35,6 +36,7 @@ return [
         TipSettings::class,
         MembershipSettings::class,
         PaywallSettings::class,
+        InvoiceSettings::class,
         StorageSettings::class,
     ],
 

@@ -8,6 +8,7 @@ use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Data\PlanInterval;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Models\Plan;
+use App\Modules\Membership\Settings\InvoiceSettings;
 use App\Modules\Membership\Settings\MembershipSettings;
 use App\Modules\Platform\Contracts\Editions;
 use Illuminate\Contracts\View\View;
@@ -25,11 +26,11 @@ final class PlanController
     /** Currencies a plan can be priced in. */
     public const array CURRENCIES = ['RON', 'EUR', 'USD', 'GBP'];
 
-    public function index(MembershipSettings $settings): View
+    public function index(MembershipSettings $settings, InvoiceSettings $invoicing): View
     {
         $counts = Membership::query()->toBase()->whereIn('status', [MembershipStatus::Active->value, MembershipStatus::PastDue->value])->selectRaw('plan_id, count(*) as total')->groupBy('plan_id')->pluck('total', 'plan_id')->all();
 
-        return view('membership.admin.plans.index', ['plans' => Plan::query()->orderBy('position')->orderBy('id')->get(), 'members' => $counts, 'settings' => $settings]);
+        return view('membership.admin.plans.index', ['plans' => Plan::query()->orderBy('position')->orderBy('id')->get(), 'members' => $counts, 'settings' => $settings, 'invoicing' => $invoicing]);
     }
 
     public function create(): View
@@ -54,6 +55,16 @@ final class PlanController
         $plan->update($this->validated($request, $editions));
 
         return to_route('admin.membership.plans.edit', $plan)->with('status', __('membership.admin.plan_saved'));
+    }
+
+    public function invoicing(Request $request, InvoiceSettings $settings): RedirectResponse
+    {
+        $request->validate(['vat_percent' => ['required', 'numeric', 'between:0,30'], 'line' => ['required', 'string', 'max:200']]);
+        $settings->vat_percent = (string) (float) $request->string('vat_percent')->value();
+        $settings->line = $request->string('line')->trim()->value();
+        $settings->save();
+
+        return back()->with('status', __('membership.admin.settings_saved'));
     }
 
     public function settings(Request $request, MembershipSettings $settings): RedirectResponse

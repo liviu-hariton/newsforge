@@ -7,17 +7,22 @@ namespace App\Modules\Membership\Http\Controllers;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderPages;
 use App\Modules\Audience\Data\ReaderView;
+use App\Modules\Membership\Contracts\InvoiceDriver;
 use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Data\SavedCard;
 use App\Modules\Membership\Engine\Lifecycle;
+use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Support\MembershipPages;
+use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Platform\Data\DriverFamily;
 use App\Support\Dates;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 /**
@@ -50,6 +55,7 @@ final readonly class AccountController
             'membership' => $membership,
             'card' => $membership?->card_id !== null ? array_find($this->payments->cards($reader->id), static fn (SavedCard $card): bool => $card->id === $membership->card_id) : null,
             'paid' => $this->payments->paidBy($reader->id),
+            'invoices' => Invoice::query()->where('reader_id', $reader->id)->where('status', 'issued')->latest('issued_on')->limit(24)->get(),
             'action' => $this->pages->url('account', $locale),
             'join' => $this->pages->url('plans', $locale),
         ])->header('Cache-Control', 'no-store');
@@ -105,6 +111,29 @@ final readonly class AccountController
         $membership->record('card_forgotten');
 
         return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __('membership.account.card_forgotten'));
+    }
+
+    /** The reader's own invoice, as the PDF the invoicing service made (kept once fetched). */
+    public function invoice(Request $request, Drivers $drivers): Response
+    {
+        $this->locale($request);
+        $reader = $this->readers->current();
+        abort_unless($reader instanceof ReaderView, 403);
+        $id = $request->route('invoice');
+        $invoice = Invoice::query()->whereKey(is_numeric($id) ? (int) $id : 0)->where('reader_id', $reader->id)->where('status', 'issued')->first();
+        abort_unless($invoice instanceof Invoice, 404);
+
+        if ($invoice->pdf_path === null || ! Storage::disk('private')->exists($invoice->pdf_path)) {
+            $pdf = $drivers->make(DriverFamily::Invoice, $invoice->driver, InvoiceDriver::class)->pdf($invoice->reference());
+            $invoice->update(['pdf_path' => 'invoices/'.$invoice->id.'.pdf']);
+            Storage::disk('private')->put((string) $invoice->pdf_path, $pdf);
+        }
+
+        return response((string) Storage::disk('private')->get((string) $invoice->pdf_path), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="factura-'.preg_replace('/[^A-Za-z0-9-]/', '-', $invoice->label()).'.pdf"',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     public static function latest(int $readerId): ?Membership

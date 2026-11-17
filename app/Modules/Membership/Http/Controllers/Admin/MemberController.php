@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Engine\Lifecycle;
+use App\Modules\Membership\Jobs\IssueInvoice;
+use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,7 +42,17 @@ final class MemberController
             'membership' => $membership->load('plan'),
             'reader' => $readers->find($membership->reader_id),
             'events' => $membership->events()->latest('id')->limit(50)->get(),
+            'invoices' => Invoice::query()->where('membership_id', $membership->id)->latest('id')->get(),
         ]);
+    }
+
+    /** An invoice the service refused: tried again now (the service's answer is shown). */
+    public function retryInvoice(Invoice $invoice): RedirectResponse
+    {
+        abort_unless($invoice->status === 'failed', 409);
+        dispatch_sync(new IssueInvoice($invoice->payment_id));
+
+        return back()->with('status', __('membership.admin.invoice_retried'));
     }
 
     /** Ends it now (a refund, a request by phone): recorded with who did it. */

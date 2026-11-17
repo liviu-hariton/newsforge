@@ -64,11 +64,20 @@ final readonly class JoinController
         $request->validate([
             'plan' => ['required', 'integer', 'in:'.implode(',', self::onSale($currency)->modelKeys() ?: [0])],
             'terms' => ['accepted'],
-        ], [], ['plan' => mb_strtolower((string) __('membership.join.plan')), 'terms' => mb_strtolower((string) __('membership.join.terms_short'))]);
+            'billing' => ['array'],
+            'billing.*' => ['nullable', 'string', 'max:200'],
+            'billing.tax_id' => ['nullable', 'required_with:billing.company', 'string', 'max:20'],
+            'billing.company' => ['nullable', 'required_with:billing.tax_id', 'string', 'max:200'],
+        ], [], ['plan' => mb_strtolower((string) __('membership.join.plan')), 'terms' => mb_strtolower((string) __('membership.join.terms_short')), 'billing.company' => mb_strtolower((string) __('membership.join.billing.company')), 'billing.tax_id' => mb_strtolower((string) __('membership.join.billing.tax_id'))]);
 
         $plan = Plan::query()->findOrFail($request->integer('plan'));
         $autoRenew = $request->boolean('auto_renew') && $payments->recurringAvailable();
         $membership = $lifecycle->start($plan, $reader->id, $currency, $locale, $autoRenew);
+        $billing = array_filter(array_map(static fn (mixed $v): ?string => is_string($v) && trim($v) !== '' ? trim($v) : null, array_intersect_key((array) $request->input('billing', []), array_flip(['company', 'tax_id', 'registration', 'street', 'locality', 'county']))));
+
+        if (isset($billing['company'])) {
+            $membership->update(['billing' => $billing]);
+        }
 
         try {
             $start = $payments->start($lifecycle->order($membership, $reader, $autoRenew));

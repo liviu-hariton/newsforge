@@ -26,6 +26,16 @@
             </div>
         </div>
         <div class="col-12 col-xl-4">
+            <form method="POST" action="{{ route('admin.membership.invoicing') }}" class="card mb-3" novalidate>
+                @csrf @method('PUT')
+                <div class="card-body">
+                    <h2 class="card-title">{{ __('membership.admin.invoicing') }}</h2>
+                    <p class="text-secondary small">{{ __('membership.admin.invoicing_help') }}</p>
+                    <x-form.field name="vat_percent" type="number" step="0.01" min="0" max="30" :label="__('membership.admin.vat_percent')" :value="$invoicing->vat_percent" :help="__('membership.admin.vat_percent_help')" required />
+                    <x-form.field name="line" :label="__('membership.admin.invoice_line')" :value="$invoicing->line" :help="__('membership.admin.invoice_line_help')" required />
+                    <button type="submit" class="btn">{{ __('membership.admin.save') }}</button>
+                </div>
+            </form>
             <form method="POST" action="{{ route('admin.membership.settings') }}" class="card" novalidate>
                 @csrf @method('PUT')
                 <div class="card-body">

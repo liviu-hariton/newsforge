@@ -38,10 +38,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $failed_attempts
  * @property CarbonImmutable|null $next_attempt_at
  * @property string|null $last_failure
+ * @property array<string, string>|null $billing who the invoice is made out to (a company), as given when joining
  * @property CarbonImmutable $created_at
  * @property-read Plan $plan
  */
-#[Fillable(['number', 'plan_id', 'reader_id', 'status', 'currency', 'amount', 'interval', 'interval_count', 'locale', 'card_id', 'auto_renew', 'started_at', 'current_period_end', 'cancel_at_period_end', 'cancelled_at', 'paused_at', 'failed_attempts', 'next_attempt_at', 'last_failure'])]
+#[Fillable(['number', 'plan_id', 'reader_id', 'status', 'currency', 'amount', 'interval', 'interval_count', 'locale', 'card_id', 'auto_renew', 'started_at', 'current_period_end', 'cancel_at_period_end', 'cancelled_at', 'paused_at', 'failed_attempts', 'next_attempt_at', 'last_failure', 'billing'])]
 final class Membership extends Model
 {
     /** @return BelongsTo<Plan, $this> */
@@ -72,6 +73,7 @@ final class Membership extends Model
             'status' => MembershipStatus::class,
             'interval' => PlanInterval::class,
             'auto_renew' => 'boolean',
+            'billing' => 'array',
             'cancel_at_period_end' => 'boolean',
             'started_at' => 'immutable_datetime',
             'current_period_end' => 'immutable_datetime',

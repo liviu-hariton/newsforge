@@ -42,3 +42,12 @@ Permissions: *Manage membership plans and payment retries* (the audience manager
 A story read once stays open for the rest of the month. Signed-in readers are counted on the server; readers without an account by a cookie holding only the ids of the stories they opened, signed so it cannot be changed, and kept only to the end of the month.
 
 Search engines verified by their published method (reverse DNS to googlebot.com or search.msn.com, then forward DNS back to the same address) read gated stories in full, and the page's structured data marks them as not free (`isAccessibleForFree` with the gated part), as Google asks of paywalled sites. A crawler that only claims to be one gets what any reader gets.
+
+## Invoices
+
+Each membership payment is invoiced through the invoicing service marked as default in **Settings → Integrations → Invoicing**: **SmartBill**, **Oblio** or **FGO** (they number the invoice in your series, send it to e-Factura and make the PDF). With none switched on, no invoice is issued.
+
+- Under **Members → Plans → Invoicing** set the **VAT rate** your publication applies to subscriptions (ask your accountant; 0 if you are not VAT registered) and the **invoice line** (`:plan` becomes the plan's name).
+- A reader who needs an invoice on a company fills in *I need an invoice on a company* when joining (company, tax number, address); the others get one in their name.
+- Invoices in another currency carry the BNR rate of their issue date, which Newsforge fetches every banking day at 13:30 (*Settings → Scheduled tasks → BNR exchange rates*).
+- Readers download their invoices from *My account → Membership*. A member's page in the admin lists them; an invoice the service refused shows its reason and **Try again**.

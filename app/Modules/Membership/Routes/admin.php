@@ -13,6 +13,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])->prefix('admin/membe
     Route::middleware('can:'.Permission::MembershipManage->value)->group(static function (): void {
         Route::resource('plans', PlanController::class)->except(['show', 'destroy'])->names('plans');
         Route::put('settings', [PlanController::class, 'settings'])->name('settings');
+        Route::put('invoicing', [PlanController::class, 'invoicing'])->name('invoicing');
         Route::get('paywall', [PaywallController::class, 'edit'])->name('paywall');
         Route::put('paywall', [PaywallController::class, 'update'])->name('paywall.update');
     });
@@ -21,5 +22,6 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])->prefix('admin/membe
         Route::get('members', [MemberController::class, 'index'])->name('members.index');
         Route::get('members/{membership}', [MemberController::class, 'show'])->name('members.show');
         Route::post('members/{membership}/cancel', [MemberController::class, 'cancel'])->middleware('password.confirm')->name('members.cancel');
+        Route::post('invoices/{invoice}/retry', [MemberController::class, 'retryInvoice'])->middleware('throttle:10,1')->name('invoices.retry');
     });
 });

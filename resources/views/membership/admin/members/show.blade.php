@@ -21,6 +21,24 @@
             </section>
         </div>
         <div class="col-12 col-xl-5">
+            <section class="card mb-3">
+                <div class="card-header"><h2 class="card-title">{{ __('membership.admin.invoices') }}</h2></div>
+                <ul class="list-group list-group-flush">
+                    @forelse ($invoices as $invoice)
+                        <li class="list-group-item">
+                            @if ($invoice->status === 'issued')
+                                <span class="nf-num">{{ $invoice->label() }}</span> · {{ MoneyFormat::format($invoice->money()) }} · {{ $invoice->issued_on?->format('d.m.Y') }}
+                            @else
+                                <x-status-badge tone="danger">{{ __('membership.admin.invoice_failed') }}</x-status-badge>
+                                <span class="d-block small text-secondary mt-1">{{ $invoice->error }}</span>
+                                <form method="POST" action="{{ route('admin.membership.invoices.retry', $invoice) }}" class="mt-2">@csrf<button type="submit" class="btn btn-sm">{{ __('membership.admin.invoice_retry') }}</button></form>
+                            @endif
+                        </li>
+                    @empty
+                        <li class="list-group-item text-secondary">{{ __('membership.admin.no_invoices') }}</li>
+                    @endforelse
+                </ul>
+            </section>
             <section class="card">
                 <div class="card-body">
                     <dl class="nf-facts mb-3">

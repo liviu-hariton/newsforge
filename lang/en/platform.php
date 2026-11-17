@@ -294,9 +294,11 @@ return [
             'average' => 'Average time',
         ],
         'groups' => [
+            'money' => 'Money',
             'maintenance' => 'Maintenance',
         ],
         'tasks' => [
+            'fetch_rates' => ['label' => 'BNR exchange rates', 'help' => 'Fetches the reference rates BNR published in the last ten banking days (BNR publishes them around 13:00). Invoices in another currency use the rate of their issue date, never a newer one.'],
             'prune_runs' => [
                 'label' => 'Clean up the task history',
                 'help' => 'Deletes runs older than 30 days, keeping each task’s latest 20. Runs at night, while the site is quiet.',
