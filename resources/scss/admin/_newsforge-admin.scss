@@ -647,3 +647,36 @@ $stage-kinds: (
         white-space: normal;
     }
 }
+
+// Repeatable rows in a form (ownership owners, funding years).
+.nf-repeat-row {
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border-color);
+
+    &:first-of-type {
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+// A short list of read-only facts: term above value.
+.nf-facts {
+    display: grid;
+    gap: 0.125rem;
+
+    dt {
+        color: var(--secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    dd {
+        margin: 0 0 0.5rem;
+    }
+}
+
+// The save button stays in view beside a long form.
+.nf-sticky-actions {
+    position: sticky;
+    top: 1rem;
+}

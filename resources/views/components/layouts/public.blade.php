@@ -128,12 +128,12 @@
                     @if ($newsroom->tagline)<p>{{ $newsroom->tagline }}</p>@endif
                 </div>
                 @php($transparency = array_intersect_key($c['trust'], array_flip(['ownership', 'corrections_policy', 'ethics_policy', 'diversity_policy', 'feedback_policy', 'accessibility', 'community_rules'])))
-                @if ($transparency !== [] || Route::has('corrections'))
+                @if ($transparency !== [] || ($c['corrections'] ?? null))
                     <nav aria-labelledby="footer-transparency">
                         <h2 class="nf-site-footer__heading" id="footer-transparency">{{ __('public.transparency') }}</h2>
                         <ul>
                             @foreach ($transparency as $link)<li><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></li>@endforeach
-                            @if (Route::has('corrections'))<li><a href="{{ route('corrections') }}">{{ __('public.corrections') }}</a></li>@endif
+                            @if ($c['corrections'] ?? null)<li><a href="{{ $c['corrections'] }}">{{ __('public.corrections') }}</a></li>@endif
                         </ul>
                     </nav>
                 @endif

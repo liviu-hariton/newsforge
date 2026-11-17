@@ -36,7 +36,11 @@ final class PageController
 
     public function create(Request $request, Editions $editions): View
     {
-        return $this->form(new Page(['is_published' => false]), $editions->default());
+        // ?role=ownership starts the page with that trust role, when no page has it yet.
+        $role = $request->string('role')->value();
+        $role = in_array($role, TrustRoles::ROLES, true) && ! Page::query()->where('trust_role', $role)->exists() ? $role : null;
+
+        return $this->form(new Page(['is_published' => false, 'trust_role' => $role]), $editions->default());
     }
 
     public function store(Request $request, SavePage $save, Editions $editions): RedirectResponse

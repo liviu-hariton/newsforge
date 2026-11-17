@@ -26,6 +26,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
+- [Trust and transparency](admin/trust.md): trust pages, the ownership disclosure, the corrections page
 - [SEO and AI crawlers](admin/seo-and-ai.md)
 - [Search](admin/search.md)
 - [Integrations](admin/integrations.md)

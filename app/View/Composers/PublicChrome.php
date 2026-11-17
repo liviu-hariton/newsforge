@@ -57,6 +57,7 @@ final class PublicChrome
             'footerMenu' => $this->chrome->menu('footer', $locale) ?? [],
             'banner' => $this->chrome->banner($locale),
             'search' => $this->search->url($locale),
+            'corrections' => $this->pages->correctionsUrl($locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),

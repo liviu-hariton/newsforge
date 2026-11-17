@@ -8,6 +8,7 @@ use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
 use App\Modules\Platform\Settings\StorageSettings;
 use App\Modules\Search\Settings\SearchSettings;
+use App\Modules\Trust\Settings\OwnershipSettings;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
 use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
@@ -27,6 +28,7 @@ return [
         NewsroomSettings::class,
         DistributionSettings::class,
         SearchSettings::class,
+        OwnershipSettings::class,
         StorageSettings::class,
     ],
 
@@ -45,6 +47,7 @@ return [
         app_path('Modules/Platform/Database/Settings'),
         app_path('Modules/Distribution/Database/Settings'),
         app_path('Modules/Search/Database/Settings'),
+        app_path('Modules/Trust/Database/Settings'),
     ],
 
     /*

@@ -765,6 +765,180 @@ a {
     }
 }
 
+// ---- Corrections (mockups/PublicPages › Corrections page) ------------------------
+.nf-corrections__intro,
+.nf-corrections__empty {
+    max-width: 42rem;
+    margin: 0 0 1.5rem;
+    color: var(--nf-text-secondary);
+    font: 400 1.0625rem/1.55 $nf-font-text;
+}
+
+.nf-corrections__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nf-correction {
+    display: grid;
+    gap: 0.25rem 0.875rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--nf-border);
+
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: 6rem minmax(0, 1fr);
+    }
+}
+
+.nf-correction__date {
+    color: var(--nf-correction);
+    font: 400 0.8125rem/1.6 $nf-font-mono;
+    font-variant-numeric: tabular-nums;
+}
+
+.nf-correction__story {
+    color: var(--nf-text);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nf-correction__note {
+    margin: 0.125rem 0 0;
+    color: var(--nf-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.nf-correction__kind {
+    color: var(--nf-text);
+    font-weight: 600;
+}
+
+// ---- Ownership disclosure and masthead (mockups/PublicPages) ----------------------
+.nf-disclosure {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--nf-border-strong);
+
+    h2 {
+        margin: 0 0 1rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    h3 {
+        margin: 1.75rem 0 0.5rem;
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+}
+
+.nf-disclosure__publisher {
+    display: grid;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.75rem;
+
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+
+    dt {
+        color: var(--nf-text-secondary);
+        font-weight: 600;
+    }
+
+    dd {
+        margin: 0 0 0.5rem;
+    }
+}
+
+.nf-disclosure__owners {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.125rem 0.75rem;
+        align-items: baseline;
+        padding-block: 0.625rem;
+        border-top: 1px solid var(--nf-border);
+    }
+}
+
+.nf-disclosure__name {
+    font-weight: 600;
+}
+
+.nf-disclosure__share {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.nf-disclosure__details,
+.nf-disclosure__payer {
+    flex-basis: 100%;
+    color: var(--nf-text-secondary);
+    font-size: 0.9375rem;
+}
+
+.nf-disclosure__table {
+    overflow-x: auto;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+        padding: 0.625rem 0.75rem 0.625rem 0;
+        border-top: 1px solid var(--nf-border);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    thead th {
+        border-top: 0;
+        color: var(--nf-text-secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+}
+
+.nf-disclosure__meta {
+    margin-top: 1.5rem;
+    color: var(--nf-text-muted);
+    font-size: 0.875rem;
+}
+
+.nf-team {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.125rem 0.75rem;
+        justify-content: space-between;
+        padding-block: 0.75rem;
+        border-top: 1px solid var(--nf-border);
+    }
+
+    a {
+        color: var(--nf-text);
+        font-weight: 600;
+    }
+}
+
+.nf-team__role {
+    color: var(--nf-text-secondary);
+}
+
 // ---- Search (mockups/PublicPages › Search results) ------------------------------
 .nf-search__form {
     margin-top: 1.25rem;

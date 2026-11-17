@@ -159,9 +159,7 @@ final readonly class SchemaBuilder implements StructuredData
             }
         }
 
-        if (Route::has('corrections') && ! isset($node['correctionsPolicy'])) {
-            $node['correctionsPolicy'] = route('corrections');
-        }
+        $node['correctionsPolicy'] ??= $this->pages->correctionsUrl($locale);
 
         return self::filter($node);
     }

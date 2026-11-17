@@ -22,4 +22,7 @@ interface Pages
      * @return list<array{url: string, lastmod: CarbonImmutable|null}>
      */
     public function standingUrls(string $locale): array;
+
+    /** The edition's corrections page ("/corecturi", "/en/corrections"). */
+    public function correctionsUrl(string $locale): string;
 }

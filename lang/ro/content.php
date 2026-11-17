@@ -222,4 +222,11 @@ return [
         'home' => 'Acasă',
         'other_editions' => 'Citește în',
     ],
+    'corrections_page' => [
+        'title' => 'Corecturi',
+        'intro' => 'Când greșim, corectăm vizibil: fiecare corectură, precizare sau actualizare apare sub articol și aici, cea mai nouă prima.',
+        'policy' => 'Cum corectăm',
+        'write' => 'Ai găsit o greșeală? Scrie-ne.',
+        'empty' => 'Încă nu a fost nevoie de nicio corectură.',
+    ],
 ];
