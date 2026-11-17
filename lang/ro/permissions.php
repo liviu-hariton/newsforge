@@ -35,6 +35,7 @@ return [
         'comments.moderate' => 'Moderează comentariile și raportările',
         'comments.manage' => 'Stabilește regulile comentariilor',
         'polls.manage' => 'Creează și închide sondaje',
+        'ads.manage' => 'Gestionează campaniile de reclame',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

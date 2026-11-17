@@ -18,6 +18,8 @@
             @include('public.sections.'.str_replace('_', '-', $section->type->value), ['section' => $section, 'media' => $media, 'first' => $loop->first])
         @endforeach
 
+        <x-ad slot="front" :category-id="isset($follow) && $follow['type'] === 'category' ? $follow['id'] : null" />
+
         @if ($list !== [])
             <section class="nf-front__list" aria-labelledby="all-stories">
                 <h2 class="nf-section-heading" id="all-stories">{{ $sections === [] && $heading ? $heading : __('fronts.all_stories') }}</h2>
