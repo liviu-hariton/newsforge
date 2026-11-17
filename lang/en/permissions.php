@@ -7,6 +7,7 @@ return [
         'access' => 'Access',
         'settings' => 'Settings',
         'content' => 'Content',
+        'readers' => 'Readers',
         'system' => 'System',
     ],
 
@@ -25,6 +26,8 @@ return [
         'pages.manage' => 'Manage pages (about, policies, contact)',
         'contacts.view' => 'Use the contacts directory (seeing details is logged)',
         'contacts.manage' => 'Manage all contacts: edit, export, delete',
+        'readers.view' => 'See reader accounts',
+        'readers.manage' => 'Manage readers: groups, closing, deleting',
         'tips.manage' => 'Configure the tip page and delete tips',
         'tips.read' => 'Read confidential tips',
         'live.post' => 'Post in their desk’s live coverage',

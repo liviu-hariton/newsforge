@@ -56,7 +56,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## Phase 3 — Readers and revenue
 
-- [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups
+- [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups — accounts, social login, follows, saved, history, preferences and groups done 2026-11-19; the registration wall comes with the meter (Membership)
 - [ ] Newsletters: lists, digests, scheduling, double opt-in, ESP drivers
 - [ ] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts
 - [ ] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report

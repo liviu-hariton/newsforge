@@ -31,3 +31,16 @@ Go to **Settings → Integrations → Reader sign-in**, choose the provider and 
 The integration page shows the **callback address** to give the provider, for example `https://example.com/account/connect/google/callback`. It is the same for every edition.
 
 Only the reader's name and e-mail address are asked for.
+
+## Readers in the admin
+
+**Readers** lists every account, with a search by address or name and filters for unconfirmed and closed accounts. It needs *See reader accounts* (the audience manager and moderators by default); changing anything needs *Manage readers* (the audience manager).
+
+A reader's page shows the account's state, when it was opened and last used, how the reader signs in, and how many stories they saved and things they follow. What they read and saved is not shown: it belongs to them.
+
+- **Close the account** signs the reader out on every device and keeps them out until you **reopen** it.
+- **Delete the account** erases it with everything it keeps, after you confirm your password; the activity log keeps who did it.
+
+### Groups
+
+**Readers → Groups** holds groups such as members, partners or a school. Access rules (memberships and the paywall) can name them. A reader is in a group when you add them (by e-mail address, one per line) or, if the group has an **e-mail domain**, when their confirmed address is at that domain: every confirmed `@liceul-tulcea.ro` reader is in the *Liceul Tulcea* group without anyone adding them.
