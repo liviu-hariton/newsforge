@@ -21,6 +21,7 @@ return [
         'filed' => 'Nothing filed yet.',
     ],
     'embargo' => 'Embargo until :time',
+    'alert_photo' => 'Photos:',
     'due' => 'Due :time',
     'pitched_by' => 'Pitched by :name',
     'photo_needed' => 'Photo: no photographer yet',

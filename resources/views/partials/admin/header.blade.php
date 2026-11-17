@@ -21,6 +21,27 @@
             </div>
 
             @auth
+                @php($unread = auth()->user()->unreadNotifications()->count())
+                <div class="nav-item dropdown" x-data="nfAlerts(@js(['latest' => route('admin.notifications.latest'), 'user' => auth()->id(), 'unread' => $unread, 'realtime' => config('broadcasting.default') === 'reverb']))">
+                    <button type="button" class="btn btn-icon position-relative" data-bs-toggle="dropdown" aria-expanded="false" x-on:click="refresh()"
+                            aria-label="{{ __('platform.alerts.title') }}" :aria-label="unread ? @js(__('platform.alerts.title')) + ' (' + unread + ')' : @js(__('platform.alerts.title'))">
+                        <x-icon name="bell" />
+                        <span class="badge bg-red text-white badge-pill nf-alerts__count" x-show="unread" x-text="unread > 99 ? '99+' : unread" @if (! $unread) x-cloak @endif>{{ $unread ?: '' }}</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-card nf-alerts">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3 class="card-title mb-0">{{ __('platform.alerts.title') }}</h3>
+                                <a href="{{ route('admin.notifications.settings') }}" class="small">{{ __('platform.alerts.settings') }}</a>
+                            </div>
+                            <div class="list-group list-group-flush nf-alerts__list" x-ref="list">
+                                @include('platform.notifications.items', ['notifications' => auth()->user()->notifications()->limit(8)->get()])
+                            </div>
+                            <div class="card-footer text-center"><a href="{{ route('admin.notifications.index') }}">{{ __('platform.alerts.all') }}</a></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link d-flex lh-1 p-0 px-2 border-0 bg-transparent" data-bs-toggle="dropdown"
                             aria-expanded="false" aria-label="{{ __('platform.admin.account') }}">

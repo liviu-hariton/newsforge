@@ -6,9 +6,12 @@ namespace App\Modules\Editorial\Support;
 
 use App\Models\User;
 use App\Modules\Content\Contracts\EditLock;
+use App\Modules\Content\Contracts\Stories;
 use App\Modules\Editorial\Events\LockChanged;
 use App\Modules\Editorial\Models\Lock;
 use App\Modules\Editorial\Models\Transition;
+use App\Modules\Platform\Contracts\StaffNotifier;
+use App\Modules\Platform\Data\AlertType;
 use Illuminate\Contracts\Cache\LockProvider;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +28,7 @@ final readonly class Locks implements EditLock
     /** Seconds a viewer stays listed after their last heartbeat. */
     private const int PRESENT_FOR = 45;
 
-    public function __construct(private Repository $cache) {}
+    public function __construct(private Repository $cache, private StaffNotifier $notifier, private Stories $stories) {}
 
     public function holder(int $articleId): ?array
     {
@@ -69,6 +72,7 @@ final readonly class Locks implements EditLock
         if ($previous instanceof Lock && $previous->user_id !== $user->id) {
             Transition::query()->create(['article_id' => $articleId, 'event' => 'takeover', 'user_id' => $user->id, 'note' => $previous->user()->value('name'), 'created_at' => now()]);
             self::tell(new LockChanged($articleId, $user->id, $user->name, $previous->user_id));
+            $this->notifier->notify([$previous->user_id], AlertType::EditingTaken, (string) $this->stories->find($articleId)?->headline, null, route('admin.content.articles.edit', $articleId), $user->id);
         }
     }
 

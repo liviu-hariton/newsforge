@@ -5,6 +5,7 @@ import '@tabler/core/js/src/bootstrap/collapse';
 import '@tabler/core/js/src/dropdown';
 import '@tabler/core/js/src/tooltip';
 
+import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
 import { initSearchShortcut } from './search-shortcut';
 import { initThemeSwitch } from './theme';
@@ -15,6 +16,7 @@ initConfirm();
 
 // Pinning stories on a front: search published stories, keep an ordered list.
 document.addEventListener('alpine:init', () => {
+    initAlerts(window.Alpine);
     window.Alpine.data('nfStoryPicker', (config) => ({
         query: '',
         results: [],
