@@ -29,6 +29,8 @@ return [
         'send' => 'Send the tip',
         'thanks' => 'Thank you. We got your message.',
         'thanks_text' => 'We will read it soon. If you left a way to reach you, we may come back with questions. The message is deleted after :days days.',
+        'expired' => 'The page expired or the message went too fast. We kept what you wrote: press “Send the tip” again.',
+        'busy_files' => 'We are receiving many files right now. Send the message without them or try again in an hour.',
         'busy' => 'We are receiving many messages right now. Please try again in a minute.',
     ],
     'inbox' => [

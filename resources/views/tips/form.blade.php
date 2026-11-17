@@ -53,6 +53,7 @@
                     <input id="tip-files" name="files[]" type="file" multiple aria-describedby="tip-files-help" @if ($tipErrors->has('files') || $tipErrors->has('files.*')) aria-invalid="true" @endif>
                     <p class="nf-field__help" id="tip-files-help">{{ __('tips.public.files_help', ['count' => $maxFiles, 'mb' => $maxMb]) }}</p>
                 </div>
+                <input type="hidden" name="t" value="{{ $token }}">
                 <div class="nf-tips__trap" aria-hidden="true">
                     <label for="tip-website">Website</label>
                     <input id="tip-website" name="website" type="text" tabindex="-1" autocomplete="off">

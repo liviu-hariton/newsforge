@@ -8,6 +8,7 @@ use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Tips\Actions\ReceiveTip;
 use App\Modules\Tips\Contracts\TipPage;
 use App\Modules\Tips\Settings\TipSettings;
+use App\Modules\Tips\Support\FormToken;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -28,6 +29,9 @@ final class TipFormController
 
     public const int MAX_KB = 10240;
 
+    /** Attachment bytes stored per hour, for the whole site: a flood cannot fill the disk. */
+    public const int HOURLY_BYTES = 300 * 1024 * 1024;
+
     public function show(Request $request, Editions $editions, TipPage $page, TipSettings $settings, ?string $edition = null): Response
     {
         $locale = $this->locale($editions, $edition);
@@ -42,6 +46,11 @@ final class TipFormController
         // A filled honeypot is a bot: it is told the tip was sent, and nothing is kept.
         if ($request->filled('website')) {
             return redirect()->to($page->url($locale).'?sent=1', 303);
+        }
+
+        // Only tips sent from the form, a few seconds after it was shown (no cookie, nothing about the sender).
+        if (! FormToken::valid($request->string('t')->value() ?: null)) {
+            return $this->page($locale, $page, $settings, new MessageBag(['message' => __('tips.public.expired')]), self::old($request), false, 422);
         }
 
         // A limit for the whole site, not per address: no address is ever stored, not even for a minute.
@@ -61,8 +70,21 @@ final class TipFormController
             return $this->page($locale, $page, $settings, $validator->errors(), $this->old($request), false, 422);
         }
 
-        RateLimiter::hit('tips:site', 60);
         $files = array_values(array_filter((array) $request->file('files', []), static fn (mixed $file): bool => $file instanceof UploadedFile));
+        $bytes = array_sum(array_map(static fn (UploadedFile $file): int => (int) $file->getSize(), $files));
+
+        $stored = RateLimiter::attempts('tips:bytes');
+
+        if ($bytes > 0 && (is_numeric($stored) ? (int) $stored : 0) + $bytes > self::HOURLY_BYTES) {
+            return $this->page($locale, $page, $settings, new MessageBag(['files' => __('tips.public.busy_files')]), self::old($request), false, 429);
+        }
+
+        RateLimiter::hit('tips:site', 60);
+
+        if ($bytes > 0) {
+            RateLimiter::increment('tips:bytes', 3600, $bytes);
+        }
+
         $receive->handle($request->string('message')->value(), $request->filled('name') ? $request->string('name')->value() : null, $request->filled('contact') ? $request->string('contact')->value() : null, $locale, $files);
 
         return redirect()->to($page->url($locale).'?sent=1', 303);
@@ -82,6 +104,7 @@ final class TipFormController
             'sent' => $sent,
             'maxFiles' => self::MAX_FILES,
             'maxMb' => self::MAX_KB / 1024,
+            'token' => FormToken::issue(),
         ], $status)->header('Referrer-Policy', 'no-referrer')->header('Cache-Control', 'no-store');
     }
 
