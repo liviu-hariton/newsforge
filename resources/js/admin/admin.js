@@ -12,3 +12,24 @@ import { initThemeSwitch } from './theme';
 initThemeSwitch();
 initSearchShortcut();
 initConfirm();
+
+// Pinning stories on a front: search published stories, keep an ordered list.
+document.addEventListener('alpine:init', () => {
+    window.Alpine.data('nfStoryPicker', (config) => ({
+        query: '',
+        results: [],
+        pinned: config.pinned ?? [],
+        async search() {
+            const response = await fetch(`${config.url}?locale=${encodeURIComponent(config.locale)}&q=${encodeURIComponent(this.query)}`, { headers: { Accept: 'application/json' } });
+            this.results = response.ok ? await response.json() : [];
+        },
+        pin(story) {
+            if (!this.pinned.some((item) => item.id === story.id)) {
+                this.pinned.push({ id: story.id, headline: story.headline });
+            }
+        },
+        unpin(index) {
+            this.pinned.splice(index, 1);
+        },
+    }));
+});

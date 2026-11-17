@@ -4,21 +4,49 @@ declare(strict_types=1);
 
 namespace App\Modules\Fronts;
 
-use App\Modules\Fronts\Http\Controllers\HomeController;
+use App\Enums\Permission;
+use App\Modules\Fronts\Contracts\SiteChrome;
+use App\Modules\Fronts\Public\HomePage;
+use App\Modules\Fronts\Public\TermPage;
+use App\Modules\Fronts\Support\EloquentSiteChrome;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
+use App\Modules\Taxonomy\Contracts\Terms;
 use Override;
 
 /**
- * Homepage and section fronts, slots, rules and the breaking banner.
+ * Homepage and section fronts, slots, rules, menus and the breaking banner.
  */
 final class FrontsServiceProvider extends ModuleServiceProvider
 {
+    #[Override]
+    public function register(): void
+    {
+        $this->app->bind(SiteChrome::class, EloquentSiteChrome::class);
+    }
+
     #[Override]
     public function boot(): void
     {
         parent::boot();
 
-        $this->app->make(SlugHandlers::class)->register(SlugHandlers::HOME, HomeController::class);
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        $handlers = $this->app->make(SlugHandlers::class);
+        $handlers->register(SlugHandlers::HOME, HomePage::class);
+        $handlers->register(Terms::CATEGORY, TermPage::class);
+        $handlers->register(Terms::TAG, TermPage::class);
+        $handlers->register(Terms::TOPIC, TermPage::class);
+
+        $this->app->make(AdminMenu::class)->add(new MenuItem(
+            label: 'fronts.menu',
+            route: 'admin.fronts.index',
+            icon: 'layout-grid',
+            active: 'admin.fronts.*',
+            order: 20,
+            permissions: [Permission::FrontsManage->value],
+        ));
     }
 }

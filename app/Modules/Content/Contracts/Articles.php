@@ -22,6 +22,13 @@ interface Articles
     public function find(int $id): ?ArticleSummary;
 
     /**
+     * Live articles whose headline matches, newest first (pickers in the admin).
+     *
+     * @return list<ArticleSummary>
+     */
+    public function search(string $text, ?string $locale = null, int $limit = 20): array;
+
+    /**
      * @param  list<int>  $ids
      * @return list<ArticleSummary> in the order of $ids, live ones only
      */

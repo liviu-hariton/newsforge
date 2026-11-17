@@ -145,7 +145,8 @@ final class ArticleController
 
     public function translate(Request $request, CreateTranslation $translate, Editions $editions, Article $article): RedirectResponse
     {
-        abort_unless($this->user($request)->can('content.create'), 403);
+        // Translating copies the story's text: only someone who may edit it may start one.
+        abort_unless(ArticleRules::canEdit($this->user($request), $article), 403);
         $request->validate(['locale' => ['required', Rule::in($editions->enabled())]]);
         $copy = $translate->handle($article, $request->string('locale')->value(), $this->user($request)->id);
 

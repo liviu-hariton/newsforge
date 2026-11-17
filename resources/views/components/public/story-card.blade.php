@@ -5,7 +5,7 @@
     @var \App\Modules\Content\Data\ArticleSummary $story
 --}}
 <article {{ $attributes->class(['nf-card', 'nf-card--'.$variant]) }}>
-    @if ($media && in_array($variant, ['hero', 'image'], true))
+    @if ($media && in_array($variant, ['hero', 'image', 'row'], true))
         <a href="{{ $story->url }}" class="nf-card__image" tabindex="-1" aria-hidden="true">
             <x-media.picture :media="$media" :ratio="$variant === 'hero' ? 'wide' : 'card'" :sizes="$sizes" :priority="$variant === 'hero'" alt="" />
         </a>
@@ -16,7 +16,7 @@
         @endif
         @if ($story->isPremium)<span class="nf-label nf-label--premium">{{ __('content.public.premium_label') }}</span>@endif
         <h{{ $headingLevel }} @class(['nf-card__headline', 'nf-headline--opinion' => $story->genre === \App\Modules\Content\Data\Genre::Opinion])><a href="{{ $story->url }}">{{ $story->headline }}</a></h{{ $headingLevel }}>
-        @if ($story->standfirst && in_array($variant, ['hero', 'image'], true))<p class="nf-card__standfirst">{{ $story->standfirst }}</p>@endif
+        @if ($story->standfirst && in_array($variant, ['hero', 'image', 'row'], true))<p class="nf-card__standfirst">{{ $story->standfirst }}</p>@endif
         @if ($variant !== 'compact')
             <p class="nf-card__meta">
                 @if ($story->authors !== []){{ collect($story->authors)->pluck('name')->join(', ') }} · @endif

@@ -24,6 +24,7 @@ return [
         'authors.manage' => 'Gestionează autorii și paginile lor',
         'pages.manage' => 'Gestionează paginile (despre noi, politici, contact)',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
+        'fronts.manage' => 'Aranjează prima pagină, paginile de secțiune, meniurile și bannerul de ultimă oră',
         'media.upload' => 'Încarcă și folosește imagini din bibliotecă',
         'media.manage' => 'Modifică și șterge orice imagine din bibliotecă',
         'system.view' => 'Vede starea sistemului și cozile',

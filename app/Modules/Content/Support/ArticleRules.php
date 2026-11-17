@@ -6,6 +6,7 @@ namespace App\Modules\Content\Support;
 
 use App\Enums\Permission;
 use App\Models\User;
+use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
 
@@ -23,9 +24,14 @@ final class ArticleRules
             || $article->authors()->whereKey(Author::query()->where('user_id', $user->id)->select('id'))->exists();
     }
 
+    /**
+     * A writer edits their own story only while it is a draft: once an editor
+     * has scheduled or published it, changes need content.edit_any.
+     */
     public static function canEdit(User $user, Article $article): bool
     {
-        return $user->can(Permission::ContentEditAny->value) || ($user->can(Permission::ContentCreate->value) && self::owns($user, $article) && ! $article->isPublished());
+        return $user->can(Permission::ContentEditAny->value)
+            || ($user->can(Permission::ContentCreate->value) && self::owns($user, $article) && ! in_array($article->status, [ArticleStatus::Published, ArticleStatus::Scheduled], true));
     }
 
     public static function canPublish(User $user, Article $article): bool

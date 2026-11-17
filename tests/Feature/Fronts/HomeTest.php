@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Platform\Settings\NewsroomSettings;
 
-it('shows a holding page that names the newsroom and stays out of search indexes', function (): void {
+it('shows a holding page that names the newsroom and stays out of search indexes until the first story', function (): void {
     resolve(NewsroomSettings::class)->fill(['name' => 'Gazeta Deltei'])->save();
 
     $this->get('/')
