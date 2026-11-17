@@ -9,6 +9,7 @@ use App\Modules\Live\Data\LiveData;
 use App\Modules\Live\Data\LivePostData;
 use App\Modules\Live\Models\Coverage;
 use App\Modules\Live\Models\Post;
+use Illuminate\Database\Eloquent\Builder;
 
 final readonly class DatabaseLiveCoverage implements LiveCoverage
 {
@@ -23,7 +24,7 @@ final readonly class DatabaseLiveCoverage implements LiveCoverage
         $newestFirst ??= $coverage->ended_at === null;
         $query = Post::query()->with('user:id,name')->where('article_id', $articleId)->where('is_pinned', false);
         $page = (clone $query)
-            ->when($before !== null, static fn ($q) => $newestFirst ? $q->where('id', '<', $before) : $q->where('id', '>', $before))
+            ->when($before !== null, static fn (Builder $q): Builder => $newestFirst ? $q->where('id', '<', $before) : $q->where('id', '>', $before))
             ->orderBy('published_at', $newestFirst ? 'desc' : 'asc')->orderBy('id', $newestFirst ? 'desc' : 'asc')
             ->limit($perPage + 1)->get();
         $posts = array_map($this->data(...), array_values($page->take($perPage)->all()));
