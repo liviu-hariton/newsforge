@@ -11,13 +11,13 @@ final readonly class MembershipPages
 {
     /** The path words per language; both answer in every edition. */
     public const array WORDS = [
-        'ro' => ['plans' => 'abonare', 'thanks' => 'abonare/multumim', 'account' => 'cont/abonament'],
-        'en' => ['plans' => 'subscribe', 'thanks' => 'subscribe/thank-you', 'account' => 'account/membership'],
+        'ro' => ['plans' => 'abonare', 'thanks' => 'abonare/multumim', 'account' => 'cont/abonament', 'donate' => 'donatii', 'donated' => 'donatii/multumim', 'supporters' => 'sustinatori'],
+        'en' => ['plans' => 'subscribe', 'thanks' => 'subscribe/thank-you', 'account' => 'account/membership', 'donate' => 'donate', 'donated' => 'donate/thank-you', 'supporters' => 'supporters'],
     ];
 
     public function __construct(private Editions $editions) {}
 
-    /** @param 'plans'|'thanks'|'account' $page */
+    /** @param 'plans'|'thanks'|'account'|'donate'|'donated'|'supporters' $page */
     public function url(string $page, string $locale): string
     {
         return url($this->editions->prefix($locale).'/'.(self::WORDS[$locale] ?? self::WORDS['en'])[$page]);

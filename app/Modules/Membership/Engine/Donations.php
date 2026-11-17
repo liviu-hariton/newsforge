@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Membership\Engine;
+
+use App\Modules\Membership\Contracts\Payments;
+use App\Modules\Membership\Data\PaymentOrder;
+use App\Modules\Membership\Data\PaymentOutcome;
+use App\Modules\Membership\Data\PaymentSettled;
+use App\Modules\Membership\Data\PaymentView;
+use App\Modules\Membership\Models\Donation;
+use App\Modules\Membership\Notifications\MembershipMail;
+use App\Modules\Membership\Support\MembershipPages;
+use App\Support\MoneyFormat;
+use Brick\Money\Money;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+
+/**
+ * A donation's life: a one-off gift is paid once; a monthly one is charged on
+ * the card the donor agreed to keep, every month, until they stop it or the
+ * card is refused (then it stops, and the donor is told how to start again).
+ */
+final readonly class Donations
+{
+    public function __construct(private Payments $payments, private MembershipPages $pages) {}
+
+    public function create(Money $amount, string $frequency, string $name, string $email, ?int $readerId, string $locale, ?string $publicName): Donation
+    {
+        $donation = Donation::query()->create([
+            'reader_id' => $readerId,
+            'name' => $name,
+            'email' => $email,
+            'amount' => $amount->getMinorAmount()->toInt(),
+            'currency' => $amount->getCurrency()->getCurrencyCode(),
+            'frequency' => $frequency,
+            'status' => 'pending',
+            'is_public' => $publicName !== null,
+            'public_name' => $publicName,
+            'locale' => $locale,
+        ]);
+        $donation->update(['number' => sprintf('D-%06d', $donation->id)]);
+
+        return $donation;
+    }
+
+    public function order(Donation $donation): PaymentOrder
+    {
+        return new PaymentOrder(
+            payableType: Donation::PAYABLE,
+            payableId: $donation->id,
+            amount: $donation->money(),
+            description: (string) __('membership.donate.description', ['number' => (string) $donation->number], $donation->locale),
+            email: $donation->email,
+            name: $donation->name,
+            locale: $donation->locale,
+            returnTo: $this->pages->url('donated', $donation->locale),
+            readerId: $donation->reader_id,
+            saveCard: $donation->isMonthly(),
+        );
+    }
+
+    /** A donation payment came in: the gift is paid, or the monthly one starts or carries on. */
+    public function paid(PaymentSettled $payment): void
+    {
+        if ($payment->payableType !== Donation::PAYABLE) {
+            return;
+        }
+
+        $card = $this->payments->cardSavedBy($payment->paymentId);
+        $first = DB::transaction(static function () use ($payment, $card): ?Donation {
+            $donation = Donation::query()->whereKey($payment->payableId)->lockForUpdate()->first();
+
+            if (! $donation instanceof Donation) {
+                return null;
+            }
+
+            $wasPending = $donation->status === 'pending';
+            $now = CarbonImmutable::now();
+            $donation->update($donation->isMonthly()
+                ? ['status' => 'active', 'last_paid_at' => $now, 'next_charge_at' => ($donation->next_charge_at ?? $now)->addMonthNoOverflow(), 'card_id' => $card->id ?? $donation->card_id]
+                : ['status' => 'paid', 'last_paid_at' => $now]);
+
+            return $wasPending ? $donation : null;
+        });
+
+        if ($first instanceof Donation) {
+            $this->tell($first, 'donated');
+        }
+    }
+
+    /** A monthly gift whose month is over: charged on the saved card, or stopped. */
+    public function renew(Donation $donation): void
+    {
+        $payment = $donation->card_id !== null ? $this->payments->chargeCard($this->order($donation), $donation->card_id) : null;
+
+        if ($payment instanceof PaymentView && $payment->outcome === PaymentOutcome::Paid) {
+            return; // PaymentSettled has carried it on.
+        }
+
+        $donation->update(['status' => 'cancelled', 'cancelled_at' => now(), 'next_charge_at' => null]);
+        $this->tell($donation, 'donation_stopped');
+    }
+
+    public function cancel(Donation $donation): void
+    {
+        $donation->update(['status' => 'cancelled', 'cancelled_at' => now(), 'next_charge_at' => null]);
+    }
+
+    /** @param 'donated'|'donation_stopped' $kind */
+    private function tell(Donation $donation, string $kind): void
+    {
+        Notification::route('mail', $donation->email)->notify(new MembershipMail($kind, $this->pages->url('donate', $donation->locale), $donation->locale, [
+            'name' => $donation->name,
+            'amount' => MoneyFormat::format($donation->money(), $donation->locale),
+            'number' => (string) $donation->number,
+        ]));
+    }
+}

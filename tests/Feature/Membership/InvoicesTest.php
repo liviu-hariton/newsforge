@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\SystemRole;
 use App\Modules\Audience\Models\Reader;
+use App\Modules\Membership\Jobs\IssueInvoice;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Models\Plan;
@@ -108,7 +109,7 @@ it('never issues two invoices for one payment while a run holds it', function ()
     $invoice = Invoice::query()->sole();
     // Another run is issuing it right now.
     $invoice->update(['status' => 'issuing', 'claimed_at' => now()]);
-    App\Modules\Membership\Jobs\IssueInvoice::dispatchSync($invoice->payment_id);
+    dispatch_sync(new IssueInvoice($invoice->payment_id));
 
     expect($invoice->refresh()->status)->toBe('issuing');
     Http::assertSentCount(1);
