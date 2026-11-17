@@ -56,14 +56,14 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## Phase 3 — Readers and revenue
 
-- [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups — accounts, social login, follows, saved, history, preferences and groups done 2026-11-19; the registration wall comes with the meter (Membership)
+- [x] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups — accounts, social login, follows, saved, history, preferences and groups done 2026-11-19; the registration wall done with the meter (Membership) 2026-11-20
 - [x] Newsletters: lists, digests, scheduling, double opt-in, ESP drivers — done 2026-11-19 (lists per edition, double opt-in with consent records, one-click unsubscribe, issues and automatic digests sent once per subscriber; Laravel mail, Brevo, Mailgun with bounce and complaint webhooks; SES through Laravel mail)
 - [x] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts — done 2026-11-20 (SyncSHOP's payment and invoicing drivers adapted to anything payable; plus the Newsforge PDF invoice for newsrooms outside Romania, added 2026-11-22 with dompdf: gapless series, frozen copies, credit notes)
 - [x] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report — done 2026-11-21 (pre-moderation, banned and suspect words with stems, repeat offenders, picks, staff replies, reactions, closing; reports from anyone with receipts and decisions; statements of reasons; yearly report with CSV)
 - [x] Polls — done 2026-11-22 (single or multiple choice with a limit, results after voting or at close, story body block, one vote per account, closing, wording fixes after votes)
 - [x] Ad slots and campaigns with consent-aware loading; sponsored genre — done 2026-11-22 (cookie consent with registered purposes; article and front slots; direct campaigns, Google Ad Manager, newsroom notices; DSA Art. 26 labels and why-this-ad; ad-free members; sponsored genre tested)
 - [x] Analytics: page counts, most read, author and section reports — done 2026-11-22 (cookieless per-story daily counts, robots and prefetches skipped; most read rolled up every 5 min; reports by day, story, section and author with CSV)
-- [ ] **Gate:** a reader registers, subscribes, pays, comments and reports a comment
+- [x] **Gate:** a reader registers, subscribes, pays, comments and reports a comment — passed 2026-11-22 (`tests/Feature/Gates/ReadersGateTest.php`: paywall, registration, demo card payment, Newsforge PDF invoice, member comment with badge, report, removal with statement of reasons and decision e-mail)
 
 ## Phase 4 — Listings and launch
 
