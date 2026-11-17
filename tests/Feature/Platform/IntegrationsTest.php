@@ -73,3 +73,18 @@ it('logs calls to outside services without their secrets', function (): void {
     expect(json_decode((string) $row->request, true))->toEqual(['user' => 'redactie', 'Password' => '[redacted]', 'card' => '[redacted]', 'nested' => ['api_key' => '[redacted]']])
         ->and($row->reference)->toBe('GD-2026-000001');
 });
+
+it('keeps readers\' personal data out of the call log', function (): void {
+    $clean = App\Modules\Platform\Drivers\Redactor::redact([
+        'amount' => 6990,
+        'customer_email' => 'ana@example.ro',
+        'customerIp' => '10.0.0.1',
+        'billing' => ['email' => 'ana@example.ro', 'phone' => '0740', 'firstName' => 'Ana'],
+        'order' => ['buyer' => ['email' => 'ana@example.ro'], 'description' => 'Membru, lunar'],
+        'fname' => 'Ana',
+        'name' => 'Ana Vasile',
+    ]);
+
+    expect(json_encode($clean))->not->toContain('ana@example.ro')->not->toContain('0740')->not->toContain('Ana')->not->toContain('10.0.0.1')
+        ->and($clean['amount'])->toBe(6990)->and($clean['order']['description'])->toBe('Membru, lunar');
+});
