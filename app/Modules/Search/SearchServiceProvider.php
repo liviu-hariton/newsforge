@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Search;
 
+use App\Enums\Permission;
 use App\Modules\Content\Data\ArticleCorrected;
 use App\Modules\Content\Data\ArticleEdited;
 use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Data\ArticleUnpublished;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
+use App\Modules\Platform\Data\SettingsSection;
 use App\Modules\Search\Console\ProcessSearchOutboxCommand;
 use App\Modules\Search\Console\RebuildSearchCommand;
 use App\Modules\Search\Console\ReconcileSearchCommand;
@@ -44,6 +47,7 @@ final class SearchServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
         RateLimiter::for('search', static fn (Request $request): Limit => Limit::perMinute(60)->by((string) $request->ip()));
 
         if ($this->app->runningInConsole()) {
@@ -51,6 +55,8 @@ final class SearchServiceProvider extends ModuleServiceProvider
         }
 
         Event::listen([ArticlePublished::class, ArticleEdited::class, ArticleCorrected::class, ArticleUnpublished::class], QueueChangedArticle::class);
+
+        $this->app->make(SettingsSections::class)->add(new SettingsSection('search.settings.title', 'search.settings.section_text', 'admin.settings.search.index', 'search', Permission::SettingsManage->value, 35));
 
         $tasks = $this->app->make(ScheduledTaskRegistry::class);
         $tasks->add(new ScheduledTaskDefinition('search:outbox', 'search:outbox', '* * * * *', 'search.scheduler.group', 'search.scheduler.outbox.label', 'search.scheduler.outbox.help'));

@@ -21,3 +21,14 @@ Every time a story is published, edited, corrected or taken down, its entry in t
 - **Check the search index** (every night at 03:30) compares the index with the published stories and sends again whatever is missing or out of date, for example after a section or an author was renamed.
 
 To rebuild the whole index by hand, run `php artisan search:rebuild` on the server. Search keeps answering from the old index until the new one is complete.
+
+## Choosing the search engine
+
+**Settings → Search** (permission *Manage settings*) chooses what the site searches with:
+
+- **PostgreSQL**: the site's own database. Needs nothing else and is enough for tens of thousands of stories.
+- **Typesense**: a separate search server (or a cluster of three), faster on large archives and more forgiving of typos and partial words. PostgreSQL is always kept up to date alongside it: if Typesense stops answering, searches move to PostgreSQL within a second and go back once it recovers. Readers never see an empty search.
+
+To connect Typesense, enter the address of each node (one per line), an API key that can create collections and aliases, write documents and search, and a name for the index (each Newsforge install that shares a Typesense cluster needs its own). **Test the connection** checks every step; the settings are saved only if the test passes. The API key is stored encrypted and never shown again; leave the field empty to keep it. If you change the node addresses, enter the key again.
+
+After saving, Newsforge builds the Typesense index in the background. Until it is ready, PostgreSQL keeps answering; the **Status** card shows which engine answers right now and how many changes are waiting to reach the index. **Rebuild the index** starts a fresh build at any time.

@@ -36,7 +36,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [ ] Media library: conversions (AVIF/WebP), IPTC metadata, crops, galleries, private disk
 - [ ] Fronts: slots, pinned items, auto-fill rules, breaking banner; topic pages
 - [ ] Public theme: home, category, tag, article, author, search, trust pages (design tokens from Claude Design)
-- [ ] Search contract: PostgreSQL driver first, then Typesense; outbox, alias-swap reindex, reconciliation — contract, PostgreSQL engine, outbox, rebuild, reconciliation and the public search page done 2026-11-17; Typesense next
+- [x] Search contract: PostgreSQL driver first, then Typesense; outbox, alias-swap reindex, reconciliation — done 2026-11-17 with the public search page, failover and Settings → Search; the Meilisearch driver follows in 1.x
 - [x] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep — done 2026-11-17 (Settings → SEO and AI; the wizard step comes with the wizard's newsroom steps)
 - [ ] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page
 - [ ] **Gate:** demo site browsable; Lighthouse and axe budgets pass

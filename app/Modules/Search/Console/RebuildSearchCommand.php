@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Search\Console;
 
-use App\Modules\Search\Contracts\ArticleSearch;
+use App\Modules\Search\Actions\RebuildSearchIndex;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -13,9 +13,9 @@ use Illuminate\Console\Command;
 #[Signature('search:rebuild')]
 final class RebuildSearchCommand extends Command
 {
-    public function handle(ArticleSearch $search): int
+    public function handle(RebuildSearchIndex $rebuild): int
     {
-        $this->components->info(sprintf('%d stories indexed.', $search->rebuild()));
+        $this->components->info(sprintf('%d stories indexed.', $rebuild->handle()));
 
         return self::SUCCESS;
     }
