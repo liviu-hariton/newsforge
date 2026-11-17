@@ -23,6 +23,7 @@ return [
         'content.unpublish' => 'Take published stories down',
         'authors.manage' => 'Manage authors and their pages',
         'pages.manage' => 'Manage pages (about, policies, contact)',
+        'live.post' => 'Post in their desk’s live coverage',
         'planning.view' => 'See planning and pitch ideas',
         'planning.manage' => 'Plan: assign stories, deadlines and photographers',
         'desks.manage' => 'Configure desks and workflows',

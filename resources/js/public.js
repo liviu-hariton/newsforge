@@ -46,3 +46,10 @@ for (const figure of document.querySelectorAll('[data-nf-embed]')) {
     });
     figure.querySelector('.nf-embed__placeholder')?.append(button);
 }
+
+// Live coverage: loaded only on live pages.
+const live = document.querySelector('[data-nf-live]');
+
+if (live) {
+    import('./live').then(({ initLive }) => initLive(live));
+}

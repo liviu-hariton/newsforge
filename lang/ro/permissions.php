@@ -23,6 +23,7 @@ return [
         'content.unpublish' => 'Retrage articole publicate',
         'authors.manage' => 'Gestionează autorii și paginile lor',
         'pages.manage' => 'Gestionează paginile (despre noi, politici, contact)',
+        'live.post' => 'Scrie în transmisiunile live ale secției sale',
         'planning.view' => 'Vede planificarea și propune subiecte',
         'planning.manage' => 'Planifică: atribuie subiecte, termene și fotografi',
         'desks.manage' => 'Configurează secțiile redacției și fluxurile de lucru',

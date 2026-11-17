@@ -15,6 +15,9 @@ use App\Modules\Content\Models\Author;
 use App\Modules\Distribution\Contracts\PreferredSources;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Data\ArticleMarkup;
+use App\Modules\Live\Contracts\LiveCoverage;
+use App\Modules\Live\Data\LiveData;
+use App\Modules\Live\Data\LivePostData;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Data\ArticleAccess;
@@ -44,6 +47,7 @@ final readonly class ArticlePage implements SlugHandler
         private Markdown $markdown,
         private PreferredSources $preferred,
         private Pages $pages,
+        private LiveCoverage $live,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -66,6 +70,9 @@ final readonly class ArticlePage implements SlugHandler
         $trail = $article->category_id === null ? [] : $this->terms->categoryTrail($article->category_id, $locale);
         $tags = $this->terms->many(Terms::TAG, $article->tagIds(), $locale);
         $lead = $article->lead_media_id === null ? null : ($photos[$article->lead_media_id] ?? null);
+        // Live coverage: posts only for readers with access to the whole story, as for its text.
+        $order = $request->query('order');
+        $live = $decision->full ? $this->live->for($article->id, $order === 'oldest' ? false : ($order === 'newest' ? true : null), 20, $request->filled('before') ? $request->integer('before') : null) : null;
         $authors = $article->authors->map(fn (Author $author): array => [
             'author' => $author,
             'url' => $this->slugs->url(Author::TYPE, $author->id, $locale),
@@ -87,8 +94,9 @@ final readonly class ArticlePage implements SlugHandler
             'canonical' => $canonical,
             'preferredSources' => $this->preferred->url(),
             'correctionsUrl' => $this->pages->correctionsUrl($locale),
+            'live' => $live,
             'jsonLd' => $this->schema->article(new ArticleMarkup(
-                schemaType: $article->genre->schemaType(),
+                schemaType: $live instanceof LiveData ? 'LiveBlogPosting' : $article->genre->schemaType(),
                 headline: $article->headline,
                 description: $article->seo_description ?? $article->standfirst,
                 url: $canonical,
@@ -103,6 +111,11 @@ final readonly class ArticlePage implements SlugHandler
                 isPremium: $article->is_premium,
                 trail: array_map(static fn (TermData $t): array => ['name' => $t->name, 'url' => $t->url], $trail),
                 sponsor: $article->genre->value === 'sponsored' && is_string($article->genre_data['sponsor_name'] ?? null) ? $article->genre_data['sponsor_name'] : null,
+                live: $live instanceof LiveData ? [
+                    'start' => $live->startedAt,
+                    'end' => $live->endedAt,
+                    'updates' => array_map(static fn (LivePostData $post): array => ['id' => $post->id, 'headline' => $post->headline, 'body' => $post->body, 'published' => $post->publishedAt], $live->posts),
+                ] : null,
             )),
         ]);
     }
