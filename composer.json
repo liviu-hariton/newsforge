@@ -117,7 +117,7 @@
             "@test:types",
             "@a11y",
             "@composer audit --locked --abandoned=report",
-            "npm audit --audit-level=moderate"
+            "node scripts/quality/npm-audit.mjs"
         ],
         "post-install-cmd": [
             "@php artisan newsforge:install-token --where --ansi"
