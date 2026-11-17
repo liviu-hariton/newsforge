@@ -7,7 +7,12 @@ import { chromium } from 'playwright';
 import { baseUrl, pages } from './pages.mjs';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const VIEWPORTS = { desktop: { width: 1280, height: 900 }, phone: { width: 390, height: 844 } };
+// Light and dark themes both: the colour tokens differ, so contrast is checked in each.
+const VIEWPORTS = {
+    desktop: { viewport: { width: 1280, height: 900 }, colorScheme: 'light' },
+    phone: { viewport: { width: 390, height: 844 }, colorScheme: 'light' },
+    'desktop, dark': { viewport: { width: 1280, height: 900 }, colorScheme: 'dark' },
+};
 
 const base = baseUrl();
 const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
@@ -15,8 +20,8 @@ let failures = 0;
 
 try {
     for (const page of await pages(base)) {
-        for (const [label, viewport] of Object.entries(VIEWPORTS)) {
-            const context = await browser.newContext({ viewport, ignoreHTTPSErrors: true, locale: 'ro-RO' });
+        for (const [label, { viewport, colorScheme }] of Object.entries(VIEWPORTS)) {
+            const context = await browser.newContext({ viewport, colorScheme, ignoreHTTPSErrors: true, locale: 'ro-RO' });
             const tab = await context.newPage();
             const response = await tab.goto(page.url, { waitUntil: 'networkidle' });
 

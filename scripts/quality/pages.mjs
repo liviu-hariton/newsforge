@@ -18,7 +18,23 @@ export function baseUrl() {
     return match[1].replace(/\/$/, '');
 }
 
-/** @returns {Promise<Array<{name: string, url: string}>>} */
+/** The <loc> addresses of a sitemap. */
+async function locations(url) {
+    const response = await fetch(url).catch(() => null);
+
+    if (response === null || !response.ok) {
+        return [];
+    }
+
+    return [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll('&amp;', '&'));
+}
+
+/**
+ * One page of each public type, read from the sitemaps (an empty newsroom has
+ * only the homepage), plus search, corrections and the admin sign-in.
+ *
+ * @returns {Promise<Array<{name: string, url: string}>>}
+ */
 export async function pages(base, { admin = true } = {}) {
     const home = await fetch(`${base}/`).catch(() => null);
 
@@ -27,6 +43,43 @@ export async function pages(base, { admin = true } = {}) {
     }
 
     const list = [{ name: 'home', url: `${base}/` }];
+    // Sitemaps carry APP_URL; the checks may run against another address (QUALITY_URL).
+    const local = (url) => base + new URL(url).pathname;
+    const files = await locations(`${base}/sitemap.xml`);
+    const first = async (kind, test = () => true) => {
+        for (const file of files.filter((candidate) => candidate.includes(`/sitemaps/${kind}-`))) {
+            const found = (await locations(local(file))).find(test);
+
+            if (found) {
+                return local(found);
+            }
+        }
+
+        return null;
+    };
+
+    const found = {
+        article: await first('articles'),
+        section: await first('sections', (url) => new URL(url).pathname.split('/').filter(Boolean).length === 1),
+        author: await first('pages', (url) => /\/(autor|author)\//.test(url)),
+        page: await first('pages', (url) => !/\/(autor|author)\//.test(url)),
+    };
+
+    for (const [name, url] of Object.entries(found)) {
+        if (url) {
+            list.push({ name, url });
+        }
+    }
+
+    if (found.article) {
+        list.push({ name: 'search', url: `${base}/cautare?q=apa` }, { name: 'corrections', url: `${base}/corecturi` });
+    }
+
+    const english = await fetch(`${base}/en`).catch(() => null);
+
+    if (english?.ok) {
+        list.push({ name: 'home (en)', url: `${base}/en` });
+    }
 
     if (admin) {
         list.push({ name: 'admin sign-in', url: `${base}/admin/login` });
