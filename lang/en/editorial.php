@@ -33,13 +33,28 @@ return [
         'history' => 'Workflow history',
     ],
     'events' => [
+        'edited_after_signoff' => 'the text changed after sign-off',
         'moved' => ':name moved it to :stage',
         'signed' => ':name signed off: :note',
         'unsigned' => ':name withdrew a sign-off: :note',
         'desk' => ':name moved it to the :note desk',
+        'takeover' => ':name took over editing from :note',
         'override' => ':name published without every sign-off',
     ],
+    'presence' => [
+        'also_here' => 'Also here:',
+        'editing' => 'is editing the story now. Your changes cannot be saved while they edit it.',
+        'taken_note' => 'They took over editing from you: copy what you changed before reloading the page.',
+        'take_over' => 'Take over editing',
+    ],
+    'scheduler' => [
+        'group' => 'Newsroom',
+        'locks' => ['label' => 'Release abandoned edits', 'help' => 'A story open for editing with no sign of life for two minutes (window closed, connection lost) can be edited by others again.'],
+    ],
     'refusals' => [
+        'not_in_signoff' => 'Sign-offs are given while the story is in a sign-off stage.',
+        'not_member' => 'You can move the story only to a desk you belong to (or hand it over as its desk editor).',
+        'weaker_desk' => 'This desk requires sign-offs and the other does not: only the editor-in-chief may move the story there.',
         'not_here' => 'That stage is not part of this desk’s workflow.',
         'not_yours' => 'You are not working on this story.',
         'role' => 'Only some roles may move the story to :stage.',

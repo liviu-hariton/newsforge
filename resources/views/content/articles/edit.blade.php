@@ -31,6 +31,10 @@
     </x-slot:subtitle>
 
     <x-flash />
+    @foreach ($panels as $extension)
+        {{ $user ? $extension->header($article->id, $user) : '' }}
+    @endforeach
+    @error('lock')<x-alert tone="warning">{{ $message }}</x-alert>@enderror
     @if ($errors->any())<x-alert tone="danger">{{ $errors->first() }}</x-alert>@endif
 
     <script>window.nfEditorStrings = @js($strings);</script>
@@ -105,10 +109,10 @@
             <aside class="nf-editor__panel" x-data="{ tab: 'publish' }" aria-label="{{ __('content.editor.tabs.publish') }}">
                 <div class="nf-panel__actions">
                     @if ($canEdit)
-                        <button type="submit" name="intent" value="save" class="btn">{{ $published ? __('content.editor.update_published') : __('content.editor.save') }}</button>
+                        <button type="submit" name="intent" value="save" class="btn" x-bind:disabled="$store.nfLock && $store.nfLock.blocked">{{ $published ? __('content.editor.update_published') : __('content.editor.save') }}</button>
                     @endif
                     @if ($canPublish && ! $published)
-                        <button type="submit" name="intent" value="publish" class="btn btn-primary">{{ __('content.editor.publish_now') }}</button>
+                        <button type="submit" name="intent" value="publish" class="btn btn-primary" x-bind:disabled="$store.nfLock && $store.nfLock.blocked">{{ __('content.editor.publish_now') }}</button>
                     @endif
                 </div>
 

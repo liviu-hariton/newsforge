@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Permission;
 use App\Modules\Editorial\Http\Controllers\DeskController;
+use App\Modules\Editorial\Http\Controllers\LockController;
 use App\Modules\Editorial\Http\Controllers\StoryWorkflowController;
 use App\Modules\Editorial\Http\Controllers\WorkflowController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
@@ -19,6 +20,14 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])->prefix('admin')->na
             Route::post('desk', 'desk')->name('desk');
             Route::post('notes', 'note')->name('notes.store');
             Route::post('notes/{note}/resolve', 'resolve')->name('notes.resolve');
+        });
+
+    Route::prefix('editorial/stories/{story}/lock')->whereNumber('story')->name('editorial.stories.lock.')->controller(LockController::class)
+        ->middleware(['can:'.Permission::ContentCreate->value, 'throttle:120,1'])
+        ->group(static function (): void {
+            Route::post('/', 'beat')->name('beat');
+            Route::post('take-over', 'takeOver')->name('take-over');
+            Route::post('release', 'release')->name('release');
         });
 
     Route::middleware('can:'.Permission::DesksManage->value)->group(static function (): void {

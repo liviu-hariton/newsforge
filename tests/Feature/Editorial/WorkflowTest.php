@@ -136,3 +136,37 @@ it('configures desks with members and sign-offs, and workflows that must end rea
 
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.editorial.desks.index'))->assertForbidden();
 });
+
+it('withdraws the sign-offs when the text changes after them', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $editor = deskEditor();
+    $article = draftBy($reporter);
+    resolve(Workflows::class)->state($article->id, $reporter);
+    StoryWorkflow::query()->whereKey($article->id)->update(['stage_id' => stage('signoff')->id]);
+    $this->actingAs($editor)->post(route('admin.editorial.stories.sign', [$article->id, Check::query()->firstOrFail()->id]));
+    expect(StoryWorkflow::query()->find($article->id)?->stage_id)->toBe(stage('ready')->id);
+
+    resolve(SaveArticle::class)->handle($article->refresh(), ['headline' => 'Apele cresc la Sulina și la Crișan', 'body' => paragraphs('Text schimbat.'), 'author_ids' => $article->authorIds()], $reporter->id);
+
+    expect(StoryWorkflow::query()->find($article->id)?->stage_id)->toBe(stage('signoff')->id)
+        ->and(Signoff::query()->where('article_id', $article->id)->count())->toBe(0);
+});
+
+it('refuses a desk change that would skip the sign-offs, and keeps a ready story waiting for the new desk', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $article = draftBy($reporter);
+    resolve(Workflows::class)->state($article->id, $reporter);
+    $workflow = Workflow::query()->firstOrFail();
+    $loose = Desk::query()->create(['name' => ['ro' => 'Fără aprobări'], 'workflow_id' => $workflow->id, 'enforce_signoff' => false]);
+    $loose->members()->attach($reporter->id);
+
+    $this->actingAs($reporter)->post(route('admin.editorial.stories.desk', $article->id), ['desk_id' => $loose->id])->assertSessionHasErrors('desk');
+
+    $strict = Desk::query()->create(['name' => ['ro' => 'Investigații'], 'workflow_id' => $workflow->id, 'enforce_signoff' => true]);
+    $strict->checks()->create(['label' => ['ro' => 'Verificare juridică']]);
+    $strict->members()->attach($reporter->id);
+    StoryWorkflow::query()->whereKey($article->id)->update(['stage_id' => stage('ready')->id]);
+
+    $this->actingAs($reporter)->post(route('admin.editorial.stories.desk', $article->id), ['desk_id' => $strict->id])->assertSessionHasNoErrors();
+    expect(StoryWorkflow::query()->find($article->id)?->stage_id)->toBe(stage('signoff')->id);
+});

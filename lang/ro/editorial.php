@@ -33,13 +33,28 @@ return [
         'history' => 'Istoricul fluxului',
     ],
     'events' => [
+        'edited_after_signoff' => 'textul s-a schimbat după aprobare',
         'moved' => ':name a mutat-o la :stage',
         'signed' => ':name a aprobat: :note',
         'unsigned' => ':name a retras aprobarea: :note',
         'desk' => ':name a mutat-o la secția :note',
+        'takeover' => ':name a preluat editarea de la :note',
         'override' => ':name a publicat fără toate aprobările',
     ],
+    'presence' => [
+        'also_here' => 'Și aici:',
+        'editing' => 'editează acum povestea. Modificările tale nu pot fi salvate cât timp o editează.',
+        'taken_note' => 'A preluat editarea de la tine: copiază ce ai schimbat înainte să reîncarci pagina.',
+        'take_over' => 'Preia editarea',
+    ],
+    'scheduler' => [
+        'group' => 'Redacție',
+        'locks' => ['label' => 'Eliberează editările abandonate', 'help' => 'Un articol deschis la editare fără semn de viață de două minute (fereastră închisă, conexiune pierdută) poate fi editat din nou de alții.'],
+    ],
     'refusals' => [
+        'not_in_signoff' => 'Aprobările se dau când povestea e la etapa de aprobare.',
+        'not_member' => 'Poți muta povestea doar la o secție din care faci parte (sau, ca editor de secție, o poți preda).',
+        'weaker_desk' => 'Secția aceasta cere aprobări, iar cealaltă nu: doar redactorul-șef poate muta povestea acolo.',
         'not_here' => 'Etapa nu face parte din fluxul acestei secții.',
         'not_yours' => 'Nu lucrezi la această poveste.',
         'role' => 'Doar anumite roluri pot muta povestea la :stage.',

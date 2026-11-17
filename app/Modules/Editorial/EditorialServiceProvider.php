@@ -5,13 +5,24 @@ declare(strict_types=1);
 namespace App\Modules\Editorial;
 
 use App\Enums\Permission;
+use App\Models\User;
+use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\PublishGate;
+use App\Modules\Content\Data\StoryTextChanged;
+use App\Modules\Editorial\Console\ReleaseLocksCommand;
+use App\Modules\Editorial\Listeners\WithdrawSignoffsOnEdit;
 use App\Modules\Editorial\Panels\WorkflowPanel;
+use App\Modules\Editorial\Support\Locks;
 use App\Modules\Editorial\Support\WorkflowGate;
+use App\Modules\Editorial\Support\Workflows;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
+use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
+use Illuminate\Support\Facades\Broadcast;
+use Illuminate\Support\Facades\Event;
 use Override;
 
 /**
@@ -24,6 +35,7 @@ final class EditorialServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(PublishGate::class, WorkflowGate::class);
+        $this->app->bind(EditLock::class, Locks::class);
     }
 
     #[Override]
@@ -33,6 +45,20 @@ final class EditorialServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(WorkflowPanel::class);
+        Event::listen(StoryTextChanged::class, WithdrawSignoffsOnEdit::class);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([ReleaseLocksCommand::class]);
+        }
+
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('editorial:release-locks', 'editorial:release-locks', '* * * * *', 'editorial.scheduler.group', 'editorial.scheduler.locks.label', 'editorial.scheduler.locks.help'));
+
+        // Presence on a story: whoever may work on it; the members list carries ids and names only.
+        Broadcast::channel('story.{id}', static function (User $user, int|string $id): array|false {
+            $workflows = resolve(Workflows::class);
+
+            return $workflows->canWork($user, $workflows->state((int) $id, $user)) ? ['id' => $user->id, 'name' => $user->name] : false;
+        });
         $this->app->make(SettingsSections::class)->add(new SettingsSection('editorial.desks.title', 'editorial.desks.section_text', 'admin.editorial.desks.index', 'users', Permission::DesksManage->value, 20));
     }
 }

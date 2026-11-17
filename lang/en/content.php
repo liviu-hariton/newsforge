@@ -39,6 +39,7 @@ return [
         'untitled' => 'Untitled',
     ],
     'editor' => [
+        'locked_by' => ':name is editing this story now. To save, take over editing (we will tell them).',
         'new' => 'New story',
         'headline' => 'Headline',
         'headline_placeholder' => 'The story’s headline',

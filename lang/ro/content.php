@@ -39,6 +39,7 @@ return [
         'untitled' => 'Fără titlu',
     ],
     'editor' => [
+        'locked_by' => ':name editează acum articolul. Ca să salvezi, preia editarea (îl anunțăm).',
         'new' => 'Articol nou',
         'headline' => 'Titlu',
         'headline_placeholder' => 'Titlul articolului',
