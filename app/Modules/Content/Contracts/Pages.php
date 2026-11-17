@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Content\Contracts;
 
+use Carbon\CarbonImmutable;
+
 /** Standing pages for the site chrome and structured data. */
 interface Pages
 {
@@ -13,4 +15,11 @@ interface Pages
      * @return array<string, array{title: string, url: string}>
      */
     public function trustLinks(?string $locale = null): array;
+
+    /**
+     * Published standing pages and active authors' pages in the edition, for sitemaps.
+     *
+     * @return list<array{url: string, lastmod: CarbonImmutable|null}>
+     */
+    public function standingUrls(string $locale): array;
 }

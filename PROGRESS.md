@@ -37,7 +37,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [ ] Fronts: slots, pinned items, auto-fill rules, breaking banner; topic pages
 - [ ] Public theme: home, category, tag, article, author, search, trust pages (design tokens from Claude Design)
 - [ ] Search contract: PostgreSQL driver first, then Typesense; outbox, alias-swap reindex, reconciliation
-- [ ] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep
+- [x] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep — done 2026-11-17 (Settings → SEO and AI; the wizard step comes with the wizard's newsroom steps)
 - [ ] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page
 - [ ] **Gate:** demo site browsable; Lighthouse and axe budgets pass
 

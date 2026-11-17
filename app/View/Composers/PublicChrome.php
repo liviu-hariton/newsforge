@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\View\Composers;
 
 use App\Modules\Content\Contracts\Pages;
+use App\Modules\Distribution\Contracts\TdmPolicy;
 use App\Modules\Fronts\Contracts\SiteChrome;
 use App\Modules\Fronts\Data\MenuLink;
 use App\Modules\Platform\Contracts\Editions;
@@ -29,6 +30,7 @@ final class PublicChrome
         private readonly Terms $terms,
         private readonly Pages $pages,
         private readonly SiteChrome $chrome,
+        private readonly TdmPolicy $tdm,
     ) {}
 
     public function compose(View $view): void
@@ -52,6 +54,8 @@ final class PublicChrome
             'menu' => $this->chrome->menu('main', $locale) ?? array_slice(array_map(static fn (array $row): MenuLink => new MenuLink($row['term']->name, (string) $row['term']->url), $sections), 0, 10),
             'footerMenu' => $this->chrome->menu('footer', $locale) ?? [],
             'banner' => $this->chrome->banner($locale),
+            'tdmReserved' => $this->tdm->reserved(),
+            'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),
             'today' => $now instanceof CarbonImmutable ? $now->isoFormat('dddd, D MMMM YYYY') : '',
         ];

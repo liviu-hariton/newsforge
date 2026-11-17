@@ -36,6 +36,9 @@ interface SlugRegistry
     /** The absolute URL of the record in that edition (with the edition prefix), or null. */
     public function url(string $type, int $id, string $locale): ?string;
 
+    /** The record's most recent address in that edition, current or retired (for IndexNow after a take-down). */
+    public function lastUrl(string $type, int $id, string $locale): ?string;
+
     /**
      * @return array<string, string> locale => absolute URL, for hreflang
      */

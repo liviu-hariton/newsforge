@@ -36,8 +36,19 @@ final class PublicPathController
 
         app()->setLocale($locale);
 
+        // "…/feed" is the RSS of the page before it; "….md" its Markdown version.
+        $feed = $path === 'feed' || str_ends_with($path, '/feed');
+        $path = $feed ? (string) preg_replace('~/?feed$~', '', $path) : $path;
+
+        if (! $feed && str_ends_with($path, '.md')) {
+            $path = substr($path, 0, -3);
+            $request->attributes->set(SlugHandlers::MARKDOWN, true);
+        }
+
         if ($path === '') {
-            return $this->render($request, $handlers, new SlugMatch(SlugHandlers::HOME, 0, $locale, '', true, ''));
+            $home = new SlugMatch(SlugHandlers::HOME, 0, $locale, '', true, '');
+
+            return $this->render($request, $handlers, $home, $feed ? SlugHandlers::FEED : null);
         }
 
         $match = $slugs->resolve($locale, $path);
@@ -49,15 +60,17 @@ final class PublicPathController
         if (! $match->isCurrent) {
             abort_if($match->currentPath === null, 410);
 
-            return redirect($editions->prefix($locale).'/'.$match->currentPath, 301);
+            $suffix = $feed ? '/feed' : ($request->attributes->get(SlugHandlers::MARKDOWN) === true ? '.md' : '');
+
+            return redirect($editions->prefix($locale).'/'.$match->currentPath.$suffix, 301);
         }
 
-        return $this->render($request, $handlers, $match);
+        return $this->render($request, $handlers, $match, $feed ? SlugHandlers::FEED : null);
     }
 
-    private function render(Request $request, SlugHandlers $handlers, SlugMatch $match): Response
+    private function render(Request $request, SlugHandlers $handlers, SlugMatch $match, ?string $as = null): Response
     {
-        $handler = $handlers->for($match->type);
+        $handler = $handlers->for($as ?? $match->type);
 
         abort_if(! $handler instanceof SlugHandler, 404);
 

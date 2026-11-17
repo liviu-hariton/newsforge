@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Content\Library;
 
 use App\Modules\Content\Contracts\Pages;
+use App\Modules\Content\Models\Author;
 use App\Modules\Content\Models\Page;
 use App\Modules\Content\Support\TrustRoles;
 use App\Modules\Platform\Contracts\Editions;
@@ -36,5 +37,28 @@ final readonly class EloquentPages implements Pages
         }
 
         return $links;
+    }
+
+    public function standingUrls(string $locale): array
+    {
+        $urls = [];
+
+        foreach (Page::query()->where('is_published', true)->get(['id', 'updated_at']) as $page) {
+            $url = $this->slugs->url(Page::TYPE, $page->id, $locale);
+
+            if ($url !== null) {
+                $urls[] = ['url' => $url, 'lastmod' => $page->updated_at];
+            }
+        }
+
+        foreach (Author::query()->where('is_active', true)->get(['id', 'updated_at']) as $author) {
+            $url = $this->slugs->url(Author::TYPE, $author->id, $locale);
+
+            if ($url !== null) {
+                $urls[] = ['url' => $url, 'lastmod' => $author->updated_at];
+            }
+        }
+
+        return $urls;
     }
 }

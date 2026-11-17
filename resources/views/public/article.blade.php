@@ -72,6 +72,10 @@
                 </section>
             @endif
 
+            @if ($preferredSources ?? null)
+                <p class="nf-article__preferred"><a href="{{ $preferredSources }}" rel="noopener"><x-icon name="star" :size="18" />{{ __('distribution.preferred_sources') }}</a></p>
+            @endif
+
             @if ($tags !== [] || $topics !== [])
                 <nav class="nf-article__topics" aria-labelledby="topics-heading">
                     <h2 id="topics-heading" class="nf-article__aside-heading">{{ __('content.public.tags') }}</h2>

@@ -51,6 +51,9 @@ return [
         'locales' => ['ro', 'en'],
     ],
 
+    // Where security reports go (/.well-known/security.txt); empty: the newsroom's email.
+    'security_contact' => env('SECURITY_CONTACT'),
+
     'seo' => [
         // AI crawlers by group (PLAN › SEO & AI discoverability). Kept here so the
         // list can change without a release; the install wizard and Settings decide
@@ -61,5 +64,7 @@ return [
             // They collect pages to train models.
             'training' => ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider'],
         ],
+        // IndexNow shares each ping with every participating search engine.
+        'indexnow_endpoint' => 'https://api.indexnow.org/indexnow',
     ],
 ];

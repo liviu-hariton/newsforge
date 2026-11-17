@@ -100,6 +100,33 @@ final readonly class EloquentTerms implements Terms
         return $ids;
     }
 
+    public function all(string $type, ?string $locale = null): array
+    {
+        $locale ??= $this->editions->current();
+        $models = match ($type) {
+            self::CATEGORY => Category::query()->where('is_active', true)->orderBy('id')->get(),
+            self::TOPIC => Topic::query()->where('is_active', true)->orderBy('id')->get(),
+            self::TAG => Tag::query()->orderBy('id')->get(),
+            default => null,
+        };
+
+        if ($models === null) {
+            return [];
+        }
+
+        $terms = [];
+
+        foreach ($models as $model) {
+            $term = $this->data($model, $locale);
+
+            if ($term->url !== null) {
+                $terms[] = $term;
+            }
+        }
+
+        return $terms;
+    }
+
     public function topics(?string $locale = null): array
     {
         $locale ??= $this->editions->current();
