@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Membership;
 
 use App\Enums\Permission;
-use App\Modules\Membership\Access\DefaultAccessPolicy;
+use App\Modules\Membership\Access\Crawlers;
+use App\Modules\Membership\Access\MembershipAccessPolicy;
 use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Contracts\Memberships;
@@ -47,7 +48,8 @@ final class MembershipServiceProvider extends ModuleServiceProvider
     #[Override]
     public function register(): void
     {
-        $this->app->bind(AccessPolicy::class, DefaultAccessPolicy::class);
+        $this->app->scoped(AccessPolicy::class, MembershipAccessPolicy::class);
+        $this->app->scoped(Crawlers::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
         $this->app->scoped(Memberships::class, DatabaseMemberships::class);
     }

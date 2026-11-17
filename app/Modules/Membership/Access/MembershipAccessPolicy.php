@@ -1,0 +1,107 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Membership\Access;
+
+use App\Modules\Audience\Contracts\ReaderAccounts;
+use App\Modules\Audience\Contracts\ReaderGroups;
+use App\Modules\Audience\Data\ReaderView;
+use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\Memberships;
+use App\Modules\Membership\Data\AccessDecision;
+use App\Modules\Membership\Data\ArticleAccess;
+use App\Modules\Membership\Data\MembershipView;
+use App\Modules\Membership\Settings\PaywallSettings;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Who reads what (PLAN › Reader revenue). Members, readers in a group with
+ * full access and verified search crawlers read everything. Members-only
+ * stories show their first paragraphs to everyone else. Other stories are
+ * free, unless the newsroom set a registration wall (a free account after N
+ * stories a month) or a meter (N free stories a month, then the membership
+ * ask); free sections are never metered. Decided on the server: what is not
+ * shown never reaches the browser.
+ */
+final readonly class MembershipAccessPolicy implements AccessPolicy
+{
+    public function __construct(
+        private PaywallSettings $settings,
+        private ReaderAccounts $readers,
+        private ReaderGroups $groups,
+        private Memberships $memberships,
+        private Meter $meter,
+        private Crawlers $crawlers,
+    ) {}
+
+    public function decide(?Request $request, ArticleAccess $article): AccessDecision
+    {
+        $reader = $request instanceof Request && $request->hasSession() ? $this->readers->current() : null;
+
+        if ($this->readsEverything($reader) || $this->crawlers->verified($request)) {
+            return AccessDecision::full();
+        }
+
+        $teaser = max(1, $this->settings->teaser_blocks);
+
+        if ($article->isPremium) {
+            return new AccessDecision(false, $teaser, AccessDecision::PREMIUM);
+        }
+
+        if (! $this->metered($article) || ! $request instanceof Request) {
+            return AccessDecision::full();
+        }
+
+        $read = $this->meter->read($request, $reader?->id);
+        $used = count($read) + (in_array($article->articleId, $read, true) ? 0 : 1);
+        $registration = $this->settings->registration_after;
+        $limit = $this->settings->meter_limit;
+
+        // A story already opened this month stays open.
+        $again = in_array($article->articleId, $read, true);
+
+        if (! $again && $registration > 0 && ! $reader instanceof ReaderView && $used > $registration) {
+            return new AccessDecision(false, $teaser, AccessDecision::REGISTRATION, $used - 1, $registration);
+        }
+
+        if (! $again && $limit > 0 && $used > $limit) {
+            return new AccessDecision(false, $teaser, AccessDecision::METER, $used - 1, $limit);
+        }
+
+        return new AccessDecision(true, 0, null, $used, $limit > 0 ? $limit : null, counts: true);
+    }
+
+    public function remember(Request $request, Response $response, ArticleAccess $article, AccessDecision $decision): void
+    {
+        if ($decision->counts) {
+            $reader = $request->hasSession() ? $this->readers->current() : null;
+            $this->meter->remember($request, $response, $reader?->id, $article->articleId);
+        }
+    }
+
+    public function gated(ArticleAccess $article): bool
+    {
+        return $article->isPremium || $this->metered($article);
+    }
+
+    private function metered(ArticleAccess $article): bool
+    {
+        return ($this->settings->meter_limit > 0 || $this->settings->registration_after > 0)
+            && ! in_array($article->categoryId, $this->settings->free_category_ids, true);
+    }
+
+    private function readsEverything(?ReaderView $reader): bool
+    {
+        if (! $reader instanceof ReaderView) {
+            return false;
+        }
+
+        if ($this->memberships->activeFor($reader->id) instanceof MembershipView) {
+            return true;
+        }
+
+        return $this->settings->access_group_ids !== [] && array_intersect($this->groups->of($reader->id), $this->settings->access_group_ids) !== [];
+    }
+}

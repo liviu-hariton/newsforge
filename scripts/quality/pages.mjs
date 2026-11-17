@@ -82,6 +82,13 @@ export async function pages(base, { admin = true } = {}) {
         );
     }
 
+    // The demo newsroom's members-only story, for the paywall (only where the demo is installed).
+    const premium = `${base}/bugetul-rectificat-unde-se-duc-banii-si-cine-pierde`;
+
+    if ((await fetch(premium).catch(() => null))?.ok) {
+        list.push({ name: 'members-only story', url: premium });
+    }
+
     const english = await fetch(`${base}/en`).catch(() => null);
 
     if (english?.ok) {

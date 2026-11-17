@@ -1,7 +1,7 @@
 @php use App\Support\MoneyFormat; @endphp
 <x-layouts.admin :title="__('membership.admin.plans')">
     <x-slot:breadcrumbs><x-breadcrumbs :items="[__('membership.admin.members') => route('admin.membership.members.index'), __('membership.admin.plans')]" /></x-slot:breadcrumbs>
-    <x-slot:actions><a href="{{ route('admin.membership.plans.create') }}" class="btn btn-primary"><x-icon name="plus" class="me-1" />{{ __('membership.admin.new_plan') }}</a></x-slot:actions>
+    <x-slot:actions><a href="{{ route('admin.membership.paywall') }}" class="btn">{{ __('membership.admin.paywall') }}</a><a href="{{ route('admin.membership.plans.create') }}" class="btn btn-primary"><x-icon name="plus" class="me-1" />{{ __('membership.admin.new_plan') }}</a></x-slot:actions>
     <x-flash />
     <div class="row row-cards">
         <div class="col-12 col-xl-8">

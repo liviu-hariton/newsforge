@@ -63,7 +63,8 @@ final readonly class ArticlePage implements SlugHandler
         abort_unless($article->isPublished() && $article->published_at !== null && ! $article->published_at->isFuture(), 404);
 
         $locale = $article->locale;
-        $decision = $this->access->decide($request, new ArticleAccess($article->id, $article->is_premium, $article->category_id, $article->genre->value, $locale));
+        $access = new ArticleAccess($article->id, $article->is_premium, $article->category_id, $article->genre->value, $locale);
+        $decision = $this->access->decide($request, $access);
         $photos = $this->media->many(array_values(array_filter([$article->lead_media_id, ...$article->authors->map(static fn (Author $a): ?int => $a->photo_media_id)->all()])), $locale);
         $categoryIds = $article->category_id === null ? [] : [$article->category_id];
         $canonical = (string) $this->slugs->url(Article::TYPE, $article->id, $locale);
@@ -91,7 +92,7 @@ final readonly class ArticlePage implements SlugHandler
             'photo' => $author->photo_media_id === null ? null : ($photos[$author->photo_media_id] ?? null),
         ])->all();
 
-        return response()->view('public.article', [
+        $response = response()->view('public.article', [
             'article' => $article,
             'locale' => $locale,
             'decision' => $decision,
@@ -120,7 +121,8 @@ final readonly class ArticlePage implements SlugHandler
                 section: $trail === [] ? null : $trail[count($trail) - 1]->name,
                 keywords: array_map(static fn (TermData $t): string => $t->name, $tags),
                 wordCount: $article->word_count,
-                isPremium: $article->is_premium,
+                // Behind the paywall for someone (members-only, or under the meter): the markup says so, never cloaked.
+                isPremium: $this->access->gated($access),
                 trail: array_map(static fn (TermData $t): array => ['name' => $t->name, 'url' => $t->url], $trail),
                 sponsor: $article->genre->value === 'sponsored' && is_string($article->genre_data['sponsor_name'] ?? null) ? $article->genre_data['sponsor_name'] : null,
                 live: $live instanceof LiveData ? [
@@ -130,6 +132,9 @@ final readonly class ArticlePage implements SlugHandler
                 ] : null,
             )),
         ]);
+        $this->access->remember($request, $response, $access, $decision);
+
+        return $response;
     }
 
     /** The same story as Markdown, through the same access decision. */

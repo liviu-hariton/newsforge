@@ -27,3 +27,18 @@ Readers can also forget their saved card (renewals then come as a payment link) 
 **Members** lists memberships with their plan, price, state and next payment, and the totals per currency. A member's page shows everything that happened to the membership. **Stop the membership now** ends it at once (after your password), for example after a refund; nothing is refunded automatically.
 
 Permissions: *Manage membership plans and payment retries* (the audience manager) and *See members and stop a membership* (the audience manager and the accountant).
+
+## The paywall
+
+**Members → Plans → Paywall** sets who reads what:
+
+- **Members-only stories** (the *Members only* switch on a story) show their first paragraphs to readers who are not members, then the membership ask. The rest of the text never reaches their browser.
+- **Free account after** N stories a month: readers without an account are asked to make one, free (by e-mail link, or Google, Facebook or X). 0 turns it off.
+- **Free stories a month**: after N stories, readers who are not members see the membership ask. 0 turns the meter off. Once only a couple are left, a quiet counter under the story says how many.
+- **Paragraphs before the paywall**: how much of a gated story everyone sees.
+- **Sections always free** are never counted (members-only stories in them stay members-only).
+- **Groups that read everything**: readers in these [reader groups](reader-accounts.md#groups), such as a school by its e-mail domain, read like members.
+
+A story read once stays open for the rest of the month. Signed-in readers are counted on the server; readers without an account by a cookie holding only the ids of the stories they opened, signed so it cannot be changed, and kept only to the end of the month.
+
+Search engines verified by their published method (reverse and forward DNS for Googlebot and Bingbot) read gated stories in full, and the page's structured data marks them as not free (`isAccessibleForFree` with the gated part), as Google asks of paywalled sites. A crawler that only claims to be one gets what any reader gets.
