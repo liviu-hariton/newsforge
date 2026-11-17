@@ -45,6 +45,11 @@ for (const figure of document.querySelectorAll('[data-nf-embed]')) {
         figure.classList.add('is-loaded');
     });
     figure.querySelector('.nf-embed__placeholder')?.append(button);
+
+    // The reader agreed to external content (Cookie settings): load it without the click.
+    if ((document.documentElement.dataset.consent ?? '').split(' ').includes('external')) {
+        button.click();
+    }
 }
 
 // Live coverage: loaded only on live pages.

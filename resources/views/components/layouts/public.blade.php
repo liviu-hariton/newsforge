@@ -25,7 +25,7 @@
     $theme = $reader !== null && $reader->theme !== 'auto' ? $reader->theme : null;
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}">
+<html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}" data-consent="{{ implode(' ', $c['consent'] ?? []) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,9 +163,11 @@
             </div>
             <div class="nf-container nf-site-footer__legal">
                 <p>{{ __('public.rights', ['year' => now()->year, 'name' => $newsroom->legalName ?? $newsroom->name]) }}@if ($newsroom->address) · {{ $newsroom->address }}@endif</p>
+                @if ($c['cookies'] ?? null)<p><a href="{{ $c['cookies'] }}">{{ __('consent.footer') }}</a></p>@endif
                 @if ($newsroom->showPoweredBy)<p class="nf-site-footer__powered">{{ __('public.published_with') }}</p>@endif
             </div>
         </footer>
     @endif
+    <x-consent-banner />
 </body>
 </html>

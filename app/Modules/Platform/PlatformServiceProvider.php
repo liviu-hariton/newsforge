@@ -6,6 +6,7 @@ namespace App\Modules\Platform;
 
 use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Consent\CookieConsent;
 use App\Modules\Platform\Console\CheckEnvironmentCommand;
 use App\Modules\Platform\Console\FetchRatesCommand;
 use App\Modules\Platform\Console\InstallCommand;
@@ -15,6 +16,7 @@ use App\Modules\Platform\Console\PreflightCommand;
 use App\Modules\Platform\Console\PruneScheduledRunsCommand;
 use App\Modules\Platform\Console\SyncPermissionsCommand;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\ExchangeRates;
@@ -53,6 +55,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->scoped(ExchangeRates::class, DatabaseExchangeRates::class);
         $this->app->bind(StaffNotifier::class, DatabaseStaffNotifier::class);
         $this->app->singleton(AdminMenu::class, Menu::class);
+        $this->app->singleton(Consent::class, CookieConsent::class);
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);
         $this->app->singleton(Drivers::class, DatabaseDrivers::class);
@@ -86,6 +89,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->loadRoutesFrom($this->path('Routes/webhooks.php'));
+        $this->loadRoutesFrom($this->path('Routes/consent.php'));
         $this->loadRoutesFrom($this->path('Routes/install.php'));
         $this->app->make(Router::class)->pushMiddlewareToGroup('web', RedirectToInstaller::class);
 
