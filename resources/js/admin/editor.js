@@ -7,6 +7,7 @@ import { Editor, Node, mergeAttributes } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { Placeholder, CharacterCount } from '@tiptap/extensions';
 import { TableKit } from '@tiptap/extension-table';
+import { initPresence } from './presence';
 
 const CEDILLA = { 'ş': 'ș', 'Ş': 'Ș', 'ţ': 'ț', 'Ţ': 'Ț' };
 const commas = (text) => text.replace(/[şŞţŢ]/g, (c) => CEDILLA[c]);
@@ -414,6 +415,7 @@ const imageField = (config) => ({
 });
 
 document.addEventListener('alpine:init', () => {
+    initPresence(window.Alpine);
     window.Alpine.store('nfPicker', pickerStore());
     window.Alpine.data('nfArticleEditor', articleEditor);
     window.Alpine.data('nfImageField', imageField);

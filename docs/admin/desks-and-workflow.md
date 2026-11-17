@@ -9,12 +9,22 @@ The **Publish** tab of every story shows its workflow:
 - **The stages**, in order, with the current one highlighted.
 - **The next step** as a button: *Move to Editing*, *Send to sign-off* and so on. You only see the moves you are allowed to make.
 - **Send back**: returns the story to an earlier stage. Write why: the author sees the note in the history. Sending a story back withdraws its sign-offs, because they belonged to the version that was signed.
-- **The desk**: hand the story to another desk. It keeps its kind of stage (a story in editing stays in editing) and the new desk gives its own sign-offs.
-- **Sign-off · 1 of 3**: the checks the desk requires, who signed each and when. Nobody can sign off their own story. When the last check is signed, a story waiting for sign-off becomes *Ready*.
+- **The desk**: hand the story to a desk you belong to (a desk editor can hand it to any desk). It keeps its kind of stage, but a story that was waiting for or had its sign-offs waits for the new desk's. Moving a story from a desk that enforces sign-off to one that does not needs the editor-in-chief.
+- **Sign-off · 1 of 3**: the checks the desk requires, who signed each and when. Sign-offs are given while the story is in a *Sign-off* stage, and nobody can sign off their own story. When the last check is signed, the story becomes *Ready*. If its headline, standfirst or text changes afterwards, the sign-offs are withdrawn and it goes back to *Sign-off*: a sign-off covers the text that was signed.
 - **Internal notes**: for the newsroom only. They never appear on the site. Mark a note *Resolved* when it is dealt with.
 - **Workflow history**: every move, sign-off, desk change and override, with who and when.
 
 A new story starts on the first stage of your desk (or the first desk, if you belong to none).
+
+## Who else is editing
+
+The story editor shows who else has the story open (**Also here**) and keeps one person editing it at a time:
+
+- The first person to open a story they may change holds it. Others see *Radu Pavel is editing the story now* and their **Save** and **Publish** buttons are disabled, so nobody overwrites anyone.
+- **Take over editing** moves it to you. The previous editor is told at once (their page says so and asks them to copy any unsaved change), and the workflow history records the take-over.
+- A story left open in a closed window or after a lost connection is free again after two minutes. The scheduled task *Release abandoned edits* tidies up every minute.
+
+With Reverb running, people appear and leave and take-overs show instantly; without it, the page checks every 20 seconds.
 
 ## Publishing and sign-off
 

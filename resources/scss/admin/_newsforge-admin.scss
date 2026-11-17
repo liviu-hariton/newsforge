@@ -737,3 +737,19 @@ $stage-kinds: (
     padding-block: 0.25rem;
     border-top: 1px solid var(--border-color);
 }
+
+// Presence in the story editor: who else has it open.
+.nf-presence__bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.nf-presence__people {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

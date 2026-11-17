@@ -34,7 +34,9 @@ final readonly class Workflows
             return $state;
         }
 
-        $desk = $this->defaultDesk($user);
+        // The story's writer decides its first desk, not whoever opens it first.
+        $creator = $this->stories->find($articleId)?->createdBy;
+        $desk = $this->defaultDesk($creator !== null ? User::query()->find($creator) : $user);
         $first = $desk->workflow->stages->first();
         StoryWorkflow::query()->create(['article_id' => $articleId, 'desk_id' => $desk->id, 'stage_id' => $first?->id]);
 
@@ -67,6 +69,11 @@ final readonly class Workflows
         $signed = $this->signoffs($state->article_id);
 
         return $state->desk->checks->every(static fn (Check $check): bool => $signed->has($check->id));
+    }
+
+    public function isMember(User $user, Desk $desk): bool
+    {
+        return $desk->members()->whereKey($user->id)->exists();
     }
 
     public function isDeskEditor(User $user, Desk $desk): bool

@@ -23,7 +23,8 @@ final readonly class WorkflowGate implements PublishGate
     {
         $state = $this->workflows->state($articleId, $user);
 
-        if (! $state->desk->enforce_signoff || $state->stage?->kind === StageKind::Ready) {
+        // Ready and every check signed: a stage alone is not proof (a desk change, an edit after sign-off).
+        if (! $state->desk->enforce_signoff || ($state->stage?->kind === StageKind::Ready && $this->workflows->allSigned($state))) {
             return null;
         }
 

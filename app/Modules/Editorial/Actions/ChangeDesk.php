@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Editorial\Actions;
 
+use App\Enums\Permission;
 use App\Models\User;
+use App\Modules\Editorial\Data\StageKind;
 use App\Modules\Editorial\Models\Desk;
 use App\Modules\Editorial\Models\Signoff;
 use App\Modules\Editorial\Models\Stage;
@@ -34,8 +36,26 @@ final readonly class ChangeDesk
             return;
         }
 
+        $override = $user->can(Permission::EditorialOverride->value);
+
+        // A story goes to a desk its sender belongs to, or is handed over by its desk editor.
+        if (! $override && ! $this->workflows->isMember($user, $desk) && ! $this->workflows->isDeskEditor($user, $state->desk)) {
+            throw ValidationException::withMessages(['desk' => __('editorial.refusals.not_member')]);
+        }
+
+        // Leaving a desk that enforces sign-off for one that does not would skip the sign-offs.
+        if (! $override && $state->desk->enforce_signoff && ! $desk->enforce_signoff) {
+            throw ValidationException::withMessages(['desk' => __('editorial.refusals.weaker_desk')]);
+        }
+
         $stages = $desk->workflow()->firstOrFail()->stages()->get();
         $kind = $state->stage?->kind;
+
+        // Its sign-offs stay behind: a story that was ready waits for the new desk's.
+        if (in_array($kind, [StageKind::Ready, StageKind::Signoff], true) && $desk->checks()->exists()) {
+            $kind = StageKind::Signoff;
+        }
+
         $stage = $stages->first(static fn (Stage $s): bool => $s->kind === $kind) ?? $stages->first();
 
         DB::transaction(static function () use ($state, $desk, $stage, $user, $articleId): void {

@@ -11,6 +11,7 @@ use App\Modules\Content\Actions\PublishArticle;
 use App\Modules\Content\Actions\RestoreRevision;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Actions\UnpublishArticle;
+use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\ArticleStatus;
@@ -110,6 +111,14 @@ final class ArticleController
     public function update(ArticleRequest $request, SaveArticle $save, Article $article): RedirectResponse
     {
         abort_unless(ArticleRules::canEdit($this->user($request), $article), 403);
+
+        // Someone else holds the editing lock: their work must not be overwritten.
+        $holder = resolve(EditLock::class)->holder($article->id);
+
+        if ($holder !== null && $holder['id'] !== $this->user($request)->id) {
+            return back()->withInput()->withErrors(['lock' => __('content.editor.locked_by', ['name' => $holder['name']])]);
+        }
+
         $save->handle($article, $request->article(), $this->user($request)->id);
 
         return $this->afterSave($request, $article, __('content.articles.saved'));

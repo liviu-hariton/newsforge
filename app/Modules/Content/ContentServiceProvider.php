@@ -9,10 +9,12 @@ use App\Modules\Content\Console\PublishDueCommand;
 use App\Modules\Content\Contracts\ArticleDocuments;
 use App\Modules\Content\Contracts\Articles;
 use App\Modules\Content\Contracts\Authors;
+use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Contracts\Stories;
+use App\Modules\Content\Editor\NoLocks;
 use App\Modules\Content\Editor\OpenGate;
 use App\Modules\Content\Editor\PanelRegistry;
 use App\Modules\Content\Library\ContentUsage;
@@ -52,6 +54,7 @@ final class ContentServiceProvider extends ModuleServiceProvider
         $this->app->bind(Stories::class, EloquentStories::class);
         $this->app->singleton(EditorPanels::class, PanelRegistry::class);
         $this->app->bindIf(PublishGate::class, OpenGate::class);
+        $this->app->bindIf(EditLock::class, NoLocks::class);
     }
 
     #[Override]

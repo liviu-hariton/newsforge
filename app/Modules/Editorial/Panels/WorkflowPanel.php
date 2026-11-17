@@ -21,6 +21,16 @@ final readonly class WorkflowPanel implements EditorPanel
 {
     public function __construct(private Workflows $workflows, private Stories $stories) {}
 
+    public function header(int $articleId, User $user): View
+    {
+        return view('editorial.presence', [
+            'articleId' => $articleId,
+            'me' => $user->id,
+            'canEdit' => $this->stories->canEdit($user, $articleId),
+            'realtime' => config('broadcasting.default') === 'reverb',
+        ]);
+    }
+
     public function panel(int $articleId, User $user): ?View
     {
         $story = $this->stories->find($articleId);
