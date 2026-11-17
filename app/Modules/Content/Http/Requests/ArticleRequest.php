@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Content\Http\Requests;
 
+use App\Models\User;
 use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Models\Article;
+use App\Modules\Content\Support\ArticleRules;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use Closure;
@@ -66,7 +68,7 @@ final class ArticleRequest extends FormRequest
     }
 
     /**
-     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, is_embargo: bool, unpublish_at: string|null, locale: string}
+     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, is_embargo?: bool, unpublish_at?: string|null, locale: string}
      */
     public function article(): array
     {
@@ -99,9 +101,39 @@ final class ArticleRequest extends FormRequest
             'social_title' => $optional('social_title'),
             'social_description' => $optional('social_description'),
             'is_premium' => $this->boolean('is_premium'),
-            'is_embargo' => $this->boolean('is_embargo'),
-            'unpublish_at' => $this->filled('unpublish_at') ? $this->string('unpublish_at')->value() : null,
             'locale' => $this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default(),
+            ...$this->rightful(),
         ];
+    }
+
+    /**
+     * The embargo flag counts only when sent by someone who may publish the
+     * story, the take-down time only from someone who may unpublish it. Absent
+     * keys leave the stored values alone.
+     *
+     * @return array{is_embargo?: bool, unpublish_at?: string|null}
+     */
+    private function rightful(): array
+    {
+        $user = $this->user();
+        $article = $this->route('article');
+
+        if (! $user instanceof User) {
+            return [];
+        }
+
+        $canPublish = $article instanceof Article ? ArticleRules::canPublish($user, $article) : $user->can('content.publish');
+        $canUnpublish = $article instanceof Article ? ArticleRules::canUnpublish($user, $article) : $user->can('content.unpublish');
+        $fields = [];
+
+        if ($canPublish && $this->has('is_embargo')) {
+            $fields['is_embargo'] = $this->boolean('is_embargo');
+        }
+
+        if ($canUnpublish && $this->has('unpublish_at')) {
+            $fields['unpublish_at'] = $this->filled('unpublish_at') ? $this->string('unpublish_at')->value() : null;
+        }
+
+        return $fields;
     }
 }

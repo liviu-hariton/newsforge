@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\SystemRole;
 use App\Modules\Content\Actions\PublishArticle;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Data\ArticleStatus;
@@ -36,4 +37,12 @@ it('takes a story down by itself at its unpublishing time', function (): void {
 
     expect($article->refresh()->status)->toBe(ArticleStatus::Unpublished)->and($article->unpublish_at)->toBeNull();
     $this->get('/anunt-cu-termen')->assertStatus(410);
+});
+
+it('ignores the take-down time and the embargo from writers who may not unpublish or publish', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $this->actingAs($reporter)->post(route('admin.content.articles.store'), ['headline' => 'Ciorna mea', 'body' => json_encode(paragraphs('Text.')), 'genre' => 'news', 'locale' => 'ro', 'intent' => 'save', 'is_embargo' => '1', 'unpublish_at' => now()->addDay()->format('Y-m-d H:i')])->assertSessionHasNoErrors();
+
+    $article = Article::query()->firstOrFail();
+    expect($article->unpublish_at)->toBeNull()->and($article->is_embargo)->toBeFalse();
 });
