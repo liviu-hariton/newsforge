@@ -62,7 +62,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report — done 2026-11-21 (pre-moderation, banned and suspect words with stems, repeat offenders, picks, staff replies, reactions, closing; reports from anyone with receipts and decisions; statements of reasons; yearly report with CSV)
 - [x] Polls — done 2026-11-22 (single or multiple choice with a limit, results after voting or at close, story body block, one vote per account, closing, wording fixes after votes)
 - [x] Ad slots and campaigns with consent-aware loading; sponsored genre — done 2026-11-22 (cookie consent with registered purposes; article and front slots; direct campaigns, Google Ad Manager, newsroom notices; DSA Art. 26 labels and why-this-ad; ad-free members; sponsored genre tested)
-- [ ] Analytics: page counts, most read, author and section reports
+- [x] Analytics: page counts, most read, author and section reports — done 2026-11-22 (cookieless per-story daily counts, robots and prefetches skipped; most read rolled up every 5 min; reports by day, story, section and author with CSV)
 - [ ] **Gate:** a reader registers, subscribes, pays, comments and reports a comment
 
 ## Phase 4 — Listings and launch
