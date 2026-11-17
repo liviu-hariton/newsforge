@@ -7,6 +7,7 @@ namespace App\Modules\Membership\Contracts;
 use App\Modules\Membership\Data\AccessDecision;
 use App\Modules\Membership\Data\ArticleAccess;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Every read of article text goes through here (CLAUDE.md › Access and
@@ -16,4 +17,10 @@ use Illuminate\Http\Request;
 interface AccessPolicy
 {
     public function decide(?Request $request, ArticleAccess $article): AccessDecision;
+
+    /** The story page counts a story the reader opened in full under the meter (once a month per story). */
+    public function remember(Request $request, Response $response, ArticleAccess $article, AccessDecision $decision): void;
+
+    /** Whether the story is behind the paywall for someone (its markup then says it is not free). */
+    public function gated(ArticleAccess $article): bool;
 }

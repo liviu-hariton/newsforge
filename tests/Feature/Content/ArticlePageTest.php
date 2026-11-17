@@ -36,7 +36,7 @@ it('sends readers without access only the teaser of a premium story', function (
         ->assertSee('Trei.')
         ->assertDontSee('Patru, doar pentru abonați.')
         ->assertDontSee('Cinci, doar pentru abonați.')
-        ->assertSee('Restul articolului este pentru abonați.');
+        ->assertSee('Povestea aceasta e posibilă datorită membrilor');
 });
 
 it('keeps unsafe content out of stored bodies', function (): void {

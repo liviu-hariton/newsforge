@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Distribution\Settings\DistributionSettings;
 use App\Modules\Membership\Settings\MembershipSettings;
+use App\Modules\Membership\Settings\PaywallSettings;
 use App\Modules\Platform\Settings\EditionSettings;
 use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
@@ -33,6 +34,7 @@ return [
         OwnershipSettings::class,
         TipSettings::class,
         MembershipSettings::class,
+        PaywallSettings::class,
         StorageSettings::class,
     ],
 

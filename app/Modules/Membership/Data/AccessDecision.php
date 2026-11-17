@@ -20,10 +20,21 @@ final readonly class AccessDecision
         public bool $full,
         public int $teaserBlocks = 0,
         public ?string $reason = null,
+        /** Metered stories: how many the reader opened this month (this one included) and how many are free. */
+        public ?int $used = null,
+        public ?int $limit = null,
+        /** The story counts towards the meter (opened in full under a meter or registration wall). */
+        public bool $counts = false,
     ) {}
 
     public static function full(): self
     {
         return new self(true);
+    }
+
+    /** Free stories left this month, under a meter. */
+    public function remaining(): ?int
+    {
+        return $this->used !== null && $this->limit !== null ? max(0, $this->limit - $this->used) : null;
     }
 }

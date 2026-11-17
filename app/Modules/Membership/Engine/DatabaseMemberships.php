@@ -7,24 +7,44 @@ namespace App\Modules\Membership\Engine;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Data\MembershipView;
+use App\Modules\Membership\Data\PlanOffer;
+use App\Modules\Membership\Http\Controllers\JoinController;
 use App\Modules\Membership\Models\Membership;
+use App\Modules\Membership\Models\Plan;
+use App\Modules\Membership\Support\MembershipPages;
+use App\Support\MoneyFormat;
+use Brick\Money\Money;
 
-final class DatabaseMemberships implements Memberships
+final readonly class DatabaseMemberships implements Memberships
 {
-    /** @var array<int, MembershipView|null> per request: a page asks more than once */
-    private array $seen = [];
+    public function __construct(private MembershipPages $pages) {}
 
     public function activeFor(int $readerId): ?MembershipView
     {
-        if (array_key_exists($readerId, $this->seen)) {
-            return $this->seen[$readerId];
-        }
-
         $membership = Membership::query()->with('plan')->where('reader_id', $readerId)
             ->whereIn('status', [MembershipStatus::Active, MembershipStatus::PastDue])
             ->latest('started_at')->first();
 
-        return $this->seen[$readerId] = $membership instanceof Membership ? self::view($membership) : null;
+        return $membership instanceof Membership ? self::view($membership) : null;
+    }
+
+    public function offers(string $locale): array
+    {
+        $currency = config()->string('newsforge.currency');
+
+        return array_values(JoinController::onSale($currency)->map(static fn (Plan $plan): PlanOffer => new PlanOffer(
+            id: $plan->id,
+            name: $plan->nameIn($locale),
+            price: MoneyFormat::format($plan->price($currency) ?? Money::zero($currency), $locale),
+            every: $plan->interval->every($plan->interval_count, $locale),
+            benefits: $plan->benefitLines($locale),
+            featured: $plan->is_featured,
+        ))->all());
+    }
+
+    public function joinUrl(string $locale): string
+    {
+        return $this->pages->url('plans', $locale);
     }
 
     public static function view(Membership $membership): MembershipView

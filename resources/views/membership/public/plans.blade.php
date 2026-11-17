@@ -1,6 +1,7 @@
 @php
     use App\Support\MoneyFormat;
-    $chosen = (int) old('plan', $plans->firstWhere('is_featured', true)?->id ?? $plans->first()?->id);
+    $wanted = (int) request()->integer('plan');
+    $chosen = (int) old('plan', $plans->contains('id', $wanted) ? $wanted : ($plans->firstWhere('is_featured', true)?->id ?? $plans->first()?->id));
 @endphp
 <x-layouts.public :title="__('membership.join.title')" :description="__('membership.join.intro')" :canonical="$action">
     <div class="nf-container nf-join">

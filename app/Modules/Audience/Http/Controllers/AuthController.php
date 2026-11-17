@@ -42,12 +42,8 @@ final readonly class AuthController
             return redirect()->to($this->pages->url('account', $locale));
         }
 
-        // "Save" or "Follow" sent the reader here: back to that page after signing in (this site's own paths only).
-        $next = $request->string('next')->value();
-
-        if (str_starts_with($next, '/') && ! str_starts_with($next, '//') && ! str_contains($next, '\\') && preg_match('/[\s\x00-\x1F]/', $next) !== 1) {
-            $request->session()->put('url.intended', url($next));
-        }
+        // "Save" or "Follow" sent the reader here: back to that page after signing in.
+        $this->rememberNext($request);
 
         return $this->page('audience.auth.login', 'login_title', $locale, ['providers' => self::providers($drivers)]);
     }
@@ -91,6 +87,7 @@ final readonly class AuthController
         $locale = $this->locale->resolve($request);
         $request->validate(['email' => ['required', 'email:rfc', 'max:190']], [], $this->attributes());
         $email = Str::lower(trim($request->string('email')->value()));
+        $this->rememberNext($request);
 
         // One link a minute per address, so nobody floods someone's inbox from here.
         if (RateLimiter::attempt('reader-link-sent:'.$email, 1, static fn (): bool => true, 60)) {
@@ -251,6 +248,16 @@ final readonly class AuthController
     public static function providers(Drivers $drivers): array
     {
         return array_values(array_filter($drivers->enabled(DriverFamily::SignIn), static fn (DriverDefinition $d): bool => isset(SocialSignIn::PROVIDERS[$d->key])));
+    }
+
+    /** Where to come back to after signing in: this site's own paths only. */
+    private function rememberNext(Request $request): void
+    {
+        $next = $request->string('next')->value();
+
+        if (str_starts_with($next, '/') && ! str_starts_with($next, '//') && ! str_contains($next, '\\') && preg_match('/[\s\x00-\x1F]/', $next) !== 1) {
+            $request->session()->put('url.intended', url($next));
+        }
     }
 
     /** @param array<string, mixed> $data */

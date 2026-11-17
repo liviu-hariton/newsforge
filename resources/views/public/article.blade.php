@@ -61,12 +61,11 @@
                 {!! $body !!}
             </div>
 
-            @unless ($decision->full)
-                <aside class="nf-paywall" aria-label="{{ __('content.public.premium_label') }}">
-                    <span class="nf-label nf-label--premium">{{ __('content.public.premium_label') }}</span>
-                    <p>{{ __('content.public.premium_teaser') }}</p>
-                </aside>
-            @endunless
+            @if ($decision->full)
+                <x-meter-count :decision="$decision" />
+            @else
+                <x-paywall :decision="$decision" />
+            @endif
 
             @if ($updates->isNotEmpty())
                 <section class="nf-box--correction nf-article__updates" aria-labelledby="updates-heading">
