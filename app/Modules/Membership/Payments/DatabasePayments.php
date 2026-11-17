@@ -156,9 +156,19 @@ final readonly class DatabasePayments implements Payments
         return $payment->toView();
     }
 
+    public function cardSavedBy(int $paymentId): ?SavedCard
+    {
+        return PaymentCard::query()->where('payment_id', $paymentId)->latest('id')->first()?->toView();
+    }
+
     public function cards(int $readerId): array
     {
         return array_values(PaymentCard::query()->where('reader_id', $readerId)->latest('id')->get()->map(static fn (PaymentCard $card): SavedCard => $card->toView())->all());
+    }
+
+    public function paidBy(int $readerId, int $limit = 24): array
+    {
+        return array_values(Payment::query()->where('reader_id', $readerId)->where('outcome', PaymentOutcome::Paid)->latest('paid_at')->limit($limit)->get()->map(static fn (Payment $payment): PaymentView => $payment->toView())->all());
     }
 
     public function forgetCard(int $readerId, int $cardId): void

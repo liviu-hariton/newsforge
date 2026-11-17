@@ -8,6 +8,7 @@
                 @foreach (['saved', 'following', 'history'] as $page)
                     <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>
                 @endforeach
+                <li><a href="{{ app(\App\Modules\Membership\Support\MembershipPages::class)->url('account', $locale) }}" @if ($section === 'membership') aria-current="page" @endif>{{ __('membership.account.title') }}</a></li>
                 <li><a href="{{ app(\App\Modules\Newsletters\Contracts\NewsletterPages::class)->account($locale) }}" @if ($section === 'newsletters') aria-current="page" @endif>{{ __('newsletters.account.title') }}</a></li>
                 @foreach (['preferences', 'data'] as $page)
                     <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>

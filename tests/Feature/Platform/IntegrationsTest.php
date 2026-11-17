@@ -9,6 +9,7 @@ use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverConfig;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Drivers\Redactor;
 use App\Modules\Platform\Models\Integration;
 use Illuminate\Support\Facades\DB;
 
@@ -75,7 +76,7 @@ it('logs calls to outside services without their secrets', function (): void {
 });
 
 it('keeps readers\' personal data out of the call log', function (): void {
-    $clean = App\Modules\Platform\Drivers\Redactor::redact([
+    $clean = Redactor::redact([
         'amount' => 6990,
         'customer_email' => 'ana@example.ro',
         'customerIp' => '10.0.0.1',

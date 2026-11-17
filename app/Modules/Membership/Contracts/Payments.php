@@ -46,8 +46,18 @@ interface Payments
     /** Charges a saved card without the reader (a renewal); the answer is final. */
     public function chargeCard(PaymentOrder $order, int $cardId): PaymentView;
 
+    /** The card a payment kept, with the reader's yes (for the renewals). */
+    public function cardSavedBy(int $paymentId): ?SavedCard;
+
     /** @return list<SavedCard> */
     public function cards(int $readerId): array;
+
+    /**
+     * The reader's payments that came in, newest first.
+     *
+     * @return list<PaymentView>
+     */
+    public function paidBy(int $readerId, int $limit = 24): array;
 
     public function forgetCard(int $readerId, int $cardId): void;
 }
