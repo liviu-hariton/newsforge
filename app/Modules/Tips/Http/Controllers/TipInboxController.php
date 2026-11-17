@@ -11,6 +11,7 @@ use App\Modules\Tips\Models\TipFile;
 use App\Modules\Tips\Settings\TipSettings;
 use Illuminate\Contracts\Filesystem\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -25,7 +26,7 @@ final class TipInboxController
         $status = $request->string('status')->value();
 
         return view('tips.inbox', [
-            'tips' => Tip::query()->withCount('files')->when(in_array($status, Tip::STATUSES, true), static fn ($q) => $q->where('status', $status))->latest()->paginate(30)->withQueryString(),
+            'tips' => Tip::query()->withCount('files')->when(in_array($status, Tip::STATUSES, true), static fn (Builder $q): Builder => $q->where('status', $status))->latest()->paginate(30)->withQueryString(),
             'status' => $status,
             'retention' => $settings->retention_days,
         ]);
