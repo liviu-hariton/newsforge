@@ -11,11 +11,13 @@ use App\Modules\Distribution\Contracts\TdmPolicy;
 use App\Modules\Fronts\Contracts\SiteChrome;
 use App\Modules\Fronts\Data\MenuLink;
 use App\Modules\Newsletters\Contracts\NewsletterPages;
+use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Taxonomy\Contracts\Terms;
 use App\Modules\Tips\Contracts\TipPage;
+use App\View\Components\ConsentBanner;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 
@@ -47,7 +49,7 @@ final class PublicChrome
     {
         // The reader is read on every render, never kept with the rest: under a long-running server
         // one request's reader must not reach the next.
-        $view->with('site', [...($this->data ??= $this->build()), 'reader' => request()->hasSession() ? $this->readers->current() : null]);
+        $view->with('site', [...($this->data ??= $this->build()), 'reader' => request()->hasSession() ? $this->readers->current() : null, 'consent' => resolve(Consent::class)->grantedPurposes()]);
     }
 
     /** @return array<string, mixed> */
@@ -72,6 +74,7 @@ final class PublicChrome
             'account' => $this->readerPages->url('account', $locale),
             'newsletters' => $this->newsletters->available($locale) ? $this->newsletters->url($locale) : null,
             'signIn' => $this->readerPages->url('login', $locale),
+            'cookies' => ConsentBanner::settingsUrl($locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),

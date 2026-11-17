@@ -32,7 +32,9 @@ use App\Modules\Content\Public\StandingPage;
 use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\ConsentPurpose;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
@@ -61,6 +63,9 @@ final class ContentServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // Videos, posts and maps from other services set their own cookies: they load on a click, or at once with consent.
+        $this->app->make(Consent::class)->register(new ConsentPurpose('external', 'consent.purposes.external.label', 'consent.purposes.external.help', static fn (): bool => true, 30));
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->loadRoutesFrom($this->path('Routes/public.php'));

@@ -39,6 +39,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
 - [Trust and transparency](admin/trust.md): trust pages, the ownership disclosure, the corrections page
+- [Cookies and consent](admin/cookies-and-consent.md): the banner, the cookie settings page, what loads when
 - [SEO and AI crawlers](admin/seo-and-ai.md)
 - [Search](admin/search.md)
 - [Integrations](admin/integrations.md)
