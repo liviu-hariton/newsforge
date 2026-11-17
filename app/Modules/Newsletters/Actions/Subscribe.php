@@ -41,7 +41,8 @@ final readonly class Subscribe
             }
 
             $subscription->fill([
-                'reader_id' => $readerId ?? $subscription->reader_id,
+                // Tied to a reader account only when the account proved this address.
+                'reader_id' => $proved && $readerId !== null ? $readerId : $subscription->reader_id,
                 'status' => $proved ? SubscriptionStatus::Confirmed : SubscriptionStatus::Pending,
                 'source' => $source,
                 'consented_at' => now(),

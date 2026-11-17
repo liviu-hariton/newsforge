@@ -120,3 +120,17 @@ it('never shows or changes an address\'s subscriptions from an account that did 
 
     expect(Subscription::query()->sole()->status)->toBe(SubscriptionStatus::Confirmed);
 });
+
+it('never ties an address a reader typed for someone else to the reader\'s account', function (): void {
+    FakeEsp::swap();
+    $list = newsletter();
+    $reader = Reader::query()->create(['email' => 'ana@example.ro', 'name' => 'Ana', 'password' => 'o-parola-lunga', 'email_verified_at' => now()]);
+    $this->actingAs($reader, 'reader');
+
+    $this->post('/newslettere', ['email' => 'radu@example.ro', 'lists' => [$list->id], 'consent' => '1']);
+    Subscription::query()->where('email', 'radu@example.ro')->update(['status' => SubscriptionStatus::Confirmed]);
+    expect(Subscription::query()->where('email', 'radu@example.ro')->value('reader_id'))->toBeNull();
+
+    $this->delete('/cont/datele-mele', ['current_password' => 'o-parola-lunga', 'confirm' => '1']);
+    expect(Subscription::query()->where('email', 'radu@example.ro')->exists())->toBeTrue();
+});
