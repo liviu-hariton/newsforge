@@ -28,6 +28,11 @@ return [
         'most_read' => 'Appears once the site counts visits.',
     ],
     'all_in' => 'All stories in :name',
+    'term_description' => [
+        'category' => 'News and stories in :name, from :site.',
+        'tag' => 'Stories about :name, from :site.',
+        'topic' => ':name: every story from :site.',
+    ],
     'follow_series' => 'The whole series',
     'more_news' => 'More news',
     'latest' => 'Latest',

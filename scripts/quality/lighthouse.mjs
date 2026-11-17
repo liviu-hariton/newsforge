@@ -3,6 +3,8 @@
 // types. Lab data, so INP is judged by Total Blocking Time. Measures the
 // built assets: stop the Vite dev server (`npm run dev`) first.
 import { existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import { baseUrl, pages } from './pages.mjs';
@@ -13,7 +15,8 @@ const BUDGET = {
     'total-blocking-time': 200, // ms, the lab stand-in for INP
 };
 const SCORES = { performance: 0.9, accessibility: 0.95, 'best-practices': 0.9, seo: 0.95 };
-const KEY = ['home'];
+// Search is noindex by design, so it would fail the SEO score; the other types are measured.
+const KEY = ['home', 'article', 'section', 'author'];
 // Lab runs vary by a tenth of a second or so: each page is measured three times and judged on the median run.
 const RUNS = Number(process.env.LIGHTHOUSE_RUNS ?? 3);
 
@@ -22,7 +25,32 @@ if (existsSync(new URL('../../public/hot', import.meta.url)) && !process.env.QUA
     process.exit(1);
 }
 
-const base = baseUrl();
+let base = baseUrl();
+
+// QUALITY_COMPRESS=1: gzip text in front of a server that does not (`php artisan serve`),
+// as the production nginx does, so the budget judges what readers download.
+let proxy = null;
+
+if (process.env.QUALITY_COMPRESS) {
+    const origin = base;
+    proxy = createServer(async (request, response) => {
+        const upstream = await fetch(origin + request.url, { headers: { accept: request.headers.accept ?? '*/*' }, redirect: 'manual' });
+        const body = Buffer.from(await upstream.arrayBuffer());
+        const type = upstream.headers.get('content-type') ?? '';
+        const headers = Object.fromEntries([...upstream.headers].filter(([name]) => !['content-encoding', 'content-length', 'transfer-encoding', 'connection'].includes(name)));
+
+        if (/text|javascript|json|xml|svg/.test(type) && body.length > 1024) {
+            response.writeHead(upstream.status, { ...headers, 'content-encoding': 'gzip', vary: 'Accept-Encoding' });
+            response.end(gzipSync(body));
+        } else {
+            response.writeHead(upstream.status, headers);
+            response.end(body);
+        }
+    });
+    await new Promise((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+    base = `http://127.0.0.1:${proxy.address().port}`;
+}
+
 const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--ignore-certificate-errors'] });
 let failures = 0;
 
@@ -67,6 +95,7 @@ try {
     }
 } finally {
     await chrome.kill();
+    proxy?.close();
 }
 
 if (failures > 0) {

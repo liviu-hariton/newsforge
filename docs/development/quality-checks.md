@@ -6,9 +6,11 @@ parallel, type coverage, the **accessibility check** and the Composer and npm au
 ## Accessibility (`composer a11y`)
 
 `scripts/quality/a11y.mjs` runs [axe-core](https://github.com/dequelabs/axe-core) through Playwright with the
-WCAG 2.1 A and AA rules (PLAN › Trust, transparency and compliance). It visits the public page types and the admin sign-in, at desktop and
-phone width. Phase 0 has the homepage (a holding page); the article, category, tag, author, search and trust pages
-join with Phase 1, read from the sitemaps so no slug is assumed. Any violation fails the check and is listed with the
+WCAG 2.1 A and AA rules (PLAN › Trust, transparency and compliance). It visits one page of each public type and the admin sign-in: the homepage, a story, a section, an
+author, a standing page (all read from the sitemaps, so no slug is assumed), search, corrections and the second
+edition's homepage. Each is checked at desktop and phone width in the light theme, and at desktop width in the dark
+theme, since the two themes use different colour tokens. An empty newsroom has only the homepage; build the demo
+newsroom (`php artisan newsforge:demo`) to check every page type. Any violation fails the check and is listed with the
 elements involved.
 
 It checks the site at `APP_URL` (read from `.env`, that key only) or at `QUALITY_URL`, so the site must be running
@@ -18,7 +20,8 @@ machine; Playwright's own Chromium is used only when Chrome is missing (`npx pla
 ## Core Web Vitals (`composer lighthouse`)
 
 `scripts/quality/lighthouse.mjs` runs Lighthouse's mobile profile (a mid-range phone on a throttled network) three
-times on the key public pages (the homepage in Phase 0), and judges the median run against the budget
+times on the homepage, a story, a section and an author page (search is left out: it is `noindex` by design, which
+the SEO score counts against it), and judges the median run against the budget
 in PLAN › SEO & AI discoverability:
 
 | Metric | Budget |
@@ -32,4 +35,9 @@ It measures built assets: stop the Vite dev server (`npm run dev`, which writes 
 `npm run build` first; the script refuses to run while `public/hot` exists (`QUALITY_ALLOW_DEV=1` overrides, for a
 rough look only). It is not part of `composer check` because it takes a few minutes; run it before a release and
 for the phase gates. A local server that does not compress responses makes the results pessimistic: production
-nginx serves the public HTML and CSS gzipped.
+nginx serves the public HTML and CSS gzipped. The local Apache vhost (`deploy/local/newsforge.test.conf`) compresses
+too; against `php artisan serve`, set `QUALITY_COMPRESS=1` and the script puts a gzipping proxy in front:
+
+```bash
+QUALITY_URL=http://127.0.0.1:8000 QUALITY_COMPRESS=1 composer lighthouse
+```

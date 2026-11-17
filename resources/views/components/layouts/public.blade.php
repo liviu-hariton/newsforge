@@ -49,7 +49,8 @@
     <script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
     <link rel="icon" href="{{ asset('newsforge/favicon.ico') }}" sizes="32x32">
     <link rel="icon" href="{{ asset('newsforge/favicon.svg') }}" type="image/svg+xml">
-    <link rel="preload" href="{{ Vite::asset('resources/fonts/source-serif-4/source-serif-4-var-roman.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {{-- The body serif is the main text on stories only; elsewhere a preload would compete with the lead image. --}}
+    @if ($type === 'article')<link rel="preload" href="{{ Vite::asset('resources/fonts/source-serif-4/source-serif-4-var-roman.woff2') }}" as="font" type="font/woff2" crossorigin>@endif
     @vite(['resources/scss/public/public.scss', 'resources/js/public.js'])
     @foreach ($jsonLd as $graph)
         <script type="application/ld+json">{!! json_encode($graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

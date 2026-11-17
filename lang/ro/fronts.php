@@ -28,6 +28,11 @@ return [
         'most_read' => 'Apare după ce site-ul numără vizitele.',
     ],
     'all_in' => 'Toate articolele din :name',
+    'term_description' => [
+        'category' => 'Știri și articole din secțiunea :name, de la :site.',
+        'tag' => 'Articole despre :name, de la :site.',
+        'topic' => ':name: toate articolele de la :site.',
+    ],
     'follow_series' => 'Toată seria',
     'more_news' => 'Alte știri',
     'latest' => 'Cele mai noi',

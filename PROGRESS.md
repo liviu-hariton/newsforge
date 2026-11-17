@@ -41,7 +41,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page — done 2026-11-17 (policies and the accessibility statement are standing pages with a trust role; starter texts come with the demo newsroom)
 - [x] Demo newsroom (Gazeta Deltei) and the wizard's "empty or demo" step — done 2026-11-17 (`newsforge:demo`, `--reset` nightly on the demo install)
 - [ ] Follow-up: translatable newsroom identity (the tagline shows in the default language in every edition)
-- [ ] **Gate:** demo site browsable; Lighthouse and axe budgets pass
+- [x] **Gate:** demo site browsable; Lighthouse and axe budgets pass — passed 2026-11-17 on the demo newsroom: axe clean on every public page type (light, dark, phone); Lighthouse mobile LCP 1.6–1.9 s, CLS ≤ 0.002, TBT ≤ 19 ms, performance 100, SEO 100
 
 ## Phase 2 — Newsroom
 

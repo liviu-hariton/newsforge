@@ -10,6 +10,7 @@ use App\Modules\Content\Data\ArticleSummary;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Support\FrontBuilder;
 use App\Modules\Media\Contracts\MediaLibrary;
+use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -34,6 +35,7 @@ final readonly class TermPage implements SlugHandler
         private MediaLibrary $media,
         private SlugRegistry $slugs,
         private StructuredData $schema,
+        private Newsroom $newsroom,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -65,7 +67,8 @@ final readonly class TermPage implements SlugHandler
 
         return response()->view('public.front', [
             'title' => ($term->seoTitle ?? $term->name).($page > 1 ? ' · '.__('content.public.page_of', ['page' => $page, 'pages' => $pages]) : ''),
-            'description' => $term->seoDescription ?? $term->description,
+            // Every indexable page has a description: the term's own, or one that names it.
+            'description' => $term->seoDescription ?? $term->description ?? (string) __('fronts.term_description.'.$match->type, ['name' => $term->name, 'site' => $this->newsroom->identity()->name]),
             'canonical' => $page === 1 ? $canonical : $canonical.'?page='.$page,
             'alternates' => $page === 1 ? $this->slugs->urls($match->type, $term->id) : [],
             'heading' => $term->name,

@@ -54,6 +54,18 @@ final readonly class GazetaDeltei
         'opinii' => ['ro' => 'Opinii', 'en' => 'Opinion'],
     ];
 
+    /** @var array<string, array{ro: string, en: string}> */
+    private const array BLURBS = [
+        'delta' => ['ro' => 'Satele, apele și oamenii din Delta Dunării.', 'en' => 'The villages, waters and people of the Danube Delta.'],
+        'local' => ['ro' => 'Orașul: transport, servicii publice, ce se schimbă pe strada ta.', 'en' => 'The town: transport, public services, what changes on your street.'],
+        'mediu' => ['ro' => 'Fluviul, clima și natura din jurul nostru.', 'en' => 'The river, the climate and the nature around us.'],
+        'economie' => ['ro' => 'Bani publici, pescuit, agricultură și locuri de muncă.', 'en' => 'Public money, fishing, farming and jobs.'],
+        'politica' => ['ro' => 'Consiliul local, bugetele și deciziile care ne privesc.', 'en' => 'The council, the budgets and the decisions that affect us.'],
+        'sport' => ['ro' => 'Fotbal, canotaj și sportul de lângă casă.', 'en' => 'Football, rowing and sport close to home.'],
+        'cultura' => ['ro' => 'Film, cărți, festivaluri și oamenii care le fac.', 'en' => 'Film, books, festivals and the people behind them.'],
+        'opinii' => ['ro' => 'Editoriale și opinii semnate.', 'en' => 'Editorials and signed opinion.'],
+    ];
+
     /** @var array<string, array{name: string, ro: string, en: string, bio: string}> */
     private const array PEOPLE = [
         'ana' => ['name' => 'Ana Lungu', 'ro' => 'Redactor-șef', 'en' => 'Editor-in-chief', 'bio' => 'Conduce redacția din 2021. Înainte a fost reporter de investigații zece ani.'],
@@ -86,7 +98,7 @@ final readonly class GazetaDeltei
         $sections = [];
 
         foreach (self::SECTIONS as $key => $name) {
-            $sections[$key] = $this->categories->handle(new Category, ['parent_id' => null, 'name' => $name])->id;
+            $sections[$key] = $this->categories->handle(new Category, ['parent_id' => null, 'name' => $name, 'description' => self::BLURBS[$key]])->id;
         }
 
         // The main menu in the newsroom's own order (otherwise sections list alphabetically).
