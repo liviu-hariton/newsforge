@@ -42,7 +42,7 @@ return [
         'pulse', 'webhooks', 'newsforge', 'fonts', 'autor', 'author', 'abonare', 'subscribe', 'login',
         'logout', 'register', 'inregistrare', 'password', 'parola', 'email', 'broadcasting', 'pont', 'tips',
         'corecturi', 'corrections', 'evenimente', 'events', 'anunturi', 'classifieds', 'joburi', 'jobs',
-        'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'sustinatori', 'supporters', 'payments', 'p', 'sondaje', 'polls', 'tag', 'subiect', 'topic',
+        'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'sustinatori', 'supporters', 'payments', 'p', 'comments', 'comentarii', 'sondaje', 'polls', 'tag', 'subiect', 'topic',
     ],
 
     'editions' => [

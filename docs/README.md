@@ -29,6 +29,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Notifications](admin/notifications.md): the bell, e-mail and browser alerts
 - [Confidential tips](admin/tips.md): the tip page and the inbox
 - [Contacts](admin/contacts.md): sources and experts, linked to stories
+- [Comments](admin/comments.md): moderation, reports, statements of reasons, the transparency report
 - [Memberships](admin/memberships.md): plans, joining, renewals, failed payments, cancelling
 - [Card payments](admin/payments.md): processors, currencies, renewals, the demo processor
 - [Newsletters](admin/newsletters.md): lists, double opt-in, subscribers, unsubscribing
