@@ -9,6 +9,7 @@ use App\Modules\Newsletters\Actions\Subscribe;
 use App\Modules\Newsletters\Data\SubscriptionStatus;
 use App\Modules\Newsletters\Models\NewsletterList;
 use App\Modules\Newsletters\Models\Subscription;
+use App\Support\Csv;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -77,10 +78,10 @@ final class SubscriberController
                 return;
             }
 
-            fputcsv($out, ['email', 'source', 'consented_at', 'confirmed_at'], escape: '\\');
+            Csv::row($out, ['email', 'source', 'consented_at', 'confirmed_at']);
 
             foreach ($list->subscriptions()->where('status', SubscriptionStatus::Confirmed)->orderBy('id')->lazy() as $subscription) {
-                fputcsv($out, [$subscription->email, $subscription->source, $subscription->consented_at->toIso8601String(), $subscription->confirmed_at?->toIso8601String()], escape: '\\');
+                Csv::row($out, [$subscription->email, $subscription->source, $subscription->consented_at->toIso8601String(), $subscription->confirmed_at?->toIso8601String()]);
             }
 
             fclose($out);

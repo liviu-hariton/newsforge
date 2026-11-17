@@ -7,6 +7,7 @@ namespace App\Modules\Comments\Http\Controllers\Admin;
 use App\Modules\Comments\Models\Comment;
 use App\Modules\Comments\Models\CommentDecision;
 use App\Modules\Comments\Models\CommentReport;
+use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -35,11 +36,11 @@ final class TransparencyController
                     return;
                 }
 
-                fputcsv($out, ['year', 'measure', 'key', 'value'], escape: '\\');
+                Csv::row($out, ['year', 'measure', 'key', 'value']);
 
                 foreach ($report as $measure => $values) {
                     foreach (is_array($values) ? $values : ['' => $values] as $key => $value) {
-                        fputcsv($out, [$year, $measure, (string) $key, is_scalar($value) ? (string) $value : ''], escape: '\\');
+                        Csv::row($out, [$year, $measure, (string) $key, is_scalar($value) ? (string) $value : '']);
                     }
                 }
 

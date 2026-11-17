@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\SystemRole;
 use App\Modules\Analytics\Contracts\MostRead;
+use App\Support\Csv;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -55,4 +56,17 @@ it('reports views by day, story, section and author, with CSV', function (): voi
     expect($csv)->toContain('name,stories,views')->toContain('"Ioana Marin",1,12');
 
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.analytics.index'))->assertForbidden();
+});
+
+it('writes CSV cells that spreadsheets cannot run as formulas', function (): void {
+    expect(Csv::cell('=HYPERLINK("http://evil.example","x")'))->toBe('\'=HYPERLINK("http://evil.example","x")')
+        ->and(Csv::cell('@SUM(A1)'))->toBe("'@SUM(A1)")
+        ->and(Csv::cell('-12'))->toBe('-12')
+        ->and(Csv::cell('Digurile de la Sulina'))->toBe('Digurile de la Sulina');
+
+    $story = publishedArticle(['headline' => '=1+1 la Sulina']);
+    DB::table('page_views')->insert(['article_id' => $story->id, 'day' => today()->toDateString(), 'locale' => 'ro', 'views' => 3]);
+    $csv = $this->actingAs(adminUser(SystemRole::EditorInChief))->get(route('admin.analytics.index', ['days' => 7, 'format' => 'csv', 'table' => 'stories']))->streamedContent();
+
+    expect($csv)->toContain("'=1+1 la Sulina");
 });

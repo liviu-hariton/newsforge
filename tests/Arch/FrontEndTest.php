@@ -34,3 +34,7 @@ it('loads nothing from third-party servers', function (string $directory): void 
             ->not->toContain('fonts.bunny.net');
     }
 })->with(['resources/scss', 'resources/js', 'resources/views']);
+
+arch('CSV exports go through App\Support\Csv, which neutralises formulas')
+    ->expect('App\Modules')
+    ->not->toUse('fputcsv');
