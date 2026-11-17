@@ -1,6 +1,8 @@
 <x-audience.account :title="$title" :section="$section" :pages="$pages" :locale="$locale" :reader="$reader">
     <p class="nf-account__lead">{{ __('newsletters.account.intro', ['email' => $reader->email]) }}</p>
-    @if ($lists->isEmpty())
+    @if (! $reader->verified)
+        <p class="nf-account__empty">{{ __('newsletters.account.confirm_first') }}</p>
+    @elseif ($lists->isEmpty())
         <p class="nf-account__empty">{{ __('newsletters.public.none') }}</p>
     @else
         <form method="POST" action="{{ $action }}" class="nf-account__sections">

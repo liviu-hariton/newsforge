@@ -11,5 +11,10 @@ namespace App\Modules\Audience\Data;
  */
 final readonly class ReaderDeleted
 {
-    public function __construct(public int $readerId, public string $email) {}
+    public function __construct(
+        public int $readerId,
+        public string $email,
+        /** Whether the account had proved the address: only then is data kept under it the reader's own. */
+        public bool $verified = false,
+    ) {}
 }

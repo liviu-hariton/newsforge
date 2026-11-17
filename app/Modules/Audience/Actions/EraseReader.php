@@ -14,7 +14,8 @@ final readonly class EraseReader
     {
         $id = $reader->id;
         $email = $reader->email;
+        $verified = $reader->email_verified_at !== null;
         $reader->delete();
-        event(new ReaderDeleted($id, $email));
+        event(new ReaderDeleted($id, $email, $verified));
     }
 }

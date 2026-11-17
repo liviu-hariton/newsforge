@@ -107,3 +107,16 @@ it('manages lists and subscribers in the admin; invited addresses still confirm'
     $this->actingAs($manager)->delete(route('admin.newsletters.lists.destroy', $list))->assertRedirect();
     $this->get('/newslettere')->assertDontSee('Rezumatul zilei');
 });
+
+it('never shows or changes an address\'s subscriptions from an account that did not prove it', function (): void {
+    $list = newsletter();
+    Subscription::query()->create(['list_id' => $list->id, 'email' => 'ana@example.ro', 'status' => SubscriptionStatus::Confirmed, 'source' => 'form', 'consented_at' => now(), 'confirmed_at' => now()]);
+    $impostor = Reader::query()->create(['email' => 'ana@example.ro', 'name' => 'Nu Ana', 'password' => 'o-parola-lunga']);
+    $this->actingAs($impostor, 'reader');
+
+    $this->get('/cont/newslettere')->assertOk()->assertSee('Confirmă-ți întâi')->assertDontSee('role="switch" name="lists[]"', false);
+    $this->put('/cont/newslettere', ['lists' => []])->assertForbidden();
+    $this->delete('/cont/datele-mele', ['current_password' => 'o-parola-lunga', 'confirm' => '1']);
+
+    expect(Subscription::query()->sole()->status)->toBe(SubscriptionStatus::Confirmed);
+});
