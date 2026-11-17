@@ -26,7 +26,7 @@ final readonly class Crawlers
     {
         $agent = $request?->userAgent() ?? '';
         $ip = $request?->ip();
-        $domains = array_find(self::KNOWN, fn ($hosts, $token): bool => str_contains($agent, $token));
+        $domains = array_find(self::KNOWN, static fn (array $hosts, string $token): bool => str_contains($agent, $token));
 
         if ($domains === null || $ip === null) {
             return false;
