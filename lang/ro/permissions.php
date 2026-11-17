@@ -36,6 +36,7 @@ return [
         'comments.manage' => 'Stabilește regulile comentariilor',
         'polls.manage' => 'Creează și închide sondaje',
         'ads.manage' => 'Gestionează campaniile de reclame',
+        'analytics.view' => 'Vede numărul de citiri și rapoartele',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

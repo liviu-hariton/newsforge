@@ -968,3 +968,32 @@ $stage-kinds: (
 .nf-alert__body {
     font-size: 0.8125rem;
 }
+
+// Analytics: a proportional bar beside a number (decorative; the number carries the value).
+.nf-bar-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: flex-end;
+
+    > span:last-child {
+        min-width: 3.5rem;
+        text-align: right;
+    }
+}
+
+.nf-bar {
+    display: block;
+    flex: 1;
+    height: 0.5rem;
+    border-radius: 1px;
+    background: var(--border-color);
+    vertical-align: middle;
+
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: 1px;
+        background: var(--primary);
+    }
+}

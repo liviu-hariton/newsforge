@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Content\Public;
 
+use App\Modules\Analytics\Contracts\PageCounts;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderLists;
 use App\Modules\Audience\Data\ReaderView;
@@ -41,6 +42,7 @@ final readonly class ArticlePage implements SlugHandler
 {
     public function __construct(
         private Renderer $renderer,
+        private PageCounts $counts,
         private AccessPolicy $access,
         private MediaLibrary $media,
         private Terms $terms,
@@ -76,6 +78,9 @@ final readonly class ArticlePage implements SlugHandler
 
             return $markdown;
         }
+
+        // One more view of the story, counted without anything about the reader.
+        $this->counts->hit($request, $article->id, $locale);
 
         // The reader's history, only when they turned it on (it is off for every account until then).
         $reader = $request->hasSession() ? $this->readers->current() : null;
