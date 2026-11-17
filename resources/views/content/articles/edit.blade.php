@@ -137,7 +137,7 @@
                     @if ($article->is_embargo && $publicMedia !== [])
                         <div class="alert alert-warning small" role="alert">{{ trans_choice('content.editor.embargo_public_media', count($publicMedia), ['count' => count($publicMedia)]) }}</div>
                     @endif
-                    @if ($canPublish)
+                    @if ($exists && $user && \App\Modules\Content\Support\ArticleRules::canUnpublish($user, $article))
                         <x-form.field name="unpublish_at" type="datetime-local" :label="__('content.editor.unpublish_at')" :value="$article->unpublish_at?->timezone($timezone)->format('Y-m-d\TH:i')" :help="__('content.editor.unpublish_at_help')" class="nf-num" />
                     @endif
 
