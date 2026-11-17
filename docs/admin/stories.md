@@ -37,3 +37,9 @@ With several language editions, *Începe varianta EN* creates the story's Englis
 
 Every save is kept as a version (**History** tab). **See the changes** opens what that save changed: removed words struck through, added words underlined, with edited paragraphs compared word by word. Switch between *The version before* and *The current version* to compare it with what came before or with the story as it is now. Other changes (address, section, lead image, bylines, search and social texts) are listed beside the text. **Restore this version** brings it back; the version you replace stays in the history.
 
+## Embargo and taking down on time
+
+A scheduled story is invisible until its time: it is not on the site, in search, in feeds, in the sitemaps or in the Markdown versions, and its address does not exist yet. For stories under a source's embargo (a report, a court decision), switch on **Embargo** before pressing **Schedule**: the story shows as *Embargo until …* on the planning board, and the editor warns you if any of its images is already public (an image uploaded as *embargoed* in the media library stays private until the story is released). At the scheduled time the scheduled task *Publish scheduled stories* releases the story and its images.
+
+**Take down automatically at** removes a published story at a set time, for example a notice with an end date. The address then answers *gone* (410), and search engines are told.
+

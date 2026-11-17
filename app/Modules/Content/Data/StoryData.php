@@ -27,5 +27,6 @@ final readonly class StoryData
         public ?CarbonImmutable $publishedAt,
         public CarbonImmutable $updatedAt,
         public string $editUrl,
+        public bool $isEmbargo = false,
     ) {}
 }

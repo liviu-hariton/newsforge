@@ -48,7 +48,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Editorial: desks, configurable stages and transitions, sign-off, notes, state machine — done 2026-11-17 (data-driven workflow, see PLAN › Settled; Content's PublishGate and EditorPanels)
 - [x] Locks and presence over Reverb; revision diff and restore — done 2026-11-17 (heartbeat + Reverb presence channel; paragraph-then-word diff)
 - [x] Planning: ideas, daily budget, assignments, coverage linked to events — done 2026-11-17 (board, pitches, assignments, start the story; linking to events comes with the Events listings in Phase 4)
-- [ ] Embargo and scheduled publish/unpublish
+- [x] Embargo and scheduled publish/unpublish — done 2026-11-17 (embargo flag, public-image warning, unpublish_at)
 - [ ] Live articles with Reverb updates and LiveBlogPosting markup
 - [ ] Staff notifications (in-app, email, browser)
 - [ ] Contacts directory; tip line

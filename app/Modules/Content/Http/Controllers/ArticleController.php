@@ -25,6 +25,7 @@ use App\Modules\Content\Models\ArticleRevision;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
 use App\Modules\Content\Support\TextDiff;
+use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -270,7 +271,17 @@ final class ArticleController
             'url' => $exists ? $slugs->url(Article::TYPE, $article->id, $article->locale) : null,
             'updateKinds' => UpdateKind::cases(),
             'panels' => $exists && auth()->user() instanceof User ? resolve(EditorPanels::class)->all() : [],
+            // An embargoed story's images that are already public: anyone with the address could see them early.
+            'publicMedia' => $exists && $article->is_embargo ? $this->publicMedia($article) : [],
         ]);
+    }
+
+    /** @return list<int> */
+    private function publicMedia(Article $article): array
+    {
+        $ids = array_values(array_unique(array_filter([$article->lead_media_id, ...Document::mediaIds($article->body)])));
+
+        return array_values(array_diff($ids, resolve(MediaLibrary::class)->privateAmong($ids)));
     }
 
     private function user(Request $request): User

@@ -82,6 +82,7 @@ final readonly class EloquentStories implements Stories
             publishedAt: $article->published_at,
             updatedAt: $article->updated_at ?? now()->toImmutable(),
             editUrl: route('admin.content.articles.edit', $article),
+            isEmbargo: $article->is_embargo,
         );
     }
 }

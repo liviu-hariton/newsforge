@@ -20,6 +20,7 @@ return [
         'progress' => 'No story in progress.',
         'filed' => 'Nothing filed yet.',
     ],
+    'embargo' => 'Embargo until :time',
     'due' => 'Due :time',
     'pitched_by' => 'Pitched by :name',
     'photo_needed' => 'Photo: no photographer yet',

@@ -12,6 +12,7 @@
             @if ($item->due_at)<span class="nf-num">{{ __('planning.due', ['time' => $item->due_at->timezone($tz)->format($item->due_at->timezone($tz)->isToday() ? 'H:i' : 'j M, H:i')]) }}</span>@endif
             @if ($item->length)<span>{{ $item->length }}</span>@endif
             @if ($item->format->value !== 'text')<span><x-icon :name="$item->format->icon()" :size="14" class="me-1" />{{ $item->format->label() }}</span>@endif
+            @if ($story && $story->isEmbargo && $story->status === App\Modules\Content\Data\ArticleStatus::Scheduled)<span class="badge bg-warning-lt"><x-icon name="nf-embargo" :size="14" class="me-1" />{{ __('planning.embargo', ['time' => $story->publishedAt?->timezone($tz)->format('j M, H:i')]) }}</span>@endif
             @if ($stage)<x-stage-badge :kind="$stage->kind->badge()">{{ $stage->label }}</x-stage-badge>@elseif ($story && $story->status === App\Modules\Content\Data\ArticleStatus::Scheduled)<x-stage-badge kind="ready">{{ $story->status->label() }}</x-stage-badge>@endif
         </div>
         <h3 class="nf-plan-card__title">

@@ -13,6 +13,7 @@ use App\Modules\Content\Models\Article;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
 use App\Support\Romanian;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Str;
 
@@ -62,6 +63,8 @@ final readonly class SaveArticle
                 'social_title' => $data['social_title'] ?? null,
                 'social_description' => $data['social_description'] ?? null,
                 'is_premium' => $data['is_premium'] ?? false,
+                'is_embargo' => $data['is_embargo'] ?? $article->is_embargo ?? false,
+                'unpublish_at' => array_key_exists('unpublish_at', $data) ? (is_string($data['unpublish_at']) && $data['unpublish_at'] !== '' ? CarbonImmutable::parse($data['unpublish_at'], config()->string('app.timezone')) : null) : $article->unpublish_at,
                 'updated_by' => $userId,
             ]);
 

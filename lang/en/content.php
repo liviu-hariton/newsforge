@@ -39,6 +39,11 @@ return [
         'untitled' => 'Untitled',
     ],
     'editor' => [
+        'embargo' => 'Embargo',
+        'embargo_help' => 'Until the scheduled time the story and its images appear nowhere: site, search, feeds, sitemaps. Images uploaded as embargoed stay private.',
+        'embargo_public_media' => '{1} One image in the story is already public: anyone with its address can see it before the embargo lifts.|[2,*] :count images in the story are already public: anyone with their addresses can see them before the embargo lifts.',
+        'unpublish_at' => 'Take down automatically at',
+        'unpublish_at_help' => 'Optional: the story leaves the site at this time (for example a notice with an end date).',
         'locked_by' => ':name is editing this story now. To save, take over editing (we will tell them).',
         'new' => 'New story',
         'headline' => 'Headline',
