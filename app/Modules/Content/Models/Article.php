@@ -42,6 +42,8 @@ use Override;
  * @property string|null $social_title
  * @property string|null $social_description
  * @property bool $is_premium
+ * @property bool $is_embargo held until its publishing time, images private
+ * @property CarbonImmutable|null $unpublish_at taken down by the scheduler at this time
  * @property array<string, mixed>|null $genre_data
  * @property int $word_count
  * @property int $read_minutes
@@ -55,7 +57,7 @@ use Override;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['locale', 'translation_group', 'genre', 'status', 'headline', 'subheadline', 'standfirst', 'body', 'body_text', 'slug', 'category_id', 'lead_media_id', 'seo_title', 'seo_description', 'social_title', 'social_description', 'is_premium', 'genre_data', 'word_count', 'read_minutes', 'published_at', 'first_published_at', 'content_updated_at', 'unpublished_at', 'created_by', 'updated_by'])]
+#[Fillable(['locale', 'translation_group', 'genre', 'status', 'headline', 'subheadline', 'standfirst', 'body', 'body_text', 'slug', 'category_id', 'lead_media_id', 'seo_title', 'seo_description', 'social_title', 'social_description', 'is_premium', 'is_embargo', 'unpublish_at', 'genre_data', 'word_count', 'read_minutes', 'published_at', 'first_published_at', 'content_updated_at', 'unpublished_at', 'created_by', 'updated_by'])]
 #[UseFactory(ArticleFactory::class)]
 final class Article extends Model
 {
@@ -145,6 +147,8 @@ final class Article extends Model
             'body' => 'array',
             'genre_data' => 'array',
             'is_premium' => 'boolean',
+            'is_embargo' => 'boolean',
+            'unpublish_at' => 'immutable_datetime',
             'word_count' => 'integer',
             'read_minutes' => 'integer',
             'published_at' => 'immutable_datetime',

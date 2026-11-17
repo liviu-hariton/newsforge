@@ -39,6 +39,11 @@ return [
         'untitled' => 'Fără titlu',
     ],
     'editor' => [
+        'embargo' => 'Embargo',
+        'embargo_help' => 'Până la ora programată, articolul și imaginile lui nu apar nicăieri: site, căutare, fluxuri, hărți ale site-ului. Imaginile încărcate ca „sub embargo” rămân private.',
+        'embargo_public_media' => '{1} O imagine din articol e deja publică: oricine are adresa ei o poate vedea înainte de ridicarea embargoului.|[2,*] :count imagini din articol sunt deja publice: oricine are adresele lor le poate vedea înainte de ridicarea embargoului.',
+        'unpublish_at' => 'Retrage automat la',
+        'unpublish_at_help' => 'Opțional: articolul dispare de pe site la ora aceasta (de exemplu un anunț cu termen).',
         'locked_by' => ':name editează acum articolul. Ca să salvezi, preia editarea (îl anunțăm).',
         'new' => 'Articol nou',
         'headline' => 'Titlu',

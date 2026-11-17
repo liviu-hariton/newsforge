@@ -20,6 +20,7 @@ return [
         'progress' => 'Niciun articol în lucru.',
         'filed' => 'Nimic depus încă.',
     ],
+    'embargo' => 'Embargo până la :time',
     'due' => 'Termen :time',
     'pitched_by' => 'Propus de :name',
     'photo_needed' => 'Fotografie: lipsește fotograful',

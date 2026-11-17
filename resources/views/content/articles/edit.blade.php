@@ -130,8 +130,15 @@
                     @if ($canPublish && ! $published)
                         <div class="nf-panel__group">
                             <x-form.field name="publish_at" type="datetime-local" :label="__('content.editor.publish_at')" :value="$article->status === \App\Modules\Content\Data\ArticleStatus::Scheduled ? $article->published_at?->timezone($timezone)->format('Y-m-d\TH:i') : null" class="nf-num" />
+                            <x-form.switch name="is_embargo" :label="__('content.editor.embargo')" :checked="old('is_embargo', $article->is_embargo)" :help="__('content.editor.embargo_help')" />
                             <button type="submit" name="intent" value="schedule" class="btn w-100"><x-icon name="clock" class="me-1" />{{ __('content.editor.schedule') }}</button>
                         </div>
+                    @endif
+                    @if ($article->is_embargo && $publicMedia !== [])
+                        <div class="alert alert-warning small" role="alert">{{ trans_choice('content.editor.embargo_public_media', count($publicMedia), ['count' => count($publicMedia)]) }}</div>
+                    @endif
+                    @if ($canPublish)
+                        <x-form.field name="unpublish_at" type="datetime-local" :label="__('content.editor.unpublish_at')" :value="$article->unpublish_at?->timezone($timezone)->format('Y-m-d\TH:i')" :help="__('content.editor.unpublish_at_help')" class="nf-num" />
                     @endif
 
                     <div x-data="{ genre: @js(old('genre', $article->genre->value)) }">

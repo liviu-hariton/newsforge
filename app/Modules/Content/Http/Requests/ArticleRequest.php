@@ -45,6 +45,8 @@ final class ArticleRequest extends FormRequest
             'is_premium' => ['boolean'],
             'locale' => ['nullable', Rule::in(resolve(Editions::class)->enabled())],
             'publish_at' => ['nullable', 'date'],
+            'is_embargo' => ['boolean'],
+            'unpublish_at' => ['nullable', 'date', 'after:now'],
         ];
     }
 
@@ -64,7 +66,7 @@ final class ArticleRequest extends FormRequest
     }
 
     /**
-     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, locale: string}
+     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, is_embargo: bool, unpublish_at: string|null, locale: string}
      */
     public function article(): array
     {
@@ -97,6 +99,8 @@ final class ArticleRequest extends FormRequest
             'social_title' => $optional('social_title'),
             'social_description' => $optional('social_description'),
             'is_premium' => $this->boolean('is_premium'),
+            'is_embargo' => $this->boolean('is_embargo'),
+            'unpublish_at' => $this->filled('unpublish_at') ? $this->string('unpublish_at')->value() : null,
             'locale' => $this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default(),
         ];
     }
