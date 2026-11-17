@@ -461,6 +461,8 @@ Settled on 17 November 2026:
 
 Still open (defaults until decided): ad-server drivers at 1.0 = house ads + Google Ad Manager (GPT tags, consent-gated); ESP drivers at 1.0 = SMTP, Amazon SES, Brevo, Mailgun.
 
+- **Workflow storage**: desk workflows are data (tables `workflows`, `workflow_stages`, `desks`, `desk_checks`, `story_workflow`, `story_transitions`), not `spatie/laravel-model-states` classes, because newsrooms edit their stages at runtime. Content keeps the publication status (draft, scheduled, published, unpublished) as an enum; Editorial adds the stage and answers Content's `PublishGate`.
+
 ## Claude Code handoff
 
 Work happens in this folder, which becomes the `liviu-hariton/newsforge` repository. Read-only references (paths in `CLAUDE.local.md`): SyncSHOP (plan and conventions; its code once it exists), Harmoniq (scheduler, roles, `ApiResource`, `x-form.*` kit, `SystemErrorRecorder`, Reverb setup, `deploy.php`) and ELVPro (payment and invoicing drivers, search, Deployer setup).

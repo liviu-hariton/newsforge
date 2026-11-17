@@ -11,6 +11,8 @@ use App\Modules\Content\Actions\PublishArticle;
 use App\Modules\Content\Actions\RestoreRevision;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Actions\UnpublishArticle;
+use App\Modules\Content\Contracts\EditorPanels;
+use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Data\UpdateKind;
@@ -172,6 +174,14 @@ final class ArticleController
 
         if (in_array($intent, ['publish', 'schedule'], true)) {
             abort_unless(ArticleRules::canPublish($user, $article), 403);
+
+            // The desk's workflow may hold it back (sign-offs missing); the story itself is saved.
+            $refusal = resolve(PublishGate::class)->refusal($user, $article->id);
+
+            if ($refusal !== null) {
+                return to_route('admin.content.articles.edit', $article)->with('status', $message)->withErrors(['publish' => $refusal]);
+            }
+
             $at = $intent === 'schedule' && $request->filled('publish_at') ? CarbonImmutable::parse($request->string('publish_at')->value(), config()->string('app.timezone')) : null;
             resolve(PublishArticle::class)->handle($article, $at, $user->id);
             $message = $article->status === ArticleStatus::Scheduled
@@ -206,6 +216,7 @@ final class ArticleController
             'missingEditions' => array_values(array_diff($editions->enabled(), [$article->locale, ...$translations->map(static fn (Article $t): string => $t->locale)->all()])),
             'url' => $exists ? $slugs->url(Article::TYPE, $article->id, $article->locale) : null,
             'updateKinds' => UpdateKind::cases(),
+            'panels' => $exists && auth()->user() instanceof User ? resolve(EditorPanels::class)->all() : [],
         ]);
     }
 
