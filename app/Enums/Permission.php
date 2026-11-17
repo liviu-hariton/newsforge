@@ -56,6 +56,7 @@ enum Permission: string
     case CommentsModerate = 'comments.moderate';
     case CommentsManage = 'comments.manage';
     case PollsManage = 'polls.manage';
+    case AdsManage = 'ads.manage';
 
     // System
     case SystemView = 'system.view';
@@ -66,7 +67,7 @@ enum Permission: string
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
-            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage => PermissionGroup::Readers,
+            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::AdsManage => PermissionGroup::Readers,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -101,6 +102,7 @@ enum Permission: string
             self::MembersView => [SystemRole::AudienceManager, SystemRole::Accountant],
             self::CommentsModerate => [SystemRole::Moderator, SystemRole::EditorInChief, SystemRole::DeskEditor],
             self::CommentsManage => [SystemRole::Moderator, SystemRole::EditorInChief],
+            self::AdsManage => [SystemRole::AdManager],
             self::PollsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager],
         };
     }

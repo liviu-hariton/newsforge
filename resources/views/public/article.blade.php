@@ -68,6 +68,8 @@
                 <x-paywall :decision="$decision" />
             @endif
 
+            <x-ad slot="article" :category-id="$article->category_id" />
+
             <x-comments :article-id="$article->id" />
 
             @if ($updates->isNotEmpty())

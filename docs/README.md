@@ -30,6 +30,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Confidential tips](admin/tips.md): the tip page and the inbox
 - [Contacts](admin/contacts.md): sources and experts, linked to stories
 - [Comments](admin/comments.md): moderation, reports, statements of reasons, the transparency report
+- [Ads](admin/ads.md): campaigns, slots, the ad server, sponsored stories
 - [Polls](admin/polls.md): questions readers vote on from inside a story
 - [Memberships](admin/memberships.md): plans, joining, renewals, failed payments, cancelling
 - [Card payments](admin/payments.md): processors, currencies, renewals, the demo processor
