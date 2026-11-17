@@ -959,7 +959,8 @@ a {
 .nf-live__ended {
     margin-bottom: 1.25rem;
     padding: 0.875rem 1rem;
-    border-left: 3px solid var(--nf-border-strong);
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-public;
     background: var(--nf-surface-sunken);
     font-size: 0.9375rem;
 }
@@ -1208,7 +1209,8 @@ a {
     max-width: 42rem;
     margin-bottom: 1rem;
     padding: 0.75rem 1rem;
-    border-left: 3px solid var(--nf-danger);
+    border: 1px solid var(--nf-danger);
+    border-radius: $nf-radius-public;
     background: var(--nf-danger-subtle);
 
     p,
