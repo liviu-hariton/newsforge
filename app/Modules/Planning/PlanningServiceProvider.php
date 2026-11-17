@@ -4,9 +4,27 @@ declare(strict_types=1);
 
 namespace App\Modules\Planning;
 
+use App\Enums\Permission;
+use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Planning\Panels\PlanningPanel;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuItem;
+use Override;
 
 /**
- * Story ideas, the daily budget, assignments and coverage.
+ * The planning desk: ideas, the daily budget and assignments (PLAN ›
+ * Newsroom and workflow).
  */
-final class PlanningServiceProvider extends ModuleServiceProvider {}
+final class PlanningServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+        $this->app->make(EditorPanels::class)->add(PlanningPanel::class);
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'planning.menu', route: 'admin.planning.board', icon: 'calendar-event', active: 'admin.planning.*', order: 15, permissions: [Permission::PlanningView->value]));
+    }
+}

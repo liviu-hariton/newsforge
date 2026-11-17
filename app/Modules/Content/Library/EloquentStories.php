@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Content\Library;
 
 use App\Models\User;
+use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Contracts\Stories;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Data\StoryData;
@@ -14,6 +15,8 @@ use App\Modules\Content\Support\ArticleRules;
 
 final readonly class EloquentStories implements Stories
 {
+    public function __construct(private SaveArticle $save) {}
+
     public function find(int $id): ?StoryData
     {
         $article = Article::query()->with('authors:id,user_id')->find($id);
@@ -42,6 +45,20 @@ final readonly class EloquentStories implements Stories
             ->whereIn('status', [ArticleStatus::Draft, ArticleStatus::Scheduled])
             ->latest('updated_at')->limit($limit)->get()
             ->map(fn (Article $article): StoryData => $this->data($article))->all());
+    }
+
+    public function start(string $headline, ?string $standfirst, string $locale, int $createdBy, ?int $writerUserId): int
+    {
+        $author = $writerUserId === null ? null : Author::query()->where('user_id', $writerUserId)->value('id');
+        $article = $this->save->handle(new Article, [
+            'headline' => $headline,
+            'standfirst' => $standfirst,
+            'body' => null,
+            'locale' => $locale,
+            'author_ids' => is_numeric($author) ? [(int) $author] : [],
+        ], $createdBy);
+
+        return $article->id;
     }
 
     public function canEdit(User $user, int $id): bool

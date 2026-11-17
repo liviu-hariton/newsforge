@@ -23,6 +23,8 @@ return [
         'content.unpublish' => 'Take published stories down',
         'authors.manage' => 'Manage authors and their pages',
         'pages.manage' => 'Manage pages (about, policies, contact)',
+        'planning.view' => 'See planning and pitch ideas',
+        'planning.manage' => 'Plan: assign stories, deadlines and photographers',
         'desks.manage' => 'Configure desks and workflows',
         'editorial.override' => 'Publish without the sign-offs the workflow asks for (kept in the history)',
         'trust.manage' => 'Manage the ownership and funding disclosure',
