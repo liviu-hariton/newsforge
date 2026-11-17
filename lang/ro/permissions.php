@@ -23,6 +23,8 @@ return [
         'content.unpublish' => 'Retrage articole publicate',
         'authors.manage' => 'Gestionează autorii și paginile lor',
         'pages.manage' => 'Gestionează paginile (despre noi, politici, contact)',
+        'contacts.view' => 'Folosește agenda de contacte (vede datele cu înregistrare în jurnal)',
+        'contacts.manage' => 'Administrează toate contactele: modifică, exportă, șterge',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

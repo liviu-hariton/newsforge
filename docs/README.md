@@ -28,6 +28,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Live coverage](admin/live.md): the live console and what readers see
 - [Notifications](admin/notifications.md): the bell, e-mail and browser alerts
 - [Confidential tips](admin/tips.md): the tip page and the inbox
+- [Contacts](admin/contacts.md): sources and experts, linked to stories
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
