@@ -94,14 +94,16 @@ it('rebuilds into a new collection and swaps the alias, removing the old one', f
         'POST /collections/*/documents/import' => static fn (RequestInterface $request): Response => new Response(200, [], implode("\n", array_fill(0, count(array_filter(explode("\n", (string) $request->getBody()))), '{"success":true}'))),
         'POST /collections' => new Response(201, [], '{}'),
         'PUT /aliases/news' => new Response(200, [], '{}'),
-        'GET /collections' => new Response(200, [], json_encode([['name' => 'news_old'], ['name' => 'other_index']], JSON_THROW_ON_ERROR)),
-        'DELETE /collections/news_old' => new Response(200, [], '{}'),
+        'GET /collections' => new Response(200, [], json_encode([['name' => 'news_20261101120000_ab12'], ['name' => 'news_ro_20261101120000_cd34'], ['name' => 'other_index']], JSON_THROW_ON_ERROR)),
+        'DELETE /collections/*' => new Response(200, [], '{}'),
     ]);
 
     expect(typesense($server)->rebuild())->toBe(2);
 
     $paths = array_map(static fn (array $request): string => $request['method'].' '.$request['path'], $server->requests);
-    expect($paths)->toContain('PUT /aliases/news', 'DELETE /collections/news_old')->not->toContain('DELETE /collections/other_index');
+    expect($paths)->toContain('PUT /aliases/news', 'DELETE /collections/news_20261101120000_ab12')
+        ->not->toContain('DELETE /collections/news_ro_20261101120000_cd34')
+        ->not->toContain('DELETE /collections/other_index');
 });
 
 it('answers from PostgreSQL while the engine is down, and stops asking it after three failures', function (): void {
@@ -147,4 +149,10 @@ it('saves PostgreSQL from Settings → Search, and refuses Typesense when its te
 
     expect(resolve(SearchSettings::class)->driver)->toBe('postgres');
     Queue::assertNotPushed(RebuildSearch::class);
+});
+
+it('refuses link-local node addresses, where cloud metadata services live', function (): void {
+    expect(TypesenseConnection::node('http://169.254.169.254:8108'))->toBeNull()
+        ->and(TypesenseConnection::node('http://[fe80::1]:8108'))->toBeNull()
+        ->and(TypesenseConnection::node('http://127.0.0.1:8108'))->not->toBeNull();
 });

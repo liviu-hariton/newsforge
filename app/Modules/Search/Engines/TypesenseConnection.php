@@ -49,6 +49,10 @@ final readonly class TypesenseConnection
             return null;
         }
 
+        if (self::linkLocal($parts['host'])) {
+            return null;
+        }
+
         $protocol = $parts['scheme'];
 
         return ['host' => $parts['host'], 'port' => (string) ($parts['port'] ?? ($protocol === 'https' ? 443 : 8108)), 'protocol' => $protocol, 'path' => rtrim($parts['path'] ?? '', '/')];
@@ -82,5 +86,18 @@ final readonly class TypesenseConnection
             'log_level' => Level::Emergency->value,
             'client' => $http ?? new Guzzle(['timeout' => $this->timeout, 'connect_timeout' => min(1.0, $this->timeout), 'allow_redirects' => false]),
         ]);
+    }
+
+    /**
+     * Link-local addresses (169.254.0.0/16, fe80::/10) hold cloud metadata
+     * services and never a search node. Private and loopback addresses stay
+     * allowed: Typesense usually runs next to the site or on a private network.
+     */
+    private static function linkLocal(string $host): bool
+    {
+        $host = trim($host, '[]');
+        $addresses = filter_var($host, FILTER_VALIDATE_IP) !== false ? [$host] : (gethostbynamel($host) ?: []);
+
+        return array_any($addresses, fn (string $address): bool => str_starts_with($address, '169.254.') || preg_match('/^fe[89ab][0-9a-f]:/i', $address) === 1);
     }
 }
