@@ -12,6 +12,7 @@ use App\Modules\Newsletters\Models\Subscription;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Models\Integration;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 /*
@@ -48,8 +49,14 @@ it('stops an address on every list after a signed Mailgun complaint, and ignores
     expect(Subscription::query()->where('status', SubscriptionStatus::Bounced)->count())->toBe(0);
 
     $timestamp = (string) time();
-    $this->postJson('/webhooks/mail/mailgun', [...$event, 'signature' => ['timestamp' => $timestamp, 'token' => 'tok', 'signature' => hash_hmac('sha256', $timestamp.'tok', 'semnatura')]])->assertOk();
+    $signed = ['timestamp' => $timestamp, 'token' => 'tok', 'signature' => hash_hmac('sha256', $timestamp.'tok', 'semnatura')];
+    $this->postJson('/webhooks/mail/mailgun', [...$event, 'signature' => $signed])->assertOk();
     expect(Subscription::query()->where('status', SubscriptionStatus::Bounced)->count())->toBe(2);
+
+    // The same signature again, now naming someone else, is refused.
+    Subscription::query()->create(['list_id' => $list->id, 'email' => 'radu@example.ro', 'status' => SubscriptionStatus::Confirmed, 'source' => 'form', 'consented_at' => now()]);
+    $this->postJson('/webhooks/mail/mailgun', ['event-data' => ['event' => 'complained', 'recipient' => 'radu@example.ro'], 'signature' => $signed])->assertOk();
+    expect(Subscription::query()->where('email', 'radu@example.ro')->value('status'))->toBe(SubscriptionStatus::Confirmed);
 });
 
 it('takes Brevo hard bounces with the secret in the address, and lets soft bounces be', function (): void {
@@ -64,6 +71,7 @@ it('takes Brevo hard bounces with the secret in the address, and lets soft bounc
     expect(Subscription::query()->where('status', SubscriptionStatus::Bounced)->count())->toBe(0);
 
     $this->postJson('/webhooks/mail/brevo?token=un-cod-lung', ['event' => 'hard_bounce', 'email' => 'ana@example.ro'])->assertOk();
+    expect(DB::table('webhook_calls')->pluck('query')->implode(' '))->not->toContain('un-cod-lung');
     expect(Subscription::query()->where('email', 'ana@example.ro')->value('status'))->toBe(SubscriptionStatus::Bounced)
         ->and(resolve(EmailServiceProvider::class))->toBeInstanceOf(BrevoEsp::class);
 });

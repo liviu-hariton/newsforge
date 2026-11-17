@@ -16,6 +16,7 @@ use App\Modules\Platform\Data\CheckStep;
 use App\Modules\Platform\Data\DriverConfig;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Data\IncomingWebhook;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Throwable;
@@ -52,7 +53,8 @@ final readonly class MailgunEsp implements ChecksConnection, EmailServiceProvide
             return false;
         }
 
-        return hash_equals(hash_hmac('sha256', $timestamp.$token, $key), $given);
+        // The signature covers only the timestamp and token, not the event: each token works once.
+        return hash_equals(hash_hmac('sha256', $timestamp.$token, $key), $given) && Cache::add('mailgun-webhook:'.hash('sha256', $token), true, self::SIGNATURE_SECONDS * 2);
     }
 
     public function problems(IncomingWebhook $webhook): array

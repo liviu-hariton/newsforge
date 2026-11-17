@@ -87,8 +87,9 @@ final class NewslettersServiceProvider extends ModuleServiceProvider
         // A reader's erased account takes the subscriptions it made with it, and those of its address
         // only when the account had proved the address (else it could erase someone else's).
         Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {
-            Subscription::query()->where('email', $event->email)
-                ->unless($event->verified, static fn (Builder $q): Builder => $q->where('reader_id', $event->readerId))
+            // reader_id is set only for addresses the account proved, so its rows are always its own.
+            Subscription::query()->where(static fn (Builder $q): Builder => $q->where('reader_id', $event->readerId)
+                ->when($event->verified, static fn (Builder $q): Builder => $q->orWhere('email', $event->email)))
                 ->delete();
         });
     }
