@@ -41,6 +41,7 @@
                         · {{ trans_choice('content.public.read_time', $article->read_minutes, ['count' => $article->read_minutes]) }}
                     </p>
                 </div>
+                <div class="nf-article__actions"><x-save-button :article-id="$article->id" /></div>
             </header>
 
             @if ($lead)

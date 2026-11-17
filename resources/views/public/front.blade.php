@@ -4,7 +4,10 @@
         @if ($heading)
             <header class="nf-front__header">
                 @include('public.partials.breadcrumbs', ['trail' => array_slice($trail ?? [], 0, -1)])
-                <h1 class="nf-listing__title">{{ $heading }}</h1>
+                <div class="nf-front__title">
+                    <h1 class="nf-listing__title">{{ $heading }}</h1>
+                    @isset($follow)<x-follow-button :type="$follow['type']" :id="$follow['id']" :name="$follow['name']" />@endisset
+                </div>
                 @if ($intro)<p class="nf-front__intro">{{ $intro }}</p>@endif
             </header>
         @else

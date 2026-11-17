@@ -177,3 +177,33 @@ it('serves the account pages in each edition, never indexed', function (): void 
     $this->get('/cont/intrare')->assertOk()->assertSee('Intră în cont');
     $this->get('/en/account')->assertRedirect('/en/account/sign-in');
 });
+
+it('shows Save on stories and Follow on author pages, and brings a signed-out reader back after signing in', function (): void {
+    $author = newAuthor('Ioana Marin');
+    $story = publishedArticle(['headline' => 'Apele cresc la Sulina', 'author_ids' => [$author->id]]);
+
+    $this->get('/'.$story->slug)->assertSee('Salvează')->assertSee('/cont/intrare?next=%2F'.$story->slug, false);
+    $this->get('/cont/intrare?next=%2F'.$story->slug)->assertOk();
+    Reader::query()->create(['email' => 'ana@example.ro', 'name' => 'Ana', 'password' => 'o-parola-lunga']);
+    $this->post('/cont/intrare', ['email' => 'ana@example.ro', 'password' => 'o-parola-lunga'])->assertRedirect(url('/'.$story->slug));
+
+    $this->post('/cont/de-citit', ['article_id' => $story->id, 'saved' => '1']);
+    $this->get('/'.$story->slug)->assertSee('aria-pressed="true"', false)->assertSee('Salvat');
+    $this->get('/autor/'.$author->slug)->assertSee('Urmărește Ioana Marin');
+
+    // Another site's address is never a way back.
+    $this->post('/cont/iesire');
+    $this->get('/cont/intrare?next=%2F%2Fexample.com');
+    $this->post('/cont/intrare', ['email' => 'ana@example.ro', 'password' => 'o-parola-lunga'])->assertRedirect('/cont');
+});
+
+it('records what a reader opens only after they turn history on', function (): void {
+    $reader = Reader::query()->create(['email' => 'ana@example.ro', 'name' => 'Ana', 'password' => 'o-parola-lunga']);
+    $story = publishedArticle(['headline' => 'Apele cresc la Sulina']);
+    $this->actingAs($reader, 'reader')->get('/'.$story->slug)->assertOk();
+    expect(DB::table('reading_history')->count())->toBe(0);
+
+    $reader->update(['history_enabled' => true]);
+    $this->actingAs($reader->refresh(), 'reader')->get('/'.$story->slug)->assertOk();
+    expect(DB::table('reading_history')->where('reader_id', $reader->id)->value('article_id'))->toBe($story->id);
+});

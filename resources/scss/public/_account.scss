@@ -584,6 +584,62 @@ fieldset.nf-field {
     }
 }
 
+// --- Save and Follow ------------------------------------------------------------
+.nf-front__title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+
+    .nf-listing__title {
+        margin-bottom: 0;
+    }
+}
+
+.nf-article__actions {
+    margin-top: 1rem;
+}
+
+.nf-action {
+    display: inline;
+}
+
+.nf-action__button {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--nf-border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--nf-text);
+    font: 600 0.875rem/1.2 $nf-font-ui;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--nf-dur-fast) var(--nf-ease), border-color var(--nf-dur-fast) var(--nf-ease);
+
+    &:hover {
+        border-color: var(--nf-text);
+        color: var(--nf-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--nf-focus-ring);
+        outline-offset: 2px;
+    }
+
+    &.is-on {
+        border-color: var(--nf-accent);
+        background: var(--nf-accent-subtle);
+        color: var(--nf-accent-hover);
+
+        .icon {
+            fill: currentColor;
+        }
+    }
+}
+
 // --- Larger text in stories (a reader preference) ------------------------------
 .nf-large-text .nf-article__body {
     font-size: 1.3125rem;

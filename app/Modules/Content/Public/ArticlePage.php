@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Content\Public;
 
+use App\Modules\Audience\Contracts\ReaderAccounts;
+use App\Modules\Audience\Contracts\ReaderLists;
+use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Content\Body\Markdown;
 use App\Modules\Content\Body\Renderer;
 use App\Modules\Content\Contracts\Articles;
@@ -48,6 +51,8 @@ final readonly class ArticlePage implements SlugHandler
         private PreferredSources $preferred,
         private Pages $pages,
         private LiveCoverage $live,
+        private ReaderAccounts $readers,
+        private ReaderLists $lists,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -65,6 +70,13 @@ final readonly class ArticlePage implements SlugHandler
 
         if ($request->attributes->get(SlugHandlers::MARKDOWN) === true || $request->prefers(['text/html', 'text/markdown']) === 'text/markdown') {
             return $this->markdownVersion($article, $decision->full ? null : $decision->teaserBlocks, $canonical);
+        }
+
+        // The reader's history, only when they turned it on (it is off for every account until then).
+        $reader = $request->hasSession() ? $this->readers->current() : null;
+
+        if ($reader instanceof ReaderView && $reader->historyEnabled) {
+            $this->lists->recordRead($reader->id, $article->id);
         }
 
         $trail = $article->category_id === null ? [] : $this->terms->categoryTrail($article->category_id, $locale);
