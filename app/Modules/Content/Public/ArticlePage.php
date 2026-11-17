@@ -70,7 +70,11 @@ final readonly class ArticlePage implements SlugHandler
         $canonical = (string) $this->slugs->url(Article::TYPE, $article->id, $locale);
 
         if ($request->attributes->get(SlugHandlers::MARKDOWN) === true || $request->prefers(['text/html', 'text/markdown']) === 'text/markdown') {
-            return $this->markdownVersion($article, $decision->full ? null : $decision->teaserBlocks, $canonical);
+            // The Markdown version is a full read too: it counts towards the meter like the page.
+            $markdown = $this->markdownVersion($article, $decision->full ? null : $decision->teaserBlocks, $canonical);
+            $this->access->remember($request, $markdown, $access, $decision);
+
+            return $markdown;
         }
 
         // The reader's history, only when they turned it on (it is off for every account until then).

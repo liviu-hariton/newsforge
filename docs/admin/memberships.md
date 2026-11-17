@@ -41,4 +41,4 @@ Permissions: *Manage membership plans and payment retries* (the audience manager
 
 A story read once stays open for the rest of the month. Signed-in readers are counted on the server; readers without an account by a cookie holding only the ids of the stories they opened, signed so it cannot be changed, and kept only to the end of the month.
 
-Search engines verified by their published method (reverse and forward DNS for Googlebot and Bingbot) read gated stories in full, and the page's structured data marks them as not free (`isAccessibleForFree` with the gated part), as Google asks of paywalled sites. A crawler that only claims to be one gets what any reader gets.
+Search engines verified by their published method (reverse DNS to googlebot.com or search.msn.com, then forward DNS back to the same address) read gated stories in full, and the page's structured data marks them as not free (`isAccessibleForFree` with the gated part), as Google asks of paywalled sites. A crawler that only claims to be one gets what any reader gets.
