@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\View\Composers;
 
 use App\Modules\Content\Contracts\Pages;
+use App\Modules\Fronts\Contracts\SiteChrome;
+use App\Modules\Fronts\Data\MenuLink;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Taxonomy\Contracts\Terms;
-use App\Modules\Taxonomy\Data\TermData;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 
@@ -27,6 +28,7 @@ final class PublicChrome
         private readonly Editions $editions,
         private readonly Terms $terms,
         private readonly Pages $pages,
+        private readonly SiteChrome $chrome,
     ) {}
 
     public function compose(View $view): void
@@ -47,7 +49,9 @@ final class PublicChrome
             'editions' => $this->editions->enabled(),
             'home' => url($this->editions->prefix($locale) ?: '/'),
             'homes' => array_combine($this->editions->enabled(), array_map(fn (string $edition): string => url($this->editions->prefix($edition) ?: '/'), $this->editions->enabled())),
-            'sections' => array_slice(array_map(static fn (array $row): TermData => $row['term'], $sections), 0, 10),
+            'menu' => $this->chrome->menu('main', $locale) ?? array_slice(array_map(static fn (array $row): MenuLink => new MenuLink($row['term']->name, (string) $row['term']->url), $sections), 0, 10),
+            'footerMenu' => $this->chrome->menu('footer', $locale) ?? [],
+            'banner' => $this->chrome->banner($locale),
             'trust' => $this->pages->trustLinks($locale),
             'today' => $now instanceof CarbonImmutable ? $now->isoFormat('dddd, D MMMM YYYY') : '',
         ];

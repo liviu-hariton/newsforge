@@ -24,6 +24,7 @@ return [
         'authors.manage' => 'Manage authors and their pages',
         'pages.manage' => 'Manage pages (about, policies, contact)',
         'taxonomy.manage' => 'Manage categories, tags and topics',
+        'fronts.manage' => 'Arrange the front page, section pages, menus and the breaking-news banner',
         'media.upload' => 'Upload and use images from the library',
         'media.manage' => 'Change and delete any image in the library',
         'system.view' => 'See system health and queues',

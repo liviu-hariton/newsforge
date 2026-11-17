@@ -37,6 +37,14 @@ final readonly class EloquentArticles implements Articles
         return $this->many([$id])[0] ?? null;
     }
 
+    public function search(string $text, ?string $locale = null, int $limit = 20): array
+    {
+        return $this->summaries(Article::query()->live()->with('authors')
+            ->when($locale !== null, static fn (Builder $q): Builder => $q->where('locale', $locale))
+            ->when(trim($text) !== '', static fn (Builder $q): Builder => is_numeric(trim($text)) ? $q->whereKey((int) trim($text)) : $q->where('headline', 'ILIKE', '%'.trim($text).'%'))
+            ->latest('published_at')->limit($limit)->get()->all());
+    }
+
     public function many(array $ids): array
     {
         if ($ids === []) {

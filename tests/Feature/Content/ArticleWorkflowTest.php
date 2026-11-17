@@ -154,3 +154,19 @@ it('refuses an address another page already uses', function (): void {
     $this->actingAs(adminUser())->post(route('admin.content.articles.store'), ['headline' => 'Altceva', 'slug' => 'ocupat', 'genre' => 'news'])
         ->assertSessionHasErrors(['slug' => 'Adresa /ocupat e deja folosită sau e rezervată. Alege alta.']);
 });
+
+it('stops writers from editing a story once it is scheduled or published, and from translating stories they cannot edit', function (): void {
+    enableEditions('ro', 'en');
+    $reporter = adminUser(SystemRole::Reporter);
+    newAuthor('Radu Pavel', $reporter->id);
+    $this->actingAs($reporter)->post(route('admin.content.articles.store'), ['headline' => 'Ciorna mea', 'genre' => 'news'])->assertSessionHasNoErrors();
+    $mine = Article::query()->sole();
+    $someoneElses = Article::factory()->create();
+
+    $this->post(route('admin.content.articles.translate', $someoneElses), ['locale' => 'en'])->assertForbidden();
+    $this->post(route('admin.content.articles.translate', $mine), ['locale' => 'en'])->assertRedirect();
+
+    $mine->forceFill(['status' => ArticleStatus::Scheduled, 'published_at' => now()->addDay()])->save();
+    $this->put(route('admin.content.articles.update', $mine), ['headline' => 'Schimbat după programare', 'genre' => 'news'])->assertForbidden();
+    expect($mine->refresh()->headline)->toBe('Ciorna mea');
+});

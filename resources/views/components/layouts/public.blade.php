@@ -80,20 +80,37 @@
                 @endif
             </div>
 
-            @if ($c['sections'] !== [])
+            @if ($c['menu'] !== [])
                 <nav class="nf-sections" aria-label="{{ __('public.sections') }}">
+                    {{-- Wide screens: a plain list. Phones: the same links behind a menu button that works without JavaScript. --}}
+                    <ul class="nf-container nf-sections__list nf-sections__list--wide">
+                        @foreach ($c['menu'] as $link)
+                            <li><a href="{{ $link->url }}" @if (request()->url() === $link->url) aria-current="page" @endif>{{ $link->label }}</a></li>
+                        @endforeach
+                    </ul>
                     <details class="nf-sections__menu">
                         <summary class="nf-sections__toggle"><x-icon name="menu-2" :size="20" />{{ __('public.menu') }}</summary>
                         <ul class="nf-container nf-sections__list">
                             <li><a href="{{ $c['home'] }}">{{ __('public.home') }}</a></li>
-                            @foreach ($c['sections'] as $section)
-                                <li><a href="{{ $section->url }}" @if (request()->url() === $section->url) aria-current="page" @endif>{{ $section->name }}</a></li>
+                            @foreach ($c['menu'] as $link)
+                                <li><a href="{{ $link->url }}" @if (request()->url() === $link->url) aria-current="page" @endif>{{ $link->label }}</a></li>
                             @endforeach
                         </ul>
                     </details>
                 </nav>
             @endif
         </header>
+
+        @if ($c['banner'])
+            @php($banner = $c['banner'])
+            <div @class(['nf-banner', 'nf-banner--'.$banner->kind->value]) role="region" aria-label="{{ $banner->kind->label() }}">
+                <div class="nf-container nf-banner__inner">
+                    <span class="nf-banner__kind">{{ $banner->kind->label() }}</span>
+                    @if ($banner->url)<a class="nf-banner__text" href="{{ $banner->url }}">{{ $banner->text }}</a>@else<span class="nf-banner__text">{{ $banner->text }}</span>@endif
+                    <time class="nf-banner__time" datetime="{{ $banner->startsAt->toIso8601String() }}">{{ $banner->startsAt->locale($locale)->diffForHumans() }}</time>
+                </div>
+            </div>
+        @endif
     @endif
 
     <main id="content" tabindex="-1">
@@ -118,10 +135,13 @@
                     </nav>
                 @endif
                 @php($team = array_intersect_key($c['trust'], array_flip(['about', 'masthead', 'contact', 'terms', 'privacy'])))
-                @if ($team !== [])
+                @if ($team !== [] || $c['footerMenu'] !== [])
                     <nav aria-labelledby="footer-newsroom">
                         <h2 class="nf-site-footer__heading" id="footer-newsroom">{{ __('public.newsroom') }}</h2>
-                        <ul>@foreach ($team as $link)<li><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></li>@endforeach</ul>
+                        <ul>
+                            @foreach ($team as $link)<li><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></li>@endforeach
+                            @foreach ($c['footerMenu'] as $link)<li><a href="{{ $link->url }}">{{ $link->label }}</a></li>@endforeach
+                        </ul>
                     </nav>
                 @endif
             </div>
