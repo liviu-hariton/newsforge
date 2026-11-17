@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Enums\SystemRole;
 use App\Modules\Audience\Models\Reader;
 use App\Modules\Membership\Contracts\Memberships;
+use App\Modules\Membership\Data\PaymentSettled;
+use App\Modules\Membership\Engine\Donations;
 use App\Modules\Membership\Models\Donation;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Payment;
@@ -94,10 +96,10 @@ it('never brings a stopped monthly gift back to life, and counts each payment on
     $next = $donation->next_charge_at;
 
     // The same answer again: nothing moves.
-    resolve(App\Modules\Membership\Engine\Donations::class)->paid(new App\Modules\Membership\Data\PaymentSettled($payment->id, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
+    resolve(Donations::class)->paid(new PaymentSettled($payment->id, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
     expect($donation->refresh()->next_charge_at->equalTo($next))->toBeTrue();
 
     $this->post('/cont/abonament/donation/'.$donation->id.'/cancel');
-    resolve(App\Modules\Membership\Engine\Donations::class)->paid(new App\Modules\Membership\Data\PaymentSettled($payment->id + 1, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
+    resolve(Donations::class)->paid(new PaymentSettled($payment->id + 1, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
     expect($donation->refresh()->status)->toBe('cancelled');
 });

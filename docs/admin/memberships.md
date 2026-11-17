@@ -60,3 +60,11 @@ Each membership payment is invoiced through the invoicing service marked as defa
 - **Monthly**: the donor signs in (or makes a free account), and the card is kept for the following months, with their yes; a processor that cannot keep cards offers only one-off gifts. Every month the *Monthly donations* task charges it; a refused card stops the gift, and the donor is told how to start again. Donors stop it themselves from *My account → Membership*.
 - A donation is not a membership: it opens no members-only story and is not invoiced. Each donor gets a thank-you e-mail.
 - **Supporters page** (`/sustinatori`): only the names of donors who ticked *You may name me*, never amounts.
+
+## Prompts
+
+**Members → Prompts** holds the asks shown at the end of stories: *become a member*, *a donation*, *the newsletter* (the reader subscribes right there, with the usual e-mail confirmation) or *a free account*. A prompt appears only under a story the reader could read in full, never on top of it and never next to the paywall.
+
+Each prompt has a headline, a short text and a button, and rules: the edition, who sees it (everyone, readers without an account, readers with one, readers who are not members), the sections (none: all), how often the same browser may see it (at most once every N days), dates and a priority (the highest wins when several fit).
+
+The list shows, for each prompt, how many times it was **shown**, how many **clicks** it got, and the **members and donations** that followed a click: the conversions by prompt.

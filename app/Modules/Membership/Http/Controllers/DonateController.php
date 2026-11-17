@@ -78,6 +78,12 @@ final readonly class DonateController
             $public,
         );
 
+        $prompt = $request->session()->get(PromptController::SESSION);
+
+        if (is_int($prompt)) {
+            $donation->update(['prompt_id' => $prompt]);
+        }
+
         try {
             $start = $this->payments->start($donations->order($donation));
         } catch (RuntimeException) {

@@ -39,10 +39,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $next_attempt_at
  * @property string|null $last_failure
  * @property array<string, string>|null $billing who the invoice is made out to (a company), as given when joining
+ * @property int|null $prompt_id the prompt the reader followed here
  * @property CarbonImmutable $created_at
  * @property-read Plan $plan
  */
-#[Fillable(['number', 'plan_id', 'reader_id', 'status', 'currency', 'amount', 'interval', 'interval_count', 'locale', 'card_id', 'auto_renew', 'started_at', 'current_period_end', 'cancel_at_period_end', 'cancelled_at', 'paused_at', 'failed_attempts', 'next_attempt_at', 'last_failure', 'billing'])]
+#[Fillable(['number', 'plan_id', 'reader_id', 'status', 'currency', 'amount', 'interval', 'interval_count', 'locale', 'card_id', 'auto_renew', 'started_at', 'current_period_end', 'cancel_at_period_end', 'cancelled_at', 'paused_at', 'failed_attempts', 'next_attempt_at', 'last_failure', 'billing', 'prompt_id'])]
 final class Membership extends Model
 {
     /** @return BelongsTo<Plan, $this> */

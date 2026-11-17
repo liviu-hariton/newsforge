@@ -7,6 +7,7 @@ use App\Modules\Membership\Http\Controllers\Admin\DonationController;
 use App\Modules\Membership\Http\Controllers\Admin\MemberController;
 use App\Modules\Membership\Http\Controllers\Admin\PaywallController;
 use App\Modules\Membership\Http\Controllers\Admin\PlanController;
+use App\Modules\Membership\Http\Controllers\Admin\PromptController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])->prefix('admin/membe
         Route::resource('plans', PlanController::class)->except(['show', 'destroy'])->names('plans');
         Route::put('settings', [PlanController::class, 'settings'])->name('settings');
         Route::put('invoicing', [PlanController::class, 'invoicing'])->name('invoicing');
+        Route::resource('prompts', PromptController::class)->except('show')->names('prompts');
         Route::put('donations/settings', [DonationController::class, 'settings'])->name('donations.settings');
         Route::get('paywall', [PaywallController::class, 'edit'])->name('paywall');
         Route::put('paywall', [PaywallController::class, 'update'])->name('paywall.update');
