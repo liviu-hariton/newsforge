@@ -459,6 +459,8 @@ Settled on 17 November 2026:
 | Content per edition | An article in each language is its own record, linked by a translation group; menus, categories, tags and pages are translatable fields |
 | Added dependencies | `predis/predis`, `typesense/typesense-php`, `meilisearch/meilisearch-php`, `league/flysystem-aws-s3-v3`, `laravel/pulse`, `minishlink/web-push` (1.x) |
 
+Settled on 19 November 2026: reader sign-in at 1.0 is Google, Facebook and X (Socialite's own providers); Apple is left out until later (it needs `socialiteproviders/apple`).
+
 Still open (defaults until decided): ad-server drivers at 1.0 = house ads + Google Ad Manager (GPT tags, consent-gated); ESP drivers at 1.0 = SMTP, Amazon SES, Brevo, Mailgun.
 
 - **Workflow storage**: desk workflows are data (tables `workflows`, `workflow_stages`, `desks`, `desk_checks`, `story_workflow`, `story_transitions`), not `spatie/laravel-model-states` classes, because newsrooms edit their stages at runtime. Content keeps the publication status (draft, scheduled, published, unpublished) as an enum; Editorial adds the stage and answers Content's `PublishGate`.
