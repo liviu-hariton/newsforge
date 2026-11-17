@@ -124,3 +124,12 @@ it('sets the paywall rules in the admin', function (): void {
     expect(resolve(PaywallSettings::class)->meter_limit)->toBe(5);
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.membership.paywall'))->assertForbidden();
 });
+
+it('counts the Markdown version towards the meter like the page', function (): void {
+    paywall(['meter_limit' => 1]);
+    [$first, $second] = [story('Unu'), story('Doi')];
+
+    $cookie = $this->get('/'.$first->slug.'.md')->assertOk()->getCookie(Meter::COOKIE, false)?->getValue();
+    expect($cookie)->not->toBeNull();
+    $this->withUnencryptedCookie(Meter::COOKIE, (string) $cookie)->get('/'.$second->slug.'.md')->assertDontSee('Paragraful ascuns de paywall.');
+});

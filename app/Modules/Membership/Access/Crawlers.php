@@ -15,10 +15,14 @@ use Illuminate\Support\Facades\Cache;
  */
 final readonly class Crawlers
 {
-    /** User agent token => the host names its operator verifies with. */
+    /**
+     * User agent token => the host names its operator verifies with. Only
+     * domains the operator alone controls: anyone can rent a server whose
+     * reverse DNS ends in googleusercontent.com.
+     */
     private const array KNOWN = [
-        'Googlebot' => ['.googlebot.com', '.google.com', '.googleusercontent.com'],
-        'Google-InspectionTool' => ['.googlebot.com', '.google.com'],
+        'Googlebot' => ['.googlebot.com'],
+        'Google-InspectionTool' => ['.googlebot.com'],
         'bingbot' => ['.search.msn.com'],
     ];
 
