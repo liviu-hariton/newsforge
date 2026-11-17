@@ -139,12 +139,13 @@
                     </nav>
                 @endif
                 @php($team = array_intersect_key($c['trust'], array_flip(['about', 'masthead', 'contact', 'terms', 'privacy'])))
-                @if ($team !== [] || $c['footerMenu'] !== [])
+                @if ($team !== [] || $c['footerMenu'] !== [] || ($c['tips'] ?? null))
                     <nav aria-labelledby="footer-newsroom">
                         <h2 class="nf-site-footer__heading" id="footer-newsroom">{{ __('public.newsroom') }}</h2>
                         <ul>
                             @foreach ($team as $link)<li><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></li>@endforeach
                             @foreach ($c['footerMenu'] as $link)<li><a href="{{ $link->url }}">{{ $link->label }}</a></li>@endforeach
+                            @if ($c['tips'] ?? null)<li><a href="{{ $c['tips'] }}">{{ __('tips.footer') }}</a></li>@endif
                         </ul>
                     </nav>
                 @endif
