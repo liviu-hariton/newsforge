@@ -73,15 +73,17 @@ final readonly class Donations
         $first = DB::transaction(static function () use ($payment, $card): ?Donation {
             $donation = Donation::query()->whereKey($payment->payableId)->lockForUpdate()->first();
 
-            if (! $donation instanceof Donation) {
+            // Only a donation waiting for its first payment, or a monthly one still running, moves;
+            // a stopped one never comes back to life, and each payment counts once.
+            if (! $donation instanceof Donation || ! in_array($donation->status, ['pending', 'active'], true) || $donation->last_payment_id === $payment->paymentId) {
                 return null;
             }
 
             $wasPending = $donation->status === 'pending';
             $now = CarbonImmutable::now();
             $donation->update($donation->isMonthly()
-                ? ['status' => 'active', 'last_paid_at' => $now, 'next_charge_at' => ($donation->next_charge_at ?? $now)->addMonthNoOverflow(), 'card_id' => $card->id ?? $donation->card_id]
-                : ['status' => 'paid', 'last_paid_at' => $now]);
+                ? ['status' => 'active', 'last_paid_at' => $now, 'last_payment_id' => $payment->paymentId, 'next_charge_at' => ($donation->next_charge_at ?? $now)->addMonthNoOverflow(), 'card_id' => $card->id ?? $donation->card_id]
+                : ['status' => 'paid', 'last_paid_at' => $now, 'last_payment_id' => $payment->paymentId]);
 
             return $wasPending ? $donation : null;
         });
@@ -98,6 +100,13 @@ final readonly class Donations
 
         if ($payment instanceof PaymentView && $payment->outcome === PaymentOutcome::Paid) {
             return; // PaymentSettled has carried it on.
+        }
+
+        // Still in progress at the processor (an extra check by the bank): looked at again tomorrow, not stopped.
+        if ($payment instanceof PaymentView && $payment->outcome->isOpen()) {
+            $donation->update(['next_charge_at' => now()->addDay()]);
+
+            return;
         }
 
         $donation->update(['status' => 'cancelled', 'cancelled_at' => now(), 'next_charge_at' => null]);

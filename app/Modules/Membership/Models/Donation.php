@@ -26,9 +26,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonImmutable|null $next_charge_at
  * @property CarbonImmutable|null $last_paid_at
  * @property CarbonImmutable|null $cancelled_at
+ * @property int|null $last_payment_id
+ * @property int|null $prompt_id the prompt the reader followed here
  * @property CarbonImmutable $created_at
  */
-#[Fillable(['number', 'reader_id', 'name', 'email', 'amount', 'currency', 'frequency', 'status', 'is_public', 'public_name', 'locale', 'card_id', 'next_charge_at', 'last_paid_at', 'cancelled_at'])]
+#[Fillable(['number', 'reader_id', 'name', 'email', 'amount', 'currency', 'frequency', 'status', 'is_public', 'public_name', 'locale', 'card_id', 'next_charge_at', 'last_paid_at', 'cancelled_at', 'prompt_id', 'last_payment_id'])]
 final class Donation extends Model
 {
     public const string PAYABLE = 'donation';
