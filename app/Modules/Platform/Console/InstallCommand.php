@@ -23,6 +23,7 @@ use Illuminate\Validation\Rules\Password;
 #[Signature('newsforge:install
         {--name= : the owner\'s name}
         {--email= : the owner\'s email address}
+        {--demo : start with the demo newsroom (Gazeta Deltei) instead of an empty one}
         {--force : run again on an installed newsroom (migrations and permissions only)}')]
 final class InstallCommand extends Command
 {
@@ -76,6 +77,10 @@ final class InstallCommand extends Command
         $valid = $validator->validated();
         $owner = $createOwner->handle($valid['name'], $valid['email'], $valid['password']);
         $install->markInstalled();
+
+        if ($this->option('demo')) {
+            $this->call('newsforge:demo');
+        }
 
         $this->components->info(sprintf('Newsforge is installed. Sign in at %s as %s and set up two-factor authentication.', url('/admin'), $owner->email));
 

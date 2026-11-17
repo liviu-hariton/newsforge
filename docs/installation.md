@@ -17,7 +17,7 @@ Until the site is installed, every page goes to `/install`.
    It's also in `storage/app/install-token`, readable by the server user only. `composer install` reminds you of the command but never prints the token, so it can't end up in deploy or CI logs.
 2. **Server check.** Every requirement with a fix-it hint. Red items stop the install; yellow ones can wait.
 3. **Database.** *Prepare the database* creates the tables and the permission catalog.
-4. **Owner account.** Your name, email address and password (at least 12 characters).
+4. **Owner account and a start.** Your name, email address and password (at least 12 characters), and what to start with: an empty newsroom, or the demo newsroom (see below).
 
 When it finishes, the token file is deleted, `storage/app/installed` is written, `/install` stops existing, and you sign in at `/admin`. Keep `storage/` across releases (Deployer shares it): the marker keeps the wizard closed even if the database is briefly unreachable. The first sign-in asks you to set up two-factor authentication.
 
@@ -32,7 +32,17 @@ NEWSFORGE_OWNER_PASSWORD='‚Ä¶' php artisan newsforge:install --name="Ioana Mure»
 
 Without `NEWSFORGE_OWNER_PASSWORD`, the command asks for the password at a hidden prompt. It never takes it as an argument, which would leave it in the shell history.
 
+Add `--demo` to start with the demo newsroom.
+
 On a site that is already installed, `php artisan newsforge:install --force` runs the migrations and the permission sync again, and nothing else.
+
+## The demo newsroom
+
+*Gazeta Deltei* is an invented local newsroom in the Danube Delta: sixteen stories in Romanian and three in English, six authors with portraits, sections, a series, a breaking banner, two corrections, every trust page and an ownership disclosure. Its people, quotes and events are made up, its pictures are drawn by the app, and its tagline and *About us* page say so. Use it to try Newsforge out or to see how a feature looks with real-looking content, never as a public site.
+
+- In the wizard, choose **The demo newsroom** at the last step.
+- From the command line: `php artisan newsforge:install --demo`, or `php artisan newsforge:demo` on an installed newsroom that has no stories or sections yet (it refuses otherwise, so it can never mix with real content).
+- On the public demo site only (`NEWSFORGE_DEMO=true`), `php artisan newsforge:demo --reset` wipes the database and builds it again; the scheduled task *Rebuild the demo newsroom* does it every night at 03:00.
 
 ## Checking a running site
 

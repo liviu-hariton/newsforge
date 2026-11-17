@@ -362,6 +362,11 @@ return [
         'database_ready' => 'The database is ready.',
         'owner_title' => 'Owner account',
         'owner_text' => 'The owner has access to the whole newsroom. At your first sign-in you turn on two-factor authentication.',
+        'start' => 'What to start with',
+        'start_empty' => 'An empty newsroom',
+        'start_empty_help' => 'No stories. You create the sections, authors and pages.',
+        'start_demo' => 'The demo newsroom',
+        'start_demo_help' => 'Gazeta Deltei: invented stories, authors, pages and pictures, to see how everything looks. Good for trying things out, not for a public site.',
         'finish' => 'Finish the install',
         'done' => 'The newsroom is installed. Sign in and turn on two-factor authentication.',
         'check' => [

@@ -362,6 +362,11 @@ return [
         'database_ready' => 'Baza de date este pregătită.',
         'owner_title' => 'Contul de proprietar',
         'owner_text' => 'Proprietarul are acces la toată redacția. La prima autentificare îți activezi autentificarea în doi pași.',
+        'start' => 'Cu ce începi',
+        'start_empty' => 'O redacție goală',
+        'start_empty_help' => 'Fără articole. Creezi tu secțiunile, autorii și paginile.',
+        'start_demo' => 'Redacția demonstrativă',
+        'start_demo_help' => 'Gazeta Deltei: articole, autori, pagini și imagini inventate, ca să vezi cum arată totul. Bună pentru încercări, nu pentru un site public.',
         'finish' => 'Termină instalarea',
         'done' => 'Redacția este instalată. Intră în cont și activează autentificarea în doi pași.',
         'check' => [
