@@ -42,6 +42,14 @@ Each subscriber gets an issue once, even if a send is interrupted and picked up 
 
 ## Sending
 
-Newsletters go out through the e-mail provider switched on in **Settings → Integrations → E-mail**. With none switched on, Newsforge uses the mail settings in `.env` (SMTP, Amazon SES and others). Premium stories appear in newsletters by headline and standfirst only; their text stays behind the paywall.
+Newsletters go out through the e-mail provider marked as default in **Settings → Integrations → E-mail and newsletters**. With none switched on, Newsforge uses the mail settings in `.env` (SMTP, Amazon SES and others).
+
+| Provider | Fill in | Bounces and complaints |
+|---|---|---|
+| **Brevo** | API key, sender address | Webhook (transactional) to the address shown on the integration page, followed by `?token=` and the *webhook code* you choose; events *hard bounce*, *spam*, *blocked*, *invalid* |
+| **Mailgun** | Domain, API key, sender address, EU region if your domain is there | Webhooks *permanent failure* and *complaint* to the address shown on the integration page, with the *webhook signing key* from Mailgun |
+| **Laravel Mail** | Nothing: the `.env` mail settings | — |
+
+An address that bounces for good or marks a newsletter as spam is stopped on every list (*address refused*) and never written to again. A soft bounce (a full mailbox) changes nothing. **Test the connection** on the integration page checks the API key. Premium stories appear in newsletters by headline and standfirst only; their text stays behind the paywall.
 
 Permissions: *Manage newsletters* (lists and subscribers: the editor-in-chief and the audience manager) and *Write and send newsletter issues* (also desk editors).

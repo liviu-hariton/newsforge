@@ -35,4 +35,4 @@ echoed), `number`, `switch`. A driver that implements `Platform\Contracts\Checks
 
 ## Families
 
-`App\Modules\Platform\Data\DriverFamily`: mail, payment, invoice, push, ai, tts (text to speech), transcription, wire (wire ingest), ads and social. Search and storage have their own settings screens. Each module that uses a family defines its contract (for example `Newsletters\Contracts\EmailServiceProvider`) and registers its drivers, each with a fake for tests and a demo driver.
+`App\Modules\Platform\Data\DriverFamily`: mail, payment, invoice, push, ai, tts (text to speech), transcription, wire (wire ingest), ads, social and signin (readers signing in with Google, Facebook or X). Search and storage have their own settings screens. Each module that uses a family defines its contract (for example `Newsletters\Contracts\EmailServiceProvider`) and registers its drivers, each with a fake for tests and a demo driver.

@@ -136,6 +136,18 @@ return [
         'invite_send' => 'Send the invitations',
         'invited' => '{0} No valid address.|{1} One invitation sent.|[2,*] :count invitations sent.',
     ],
+    'esp' => [
+        'api_key' => 'API key',
+        'sender_email' => 'Sender address',
+        'sender_email_help' => 'An address at the domain verified with the provider, for example newsletter@newsroom.org.',
+        'webhook_token' => 'Webhook code',
+        'webhook_token_help' => 'A long string you choose. The webhook address at Brevo: the address below, with ?token= and this code.',
+        'domain' => 'Domain',
+        'eu' => 'EU region (api.eu.mailgun.net)',
+        'signing_key' => 'Webhook signing key',
+        'signing_key_help' => 'From Mailgun → Webhooks; it proves the reports come from Mailgun.',
+        'steps' => ['credentials' => 'The key is accepted'],
+    ],
     'scheduler' => [
         'group' => 'Newsletters',
         'send' => ['label' => 'Send newsletters', 'help' => 'Every minute: puts together the digests that are due and starts sending the issues whose time has come.'],

@@ -136,6 +136,18 @@ return [
         'invite_send' => 'Trimite invitațiile',
         'invited' => '{0} Nicio adresă validă.|{1} Am trimis o invitație.|[2,*] Am trimis :count invitații.',
     ],
+    'esp' => [
+        'api_key' => 'Cheie API',
+        'sender_email' => 'Adresa expeditorului',
+        'sender_email_help' => 'O adresă a domeniului verificat la furnizor, de exemplu newsletter@redactia.ro.',
+        'webhook_token' => 'Cod pentru webhook',
+        'webhook_token_help' => 'Un șir lung, ales de tine. Adresa webhookului la Brevo: adresa de mai jos, cu ?token= și acest cod.',
+        'domain' => 'Domeniu',
+        'eu' => 'Regiunea UE (api.eu.mailgun.net)',
+        'signing_key' => 'Cheie de semnare webhook',
+        'signing_key_help' => 'Din Mailgun → Webhooks; cu ea verificăm că raportările vin de la Mailgun.',
+        'steps' => ['credentials' => 'Cheia e acceptată'],
+    ],
     'scheduler' => [
         'group' => 'Newslettere',
         'send' => ['label' => 'Trimite newsletterele', 'help' => 'În fiecare minut: alcătuiește rezumatele programate și pornește trimiterea edițiilor sosite la termen.'],
