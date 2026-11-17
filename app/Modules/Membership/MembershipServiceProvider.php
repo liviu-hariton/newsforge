@@ -12,9 +12,11 @@ use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
+use App\Modules\Membership\Contracts\Prompts;
 use App\Modules\Membership\Data\MembershipStarted;
 use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\Membership\Engine\DatabaseMemberships;
+use App\Modules\Membership\Engine\DatabasePrompts;
 use App\Modules\Membership\Engine\Donations;
 use App\Modules\Membership\Engine\Lifecycle;
 use App\Modules\Membership\Engine\WelcomeMember;
@@ -59,6 +61,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         $this->app->scoped(Crawlers::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
         $this->app->scoped(Memberships::class, DatabaseMemberships::class);
+        $this->app->scoped(Prompts::class, DatabasePrompts::class);
     }
 
     #[Override]

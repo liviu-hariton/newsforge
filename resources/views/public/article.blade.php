@@ -63,6 +63,7 @@
 
             @if ($decision->full)
                 <x-meter-count :decision="$decision" />
+                @if ($decision->remaining() === null || $decision->remaining() > 2)<x-prompt-box :category-id="$article->category_id" />@endif
             @else
                 <x-paywall :decision="$decision" />
             @endif

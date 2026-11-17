@@ -79,6 +79,13 @@ final readonly class JoinController
             $membership->update(['billing' => $billing]);
         }
 
+        // Followed here from a prompt: counted as its conversion once paid.
+        $prompt = $request->session()->get(PromptController::SESSION);
+
+        if (is_int($prompt)) {
+            $membership->update(['prompt_id' => $prompt]);
+        }
+
         try {
             $start = $payments->start($lifecycle->order($membership, $reader, $autoRenew));
         } catch (RuntimeException) {

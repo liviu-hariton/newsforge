@@ -6,7 +6,7 @@
     <x-slot:subtitle>@foreach ($totals as $total){{ __('membership.admin.totals', ['members' => $total->members, 'amount' => MoneyFormat::format(\Brick\Money\Money::ofMinor((int) $total->amount, $total->currency))]) }}@if (! $loop->last) · @endif @endforeach</x-slot:subtitle>
     <x-slot:actions>
         <a href="{{ route('admin.membership.donations.index') }}" class="btn">{{ __('membership.admin.donations') }}</a>
-        @can('membership.manage')<a href="{{ route('admin.membership.plans.index') }}" class="btn">{{ __('membership.admin.plans') }}</a>@endcan
+        @can('membership.manage')<a href="{{ route('admin.membership.prompts.index') }}" class="btn">{{ __('membership.admin.prompts') }}</a><a href="{{ route('admin.membership.plans.index') }}" class="btn">{{ __('membership.admin.plans') }}</a>@endcan
     </x-slot:actions>
     <x-flash />
     <form method="GET" class="d-flex gap-2 mb-3">

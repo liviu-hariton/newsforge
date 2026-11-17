@@ -1230,3 +1230,60 @@ fieldset.nf-field {
     max-width: 40rem;
     margin-bottom: 1.5rem;
 }
+
+// --- Prompts (mockups/PublicPaywall › newsletter inline): calm, at the end of a story --
+.nf-prompt {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    max-width: 36rem;
+    margin: 2rem 0;
+    padding: 1.125rem;
+    border-radius: $nf-radius-public;
+    background: var(--nf-accent-subtle);
+}
+
+.nf-prompt__headline {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.nf-prompt__text {
+    margin: 0;
+    font-family: $nf-font-text;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.nf-prompt__form {
+    display: grid;
+    gap: 0.625rem;
+    width: 100%;
+
+    .nf-check {
+        margin: 0;
+        font-size: 0.8125rem;
+    }
+}
+
+.nf-prompt__row {
+    display: flex;
+    gap: 0.5rem;
+
+    input {
+        flex: 1;
+        min-width: 0;
+        min-height: 2.75rem;
+        padding: 0 0.75rem;
+        border: 1px solid var(--nf-border-strong);
+        border-radius: $nf-radius-public;
+        background: var(--nf-surface);
+        color: var(--nf-text);
+        font: 400 0.9375rem $nf-font-ui;
+    }
+
+    .nf-button {
+        min-height: 2.75rem;
+    }
+}
