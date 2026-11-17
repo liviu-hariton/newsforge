@@ -130,7 +130,8 @@ final class TypesenseArticleSearch implements ArticleSearch
         foreach ($collections->retrieve() as $existing) {
             $name = is_array($existing) && is_string($existing['name'] ?? null) ? $existing['name'] : null;
 
-            if ($name !== null && $name !== $collection && str_starts_with($name, $this->alias.'_')) {
+            // Only collections this alias created (alias_YYYYmmddHHiiss_xxxx): another install's alias may share the prefix.
+            if ($name !== null && $name !== $collection && preg_match('/^'.preg_quote($this->alias, '/').'_\d{14}_[a-z0-9]{4}$/', $name) === 1) {
                 $collections->offsetGet($name)->delete();
             }
         }
