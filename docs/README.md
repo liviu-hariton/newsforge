@@ -26,6 +26,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Desks and workflow](admin/desks-and-workflow.md): stages, sign-off, internal notes, who is editing
 - [Planning](admin/planning.md): ideas, the daily budget and assignments
 - [Live coverage](admin/live.md): the live console and what readers see
+- [Notifications](admin/notifications.md): the bell, e-mail and browser alerts
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)

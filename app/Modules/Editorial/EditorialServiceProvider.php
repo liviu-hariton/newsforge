@@ -12,7 +12,9 @@ use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Editorial\Console\ReleaseLocksCommand;
 use App\Modules\Editorial\Contracts\Desks;
+use App\Modules\Editorial\Data\StoryMoved;
 use App\Modules\Editorial\Library\EloquentDesks;
+use App\Modules\Editorial\Listeners\NotifyWorkflow;
 use App\Modules\Editorial\Listeners\WithdrawSignoffsOnEdit;
 use App\Modules\Editorial\Panels\WorkflowPanel;
 use App\Modules\Editorial\Support\Locks;
@@ -49,6 +51,7 @@ final class EditorialServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(WorkflowPanel::class);
         Event::listen(StoryContentChanged::class, WithdrawSignoffsOnEdit::class);
+        Event::listen(StoryMoved::class, NotifyWorkflow::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([ReleaseLocksCommand::class]);

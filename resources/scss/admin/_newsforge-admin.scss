@@ -918,3 +918,53 @@ $stage-kinds: (
     gap: 0.5rem;
     margin-top: 0.625rem;
 }
+
+// The notification bell and list.
+.nf-alerts__count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.375rem;
+    min-width: 1.25rem;
+    font-size: 0.6875rem;
+}
+
+.nf-alerts {
+    width: min(24rem, calc(100vw - 2rem));
+}
+
+.nf-alerts__list {
+    max-height: 26rem;
+    overflow-y: auto;
+}
+
+.nf-alert {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    white-space: normal;
+
+    &.is-unread {
+        background: var(--primary-lt);
+    }
+}
+
+.nf-alert__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+
+.nf-alert__type,
+.nf-alert__meta {
+    color: var(--secondary);
+    font-size: 0.75rem;
+}
+
+.nf-alert__title {
+    font-weight: 600;
+}
+
+.nf-alert__body {
+    font-size: 0.8125rem;
+}

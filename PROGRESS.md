@@ -50,7 +50,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Planning: ideas, daily budget, assignments, coverage linked to events — done 2026-11-17 (board, pitches, assignments, start the story; linking to events comes with the Events listings in Phase 4)
 - [x] Embargo and scheduled publish/unpublish — done 2026-11-17 (embargo flag, public-image warning, unpublish_at)
 - [x] Live articles with Reverb updates and LiveBlogPosting markup — done 2026-11-18 (console, summary, key moments, pinned post, new-updates pill; 20 s poll + Reverb)
-- [ ] Staff notifications (in-app, email, browser)
+- [x] Staff notifications (in-app, email, browser) — done 2026-11-18 (bell, e-mail, browser alerts over Reverb while the admin is open; Web Push stays in 1.x)
 - [ ] Contacts directory; tip line
 - [ ] **Gate:** a story runs from idea to assignment, review, publish and correction
 

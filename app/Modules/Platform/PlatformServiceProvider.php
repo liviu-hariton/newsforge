@@ -21,6 +21,7 @@ use App\Modules\Platform\Contracts\MediaDisks;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
+use App\Modules\Platform\Contracts\StaffNotifier;
 use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
@@ -32,6 +33,7 @@ use App\Modules\Platform\Editions\SettingsNewsroom;
 use App\Modules\Platform\Http\Middleware\RedirectToInstaller;
 use App\Modules\Platform\Navigation\Menu;
 use App\Modules\Platform\Navigation\Settings;
+use App\Modules\Platform\Notifications\DatabaseStaffNotifier;
 use App\Modules\Platform\Scheduler\Registry;
 use App\Modules\Platform\Storage\ConfiguredMediaDisks;
 use App\Modules\Platform\Storage\S3Disks;
@@ -45,6 +47,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
     #[Override]
     public function register(): void
     {
+        $this->app->bind(StaffNotifier::class, DatabaseStaffNotifier::class);
         $this->app->singleton(AdminMenu::class, Menu::class);
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);

@@ -21,6 +21,7 @@ return [
         'filed' => 'Nimic depus încă.',
     ],
     'embargo' => 'Embargo până la :time',
+    'alert_photo' => 'Fotografie:',
     'due' => 'Termen :time',
     'pitched_by' => 'Propus de :name',
     'photo_needed' => 'Fotografie: lipsește fotograful',

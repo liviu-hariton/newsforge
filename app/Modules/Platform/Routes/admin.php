@@ -6,6 +6,7 @@ use App\Enums\Permission;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Http\Controllers\DashboardController;
 use App\Modules\Platform\Http\Controllers\IntegrationController;
+use App\Modules\Platform\Http\Controllers\NotificationController;
 use App\Modules\Platform\Http\Controllers\RoleController;
 use App\Modules\Platform\Http\Controllers\SchedulerController;
 use App\Modules\Platform\Http\Controllers\SecurityController;
@@ -25,6 +26,15 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
     ->group(static function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/security', SecurityController::class)->middleware('password.confirm')->name('security');
+
+        Route::prefix('notifications')->name('notifications.')->controller(NotificationController::class)->group(static function (): void {
+            Route::get('/', 'index')->name('index');
+            Route::get('latest', 'latest')->name('latest');
+            Route::get('settings', 'settings')->name('settings');
+            Route::put('settings', 'save')->name('save');
+            Route::post('read', 'readAll')->name('read-all');
+            Route::get('{notification}', 'open')->whereUuid('notification')->name('open');
+        });
 
         Route::get('/settings', SettingsController::class)->name('settings');
         Route::prefix('settings')->name('settings.')->group(static function (): void {
