@@ -45,7 +45,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## Phase 2 — Newsroom
 
-- [ ] Editorial: desks, configurable stages and transitions, sign-off, notes, state machine
+- [x] Editorial: desks, configurable stages and transitions, sign-off, notes, state machine — done 2026-11-17 (data-driven workflow, see PLAN › Settled; Content's PublishGate and EditorPanels)
 - [ ] Locks and presence over Reverb; revision diff and restore
 - [ ] Planning: ideas, daily budget, assignments, coverage linked to events
 - [ ] Embargo and scheduled publish/unpublish

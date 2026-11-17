@@ -119,6 +119,10 @@
                 </nav>
 
                 <div class="nf-panel__body" x-show="tab === 'publish'" role="tabpanel">
+                    @error('publish')<div class="alert alert-warning small" role="alert">{{ $message }}</div>@enderror
+                    @foreach ($panels as $extension)
+                        {{ $user ? $extension->panel($article->id, $user) : '' }}
+                    @endforeach
                     @if ($canPublish && ! $published)
                         <div class="nf-panel__group">
                             <x-form.field name="publish_at" type="datetime-local" :label="__('content.editor.publish_at')" :value="$article->status === \App\Modules\Content\Data\ArticleStatus::Scheduled ? $article->published_at?->timezone($timezone)->format('Y-m-d\TH:i') : null" class="nf-num" />
@@ -241,6 +245,9 @@
     </form>
 
     {{-- Forms the panel's buttons submit; outside the editor form so they do not save it. --}}
+    @foreach ($panels as $extension)
+        {{ $user ? $extension->forms($article->id, $user) : '' }}
+    @endforeach
     @if ($exists)
         @if ($published && $user && \App\Modules\Content\Support\ArticleRules::canCorrect($user))
             <section class="card mt-3" aria-labelledby="correct-title">

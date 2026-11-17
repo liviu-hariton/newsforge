@@ -48,9 +48,9 @@ $neutral-badge-dark: #232832;
 
 // In dark mode the accent fill carries ink text, not white (8.34:1).
 [data-bs-theme='dark'] .btn-primary {
-    --tblr-btn-color: #{nf.$nf-on-accent-dark};
-    --tblr-btn-hover-color: #{nf.$nf-on-accent-dark};
-    --tblr-btn-active-color: #{nf.$nf-on-accent-dark};
+    --btn-color: #{nf.$nf-on-accent-dark};
+    --btn-hover-color: #{nf.$nf-on-accent-dark};
+    --btn-active-color: #{nf.$nf-on-accent-dark};
 }
 
 // Every interactive element shows the same ring, whatever its variant.
@@ -190,7 +190,7 @@ $stage-kinds: (
         height: auto;
         aspect-ratio: 1;
         object-fit: cover;
-        border-radius: var(--tblr-border-radius);
+        border-radius: var(--border-radius);
         background: var(--bg-surface-secondary);
     }
 
@@ -225,7 +225,7 @@ $stage-kinds: (
         display: block;
         width: 100%;
         height: auto;
-        border-radius: var(--tblr-border-radius);
+        border-radius: var(--border-radius);
     }
 }
 
@@ -258,7 +258,7 @@ $stage-kinds: (
 
 .nf-crops__frame {
     width: 100%;
-    border-radius: var(--tblr-border-radius);
+    border-radius: var(--border-radius);
     background-color: var(--bg-surface-secondary);
     background-repeat: no-repeat;
     background-size: cover;
@@ -395,7 +395,7 @@ $stage-kinds: (
 
     blockquote {
         padding-inline-start: 1rem;
-        border-inline-start: 1px solid var(--tblr-border-color);
+        border-inline-start: 1px solid var(--border-color);
         font-style: italic;
     }
 
@@ -439,7 +439,7 @@ $stage-kinds: (
 // Newsforge's own blocks inside the canvas.
 .nf-block {
     padding: 0.75rem;
-    border: 1px dashed var(--tblr-border-color);
+    border: 1px dashed var(--border-color);
     border-radius: #{nf.$nf-radius-admin};
     background: var(--bg-surface-secondary);
     font: 400 0.875rem/1.4 nf.$nf-font-ui;
@@ -493,7 +493,7 @@ $stage-kinds: (
 }
 
 .nf-block--factbox {
-    border: 1px solid var(--tblr-border-color);
+    border: 1px solid var(--border-color);
     border-top: 3px solid var(--primary);
 }
 
@@ -679,4 +679,61 @@ $stage-kinds: (
 .nf-sticky-actions {
     position: sticky;
     top: 1rem;
+}
+
+// The workflow stepper in the story editor (mockups/ScreenEditor).
+.nf-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: nf-step;
+}
+
+.nf-stepper__step {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.is-done {
+        border-color: transparent;
+        background: var(--bg-surface-secondary);
+        color: var(--body-color);
+    }
+
+    &.is-current {
+        border-color: var(--primary);
+        background: var(--primary-lt);
+        color: var(--primary);
+    }
+}
+
+.nf-checks__item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+
+    &:first-child {
+        border-top: 0;
+    }
+}
+
+.nf-note {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--border-radius-sm);
+    background: var(--warning-lt);
+}
+
+.nf-workflow__history li {
+    padding-block: 0.25rem;
+    border-top: 1px solid var(--border-color);
 }

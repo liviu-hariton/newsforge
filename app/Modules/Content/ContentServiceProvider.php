@@ -9,12 +9,18 @@ use App\Modules\Content\Console\PublishDueCommand;
 use App\Modules\Content\Contracts\ArticleDocuments;
 use App\Modules\Content\Contracts\Articles;
 use App\Modules\Content\Contracts\Authors;
+use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\Pages;
+use App\Modules\Content\Contracts\PublishGate;
+use App\Modules\Content\Contracts\Stories;
+use App\Modules\Content\Editor\OpenGate;
+use App\Modules\Content\Editor\PanelRegistry;
 use App\Modules\Content\Library\ContentUsage;
 use App\Modules\Content\Library\EloquentArticleDocuments;
 use App\Modules\Content\Library\EloquentArticles;
 use App\Modules\Content\Library\EloquentAuthors;
 use App\Modules\Content\Library\EloquentPages;
+use App\Modules\Content\Library\EloquentStories;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Models\Page;
@@ -43,6 +49,9 @@ final class ContentServiceProvider extends ModuleServiceProvider
         $this->app->bind(Pages::class, EloquentPages::class);
         $this->app->bind(ArticleDocuments::class, EloquentArticleDocuments::class);
         $this->app->bind(Authors::class, EloquentAuthors::class);
+        $this->app->bind(Stories::class, EloquentStories::class);
+        $this->app->singleton(EditorPanels::class, PanelRegistry::class);
+        $this->app->bindIf(PublishGate::class, OpenGate::class);
     }
 
     #[Override]
