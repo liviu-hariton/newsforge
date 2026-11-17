@@ -1126,14 +1126,16 @@ a {
 }
 
 .nf-post--important .nf-post__flag {
-    background: var(--nf-breaking);
+    // The solid live red keeps white text readable in both themes (the breaking red lightens in dark).
+    background: var(--nf-live-solid);
     color: #fff;
 }
 
 .nf-post--correction {
     .nf-post__flag {
-        background: var(--nf-correction);
-        color: #fff;
+        border: 1px solid currentColor;
+        background: var(--nf-correction-tint);
+        color: var(--nf-correction);
     }
 
     .nf-post__content {
