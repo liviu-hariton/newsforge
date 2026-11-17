@@ -106,6 +106,12 @@ final readonly class EloquentArticles implements Articles
             }
         }
 
+        // Every address in one query per edition, instead of one per story and author.
+        foreach (collect($articles)->groupBy(static fn (Article $a): string => $a->locale) as $locale => $group) {
+            $this->slugs->prime(Article::TYPE, array_values($group->map(static fn (Article $a): int => $a->id)->all()), (string) $locale);
+            $this->slugs->prime(Author::TYPE, array_values(array_unique($group->flatMap(static fn (Article $a) => $a->authors->map(static fn (Author $author): int => $author->id))->all())), (string) $locale);
+        }
+
         $summaries = [];
 
         foreach ($articles as $article) {
