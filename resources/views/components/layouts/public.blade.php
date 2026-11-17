@@ -29,6 +29,9 @@
     <title>{{ $fullTitle }}</title>
     @if ($description)<meta name="description" content="{{ $description }}">@endif
     @if ($robots)<meta name="robots" content="{{ $robots }}">@endif
+    @isset($c['tdmReserved'])<meta name="tdm-reservation" content="{{ $c['tdmReserved'] ? 1 : 0 }}">@if ($c['tdmPolicy'])<meta name="tdm-policy" content="{{ $c['tdmPolicy'] }}">@endif @endisset
+    @if (($canonical ?? null) && $type === 'article')<link rel="alternate" type="text/markdown" href="{{ $canonical }}.md">@endif
+    <link rel="alternate" type="application/rss+xml" href="{{ url('feed') }}">
     @if ($canonical)<link rel="canonical" href="{{ $canonical }}">@endif
     @if (count($alternates) > 1)
         @foreach ($alternates as $hreflang => $href)<link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">@endforeach

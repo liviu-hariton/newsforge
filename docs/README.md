@@ -25,6 +25,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
+- [SEO and AI crawlers](admin/seo-and-ai.md)
 - [Integrations](admin/integrations.md)
 - [Storage](admin/storage.md)
 

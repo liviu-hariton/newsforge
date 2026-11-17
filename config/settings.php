@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Distribution\Settings\DistributionSettings;
 use App\Modules\Platform\Settings\EditionSettings;
 use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
@@ -23,6 +24,7 @@ return [
         SchedulerSettings::class,
         EditionSettings::class,
         NewsroomSettings::class,
+        DistributionSettings::class,
         StorageSettings::class,
     ],
 
@@ -39,6 +41,7 @@ return [
     'migrations_paths' => [
         database_path('settings'),
         app_path('Modules/Platform/Database/Settings'),
+        app_path('Modules/Distribution/Database/Settings'),
     ],
 
     /*

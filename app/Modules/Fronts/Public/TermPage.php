@@ -7,6 +7,7 @@ namespace App\Modules\Fronts\Public;
 use App\Modules\Content\Contracts\Articles;
 use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleSummary;
+use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Support\FrontBuilder;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
@@ -32,6 +33,7 @@ final readonly class TermPage implements SlugHandler
         private FrontBuilder $fronts,
         private MediaLibrary $media,
         private SlugRegistry $slugs,
+        private StructuredData $schema,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -59,6 +61,7 @@ final readonly class TermPage implements SlugHandler
 
         $list = $this->articles->query($query);
         $canonical = (string) $term->url;
+        $trail = $match->type === Terms::CATEGORY ? $this->terms->categoryTrail($term->id, $locale) : [];
 
         return response()->view('public.front', [
             'title' => ($term->seoTitle ?? $term->name).($page > 1 ? ' · '.__('content.public.page_of', ['page' => $page, 'pages' => $pages]) : ''),
@@ -67,7 +70,8 @@ final readonly class TermPage implements SlugHandler
             'alternates' => $page === 1 ? $this->slugs->urls($match->type, $term->id) : [],
             'heading' => $term->name,
             'intro' => $page === 1 ? $term->description : null,
-            'trail' => $match->type === Terms::CATEGORY ? $this->terms->categoryTrail($term->id, $locale) : [],
+            'trail' => $trail,
+            'jsonLd' => $this->schema->collection($term->name, $canonical, $term->description, array_map(static fn (TermData $t): array => ['name' => $t->name, 'url' => $t->url], array_slice($trail, 0, -1))),
             'sections' => $front['sections'],
             'media' => $front['media'] + $this->media->many(array_values(array_filter(array_map(static fn (ArticleSummary $s): ?int => $s->leadMediaId, $list))), $locale),
             'list' => $list,

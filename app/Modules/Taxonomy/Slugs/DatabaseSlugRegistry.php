@@ -96,6 +96,14 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
         return $path === null ? null : $this->url->to($this->editions->prefix($locale).'/'.$path);
     }
 
+    public function lastUrl(string $type, int $id, string $locale): ?string
+    {
+        $path = Slug::query()->where('sluggable_type', $type)->where('sluggable_id', $id)->where('locale', $locale)
+            ->orderByDesc('is_current')->latest('updated_at')->orderByDesc('id')->value('path');
+
+        return is_string($path) ? $this->url->to($this->editions->prefix($locale).'/'.$path) : null;
+    }
+
     public function urls(string $type, int $id): array
     {
         $urls = [];

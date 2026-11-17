@@ -6,6 +6,7 @@ namespace App\Modules\Fronts\Public;
 
 use App\Modules\Content\Contracts\Articles;
 use App\Modules\Content\Data\ArticleQuery;
+use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Models\Front;
 use App\Modules\Fronts\Support\FrontBuilder;
 use App\Modules\Platform\Contracts\Editions;
@@ -26,6 +27,7 @@ final readonly class HomePage implements SlugHandler
         private Articles $articles,
         private Newsroom $newsroom,
         private Editions $editions,
+        private StructuredData $schema,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -56,6 +58,7 @@ final readonly class HomePage implements SlugHandler
             'list' => [],
             'page' => 1,
             'pages' => 1,
+            'jsonLd' => $this->schema->home($locale),
         ]);
     }
 }

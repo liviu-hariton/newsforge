@@ -607,6 +607,27 @@ a {
     }
 }
 
+.nf-article__preferred {
+    margin-top: 2.5rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        color: var(--nf-text);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--nf-border-strong);
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            color: var(--nf-accent);
+            text-decoration-color: currentColor;
+        }
+    }
+}
+
 .nf-article__rail {
     @include media-breakpoint-up(lg) {
         padding-top: 3rem;

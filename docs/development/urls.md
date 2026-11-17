@@ -17,3 +17,21 @@ $this->app->make(SlugHandlers::class)->register(SlugHandlers::HOME, HomeControll
 Categories nest the slugs of their ancestors (`sport/fotbal`); `SyncCategorySlugs` re-claims a subtree after a rename, a slug change or a move. Tags, topics, articles and pages are flat (`/alegeri-2028`). Other modules read terms through `Taxonomy\Contracts\Terms` and report how many records use a term through a `TermUsage` registered in `TermUsages` (it blocks deleting a category that still has stories and fills the counts in the lists).
 
 Editions: `Platform\Contracts\Editions` (`default()`, `enabled()`, `prefix()`, `current()`), stored in `EditionSettings`.
+
+## Feeds and Markdown versions
+
+The resolver understands two suffixes on any resolved path:
+
+- `…/feed` (or `/feed`, `/en/feed` for an edition) renders the RSS of that page through the handler registered for `SlugHandlers::FEED` (`Distribution\Feeds\FeedPage`). It receives the page's own match, so it knows whether it is the home page, a category, a tag, a topic or an author. Feed items carry the headline, link, authors and standfirst, never the story text.
+- `….md` sets the request attribute `SlugHandlers::MARKDOWN` and resolves the path without the suffix. Handlers that have a Markdown version (stories and standing pages) answer `text/markdown` with a `Link: <…>; rel="canonical"` header pointing at the HTML page. A request with `Accept: text/markdown` gets the same answer at the plain address (`Vary: Accept`). The story's Markdown goes through the same `AccessPolicy` decision as the page, so a premium story gives only its teaser.
+
+An old path with either suffix redirects (301) to the current path with the same suffix.
+
+## Structured data
+
+JSON-LD comes only from `Distribution\Contracts\StructuredData`: `article()` (with `ArticleMarkup`), `home()`, `collection()`, `person()` and `organization()`. Handlers pass its graphs to the layout as `jsonLd`. A property is written only when it has a real value; a premium story gets `isAccessibleForFree: false` and a `hasPart` that names the gated element. The organisation's trust properties (`ethicsPolicy`, `correctionsPolicy`, `ownershipFundingInfo`, `masthead` and the rest) come from the standing pages with a trust role.
+
+## Files for crawlers
+
+`Distribution/Routes/web.php` serves `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/news.xml`, `sitemaps/{articles|sections|pages}-{locale}-{n}.xml`, `.well-known/tdmrep.json`, `.well-known/security.txt` and the IndexNow key file, outside the `web` middleware group (no session, no cookies). None of them may exist as a file in `public/`: a test checks that nothing in `public/` shadows a route. Sitemaps are cached for an hour (the news sitemap for ten minutes) and only files the index lists are built. Story events (`ArticlePublished`, `ArticleEdited`, `ArticleCorrected`, `ArticleUnpublished`) clear the cache and queue the story's address for IndexNow (table `indexnow_pending`); the `distribution:indexnow` task sends the queue every five minutes, in production only.
+

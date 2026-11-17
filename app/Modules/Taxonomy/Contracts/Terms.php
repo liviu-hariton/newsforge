@@ -56,6 +56,13 @@ interface Terms
     public function tagIds(array $names, string $locale): array;
 
     /**
+     * Every category (active), tag or topic (active) of a type with an address, for sitemaps.
+     *
+     * @return list<TermData>
+     */
+    public function all(string $type, ?string $locale = null): array;
+
+    /**
      * @return list<TermData> active topics, newest first
      */
     public function topics(?string $locale = null): array;
