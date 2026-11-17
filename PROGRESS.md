@@ -59,7 +59,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups — accounts, social login, follows, saved, history, preferences and groups done 2026-11-19; the registration wall comes with the meter (Membership)
 - [x] Newsletters: lists, digests, scheduling, double opt-in, ESP drivers — done 2026-11-19 (lists per edition, double opt-in with consent records, one-click unsubscribe, issues and automatic digests sent once per subscriber; Laravel mail, Brevo, Mailgun with bounce and complaint webhooks; SES through Laravel mail)
 - [x] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts — done 2026-11-20 (SyncSHOP's payment and invoicing drivers adapted to anything payable; the generic PDF invoice for newsrooms outside Romania waits on a PDF library decision)
-- [ ] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report
+- [x] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report — done 2026-11-21 (pre-moderation, banned and suspect words with stems, repeat offenders, picks, staff replies, reactions, closing; reports from anyone with receipts and decisions; statements of reasons; yearly report with CSV)
 - [ ] Polls
 - [ ] Ad slots and campaigns with consent-aware loading; sponsored genre
 - [ ] Analytics: page counts, most read, author and section reports

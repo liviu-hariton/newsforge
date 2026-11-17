@@ -4,9 +4,48 @@ declare(strict_types=1);
 
 namespace App\Modules\Comments;
 
+use App\Enums\Permission;
+use App\Modules\Audience\Data\ReaderDeleted;
+use App\Modules\Comments\Contracts\CommentThreads;
+use App\Modules\Comments\Models\Comment;
+use App\Modules\Comments\Panels\CommentsPanel;
+use App\Modules\Comments\Support\Threads;
+use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuItem;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Override;
 
 /**
- * Comment threads, moderation, DSA reports and the transparency report.
+ * Comments (PLAN › Community and DSA): moderation after Coral, notice and
+ * action for everyone (Art. 16), statements of reasons (Art. 17), the yearly
+ * transparency report (Art. 24).
  */
-final class CommentsServiceProvider extends ModuleServiceProvider {}
+final class CommentsServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function register(): void
+    {
+        $this->app->scoped(CommentThreads::class, Threads::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/public.php'));
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+        $this->app->make(EditorPanels::class)->add(CommentsPanel::class);
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'comments.admin.menu', route: 'admin.comments.index', icon: 'message-circle', active: 'admin.comments.*', order: 60, permissions: [Permission::CommentsModerate->value]));
+
+        // An erased reader's comments go: their words, their reactions; a note stays where others replied.
+        Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {
+            Comment::query()->where('reader_id', $event->readerId)->update(['status' => 'deleted', 'body' => '', 'author_name' => '', 'reader_id' => null, 'is_featured' => false]);
+            DB::table('comment_reactions')->where('reader_id', $event->readerId)->delete();
+            DB::table('comment_readers')->where('reader_id', $event->readerId)->delete();
+        });
+    }
+}

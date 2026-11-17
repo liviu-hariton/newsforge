@@ -32,6 +32,8 @@ return [
         'newsletters.send' => 'Write and send newsletter issues',
         'membership.manage' => 'Manage membership plans and payment retries',
         'members.view' => 'See members and stop a membership',
+        'comments.moderate' => 'Moderate comments and reports',
+        'comments.manage' => 'Set the comment rules',
         'tips.manage' => 'Configure the tip page and delete tips',
         'tips.read' => 'Read confidential tips',
         'live.post' => 'Post in their desk’s live coverage',

@@ -1,0 +1,1 @@
+<form method="POST" action="{{ route('admin.comments.thread') }}" id="comments-thread-toggle" hidden>@csrf<input type="hidden" name="article" value="{{ $articleId }}"><input type="hidden" name="closed" value="{{ $closed ? 0 : 1 }}"></form>

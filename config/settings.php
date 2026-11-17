@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Comments\Settings\CommentSettings;
 use App\Modules\Distribution\Settings\DistributionSettings;
 use App\Modules\Membership\Settings\DonationSettings;
 use App\Modules\Membership\Settings\InvoiceSettings;
@@ -39,6 +40,7 @@ return [
         PaywallSettings::class,
         InvoiceSettings::class,
         DonationSettings::class,
+        CommentSettings::class,
         StorageSettings::class,
     ],
 
@@ -60,6 +62,7 @@ return [
         app_path('Modules/Trust/Database/Settings'),
         app_path('Modules/Tips/Database/Settings'),
         app_path('Modules/Membership/Database/Settings'),
+        app_path('Modules/Comments/Database/Settings'),
     ],
 
     /*

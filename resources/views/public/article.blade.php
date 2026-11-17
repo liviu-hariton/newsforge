@@ -68,6 +68,8 @@
                 <x-paywall :decision="$decision" />
             @endif
 
+            <x-comments :article-id="$article->id" />
+
             @if ($updates->isNotEmpty())
                 <section class="nf-box--correction nf-article__updates" aria-labelledby="updates-heading">
                     <h2 id="updates-heading" class="nf-article__aside-heading">{{ __('content.public.corrections') }}</h2>
