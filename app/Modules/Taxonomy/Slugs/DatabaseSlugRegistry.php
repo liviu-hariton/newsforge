@@ -20,10 +20,13 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
         private Config $config,
         private Editions $editions,
         private UrlGenerator $url,
+        private SlugPathCache $cache,
     ) {}
 
     public function claim(string $type, int $id, string $locale, string $path, bool $underReserved = false): void
     {
+        $this->cache->forget($type, $id);
+
         $path = $this->normalise($path);
 
         if ($path === '' || ($this->isReserved($path) && (! $underReserved || ! str_contains($path, '/')))) {
@@ -84,9 +87,30 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
 
     public function currentPath(string $type, int $id, string $locale): ?string
     {
-        $path = Slug::query()->where('sluggable_type', $type)->where('sluggable_id', $id)->where('locale', $locale)->where('is_current', true)->value('path');
+        if ($this->cache->has($type, $id, $locale)) {
+            return $this->cache->get($type, $id, $locale);
+        }
 
-        return is_string($path) ? $path : null;
+        $path = Slug::query()->where('sluggable_type', $type)->where('sluggable_id', $id)->where('locale', $locale)->where('is_current', true)->value('path');
+        $path = is_string($path) ? $path : null;
+        $this->cache->put($type, $id, $locale, $path);
+
+        return $path;
+    }
+
+    public function prime(string $type, array $ids, string $locale): void
+    {
+        $missing = array_values(array_unique(array_filter($ids, fn (int $id): bool => ! $this->cache->has($type, $id, $locale))));
+
+        if ($missing === []) {
+            return;
+        }
+
+        $found = Slug::query()->where('sluggable_type', $type)->whereIn('sluggable_id', $missing)->where('locale', $locale)->where('is_current', true)->pluck('path', 'sluggable_id')->all();
+
+        foreach ($missing as $id) {
+            $this->cache->put($type, $id, $locale, is_string($found[$id] ?? null) ? $found[$id] : null);
+        }
     }
 
     public function url(string $type, int $id, string $locale): ?string
@@ -122,6 +146,8 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
 
     public function retire(string $type, int $id): void
     {
+        $this->cache->forget($type, $id);
+
         Slug::query()->where('sluggable_type', $type)->where('sluggable_id', $id)->update(['is_current' => false]);
     }
 

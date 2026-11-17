@@ -43,6 +43,7 @@ final readonly class EloquentTerms implements Terms
 
         $found = $model::query()->whereKey($ids)->get()->keyBy('id');
         $terms = [];
+        $this->slugs->prime($type, array_values(array_map(intval(...), $found->keys()->all())), $locale ?? $this->editions->current());
 
         foreach ($ids as $id) {
             $term = $found->get($id);
@@ -82,8 +83,10 @@ final readonly class EloquentTerms implements Terms
     public function categoryTree(?string $locale = null): array
     {
         $locale ??= $this->editions->current();
+        $rows = CategoryTree::rows(activeOnly: true);
+        $this->slugs->prime(self::CATEGORY, array_values(array_map(static fn (array $row): int => $row['category']->id, $rows)), $locale);
 
-        return array_map(fn (array $row): array => ['term' => $this->data($row['category'], $locale), 'depth' => $row['depth']], CategoryTree::rows(activeOnly: true));
+        return array_map(fn (array $row): array => ['term' => $this->data($row['category'], $locale), 'depth' => $row['depth']], $rows);
     }
 
     public function tagIds(array $names, string $locale): array

@@ -15,6 +15,7 @@ use App\Modules\Taxonomy\Contracts\TermUsages;
 use App\Modules\Taxonomy\Slugs\DatabaseSlugRegistry;
 use App\Modules\Taxonomy\Slugs\EloquentTerms;
 use App\Modules\Taxonomy\Slugs\HandlerRegistry;
+use App\Modules\Taxonomy\Slugs\SlugPathCache;
 use App\Modules\Taxonomy\Slugs\UsageRegistry;
 use Illuminate\Contracts\Foundation\Application;
 use Override;
@@ -27,6 +28,7 @@ final class TaxonomyServiceProvider extends ModuleServiceProvider
     #[Override]
     public function register(): void
     {
+        $this->app->scoped(SlugPathCache::class);
         $this->app->bind(SlugRegistry::class, DatabaseSlugRegistry::class);
         $this->app->singleton(SlugHandlers::class, HandlerRegistry::class);
         $this->app->singleton(TermUsages::class, UsageRegistry::class);
