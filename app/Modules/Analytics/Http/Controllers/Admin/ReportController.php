@@ -7,6 +7,7 @@ namespace App\Modules\Analytics\Http\Controllers\Admin;
 use App\Modules\Analytics\Support\DatabaseCounts;
 use App\Modules\Analytics\Support\Reports;
 use App\Modules\Platform\Contracts\Editions;
+use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -41,10 +42,10 @@ final readonly class ReportController
                     return;
                 }
 
-                fputcsv($out, array_keys($rows[0] ?? ['empty' => '']), escape: '\\');
+                Csv::row($out, array_keys($rows[0] ?? ['empty' => '']));
 
                 foreach ($rows as $row) {
-                    fputcsv($out, array_map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '', array_values($row)), escape: '\\');
+                    Csv::row($out, $row);
                 }
 
                 fclose($out);
