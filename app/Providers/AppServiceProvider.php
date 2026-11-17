@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\View\Composers\PublicChrome;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
@@ -26,5 +28,17 @@ final class AppServiceProvider extends ServiceProvider
 
         // `composer dev` also runs the scheduler, so scheduled tasks tick locally.
         DevCommands::artisan('schedule:work', 'scheduler');
+
+        // The public demo is rebuilt from scratch every night (PLAN › Scheduled tasks).
+        if (config('newsforge.demo.install') === true) {
+            $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition(
+                key: 'newsforge:demo-reset',
+                command: 'newsforge:demo --reset',
+                cron: '0 3 * * *',
+                group: 'demo.scheduler.group',
+                label: 'demo.scheduler.reset.label',
+                help: 'demo.scheduler.reset.help',
+            ));
+        }
     }
 }

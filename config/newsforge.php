@@ -51,6 +51,11 @@ return [
         'locales' => ['ro', 'en'],
     ],
 
+    // This install is the public demo (demo.newsforge.eu): `newsforge:demo --reset` may wipe it, nightly.
+    'demo' => [
+        'install' => (bool) env('NEWSFORGE_DEMO', false),
+    ],
+
     // The currency money is kept in (ISO 4217), unless an amount names its own.
     'currency' => env('APP_CURRENCY', 'RON'),
 

@@ -85,7 +85,7 @@ final class InstallController
         return view('platform.install.owner', ['step' => 4]);
     }
 
-    public function finish(Request $request, CreateOwner $createOwner, InstallState $install): RedirectResponse
+    public function finish(Request $request, CreateOwner $createOwner, InstallState $install, Artisan $artisan): RedirectResponse
     {
         if ($this->pendingMigrations() !== 0) {
             return to_route('install.database');
@@ -95,11 +95,17 @@ final class InstallController
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
+            'start' => ['nullable', 'in:empty,demo'],
         ]);
 
         $createOwner->handle($request->string('name')->value(), $request->string('email')->value(), $request->string('password')->value());
         $install->markInstalled();
         $request->session()->forget(InstallerOpen::SESSION_KEY);
+
+        // "Start with the demo newsroom": Gazeta Deltei, built through the app's own actions.
+        if ($request->input('start') === 'demo') {
+            $artisan->call('newsforge:demo');
+        }
 
         return to_route('login')->with('status', __('platform.install.done'));
     }

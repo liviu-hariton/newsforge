@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\SystemRole;
 use App\Models\User;
+use App\Modules\Content\Models\Article;
 use App\Modules\Platform\Install\InstallState;
 use App\Modules\Platform\Settings\InstallSettings;
 use Illuminate\Support\Facades\File;
@@ -70,6 +71,22 @@ it('installs the newsroom and then closes for good', function (): void {
     $this->get(route('install.welcome'))->assertNotFound();
     $this->post(route('install.finish'), [])->assertNotFound();
     $this->get('/admin/login')->assertOk();
+});
+
+it('starts with the demo newsroom when the owner asks for it', function (): void {
+    $this->post(route('install.token'), ['token' => resolve(InstallState::class)->token()]);
+    $this->get(route('install.owner'))->assertOk()->assertSee('Redacția demonstrativă');
+
+    $this->post(route('install.finish'), [
+        'name' => 'Ioana Mureșan',
+        'email' => 'ioana@redactie.example',
+        'password' => 'a-long-owner-password',
+        'password_confirmation' => 'a-long-owner-password',
+        'start' => 'demo',
+    ])->assertRedirect(route('login'));
+
+    expect(Article::query()->count())->toBeGreaterThan(10);
+    $this->get('/')->assertOk()->assertSee('Gazeta Deltei');
 });
 
 it('installs from the command line', function (): void {

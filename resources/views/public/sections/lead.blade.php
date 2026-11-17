@@ -17,7 +17,7 @@
             <h2 class="nf-rail__heading" id="lead-latest">{{ __('fronts.latest') }}</h2>
             <ol class="nf-timeline">
                 @foreach ($section->rail as $story)
-                    <li><time datetime="{{ $story->publishedAt->toIso8601String() }}">{{ $story->publishedAt->timezone(config('app.timezone'))->format('H:i') }}</time><a href="{{ $story->url }}">{{ $story->headline }}</a></li>
+                    <li><x-public.rail-time :at="$story->publishedAt" :locale="$story->locale" /><a href="{{ $story->url }}">{{ $story->headline }}</a></li>
                 @endforeach
             </ol>
         </aside>
