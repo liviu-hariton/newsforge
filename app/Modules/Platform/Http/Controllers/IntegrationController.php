@@ -40,7 +40,9 @@ final class IntegrationController
             'integration' => $integration,
             'stored' => array_keys(array_filter($integration->credentials ?? [], static fn (mixed $value): bool => $value !== null && $value !== '')),
             'testable' => is_subclass_of($definition->class, ChecksConnection::class),
-            'webhook' => route('webhooks', ['family' => $definition->family->value, 'driver' => $definition->key]),
+            // Sign-in providers call back to the reader pages; the others post to the webhook.
+            'webhook' => $definition->family === DriverFamily::SignIn ? url('account/connect/'.$definition->key.'/callback') : route('webhooks', ['family' => $definition->family->value, 'driver' => $definition->key]),
+            'callback' => $definition->family === DriverFamily::SignIn,
             'report' => is_array($report) ? CheckReport::fromArray($report) : null,
         ]);
     }

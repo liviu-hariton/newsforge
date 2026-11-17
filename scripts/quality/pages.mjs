@@ -72,7 +72,12 @@ export async function pages(base, { admin = true } = {}) {
     }
 
     if (found.article) {
-        list.push({ name: 'search', url: `${base}/cautare?q=apa` }, { name: 'corrections', url: `${base}/corecturi` });
+        list.push(
+            { name: 'search', url: `${base}/cautare?q=apa` },
+            { name: 'corrections', url: `${base}/corecturi` },
+            { name: 'reader sign-in', url: `${base}/cont/intrare` },
+            { name: 'reader sign-up', url: `${base}/cont/inregistrare` },
+        );
     }
 
     const english = await fetch(`${base}/en`).catch(() => null);

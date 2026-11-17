@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\View\Composers;
 
+use App\Modules\Audience\Contracts\ReaderAccounts;
+use App\Modules\Audience\Contracts\ReaderPages;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Distribution\Contracts\TdmPolicy;
 use App\Modules\Fronts\Contracts\SiteChrome;
@@ -35,11 +37,15 @@ final class PublicChrome
         private readonly TdmPolicy $tdm,
         private readonly SearchPages $search,
         private readonly TipPage $tips,
+        private readonly ReaderAccounts $readers,
+        private readonly ReaderPages $readerPages,
     ) {}
 
     public function compose(View $view): void
     {
-        $view->with('site', $this->data ??= $this->build());
+        // The reader is read on every render, never kept with the rest: under a long-running server
+        // one request's reader must not reach the next.
+        $view->with('site', [...($this->data ??= $this->build()), 'reader' => request()->hasSession() ? $this->readers->current() : null]);
     }
 
     /** @return array<string, mixed> */
@@ -61,6 +67,8 @@ final class PublicChrome
             'search' => $this->search->url($locale),
             'corrections' => $this->pages->correctionsUrl($locale),
             'tips' => $this->tips->url($locale),
+            'account' => $this->readerPages->url('account', $locale),
+            'signIn' => $this->readerPages->url('login', $locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),

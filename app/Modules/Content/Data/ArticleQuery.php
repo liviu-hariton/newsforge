@@ -27,5 +27,11 @@ final readonly class ArticleQuery
         /** Series read oldest first. */
         public bool $oldestFirst = false,
         public bool $withImageOnly = false,
+        /**
+         * Any of these (a reader's follows): sections (with their subsections), tags, topics, authors.
+         *
+         * @var array{category?: list<int>, tag?: list<int>, topic?: list<int>, author?: list<int>}|null
+         */
+        public ?array $anyOf = null,
     ) {}
 }

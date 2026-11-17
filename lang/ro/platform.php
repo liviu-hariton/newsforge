@@ -489,7 +489,7 @@ return [
     'integrations' => [
         'title' => 'Integrări',
         'intro' => 'Serviciile externe prin care redacția trimite emailuri, încasează abonamente, emite facturi și folosește AI. Datele de acces se păstrează criptat și nu se mai afișează după salvare. Un serviciu oprit rămâne disponibil pentru ce l-a folosit deja (rambursări, stări de livrare).',
-        'families' => ['mail' => 'Email și newslettere', 'payment' => 'Plăți online', 'invoice' => 'Facturare', 'push' => 'Notificări push', 'ai' => 'AI', 'tts' => 'Text în vorbire', 'transcription' => 'Transcriere', 'wire' => 'Fluxuri de agenție', 'ads' => 'Publicitate', 'social' => 'Rețele sociale'],
+        'families' => ['mail' => 'Email și newslettere', 'payment' => 'Plăți online', 'invoice' => 'Facturare', 'push' => 'Notificări push', 'ai' => 'AI', 'tts' => 'Text în vorbire', 'transcription' => 'Transcriere', 'wire' => 'Fluxuri de agenție', 'ads' => 'Publicitate', 'social' => 'Rețele sociale', 'signin' => 'Autentificare cititori'],
         'family_help' => [
             'mail' => 'Emailuri către cititori și newslettere.',
             'payment' => 'Abonamente, donații și anunțuri plătite.',
@@ -501,6 +501,7 @@ return [
             'wire' => 'Știri de la agenții, de rescris.',
             'ads' => 'Servere de reclame.',
             'social' => 'Postări pe conturile redacției.',
+            'signin' => 'Cititorii intră în cont cu Google, Facebook sau X.',
         ],
         'none' => 'Niciun serviciu disponibil încă.',
         'demo_note' => 'demonstrativ, fără trimiteri sau plăți reale',
@@ -512,6 +513,8 @@ return [
         'no_credentials' => 'Nu are nevoie de date de acces.',
         'saved_placeholder' => 'Salvat: lasă gol ca să rămână',
         'clear' => 'Șterge valoarea salvată',
+        'callback' => 'Adresa de întoarcere (redirect URI)',
+        'callback_help' => 'Treci-o în aplicația creată la furnizor, la adresele de redirecționare permise.',
         'webhook' => 'Adresa de notificare',
         'webhook_help' => 'Unde trimite serviciul confirmările (plăți, livrări, dezabonări). Trec-o în contul tău de la furnizor, dacă o cere.',
         'state' => 'Stare',

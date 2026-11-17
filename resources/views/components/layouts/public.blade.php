@@ -20,9 +20,12 @@
     $newsroom = $c['newsroom'] ?? null;
     $locale = $c['locale'] ?? app()->getLocale();
     $fullTitle = $newsroom && $title !== $newsroom->name ? $title.' · '.$newsroom->name : $title;
+    /** @var \App\Modules\Audience\Data\ReaderView|null $reader */
+    $reader = $c['reader'] ?? null;
+    $theme = $reader !== null && $reader->theme !== 'auto' ? $reader->theme : null;
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $locale }}" data-bs-theme="light">
+<html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +49,7 @@
     @if ($image)<meta property="og:image" content="{{ $image }}"><meta name="twitter:card" content="summary_large_image">@endif
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
-    <script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+    @if ($theme === null)<script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>@endif
     <link rel="icon" href="{{ asset('newsforge/favicon.ico') }}" sizes="32x32">
     <link rel="icon" href="{{ asset('newsforge/favicon.svg') }}" type="image/svg+xml">
     {{-- The body serif is the main text on stories only; elsewhere a preload would compete with the lead image. --}}
@@ -57,7 +60,7 @@
     @endforeach
     {{ $head ?? '' }}
 </head>
-<body class="nf-public">
+<body @class(['nf-public', 'nf-large-text' => $reader?->largeText])>
     <a class="nf-skip" href="#content">{{ __('public.skip') }}</a>
 
     @if ($chrome && $newsroom)
@@ -79,9 +82,16 @@
                 <a class="nf-masthead__name" href="{{ $c['home'] }}" @if (request()->url() === $c['home']) aria-current="page" @endif>
                     @if ($newsroom->logoUrl)<img src="{{ $newsroom->logoUrl }}" alt="{{ $newsroom->name }}" height="40">@else{{ $newsroom->name }}@endif
                 </a>
-                @if ($c['search'] ?? null)
-                    <a class="nf-masthead__search" href="{{ $c['search'] }}"><x-icon name="search" :size="20" />{{ __('public.search') }}</a>
-                @endif
+                <div class="nf-masthead__tools">
+                    @if ($c['search'] ?? null)
+                        <a class="nf-masthead__search" href="{{ $c['search'] }}"><x-icon name="search" :size="20" /><span class="nf-masthead__label">{{ __('public.search') }}</span></a>
+                    @endif
+                    @if ($reader)
+                        <a class="nf-masthead__account" href="{{ $c['account'] }}" @if (str_starts_with(request()->url(), $c['account'])) aria-current="page" @endif><x-icon name="user-circle" :size="20" /><span class="nf-masthead__label">{{ __('audience.account') }}</span></a>
+                    @elseif ($c['signIn'] ?? null)
+                        <a class="nf-masthead__account" href="{{ $c['signIn'] }}"><x-icon name="user" :size="20" /><span class="nf-masthead__label">{{ __('audience.sign_in') }}</span></a>
+                    @endif
+                </div>
             </div>
 
             @if ($c['menu'] !== [])

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use App\Modules\Audience\Models\Reader;
 
 return [
 
@@ -44,6 +45,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Readers (Audience module): their own accounts, never staff.
+        'reader' => [
+            'driver' => 'session',
+            'provider' => 'readers',
+        ],
     ],
 
     /*
@@ -67,6 +74,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'readers' => [
+            'driver' => 'eloquent',
+            'model' => Reader::class,
         ],
 
         // 'users' => [
@@ -98,6 +110,13 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'readers' => [
+            'provider' => 'readers',
+            'table' => 'reader_password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
         ],

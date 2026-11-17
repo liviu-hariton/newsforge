@@ -42,9 +42,9 @@
                             </div>
                         @endif
                         <div class="mb-0">
-                            <span class="form-label">{{ __('platform.integrations.webhook') }}</span>
+                            <span class="form-label">{{ $callback ? __('platform.integrations.callback') : __('platform.integrations.webhook') }}</span>
                             <code class="d-block text-break">{{ $webhook }}</code>
-                            <span class="form-text">{{ __('platform.integrations.webhook_help') }}</span>
+                            <span class="form-text">{{ $callback ? __('platform.integrations.callback_help') : __('platform.integrations.webhook_help') }}</span>
                         </div>
                     </div>
                 </section>

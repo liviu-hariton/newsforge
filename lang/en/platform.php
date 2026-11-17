@@ -489,7 +489,7 @@ return [
     'integrations' => [
         'title' => 'Integrations',
         'intro' => 'The outside services the newsroom uses to send email, take payments, issue invoices and use AI. Credentials are kept encrypted and never shown again after saving. A service switched off stays available for what already used it (refunds, delivery states).',
-        'families' => ['mail' => 'Email and newsletters', 'payment' => 'Online payments', 'invoice' => 'Invoicing', 'push' => 'Push notifications', 'ai' => 'AI', 'tts' => 'Text to speech', 'transcription' => 'Transcription', 'wire' => 'Wire feeds', 'ads' => 'Advertising', 'social' => 'Social networks'],
+        'families' => ['mail' => 'Email and newsletters', 'payment' => 'Online payments', 'invoice' => 'Invoicing', 'push' => 'Push notifications', 'ai' => 'AI', 'tts' => 'Text to speech', 'transcription' => 'Transcription', 'wire' => 'Wire feeds', 'ads' => 'Advertising', 'social' => 'Social networks', 'signin' => 'Reader sign-in'],
         'family_help' => [
             'mail' => 'Emails to readers and newsletters.',
             'payment' => 'Memberships, donations and paid listings.',
@@ -501,6 +501,7 @@ return [
             'wire' => 'Agency copy to rewrite.',
             'ads' => 'Ad servers.',
             'social' => 'Posts on the newsroom’s accounts.',
+            'signin' => 'Readers sign in with Google, Facebook or X.',
         ],
         'none' => 'No services available yet.',
         'demo_note' => 'demo, nothing real is sent or charged',
@@ -512,6 +513,8 @@ return [
         'no_credentials' => 'Needs no credentials.',
         'saved_placeholder' => 'Saved: leave blank to keep it',
         'clear' => 'Clear the saved value',
+        'callback' => 'Callback address (redirect URI)',
+        'callback_help' => 'Add it to the app you created with the provider, under the allowed redirect addresses.',
         'webhook' => 'Notification address',
         'webhook_help' => 'Where the service sends its confirmations (payments, deliveries, unsubscribes). Enter it in your account with the provider if it asks.',
         'state' => 'State',
