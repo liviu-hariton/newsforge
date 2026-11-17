@@ -23,10 +23,14 @@
                     <div class="card-header"><div><h2 class="card-title" id="details-title">{{ __('contacts.details') }}</h2><p class="card-subtitle mb-0">{{ __('contacts.details_help') }}</p></div></div>
                     <div class="card-body">
                         <div class="row">
-                            <div class="col-md-6"><x-form.field name="email" type="email" :label="__('contacts.fields.email')" :value="$editing ? $contact->email : null" autocomplete="off" /></div>
-                            <div class="col-md-6"><x-form.field name="phone" :label="__('contacts.fields.phone')" :value="$editing ? $contact->phone : null" autocomplete="off" /></div>
+                            {{-- Never filled in: seeing the details goes through "Show phone and e-mail", which is logged. --}}
+                            <div class="col-md-6"><x-form.field name="email" type="email" :label="__('contacts.fields.email')" autocomplete="off" :placeholder="$editing && $contact->getRawOriginal('email') ? __('contacts.kept') : null" /></div>
+                            <div class="col-md-6"><x-form.field name="phone" :label="__('contacts.fields.phone')" autocomplete="off" :placeholder="$editing && $contact->getRawOriginal('phone') ? __('contacts.kept') : null" /></div>
                         </div>
-                        <x-form.field name="other" :label="__('contacts.fields.other')" :value="$editing ? $contact->other : null" :help="__('contacts.other_help')" autocomplete="off" />
+                        <x-form.field name="other" :label="__('contacts.fields.other')" :help="__('contacts.other_help')" autocomplete="off" :placeholder="$editing && $contact->getRawOriginal('other') ? __('contacts.kept') : null" />
+                        @if ($editing && $contact->hasDetails())
+                            <label class="form-check mb-3"><input type="checkbox" class="form-check-input" name="clear_details" value="1"><span class="form-check-label">{{ __('contacts.clear_details') }}</span></label>
+                        @endif
                         <x-form.switch name="is_sensitive" :label="__('contacts.fields.sensitive')" :checked="old('is_sensitive', $contact->is_sensitive)" :help="__('contacts.sensitive_help')" />
                     </div>
                 </section>

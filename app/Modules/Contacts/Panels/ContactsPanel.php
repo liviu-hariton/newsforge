@@ -7,7 +7,6 @@ namespace App\Modules\Contacts\Panels;
 use App\Enums\Permission;
 use App\Models\User;
 use App\Modules\Contacts\Models\Contact;
-use App\Modules\Contacts\Models\ContactLink;
 use App\Modules\Contacts\Support\ContactRules;
 use App\Modules\Content\Contracts\EditorPanel;
 use App\Modules\Content\Contracts\Stories;
@@ -61,7 +60,7 @@ final readonly class ContactsPanel implements EditorPanel
 
         return view('contacts.panel-forms', [
             'articleId' => $articleId,
-            'linked' => ContactLink::query()->where('linkable_type', 'article')->where('linkable_id', $articleId)->pluck('contact_id')->all(),
+            'linked' => ContactRules::visibleTo(Contact::query(), $user)->whereHas('links', static fn (Builder $q): Builder => $q->where('linkable_type', 'article')->where('linkable_id', $articleId))->pluck('id')->all(),
         ]);
     }
 }

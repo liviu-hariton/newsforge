@@ -28,7 +28,9 @@ final class StoryContactsController
 
     public function unlink(Request $request, Stories $stories, int $story, Contact $contact): RedirectResponse
     {
-        abort_unless($stories->canEdit($this->user($request), $story), 403);
+        $user = $this->user($request);
+        abort_unless($stories->canEdit($user, $story), 403);
+        abort_unless(ContactRules::canSee($user, $contact), 404);
         ContactLink::query()->where('contact_id', $contact->id)->where('linkable_type', 'article')->where('linkable_id', $story)->delete();
 
         return to_route('admin.content.articles.edit', $story)->with('status', __('contacts.unlinked'));

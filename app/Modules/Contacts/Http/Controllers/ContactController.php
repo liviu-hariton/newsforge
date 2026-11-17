@@ -90,7 +90,7 @@ final class ContactController
     {
         $user = $this->user($request);
         abort_unless(ContactRules::canEdit($user, $contact), 403);
-        $save->handle($contact, $this->validated($request), $this->links($request), $user->id);
+        $save->handle($contact, $this->validated($request), $this->links($request), $user->id, $request->boolean('clear_details'));
         activity('contacts')->causedBy($user)->performedOn($contact)->log('edited');
 
         return to_route('admin.contacts.show', $contact)->with('status', __('contacts.saved'));
@@ -130,7 +130,7 @@ final class ContactController
 
     private function form(Contact $contact, Terms $terms): View
     {
-        $linked = $contact->exists ? $contact->links()->get()->groupBy('linkable_type')->map(static fn ($group): array => $group->pluck('linkable_id')->all())->all() : [];
+        $linked = $contact->exists ? $contact->links()->get()->groupBy('linkable_type')->map(static fn (\Illuminate\Support\Collection $group): array => $group->pluck('linkable_id')->all())->all() : [];
 
         return view('contacts.form', [
             'contact' => $contact,

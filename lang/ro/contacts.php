@@ -33,6 +33,8 @@ return [
     'sections' => 'Secțiuni',
     'tags' => 'Subiecte',
     'topics' => 'Teme',
+    'kept' => 'salvat; lasă gol ca să-l păstrezi',
+    'clear_details' => 'Șterge datele de contact salvate',
     'save' => 'Salvează',
     'saved' => 'Contactul a fost salvat.',
     'edit' => 'Modifică',

@@ -33,6 +33,8 @@ return [
     'sections' => 'Sections',
     'tags' => 'Tags',
     'topics' => 'Topics',
+    'kept' => 'saved; leave empty to keep it',
+    'clear_details' => 'Erase the saved contact details',
     'save' => 'Save',
     'saved' => 'The contact was saved.',
     'edit' => 'Edit',

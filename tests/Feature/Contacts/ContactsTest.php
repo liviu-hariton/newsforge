@@ -59,3 +59,14 @@ it('exports and erases a contact for those who manage contacts only', function (
 
     expect(Contact::query()->count())->toBe(0);
 });
+
+it('never fills the details into the edit form, and keeps them when the fields stay empty', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $this->actingAs($reporter)->post(route('admin.contacts.store'), ['name' => 'Elena Popescu', 'phone' => '+40 740 111 222']);
+    $contact = Contact::query()->firstOrFail();
+
+    $this->actingAs($reporter)->get(route('admin.contacts.edit', $contact))->assertOk()->assertDontSee('740 111 222');
+    $this->actingAs($reporter)->put(route('admin.contacts.update', $contact), ['name' => 'Elena Popescu', 'role' => 'Purtător de cuvânt'])->assertRedirect();
+
+    expect($contact->refresh()->phone)->toBe('+40 740 111 222');
+});
