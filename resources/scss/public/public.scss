@@ -32,6 +32,7 @@ $border-radius: $nf-radius-public;
 @import '../newsforge-print';
 @import 'holding';
 @import 'theme';
+@import 'account';
 
 // Browser surfaces carry the palette: selection, caret, focus, link underlines.
 :root {

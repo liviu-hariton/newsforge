@@ -85,7 +85,16 @@ final readonly class EloquentArticles implements Articles
             ->when($query->authorId !== null, static fn (Builder $q): Builder => $q->whereHas('authors', static fn (Builder $a): Builder => $a->whereKey($query->authorId)))
             ->when($query->genres !== [], static fn (Builder $q): Builder => $q->whereIn('genre', array_map(static fn (Genre $g): string => $g->value, $query->genres)))
             ->when($query->excludeIds !== [], static fn (Builder $q): Builder => $q->whereNotIn('id', $query->excludeIds))
-            ->when($query->withImageOnly, static fn (Builder $q): Builder => $q->whereNotNull('lead_media_id'));
+            ->when($query->withImageOnly, static fn (Builder $q): Builder => $q->whereNotNull('lead_media_id'))
+            ->when($query->anyOf !== null, static fn (Builder $q): Builder => $q->where(static function (Builder $q) use ($query): void {
+                $any = $query->anyOf ?? [];
+                // Nothing followed matches nothing.
+                $q->whereRaw('false')
+                    ->when(($any['category'] ?? []) !== [], static fn (Builder $q): Builder => $q->orWhereIn('category_id', $any['category'] ?? []))
+                    ->when(($any['tag'] ?? []) !== [], static fn (Builder $q): Builder => $q->orWhereExists(static fn (QueryBuilder $s): QueryBuilder => $s->from('article_tag')->whereColumn('article_tag.article_id', 'articles.id')->whereIn('tag_id', $any['tag'] ?? [])))
+                    ->when(($any['topic'] ?? []) !== [], static fn (Builder $q): Builder => $q->orWhereExists(static fn (QueryBuilder $s): QueryBuilder => $s->from('article_topic')->whereColumn('article_topic.article_id', 'articles.id')->whereIn('topic_id', $any['topic'] ?? [])))
+                    ->when(($any['author'] ?? []) !== [], static fn (Builder $q): Builder => $q->orWhereHas('authors', static fn (Builder $a): Builder => $a->whereKey($any['author'] ?? [])));
+            }));
     }
 
     /**

@@ -1,0 +1,30 @@
+@props(['title', 'section', 'pages', 'locale', 'reader'])
+{{-- The reader's account (mockups/PublicPages › account): a menu of its pages beside the page. Never indexed. --}}
+<x-layouts.public :title="$title" robots="noindex, nofollow">
+    <div class="nf-container nf-account">
+        <nav class="nf-account__nav" aria-label="{{ __('audience.nav.label') }}">
+            <p class="nf-account__who"><strong>{{ $reader->name }}</strong><span>{{ $reader->email }}</span></p>
+            <ul>
+                @foreach (['saved', 'following', 'history', 'preferences', 'data'] as $page)
+                    <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>
+                @endforeach
+            </ul>
+            <form method="POST" action="{{ $pages->url('logout', $locale) }}">
+                @csrf
+                <button type="submit" class="nf-account__signout"><x-icon name="logout" :size="18" />{{ __('audience.sign_out') }}</button>
+            </form>
+        </nav>
+        <div class="nf-account__main">
+            @include('audience.partials.flash')
+            @unless ($reader->verified)
+                <form method="POST" action="{{ $pages->url('verify', $locale) }}" class="nf-notice nf-notice--warn">
+                    @csrf
+                    <span>{{ __('audience.unverified', ['email' => $reader->email]) }}</span>
+                    <button type="submit" class="nf-link-button">{{ __('audience.resend') }}</button>
+                </form>
+            @endunless
+            <h1 class="nf-account__title">{{ $title }}</h1>
+            {{ $slot }}
+        </div>
+    </div>
+</x-layouts.public>

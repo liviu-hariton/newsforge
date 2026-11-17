@@ -21,6 +21,8 @@ enum DriverFamily: string
     case WireIngest = 'wire';
     case Ads = 'ads';
     case Social = 'social';
+    /** Readers signing in with Google, Facebook or X (Audience module). */
+    case SignIn = 'signin';
 
     public function label(): string
     {
