@@ -7,6 +7,7 @@ namespace App\Modules\Planning\Http\Controllers;
 use App\Models\User;
 use App\Modules\Content\Contracts\Stories;
 use App\Modules\Editorial\Contracts\Desks;
+use App\Modules\Editorial\Data\DeskData;
 use App\Modules\Planning\Actions\SaveItem;
 use App\Modules\Planning\Actions\StartStory;
 use App\Modules\Planning\Data\ItemFormat;
@@ -32,7 +33,7 @@ final class PlanningController
             'day' => $day,
             'desk' => $desk,
             'desks' => $desks->all(),
-            'deskNames' => collect($desks->all())->mapWithKeys(static fn ($d): array => [$d->id => $d->name])->all(),
+            'deskNames' => collect($desks->all())->mapWithKeys(static fn (DeskData $d): array => [$d->id => $d->name])->all(),
             'days' => array_map(static fn (int $offset): CarbonImmutable => $day->addDays($offset), [-1, 0, 1, 2, 3]),
             'user' => $this->user($request),
             ...$board->day($day, $desk),
