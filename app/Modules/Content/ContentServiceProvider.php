@@ -6,10 +6,14 @@ namespace App\Modules\Content;
 
 use App\Enums\Permission;
 use App\Modules\Content\Console\PublishDueCommand;
+use App\Modules\Content\Contracts\ArticleDocuments;
 use App\Modules\Content\Contracts\Articles;
+use App\Modules\Content\Contracts\Authors;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Library\ContentUsage;
+use App\Modules\Content\Library\EloquentArticleDocuments;
 use App\Modules\Content\Library\EloquentArticles;
+use App\Modules\Content\Library\EloquentAuthors;
 use App\Modules\Content\Library\EloquentPages;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
@@ -37,6 +41,8 @@ final class ContentServiceProvider extends ModuleServiceProvider
     {
         $this->app->bind(Articles::class, EloquentArticles::class);
         $this->app->bind(Pages::class, EloquentPages::class);
+        $this->app->bind(ArticleDocuments::class, EloquentArticleDocuments::class);
+        $this->app->bind(Authors::class, EloquentAuthors::class);
     }
 
     #[Override]

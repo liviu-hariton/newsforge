@@ -10,6 +10,7 @@ use App\Modules\Fronts\Contracts\SiteChrome;
 use App\Modules\Fronts\Data\MenuLink;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Taxonomy\Contracts\Terms;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -31,6 +32,7 @@ final class PublicChrome
         private readonly Pages $pages,
         private readonly SiteChrome $chrome,
         private readonly TdmPolicy $tdm,
+        private readonly SearchPages $search,
     ) {}
 
     public function compose(View $view): void
@@ -54,6 +56,7 @@ final class PublicChrome
             'menu' => $this->chrome->menu('main', $locale) ?? array_slice(array_map(static fn (array $row): MenuLink => new MenuLink($row['term']->name, (string) $row['term']->url), $sections), 0, 10),
             'footerMenu' => $this->chrome->menu('footer', $locale) ?? [],
             'banner' => $this->chrome->banner($locale),
+            'search' => $this->search->url($locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),

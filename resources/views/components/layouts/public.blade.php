@@ -78,8 +78,8 @@
                 <a class="nf-masthead__name" href="{{ $c['home'] }}" @if (request()->url() === $c['home']) aria-current="page" @endif>
                     @if ($newsroom->logoUrl)<img src="{{ $newsroom->logoUrl }}" alt="{{ $newsroom->name }}" height="40">@else{{ $newsroom->name }}@endif
                 </a>
-                @if (Route::has('search'))
-                    <a class="nf-masthead__search" href="{{ route('search') }}"><x-icon name="search" :size="20" />{{ __('public.search') }}</a>
+                @if ($c['search'] ?? null)
+                    <a class="nf-masthead__search" href="{{ $c['search'] }}"><x-icon name="search" :size="20" />{{ __('public.search') }}</a>
                 @endif
             </div>
 

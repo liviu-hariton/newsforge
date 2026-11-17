@@ -15,6 +15,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Public addresses](development/urls.md): the slug registry, redirects, editions and how modules render their pages
 - [Drivers](development/drivers.md): registering drivers, credentials, the call log and webhooks
 - [Storage](development/storage.md): the media disks, the bucket settings and moving files
+- [Search](development/search.md): the search contract, the PostgreSQL engine, the outbox and reconciliation
 
 ## For newsroom staff
 
@@ -26,6 +27,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)
 - [SEO and AI crawlers](admin/seo-and-ai.md)
+- [Search](admin/search.md)
 - [Integrations](admin/integrations.md)
 - [Storage](admin/storage.md)
 
