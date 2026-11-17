@@ -7,6 +7,7 @@ namespace App\Modules\Membership;
 use App\Enums\Permission;
 use App\Modules\Membership\Access\Crawlers;
 use App\Modules\Membership\Access\MembershipAccessPolicy;
+use App\Modules\Membership\Console\RenewDonationsCommand;
 use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Contracts\Memberships;
@@ -14,6 +15,7 @@ use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Data\MembershipStarted;
 use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\Membership\Engine\DatabaseMemberships;
+use App\Modules\Membership\Engine\Donations;
 use App\Modules\Membership\Engine\Lifecycle;
 use App\Modules\Membership\Engine\WelcomeMember;
 use App\Modules\Membership\Invoices\Drivers\DemoInvoiceDriver;
@@ -69,15 +71,17 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([RenewMembershipsCommand::class]);
+            $this->commands([RenewMembershipsCommand::class, RenewDonationsCommand::class]);
         }
 
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('memberships:renew', 'memberships:renew', '15 * * * *', 'membership.scheduler.group', 'membership.scheduler.renew.label', 'membership.scheduler.renew.help'));
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('donations:renew', 'donations:renew', '20 * * * *', 'membership.scheduler.group', 'membership.scheduler.donations.label', 'membership.scheduler.donations.help'));
         $menu = $this->app->make(AdminMenu::class);
         $menu->add(new MenuItem(label: 'membership.admin.menu', route: 'admin.membership.members.index', icon: 'star', active: 'admin.membership.*', order: 68, permissions: [Permission::MembersView->value]));
 
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
             resolve(Lifecycle::class)->paid($payment);
+            resolve(Donations::class)->paid($payment);
         });
         Event::listen(MembershipStarted::class, static function (MembershipStarted $started): void {
             resolve(WelcomeMember::class)->handle($started);

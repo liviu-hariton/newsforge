@@ -58,7 +58,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 - [ ] Accounts, social login, registration wall, follows, saved, reading history (opt-in), preferences, user groups — accounts, social login, follows, saved, history, preferences and groups done 2026-11-19; the registration wall comes with the meter (Membership)
 - [x] Newsletters: lists, digests, scheduling, double opt-in, ESP drivers — done 2026-11-19 (lists per edition, double opt-in with consent records, one-click unsubscribe, issues and automatic digests sent once per subscriber; Laravel mail, Brevo, Mailgun with bounce and complaint webhooks; SES through Laravel mail)
-- [ ] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts — payments (SyncSHOP's drivers) and plans with the membership engine done 2026-11-20; access policy, meter, paywall, invoices, donations and prompts next
+- [ ] Membership: plans, AccessPolicy, meter, paywall rules and markup, subscription engine (from SyncSHOP), payment and invoice drivers, donations, prompts — payments (SyncSHOP's drivers), plans and the membership engine, the paywall with meter and registration wall, invoices (SmartBill, Oblio, FGO; BNR rates) and donations done 2026-11-20; prompts next
 - [ ] Comments with moderation and DSA notice-and-action, statements of reasons, transparency report
 - [ ] Polls
 - [ ] Ad slots and campaigns with consent-aware loading; sponsored genre

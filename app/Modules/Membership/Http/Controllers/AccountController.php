@@ -12,6 +12,7 @@ use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Data\SavedCard;
 use App\Modules\Membership\Engine\Lifecycle;
+use App\Modules\Membership\Models\Donation;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Support\MembershipPages;
@@ -55,6 +56,7 @@ final readonly class AccountController
             'membership' => $membership,
             'card' => $membership?->card_id !== null ? array_find($this->payments->cards($reader->id), static fn (SavedCard $card): bool => $card->id === $membership->card_id) : null,
             'paid' => $this->payments->paidBy($reader->id),
+            'donations' => Donation::query()->where('reader_id', $reader->id)->where('frequency', 'monthly')->where('status', 'active')->get(),
             'invoices' => Invoice::query()->where('reader_id', $reader->id)->where('status', 'issued')->latest('issued_on')->limit(24)->get(),
             'action' => $this->pages->url('account', $locale),
             'join' => $this->pages->url('plans', $locale),

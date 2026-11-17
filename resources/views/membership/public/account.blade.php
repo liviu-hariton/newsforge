@@ -5,6 +5,12 @@
     $date = static fn ($at): string => $at?->timezone($tz)->locale($locale)->translatedFormat('j F Y') ?? '';
 @endphp
 <x-audience.account :title="$title" :section="$section" :pages="$pages" :locale="$locale" :reader="$reader">
+    @foreach ($donations as $gift)
+        <div class="nf-membership__card nf-membership__card--gift">
+            <p class="nf-membership__plan">{{ __('membership.donate.your_monthly', ['amount' => \App\Support\MoneyFormat::format($gift->money(), $locale)]) }}</p>
+            <form method="POST" action="{{ $action }}/donation/{{ $gift->id }}/cancel">@csrf<button type="submit" class="nf-link-button">{{ __('membership.donate.stop') }}</button></form>
+        </div>
+    @endforeach
     @if (! $membership)
         <p class="nf-account__empty">{{ __('membership.account.none') }}</p>
         <p><a class="nf-button nf-button--primary" href="{{ $join }}">{{ __('membership.account.join') }}</a></p>

@@ -51,3 +51,12 @@ Each membership payment is invoiced through the invoicing service marked as defa
 - A reader who needs an invoice on a company fills in *I need an invoice on a company* when joining (company, tax number, address); the others get one in their name.
 - Invoices in another currency carry the BNR rate of their issue date, which Newsforge fetches every banking day at 13:30 (*Settings → Scheduled tasks → BNR exchange rates*).
 - Readers download their invoices from *My account → Membership*. A member's page in the admin lists them; an invoice the service refused shows its reason and **Try again**.
+
+## Donations
+
+**Members → Donations** lists the gifts and the monthly donors; its settings (for those who manage memberships) turn the donation page on (`/donatii`, `/en/donate`), set the suggested amounts and the smallest gift, monthly gifts, and the supporters page.
+
+- **Once**: anyone can give, with a name and an e-mail address; no account needed.
+- **Monthly**: the donor signs in (or makes a free account), and the card is kept for the following months, with their yes; a processor that cannot keep cards offers only one-off gifts. Every month the *Monthly donations* task charges it; a refused card stops the gift, and the donor is told how to start again. Donors stop it themselves from *My account → Membership*.
+- A donation is not a membership: it opens no members-only story and is not invoiced. Each donor gets a thank-you e-mail.
+- **Supporters page** (`/sustinatori`): only the names of donors who ticked *You may name me*, never amounts.

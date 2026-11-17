@@ -89,6 +89,11 @@ export async function pages(base, { admin = true } = {}) {
         list.push({ name: 'members-only story', url: premium });
     }
 
+    // The donation page, where the newsroom switched it on.
+    if ((await fetch(`${base}/donatii`).catch(() => null))?.ok) {
+        list.push({ name: 'donate', url: `${base}/donatii` });
+    }
+
     const english = await fetch(`${base}/en`).catch(() => null);
 
     if (english?.ok) {
