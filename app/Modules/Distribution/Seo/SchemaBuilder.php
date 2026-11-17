@@ -59,6 +59,21 @@ final readonly class SchemaBuilder implements StructuredData
             'sponsor' => $article->sponsor === null ? null : ['@type' => 'Organization', 'name' => $article->sponsor],
         ]);
 
+        if ($article->live !== null) {
+            $node = [...$node, ...self::filter([
+                'coverageStartTime' => $article->live['start']?->toIso8601String(),
+                'coverageEndTime' => $article->live['end']?->toIso8601String(),
+                'liveBlogUpdate' => array_map(static fn (array $update): array => self::filter([
+                    '@type' => 'BlogPosting',
+                    '@id' => $article->url.'#post-'.$update['id'],
+                    'url' => $article->url.'#post-'.$update['id'],
+                    'headline' => $update['headline'] ?? mb_substr($update['body'], 0, 110),
+                    'articleBody' => $update['body'],
+                    'datePublished' => $update['published']->toIso8601String(),
+                ]), $article->live['updates']),
+            ])];
+        }
+
         if ($article->isPremium) {
             $node['isAccessibleForFree'] = false;
             $node['hasPart'] = ['@type' => 'WebPageElement', 'isAccessibleForFree' => false, 'cssSelector' => $article->gatedSelector ?? '.nf-article__body'];

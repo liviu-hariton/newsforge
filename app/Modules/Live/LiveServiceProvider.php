@@ -4,9 +4,32 @@ declare(strict_types=1);
 
 namespace App\Modules\Live;
 
+use App\Modules\Content\Contracts\EditorPanels;
+use App\Modules\Live\Contracts\LiveCoverage;
+use App\Modules\Live\Library\DatabaseLiveCoverage;
+use App\Modules\Live\Panels\LivePanel;
 use App\Modules\ModuleServiceProvider;
+use Override;
 
 /**
- * Live articles and their posts.
+ * Live coverage (PLAN › Live coverage): posts that reach open pages over
+ * Reverb (or a 20 s poll), a summary, key moments, LiveBlogPosting markup.
  */
-final class LiveServiceProvider extends ModuleServiceProvider {}
+final class LiveServiceProvider extends ModuleServiceProvider
+{
+    #[Override]
+    public function register(): void
+    {
+        $this->app->bind(LiveCoverage::class, DatabaseLiveCoverage::class);
+    }
+
+    #[Override]
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->loadRoutesFrom($this->path('Routes/admin.php'));
+        $this->loadRoutesFrom($this->path('Routes/public.php'));
+        $this->app->make(EditorPanels::class)->add(LivePanel::class);
+    }
+}

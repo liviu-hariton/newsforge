@@ -14,6 +14,7 @@
 
             <header class="nf-article__header">
                 <div class="nf-article__labels">
+                    @if ($live)<span @class(['nf-label', 'nf-label--live' => $live->isLive, 'nf-label--ended' => ! $live->isLive])>{{ $live->isLive ? __('live.public.live') : __('live.public.ended') }}</span>@endif
                     @if ($genre->isLabelled())<span @class(['nf-label', 'nf-label--'.$genre->labelStyle() => $genre->labelStyle()])>{{ $genre->label() }}</span>@endif
                     @if ($article->is_premium)<span class="nf-label nf-label--premium">{{ __('content.public.premium_label') }}</span>@endif
                 </div>
@@ -51,7 +52,11 @@
                 </figure>
             @endif
 
-            <div @class(['nf-article__body', 'nf-article__body--ends' => $decision->full]) @if (! $decision->full) data-nf-paywalled @endif>
+            @if ($live)
+                @include('live.stream', ['live' => $live, 'article' => $article, 'url' => $canonical, 'tz' => $tz, 'locale' => $locale])
+            @endif
+
+            <div @class(['nf-article__body', 'nf-article__body--ends' => $decision->full && ! $live]) @if (! $decision->full) data-nf-paywalled @endif>
                 {!! $body !!}
             </div>
 

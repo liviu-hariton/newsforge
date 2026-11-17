@@ -11,6 +11,7 @@
         </a>
     @endif
     <div class="nf-card__body">
+        @if ($story->isLive)<span class="nf-label nf-label--live">{{ __('live.public.live') }}</span>@endif
         @if ($story->genre->isLabelled())
             <span @class(['nf-label', 'nf-label--'.$story->genre->labelStyle() => $story->genre->labelStyle()])>{{ $story->genre->label() }}</span>
         @endif

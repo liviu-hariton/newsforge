@@ -10,6 +10,7 @@ use App\Modules\Content\Data\ArticleSummary;
 use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
+use App\Modules\Live\Contracts\LiveCoverage;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use DateTimeInterface;
@@ -18,7 +19,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 
 final readonly class EloquentArticles implements Articles
 {
-    public function __construct(private SlugRegistry $slugs, private Editions $editions) {}
+    public function __construct(private SlugRegistry $slugs, private Editions $editions, private LiveCoverage $live) {}
 
     public function query(ArticleQuery $query): array
     {
@@ -112,6 +113,7 @@ final readonly class EloquentArticles implements Articles
             $this->slugs->prime(Author::TYPE, array_values(array_unique($group->flatMap(static fn (Article $a) => $a->authors->map(static fn (Author $author): int => $author->id))->all())), (string) $locale);
         }
 
+        $live = array_flip($this->live->liveAmong($ids));
         $summaries = [];
 
         foreach ($articles as $article) {
@@ -136,6 +138,7 @@ final readonly class EloquentArticles implements Articles
                 readMinutes: $article->read_minutes,
                 publishedAt: $article->published_at,
                 modifiedAt: $article->content_updated_at,
+                isLive: isset($live[$article->id]),
             );
         }
 

@@ -31,5 +31,7 @@ final readonly class ArticleSummary
         public int $readMinutes,
         public CarbonImmutable $publishedAt,
         public ?CarbonImmutable $modifiedAt,
+        /** Live coverage running now: cards show the Live label. */
+        public bool $isLive = false,
     ) {}
 }
