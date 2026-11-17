@@ -15,6 +15,7 @@
     "require": {
         "php": "^8.5",
         "brick/money": "^0.15.2",
+        "dompdf/dompdf": "^3.1",
         "laravel/ai": "^1.4",
         "laravel/fortify": "^1.42",
         "laravel/framework": "^13.17",

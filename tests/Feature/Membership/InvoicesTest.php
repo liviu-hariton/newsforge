@@ -4,13 +4,23 @@ declare(strict_types=1);
 
 use App\Enums\SystemRole;
 use App\Modules\Audience\Models\Reader;
+use App\Modules\Membership\Contracts\InvoiceDriver;
+use App\Modules\Membership\Data\InvoiceDraft;
+use App\Modules\Membership\Data\InvoiceLine;
+use App\Modules\Membership\Data\InvoiceParty;
+use App\Modules\Membership\Data\InvoiceReference;
 use App\Modules\Membership\Jobs\IssueInvoice;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Models\Plan;
+use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Models\Integration;
+use Brick\Math\BigDecimal;
+use Brick\Money\Money;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
@@ -113,4 +123,26 @@ it('never issues two invoices for one payment while a run holds it', function ()
 
     expect($invoice->refresh()->status)->toBe('issuing');
     Http::assertSentCount(1);
+});
+
+it('issues its own PDF invoices, numbered without gaps, with credit notes, when there is no invoicing service', function (): void {
+    Integration::query()->create(['family' => DriverFamily::Invoice, 'driver' => 'pdf', 'is_enabled' => true, 'is_default' => true, 'credentials' => ['seller_name' => 'Delta Media SRL', 'seller_address' => "Str. Isaccei 12\nTulcea", 'seller_tax_id' => 'RO12345678', 'series' => 'nf', 'language' => 'ro']]);
+
+    joinAndPay();
+
+    $invoice = Invoice::query()->sole();
+    expect($invoice->status)->toBe('issued')->and($invoice->label())->toBe('NF 000001')
+        ->and(Storage::disk('private')->get((string) $invoice->pdf_path))->toStartWith('%PDF-');
+    $this->get('/cont/abonament/invoice/'.$invoice->id)->assertOk()->assertHeader('Content-Type', 'application/pdf');
+
+    $data = json_decode((string) DB::table('generated_invoices')->value('data'), true);
+    expect($data['seller']['name'])->toBe('Delta Media SRL')->and($data['total'])->toBe('29,00 lei')->and($data['vat'])->toBe('5,03 lei')->and($data['buyer']['name'])->toBe('Ana Vasile');
+
+    $driver = resolve(Drivers::class)->make(DriverFamily::Invoice, 'pdf', InvoiceDriver::class);
+    $draft = new InvoiceDraft('M-1', 'Abonament M-1', CarbonImmutable::today(), 'RON', new InvoiceParty('Ana Vasile', null, null, null, '-', '-', '-', null), [new InvoiceLine('Abonament Lunar', 1, Money::of('29', 'RON'), BigDecimal::of('21'))], Money::of('29', 'RON'), 'Card', true, 'card');
+    $credit = $driver->reverse(new InvoiceReference('NF', '000001'), $draft, CarbonImmutable::today());
+
+    expect($credit->number)->toBe('000002')->and(DB::table('generated_invoices')->where('number', '000002')->value('kind'))->toBe('credit')
+        ->and(json_decode((string) DB::table('generated_invoices')->where('number', '000002')->value('data'), true)['total'])->toBe('-29,00 lei')
+        ->and($driver->pdf(new InvoiceReference('NF', '000001')))->toStartWith('%PDF-');
 });
