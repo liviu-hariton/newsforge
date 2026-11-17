@@ -28,6 +28,8 @@ return [
         'contacts.manage' => 'Administrează toate contactele: modifică, exportă, șterge',
         'readers.view' => 'Vede conturile cititorilor',
         'readers.manage' => 'Administrează cititorii: grupuri, închidere, ștergere',
+        'newsletters.manage' => 'Administrează newsletterele: liste și abonați',
+        'newsletters.send' => 'Scrie și trimite ediții de newsletter',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',
         'tips.read' => 'Citește ponturile confidențiale',
         'live.post' => 'Scrie în transmisiunile live ale secției sale',

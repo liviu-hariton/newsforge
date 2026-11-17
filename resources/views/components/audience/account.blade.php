@@ -5,7 +5,11 @@
         <nav class="nf-account__nav" aria-label="{{ __('audience.nav.label') }}">
             <p class="nf-account__who"><strong>{{ $reader->name }}</strong><span>{{ $reader->email }}</span></p>
             <ul>
-                @foreach (['saved', 'following', 'history', 'preferences', 'data'] as $page)
+                @foreach (['saved', 'following', 'history'] as $page)
+                    <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>
+                @endforeach
+                <li><a href="{{ app(\App\Modules\Newsletters\Contracts\NewsletterPages::class)->account($locale) }}" @if ($section === 'newsletters') aria-current="page" @endif>{{ __('newsletters.account.title') }}</a></li>
+                @foreach (['preferences', 'data'] as $page)
                     <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>
                 @endforeach
             </ul>
