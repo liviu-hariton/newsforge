@@ -31,7 +31,7 @@ final readonly class StartStory
             $articleId = $this->stories->start($locked->title, $locked->angle, $this->editions->default(), $userId, $locked->assignee_id ?? $userId);
 
             if ($locked->desk_id !== null) {
-                $this->desks->place($articleId, $locked->desk_id);
+                $this->desks->place($articleId, $locked->desk_id, $userId, $locked->assignee_id ?? $userId);
             }
 
             $locked->update(['article_id' => $articleId, 'status' => ItemStatus::Started, 'assignee_id' => $locked->assignee_id ?? $userId]);

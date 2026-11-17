@@ -20,6 +20,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /** The planning board and its items. */
 final class PlanningController
@@ -131,6 +132,11 @@ final class PlanningController
             'needs_photo' => $request->boolean('needs_photo'),
             'photo_note' => $request->filled('photo_note') ? $request->string('photo_note')->value() : null,
         ];
+
+        // Without planning rights, a pitch goes only to a desk its author belongs to.
+        if (! PlanningRules::canAssign($user) && $data['desk_id'] !== null && ! in_array($data['desk_id'], resolve(Desks::class)->of($user->id), true)) {
+            throw ValidationException::withMessages(['desk_id' => __('planning.not_your_desk')]);
+        }
 
         // Only planners hand out stories and photo assignments.
         if (PlanningRules::canAssign($user)) {

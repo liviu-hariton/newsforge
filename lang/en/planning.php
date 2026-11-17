@@ -47,6 +47,7 @@ return [
         'photo_note' => 'What to photograph',
     ],
     'story_link' => 'The story:',
+    'not_your_desk' => 'You can pitch only for desks you belong to.',
     'save' => 'Save',
     'saved' => 'The item was saved.',
     'started' => 'The story was started as a draft, with the item as headline and the angle as standfirst.',
