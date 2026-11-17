@@ -22,6 +22,11 @@ interface Desks
      */
     public function stages(array $articleIds): array;
 
-    /** Puts a new story on a desk (planning starts stories on the planned desk). */
-    public function place(int $articleId, int $deskId): void;
+    /**
+     * Puts a new story on the planned desk when the rules for changing desks
+     * allow it (the writer belongs to it, or the starter plans or edits it,
+     * and its sign-off is not weaker than the writer's own desk without the
+     * override); otherwise the writer's own desk is used.
+     */
+    public function place(int $articleId, int $deskId, int $startedBy, ?int $writerId): void;
 }

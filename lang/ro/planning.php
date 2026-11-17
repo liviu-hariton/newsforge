@@ -47,6 +47,7 @@ return [
         'photo_note' => 'Ce fotografiem',
     ],
     'story_link' => 'Articolul:',
+    'not_your_desk' => 'Poți propune subiecte doar pentru secțiile din care faci parte.',
     'save' => 'Salvează',
     'saved' => 'Subiectul a fost salvat.',
     'started' => 'Articolul a fost început ca ciornă, cu subiectul ca titlu și unghiul ca șapou.',

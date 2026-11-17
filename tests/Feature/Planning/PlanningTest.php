@@ -18,6 +18,7 @@ it('takes a pitch, assigns it, starts the story on the planned desk and follows 
     $editor = adminUser(SystemRole::DeskEditor);
     newAuthor('Maria Ionescu', $reporter->id);
     $desk = Desk::query()->firstOrFail();
+    $desk->members()->attach($reporter->id);
     $today = now()->toDateString();
 
     $this->actingAs($reporter)->post(route('admin.planning.store'), ['title' => 'Centrele de cazare: cine are nevoie de ce', 'angle' => 'Lista nevoilor de la ISU.', 'format' => 'text', 'day' => $today, 'desk_id' => $desk->id])->assertRedirect();
@@ -75,4 +76,20 @@ it('spikes an idea off the board', function (): void {
 
 it('keeps planning away from staff without it', function (): void {
     $this->actingAs(adminUser(SystemRole::Moderator))->get(route('admin.planning.board'))->assertForbidden();
+});
+
+it('keeps a started story off a desk with weaker sign-off than its writer\'s', function (): void {
+    $reporter = adminUser(SystemRole::Reporter);
+    $strict = Desk::query()->firstOrFail();
+    $strict->update(['enforce_signoff' => true]);
+    $strict->members()->attach($reporter->id);
+    $lax = Desk::query()->create(['name' => ['ro' => 'Fără aprobări'], 'workflow_id' => $strict->workflow_id, 'enforce_signoff' => false]);
+
+    // The reporter cannot pitch for a desk they are not on.
+    $this->actingAs($reporter)->post(route('admin.planning.store'), ['title' => 'Subiect', 'format' => 'text', 'desk_id' => $lax->id])->assertSessionHasErrors('desk_id');
+
+    $item = PlanningItem::query()->create(['title' => 'Subiect', 'format' => 'text', 'status' => ItemStatus::Assigned, 'assignee_id' => $reporter->id, 'desk_id' => $lax->id]);
+    $this->actingAs($reporter)->post(route('admin.planning.start', $item));
+
+    expect(StoryWorkflow::query()->find($item->refresh()->article_id)?->desk_id)->toBe($strict->id);
 });
