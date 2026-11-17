@@ -648,3 +648,91 @@ fieldset.nf-field {
         font-size: 1.4375rem;
     }
 }
+
+// --- Newsletters (mockups/PublicPaywall › newsletter) ----------------------------
+.nf-newsletters__intro {
+    max-width: 40rem;
+    margin: 0 0 1.75rem;
+    color: var(--nf-text-secondary);
+}
+
+.nf-newsletters__form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 40rem;
+}
+
+.nf-newsletters__lists {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.nf-newsletter {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-public;
+    background: var(--nf-surface);
+    cursor: pointer;
+
+    input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.125rem;
+    }
+
+    &:has(input:checked) {
+        border-color: var(--nf-accent);
+        background: var(--nf-accent-subtle);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 2px solid var(--nf-focus-ring);
+        outline-offset: 2px;
+    }
+}
+
+.nf-newsletter__body {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.nf-newsletter__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.nf-newsletter__cadence {
+    color: var(--nf-text-secondary);
+    font-size: 0.875rem;
+}
+
+.nf-newsletter__text {
+    font-family: $nf-font-text;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.nf-newsletter__state {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    color: var(--nf-success);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.nf-newsletters__signup {
+    display: grid;
+    justify-items: start;
+
+    .nf-field {
+        width: 100%;
+    }
+}
