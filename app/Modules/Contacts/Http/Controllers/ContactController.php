@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Spatie\Activitylog\Models\Activity;
 
 /** The contacts directory: list, add, edit, see details (logged), export and delete. */
@@ -130,7 +131,7 @@ final class ContactController
 
     private function form(Contact $contact, Terms $terms): View
     {
-        $linked = $contact->exists ? $contact->links()->get()->groupBy('linkable_type')->map(static fn (\Illuminate\Support\Collection $group): array => $group->pluck('linkable_id')->all())->all() : [];
+        $linked = $contact->exists ? $contact->links()->get()->groupBy('linkable_type')->map(static fn (Collection $group): array => $group->pluck('linkable_id')->all())->all() : [];
 
         return view('contacts.form', [
             'contact' => $contact,
