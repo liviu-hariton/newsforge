@@ -51,6 +51,7 @@ final class ContentServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
+        $this->loadRoutesFrom($this->path('Routes/public.php'));
 
         if ($this->app->runningInConsole()) {
             $this->commands([PublishDueCommand::class]);

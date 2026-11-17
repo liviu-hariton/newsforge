@@ -23,6 +23,7 @@ return [
         'content.unpublish' => 'Take published stories down',
         'authors.manage' => 'Manage authors and their pages',
         'pages.manage' => 'Manage pages (about, policies, contact)',
+        'trust.manage' => 'Manage the ownership and funding disclosure',
         'taxonomy.manage' => 'Manage categories, tags and topics',
         'fronts.manage' => 'Arrange the front page, section pages, menus and the breaking-news banner',
         'media.upload' => 'Upload and use images from the library',

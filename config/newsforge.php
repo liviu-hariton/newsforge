@@ -37,7 +37,7 @@ return [
     // First path segments no slug may take (PLAN › URL design): the admin, the
     // API, accounts, search, the installer, feeds, sitemaps and other system paths.
     'reserved_paths' => [
-        'admin', 'api', 'account', 'cont', 'search', 'cautare', 'install', 'feed', 'feeds', 'rss',
+        'admin', 'api', 'account', 'cont', 'search', 'cautare', 'corecturi', 'corrections', 'install', 'feed', 'feeds', 'rss',
         'sitemap', 'sitemaps', 'robots.txt', 'llms.txt', 'storage', 'build', 'livewire', 'up', 'horizon',
         'pulse', 'webhooks', 'newsforge', 'fonts', 'autor', 'author', 'abonare', 'subscribe', 'login',
         'logout', 'register', 'inregistrare', 'password', 'parola', 'email', 'broadcasting', 'pont', 'tips',
@@ -50,6 +50,9 @@ return [
         // edition is at the bare URL, the others under /{locale}.
         'locales' => ['ro', 'en'],
     ],
+
+    // The currency money is kept in (ISO 4217), unless an amount names its own.
+    'currency' => env('APP_CURRENCY', 'RON'),
 
     // The first search settings (Settings → Search manages them afterwards).
     'search' => [

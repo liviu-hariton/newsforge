@@ -30,15 +30,15 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## Phase 1 — Publishing
 
-- [ ] Taxonomy: categories (`ltree`), tags, slug registry with reserved paths and 301 history
-- [ ] Content: articles with genres, block editor (choose in this phase), authors, revisions, corrections; pages
-- [ ] Language editions: translation groups for articles, translatable menus/categories/tags/pages, hreflang
-- [ ] Media library: conversions (AVIF/WebP), IPTC metadata, crops, galleries, private disk
-- [ ] Fronts: slots, pinned items, auto-fill rules, breaking banner; topic pages
-- [ ] Public theme: home, category, tag, article, author, search, trust pages (design tokens from Claude Design)
+- [x] Taxonomy: categories (`ltree`), tags, slug registry with reserved paths and 301 history
+- [x] Content: articles with genres, block editor (choose in this phase), authors, revisions, corrections; pages
+- [x] Language editions: translation groups for articles, translatable menus/categories/tags/pages, hreflang
+- [x] Media library: conversions (AVIF/WebP), IPTC metadata, crops, galleries, private disk
+- [x] Fronts: slots, pinned items, auto-fill rules, breaking banner; topic pages
+- [x] Public theme: home, category, tag, article, author, search, trust pages (design tokens from Claude Design)
 - [x] Search contract: PostgreSQL driver first, then Typesense; outbox, alias-swap reindex, reconciliation — done 2026-11-17 with the public search page, failover and Settings → Search; the Meilisearch driver follows in 1.x
 - [x] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep — done 2026-11-17 (Settings → SEO and AI; the wizard step comes with the wizard's newsroom steps)
-- [ ] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page
+- [x] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page — done 2026-11-17 (policies and the accessibility statement are standing pages with a trust role; starter texts come with the demo newsroom)
 - [ ] **Gate:** demo site browsable; Lighthouse and axe budgets pass
 
 ## Phase 2 — Newsroom

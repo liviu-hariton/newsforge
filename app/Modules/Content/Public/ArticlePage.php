@@ -7,6 +7,7 @@ namespace App\Modules\Content\Public;
 use App\Modules\Content\Body\Markdown;
 use App\Modules\Content\Body\Renderer;
 use App\Modules\Content\Contracts\Articles;
+use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Models\Article;
@@ -42,6 +43,7 @@ final readonly class ArticlePage implements SlugHandler
         private StructuredData $schema,
         private Markdown $markdown,
         private PreferredSources $preferred,
+        private Pages $pages,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -84,6 +86,7 @@ final readonly class ArticlePage implements SlugHandler
             'related' => $categoryIds === [] ? [] : $this->articles->query(new ArticleQuery(locale: $locale, categoryIds: $categoryIds, excludeIds: [$article->id], limit: 3)),
             'canonical' => $canonical,
             'preferredSources' => $this->preferred->url(),
+            'correctionsUrl' => $this->pages->correctionsUrl($locale),
             'jsonLd' => $this->schema->article(new ArticleMarkup(
                 schemaType: $article->genre->schemaType(),
                 headline: $article->headline,

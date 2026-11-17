@@ -222,4 +222,11 @@ return [
         'home' => 'Home',
         'other_editions' => 'Read in',
     ],
+    'corrections_page' => [
+        'title' => 'Corrections',
+        'intro' => 'When we get something wrong, we correct it openly: every correction, clarification or update appears under the story and here, newest first.',
+        'policy' => 'How we correct',
+        'write' => 'Found a mistake? Tell us.',
+        'empty' => 'No correction has been needed yet.',
+    ],
 ];

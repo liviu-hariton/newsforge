@@ -39,6 +39,11 @@ final readonly class EloquentPages implements Pages
         return $links;
     }
 
+    public function correctionsUrl(string $locale): string
+    {
+        return url($this->editions->prefix($locale).'/'.($locale === 'ro' ? 'corecturi' : 'corrections'));
+    }
+
     public function standingUrls(string $locale): array
     {
         $urls = [];

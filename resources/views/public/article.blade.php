@@ -68,7 +68,7 @@
                     @foreach ($updates as $update)
                         <p><strong>{{ $update->kind->label() }} · <time datetime="{{ $update->published_at->toIso8601String() }}">{{ $update->published_at->timezone($tz)->locale($locale)->translatedFormat('j M, H:i') }}</time></strong><br>{{ $update->note }}</p>
                     @endforeach
-                    @if (Route::has('corrections'))<a href="{{ route('corrections') }}">{{ __('content.public.all_corrections') }}</a>@endif
+                    @if ($correctionsUrl ?? null)<a href="{{ $correctionsUrl }}">{{ __('content.public.all_corrections') }}</a>@endif
                 </section>
             @endif
 
