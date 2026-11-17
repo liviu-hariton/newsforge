@@ -405,7 +405,7 @@ As SyncSHOP: every request goes to `/install` until done; one-time setup token p
 
 ## Coding guidelines & quality gates
 
-Copied from SyncSHOP. No code reaches `main` or production unless `composer check` passes: Pint, Larastan (level max on `app/Modules`), Rector dry-run, Pest in parallel against a local PostgreSQL test database (unit, feature, `arch()`, browser tests for publish, paywall and checkout), type coverage 100% on new code, `composer audit`, `npm audit`, axe checks and Lighthouse budgets on key pages.
+Copied from SyncSHOP. No code reaches `main` or production unless `composer check` passes: Pint, Larastan (level max on `app/Modules`), Rector dry-run, Pest in parallel against a local PostgreSQL test database (unit, feature, `arch()`, browser tests for publish, paywall and checkout), type coverage 100% on new code, `composer audit`, `npm audit` (with an expiring allowlist, see Decisions), axe checks and Lighthouse budgets on key pages.
 
 - Runs in three places: CaptainHook pre-commit (Pint on staged files), pre-push (`composer check`), Deployer's first task. **No GitHub Actions.**
 - `declare(strict_types=1)`, `final` classes, readonly DTOs (`spatie/laravel-data`) at module boundaries, enums for states and types, Form Requests, Policies, no business logic in models, no `env()` outside config, no facades in the domain core.
@@ -460,6 +460,8 @@ Settled on 17 November 2026:
 | Added dependencies | `predis/predis`, `typesense/typesense-php`, `meilisearch/meilisearch-php`, `league/flysystem-aws-s3-v3`, `laravel/pulse`, `minishlink/web-push` (1.x) |
 
 Settled on 19 November 2026: reader sign-in at 1.0 is Google, Facebook and X (Socialite's own providers); Apple is left out until later (it needs `socialiteproviders/apple`).
+
+Settled on 22 November 2026: `npm audit` runs through `scripts/quality/npm-audit.mjs`, which fails on any moderate-or-worse advisory except those in `scripts/quality/npm-audit-allow.json`, each with a reason and an expiry date after which it fails again. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no fixed release; reached only through Vite at build time), until 31 December 2026. A generic PDF invoice for newsrooms outside Romania uses `dompdf/dompdf`.
 
 Still open (defaults until decided): ad-server drivers at 1.0 = house ads + Google Ad Manager (GPT tags, consent-gated); ESP drivers at 1.0 = SMTP, Amazon SES, Brevo, Mailgun.
 

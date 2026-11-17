@@ -1,0 +1,8 @@
+[
+    {
+        "advisory": "GHSA-fc5q-39xc-vjpf",
+        "package": "picomatch",
+        "reason": "ReDoS on crafted glob patterns. Reached only through Vite and laravel-vite-plugin at build time, on the repo's own paths; not in the public bundle, never on the server. No fixed release yet (all versions <= 4.0.7).",
+        "until": "2026-12-31"
+    }
+]
