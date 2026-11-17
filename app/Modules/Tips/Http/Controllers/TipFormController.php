@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
@@ -73,16 +74,20 @@ final class TipFormController
         $files = array_values(array_filter((array) $request->file('files', []), static fn (mixed $file): bool => $file instanceof UploadedFile));
         $bytes = array_sum(array_map(static fn (UploadedFile $file): int => (int) $file->getSize(), $files));
 
-        $stored = RateLimiter::attempts('tips:bytes');
-
-        if ($bytes > 0 && (is_numeric($stored) ? (int) $stored : 0) + $bytes > self::HOURLY_BYTES) {
-            return $this->page($locale, $page, $settings, new MessageBag(['files' => __('tips.public.busy_files')]), self::old($request), false, 429);
+        // Each form token works once (only its hash is remembered, for a day).
+        if (! Cache::add('tips:used:'.hash('sha256', $request->string('t')->value()), true, FormToken::MAX_SECONDS)) {
+            return $this->page($locale, $page, $settings, new MessageBag(['message' => __('tips.public.expired')]), self::old($request), false, 422);
         }
 
-        RateLimiter::hit('tips:site', 60);
+        // Counted first, checked after: two tips at the same moment cannot both slip under a limit.
+        if (RateLimiter::hit('tips:site', 60) > 30) {
+            return $this->page($locale, $page, $settings, new MessageBag(['message' => __('tips.public.busy')]), self::old($request), false, 429);
+        }
 
-        if ($bytes > 0) {
-            RateLimiter::increment('tips:bytes', 3600, $bytes);
+        if ($bytes > 0 && RateLimiter::increment('tips:bytes', 3600, $bytes) > self::HOURLY_BYTES) {
+            RateLimiter::decrement('tips:bytes', 3600, $bytes);
+
+            return $this->page($locale, $page, $settings, new MessageBag(['files' => __('tips.public.busy_files')]), self::old($request), false, 429);
         }
 
         $receive->handle($request->string('message')->value(), $request->filled('name') ? $request->string('name')->value() : null, $request->filled('contact') ? $request->string('contact')->value() : null, $locale, $files);
