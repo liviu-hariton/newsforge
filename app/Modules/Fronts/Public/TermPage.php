@@ -72,6 +72,7 @@ final readonly class TermPage implements SlugHandler
             'canonical' => $page === 1 ? $canonical : $canonical.'?page='.$page,
             'alternates' => $page === 1 ? $this->slugs->urls($match->type, $term->id) : [],
             'heading' => $term->name,
+            'follow' => ['type' => $match->type, 'id' => $term->id, 'name' => $term->name],
             'intro' => $page === 1 ? $term->description : null,
             'trail' => $trail,
             'jsonLd' => $this->schema->collection($term->name, $canonical, $term->description, array_map(static fn (TermData $t): array => ['name' => $t->name, 'url' => $t->url], array_slice($trail, 0, -1))),

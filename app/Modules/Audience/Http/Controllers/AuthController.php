@@ -42,6 +42,13 @@ final readonly class AuthController
             return redirect()->to($this->pages->url('account', $locale));
         }
 
+        // "Save" or "Follow" sent the reader here: back to that page after signing in (this site's own paths only).
+        $next = $request->string('next')->value();
+
+        if (str_starts_with($next, '/') && ! str_starts_with($next, '//') && ! str_contains($next, '\\') && preg_match('/[\s\x00-\x1F]/', $next) !== 1) {
+            $request->session()->put('url.intended', url($next));
+        }
+
         return $this->page('audience.auth.login', 'login_title', $locale, ['providers' => self::providers($drivers)]);
     }
 

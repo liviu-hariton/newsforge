@@ -3,7 +3,10 @@
         <header class="nf-author">
             @if ($photo)<x-media.picture :media="$photo" ratio="square" sizes="120px" class="nf-author__photo" alt="" />@endif
             <div>
-                <h1 class="nf-listing__title">{{ $author->name }}</h1>
+                <div class="nf-front__title">
+                    <h1 class="nf-listing__title">{{ $author->name }}</h1>
+                    <x-follow-button type="author" :id="$author->id" :name="$author->name" />
+                </div>
                 @if ($author->getTranslation('job_title', $locale, false))<p class="nf-author__role">{{ $author->getTranslation('job_title', $locale, false) }}</p>@endif
                 @if ($author->getTranslation('bio', $locale, false))<p class="nf-author__bio">{{ $author->getTranslation('bio', $locale, false) }}</p>@endif
                 @if ($author->getTranslation('expertise', $locale, false))<p class="nf-author__meta"><strong>{{ __('content.public.expertise') }}:</strong> {{ $author->getTranslation('expertise', $locale, false) }}</p>@endif
