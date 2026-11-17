@@ -29,6 +29,8 @@ return [
         'send' => 'Trimite pontul',
         'thanks' => 'Mulțumim. Am primit mesajul.',
         'thanks_text' => 'Îl citim în curând. Dacă ne-ai lăsat o cale de contact, s-ar putea să revenim cu întrebări. Mesajul se șterge după :days de zile.',
+        'expired' => 'Pagina a expirat sau mesajul a plecat prea repede. Am păstrat ce ai scris: apasă din nou „Trimite pontul”.',
+        'busy_files' => 'Primim multe fișiere chiar acum. Trimite mesajul fără ele sau încearcă peste o oră.',
         'busy' => 'Primim multe mesaje chiar acum. Încearcă din nou peste un minut.',
     ],
     'inbox' => [

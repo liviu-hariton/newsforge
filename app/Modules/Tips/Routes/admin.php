@@ -13,10 +13,15 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class, 'can:'.Permission::Ti
     ->controller(TipInboxController::class)
     ->group(static function (): void {
         Route::get('/', 'index')->name('index');
-        Route::get('settings', 'settings')->name('settings');
-        Route::put('settings', 'saveSettings')->name('settings.save');
+
+        // Where sources are told to write and how long tips are kept: a separate right, and the password again.
+        Route::middleware(['can:'.Permission::TipsManage->value, 'password.confirm'])->group(static function (): void {
+            Route::get('settings', 'settings')->name('settings');
+            Route::put('settings', 'saveSettings')->name('settings.save');
+        });
+
         Route::get('{tip}', 'show')->name('show');
         Route::get('{tip}/files/{file}', 'file')->name('file');
         Route::put('{tip}', 'update')->name('update');
-        Route::delete('{tip}', 'destroy')->name('destroy');
+        Route::delete('{tip}', 'destroy')->middleware('can:'.Permission::TipsManage->value)->name('destroy');
     });

@@ -1,7 +1,11 @@
 @php($tz = config('app.timezone'))
 <x-layouts.admin :title="__('tips.inbox.title')">
     <x-slot:subtitle>{{ __('tips.inbox.intro', ['days' => $retention]) }}</x-slot:subtitle>
-    <x-slot:actions><a href="{{ route('admin.tips.settings') }}" class="btn"><x-icon name="adjustments" class="me-1" />{{ __('tips.inbox.settings') }}</a></x-slot:actions>
+    @can('tips.manage')
+        <x-slot:actions>
+            <a href="{{ route('admin.tips.settings') }}" class="btn"><x-icon name="adjustments" class="me-1" />{{ __('tips.inbox.settings') }}</a>
+        </x-slot:actions>
+    @endcan
     <x-flash />
     <nav class="nav nav-underline mb-3" aria-label="{{ __('tips.inbox.filter') }}">
         <a href="{{ route('admin.tips.index') }}" @class(['nav-link', 'active' => $status === ''])>{{ __('tips.inbox.all') }}</a>

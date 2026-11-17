@@ -41,10 +41,12 @@
                     <button type="submit" class="btn w-100">{{ __('tips.inbox.save') }}</button>
                 </div>
             </form>
+            @can('tips.manage')
             <form method="POST" action="{{ route('admin.tips.destroy', $tip) }}" data-confirm="{{ __('tips.inbox.delete_confirm') }}" data-confirm-button="{{ __('tips.inbox.delete') }}">
                 @csrf @method('DELETE')
                 <button type="submit" class="btn btn-ghost-danger w-100">{{ __('tips.inbox.delete') }}</button>
             </form>
+            @endcan
         </div>
     </div>
 </x-layouts.admin>

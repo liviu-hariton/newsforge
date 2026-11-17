@@ -87,6 +87,7 @@ final class TipInboxController
         $settings->securedrop = $request->filled('securedrop') ? $request->string('securedrop')->value() : null;
         $settings->retention_days = $request->integer('retention_days');
         $settings->save();
+        activity('tips')->causedBy($this->user($request))->withProperties(['signal' => $settings->signal, 'securedrop' => $settings->securedrop, 'retention_days' => $settings->retention_days])->log('changed the tip page settings');
 
         return to_route('admin.tips.settings')->with('status', __('tips.inbox.saved'));
     }
