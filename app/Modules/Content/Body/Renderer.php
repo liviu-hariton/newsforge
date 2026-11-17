@@ -50,6 +50,7 @@ final readonly class Renderer
                 'nfGallery' => $this->partial('gallery', ['items' => array_values(array_filter(array_map(static fn (mixed $id): mixed => $media[is_int($id) ? $id : 0] ?? null, is_array($attrs['mediaIds'] ?? null) ? $attrs['mediaIds'] : [])))]),
                 'nfEmbed' => $this->partial('embed', ['url' => $attrs['url'] ?? '', 'provider' => $attrs['provider'] ?? '', 'title' => $attrs['title'] ?? null]),
                 'nfPullquote' => $this->partial('pullquote', ['text' => $attrs['text'] ?? '', 'cite' => $attrs['cite'] ?? null]),
+                'nfPoll' => $this->partial('poll', ['pollId' => is_int($attrs['pollId'] ?? null) ? $attrs['pollId'] : 0]),
                 'nfFactbox' => $this->partial('factbox', ['title' => $attrs['title'] ?? null, 'html' => $this->html(['content' => is_array($block['content'] ?? null) ? $block['content'] : []], $locale)]),
                 default => $editor->setContent(['type' => 'doc', 'content' => [$block]])->getHTML(),
             };
@@ -72,6 +73,7 @@ final readonly class Renderer
             'gallery' => 'public.blocks.gallery',
             'embed' => 'public.blocks.embed',
             'pullquote' => 'public.blocks.pullquote',
+            'poll' => 'public.blocks.poll',
             default => 'public.blocks.factbox',
         };
 

@@ -182,6 +182,29 @@ const pullquoteNode = () =>
         return { dom, update: (updated) => updated.type.name === 'nfPullquote', stopEvent: (event) => event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement };
     });
 
+// A poll from Engagement → Polls, chosen by its question.
+const pollNode = (options) =>
+    atomNode('nfPoll', { pollId: { default: null } }, ({ node, editor, getPos }) => {
+        const dom = blockFrame(t('poll'));
+        const select = document.createElement('select');
+        select.className = 'form-select form-select-sm';
+        select.setAttribute('aria-label', t('poll'));
+        select.append(Object.assign(document.createElement('option'), { value: '', textContent: t('poll_choose') }));
+        select.addEventListener('change', () => updateAttrs(editor, getPos, { pollId: select.value ? Number(select.value) : null }));
+        const help = Object.assign(document.createElement('p'), { className: 'nf-block__help', textContent: t('poll_help') });
+        dom.append(select, help);
+        if (options.pollsUrl) {
+            fetch(options.pollsUrl, { headers: { Accept: 'application/json' } })
+                .then((response) => (response.ok ? response.json() : []))
+                .then((polls) => {
+                    polls.forEach((poll) => select.append(Object.assign(document.createElement('option'), { value: String(poll.id), textContent: poll.open ? poll.question : `${poll.question} (${t('poll_closed')})`, selected: poll.id === node.attrs.pollId })));
+                })
+                .catch(() => {});
+        }
+
+        return { dom, update: (updated) => updated.type.name === 'nfPoll', stopEvent: (event) => event.target instanceof HTMLSelectElement };
+    });
+
 // A fact box holds ordinary editable blocks under a title.
 const Factbox = Node.create({
     name: 'nfFactbox',
@@ -205,7 +228,7 @@ const Factbox = Node.create({
 
 // ---- The "/" block menu ----
 
-const blockItems = (editor) => [
+const blockItems = (editor, config = {}) => [
     { key: 'paragraph', icon: 'T', run: () => editor.chain().focus().setParagraph().run() },
     { key: 'heading2', icon: 'H2', run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
     { key: 'heading3', icon: 'H3', run: () => editor.chain().focus().toggleHeading({ level: 3 }).run() },
@@ -226,6 +249,7 @@ const blockItems = (editor) => [
     } },
     { key: 'embed', icon: '⧉', run: () => editor.chain().focus().insertContent({ type: 'nfEmbed', attrs: { url: '' } }).run() },
     { key: 'pullquote', icon: '❝', run: () => editor.chain().focus().insertContent({ type: 'nfPullquote', attrs: { text: '' } }).run() },
+    ...(config.pollsUrl ? [{ key: 'poll', icon: '◔', run: () => editor.chain().focus().insertContent({ type: 'nfPoll', attrs: { pollId: null } }).run() }] : []),
     { key: 'factbox', icon: 'i', run: () => editor.chain().focus().insertContent({ type: 'nfFactbox', content: [{ type: 'paragraph' }] }).run() },
     { key: 'table', icon: '▤', run: () => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
     { key: 'horizontalRule', icon: '—', run: () => editor.chain().focus().setHorizontalRule().run() },
@@ -256,6 +280,7 @@ const articleEditor = (config) => {
                     galleryNode(config),
                     embedNode(),
                     pullquoteNode(),
+                    pollNode(config),
                     Factbox,
                 ],
                 editorProps: {
@@ -339,7 +364,7 @@ const articleEditor = (config) => {
         },
 
         insert(key) {
-            blockItems(editor).find((item) => item.key === key)?.run();
+            blockItems(editor, config).find((item) => item.key === key)?.run();
         },
 
         // "/" at the start of an empty paragraph opens the block menu.
@@ -350,7 +375,7 @@ const articleEditor = (config) => {
                 const coords = editor.view.coordsAtPos($from.pos);
                 const box = this.$refs.canvas.getBoundingClientRect();
                 const filter = text.slice(1).toLowerCase();
-                this.slash.items = blockItems(editor).filter((item) => t('blocks')[item.key].toLowerCase().includes(filter));
+                this.slash.items = blockItems(editor, config).filter((item) => t('blocks')[item.key].toLowerCase().includes(filter));
                 this.slash.top = coords.bottom - box.top + 6;
                 this.slash.left = coords.left - box.left;
                 this.slash.index = 0;

@@ -34,6 +34,7 @@ return [
         'members.view' => 'See members and stop a membership',
         'comments.moderate' => 'Moderate comments and reports',
         'comments.manage' => 'Set the comment rules',
+        'polls.manage' => 'Create and close polls',
         'tips.manage' => 'Configure the tip page and delete tips',
         'tips.read' => 'Read confidential tips',
         'live.post' => 'Post in their desk’s live coverage',

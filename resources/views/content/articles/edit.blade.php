@@ -15,6 +15,7 @@
         'embed_title' => __('content.editor.embed_title'), 'embed_help' => __('content.editor.embed_help'),
         'quote_placeholder' => __('content.editor.quote_placeholder'), 'cite_placeholder' => __('content.editor.cite_placeholder'),
         'factbox_title' => __('content.editor.factbox_title'), 'ratios' => __('content.editor.ratios'), 'blocks' => __('content.editor.blocks'),
+        'poll' => __('content.editor.block_labels.poll'), 'poll_choose' => __('content.editor.poll_choose'), 'poll_help' => __('content.editor.poll_help'), 'poll_closed' => __('content.editor.poll_closed'),
     ];
 @endphp
 <x-layouts.admin :title="$heading">
@@ -41,7 +42,7 @@
     @vite(['resources/js/admin/editor.js'])
 
     <form method="POST" action="{{ $exists ? route('admin.content.articles.update', $article) : route('admin.content.articles.store') }}" id="article-form" novalidate
-          x-data="nfArticleEditor({ body: @js($body), previewUrl: @js(route('admin.media.preview', ['item' => '__ID__', 'size' => 'thumb'])) })"
+          x-data="nfArticleEditor({ body: @js($body), previewUrl: @js(route('admin.media.preview', ['item' => '__ID__', 'size' => 'thumb'])), pollsUrl: @js(auth()->user()?->can('polls.manage') ? route('admin.polls.choices') : null) })"
           x-init="$store.nfPicker.url = @js(route('admin.media.picker'))">
         @csrf
         @if ($exists) @method('PUT') @else <input type="hidden" name="locale" value="{{ $article->locale }}"> @endif
