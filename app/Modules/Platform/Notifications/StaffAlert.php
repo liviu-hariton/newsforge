@@ -62,10 +62,19 @@ final class StaffAlert extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->subject($subject)
-            ->greeting($this->title)
-            ->line($this->body ?? '')
+            ->greeting(self::plain($this->title))
+            ->line(self::plain($this->body ?? ''))
             ->action((string) __('platform.alerts.open'), $this->url)
             ->line((string) __('platform.alerts.mail_footer'));
+    }
+
+    /**
+     * Headlines and notes are written by staff: in a Markdown e-mail they must
+     * stay text, never become links, images or markup.
+     */
+    public static function plain(string $text): string
+    {
+        return (string) preg_replace('/([\\\\`*_{}\[\]()#+!<>|~])/', '\\\\$1', $text);
     }
 
     /** Broadcast as soon as possible, but after the database row exists. */

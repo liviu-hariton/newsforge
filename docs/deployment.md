@@ -79,3 +79,18 @@ A release runs in this order:
 5. **Go live:** the `current` symlink switches to the new release, PHP-FPM reloads, and Horizon, Reverb and the queue workers restart on the new code.
 
 Migrations only move forward in production: a rollback switches the code back, not the schema. Restore a `~/backups` dump if a migration must be undone.
+
+## Tips and the access log
+
+The tip page promises sources that no trace of their connection is kept. Newsforge keeps none, but the web server's access log would record their IP address. Turn it off for the tip addresses in the site's nginx configuration (with Hestia, in the site's custom `nginx.ssl.conf_*` include):
+
+```nginx
+# Confidential tips: no access log, no IP address (PLAN › Tips and contacts).
+location ~ ^/(?:[a-z]{2}/)?(?:ponturi|tips)$ {
+    access_log off;
+    try_files $uri /index.php?$query_string;
+}
+```
+
+Check it with `nginx -t`, reload, send a test tip and confirm the access log has no line for it.
+

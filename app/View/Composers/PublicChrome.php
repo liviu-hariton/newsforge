@@ -12,6 +12,7 @@ use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Taxonomy\Contracts\Terms;
+use App\Modules\Tips\Contracts\TipPage;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 
@@ -33,6 +34,7 @@ final class PublicChrome
         private readonly SiteChrome $chrome,
         private readonly TdmPolicy $tdm,
         private readonly SearchPages $search,
+        private readonly TipPage $tips,
     ) {}
 
     public function compose(View $view): void
@@ -58,6 +60,7 @@ final class PublicChrome
             'banner' => $this->chrome->banner($locale),
             'search' => $this->search->url($locale),
             'corrections' => $this->pages->correctionsUrl($locale),
+            'tips' => $this->tips->url($locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),

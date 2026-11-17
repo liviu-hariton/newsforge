@@ -37,7 +37,7 @@ return [
     // First path segments no slug may take (PLAN › URL design): the admin, the
     // API, accounts, search, the installer, feeds, sitemaps and other system paths.
     'reserved_paths' => [
-        'admin', 'api', 'account', 'cont', 'search', 'cautare', 'corecturi', 'corrections', 'install', 'feed', 'feeds', 'rss',
+        'admin', 'api', 'account', 'cont', 'search', 'cautare', 'corecturi', 'corrections', 'ponturi', 'tips', 'install', 'feed', 'feeds', 'rss',
         'sitemap', 'sitemaps', 'robots.txt', 'llms.txt', 'storage', 'build', 'livewire', 'up', 'horizon',
         'pulse', 'webhooks', 'newsforge', 'fonts', 'autor', 'author', 'abonare', 'subscribe', 'login',
         'logout', 'register', 'inregistrare', 'password', 'parola', 'email', 'broadcasting', 'pont', 'tips',

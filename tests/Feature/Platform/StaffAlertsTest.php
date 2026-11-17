@@ -55,3 +55,11 @@ it('shows alerts in the bell, opens them and keeps each person\'s choices', func
     expect($reporter->refresh()->wantsAlert(AlertType::Assigned, 'mail'))->toBeFalse();
     $this->actingAs($editor)->get(route('admin.notifications.open', $notification->id))->assertNotFound();
 });
+
+it('keeps staff text as text in alert e-mails: no links or markup from a note', function (): void {
+    $alert = new StaffAlert(AlertType::SentBack, 'Titlu', 'Vezi [aici](https://phishing.example) <img src=x>', url('/admin'), null);
+
+    $html = (string) $alert->toMail(adminUser())->render();
+
+    expect($html)->not->toContain('href="https://phishing.example"')->not->toContain('<img src=x>')->toContain('aici');
+});
