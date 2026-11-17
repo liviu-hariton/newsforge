@@ -753,3 +753,53 @@ $stage-kinds: (
     padding: 0;
     list-style: none;
 }
+
+// Revision diff: removed words struck through on red, added words underlined on green.
+.nf-diff {
+    del,
+    ins {
+        padding-inline: 0.0625rem;
+        border-radius: 2px;
+    }
+
+    del {
+        background: var(--danger-lt);
+        color: var(--danger);
+        text-decoration: line-through;
+    }
+
+    ins {
+        background: var(--success-lt);
+        color: var(--success);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}
+
+.nf-diff__label {
+    margin: 1.25rem 0 0.375rem;
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.nf-diff__text--headline {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.nf-diff__body {
+    font-family: nf.$nf-font-text;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.nf-diff__para {
+    margin-bottom: 0.75rem;
+
+    &.is-same {
+        color: var(--secondary);
+    }
+}

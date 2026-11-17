@@ -8,7 +8,7 @@ use App\Modules\Content\Body\Document;
 use App\Modules\Content\Data\ArticleEdited;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Data\Genre;
-use App\Modules\Content\Data\StoryTextChanged;
+use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Content\Models\Article;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -38,8 +38,8 @@ final readonly class SaveArticle
     {
         return $this->db->transaction(function () use ($article, $data, $userId): Article {
             $creating = ! $article->exists;
-            // What the text was, normalised: a re-saved body with keys in another order is the same text.
-            $before = $creating ? null : [$article->headline, $article->subheadline, $article->standfirst, Document::normalise($article->body)];
+            // Everything a reader sees, as the revision history records it (body normalised: key order is not a change).
+            $before = $creating ? null : $this->visible($article);
             $body = Document::normalise($data['body'] ?? $article->body);
             $text = Document::text($body);
             $words = Document::wordCount($text);
@@ -75,7 +75,6 @@ final readonly class SaveArticle
             $slug = Str::slug(Romanian::commas((string) ($data['slug'] ?? ''))) ?: ($creating || $article->slug === '' ? Str::slug($article->headline) : $article->slug);
             $article->slug = mb_substr($slug, 0, 160) ?: 'articol';
             $article->save();
-            $textChanged = $before !== null && $before !== [$article->headline, $article->subheadline, $article->standfirst, $body];
 
             $authors = [];
 
@@ -92,16 +91,26 @@ final readonly class SaveArticle
             }
 
             $this->revisions->handle($article, $userId);
+            $contentChanged = $before !== null && $before !== $this->visible($article->refresh());
 
             if ($article->isPublished() && ! $creating) {
                 event(new ArticleEdited($article->id, $article->locale));
             }
 
-            if ($textChanged) {
-                event(new StoryTextChanged($article->id, $userId));
+            if ($contentChanged) {
+                event(new StoryContentChanged($article->id, $userId));
             }
 
             return $article;
         });
+    }
+
+    /** @return array<string, mixed> */
+    private function visible(Article $article): array
+    {
+        $snapshot = RecordRevision::snapshot($article);
+        $snapshot['body'] = Document::normalise($article->body);
+
+        return $snapshot;
     }
 }

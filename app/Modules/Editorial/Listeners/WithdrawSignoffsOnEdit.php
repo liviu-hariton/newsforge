@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Editorial\Listeners;
 
-use App\Modules\Content\Data\StoryTextChanged;
+use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Editorial\Data\StageKind;
 use App\Modules\Editorial\Models\Signoff;
 use App\Modules\Editorial\Models\Stage;
@@ -17,7 +17,7 @@ use App\Modules\Editorial\Models\Transition;
  */
 final readonly class WithdrawSignoffsOnEdit
 {
-    public function handle(StoryTextChanged $event): void
+    public function handle(StoryContentChanged $event): void
     {
         if (! Signoff::query()->where('article_id', $event->articleId)->exists()) {
             return;
