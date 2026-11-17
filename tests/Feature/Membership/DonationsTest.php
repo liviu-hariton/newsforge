@@ -84,3 +84,20 @@ it('is off until the newsroom turns it on, and lists donations to members staff'
     expect(resolve(DonationSettings::class)->suggested())->toBe([10, 20]);
     $this->actingAs(adminUser(SystemRole::Accountant))->get(route('admin.membership.donations.index'))->assertOk();
 });
+
+it('never brings a stopped monthly gift back to life, and counts each payment once', function (): void {
+    $reader = Reader::query()->create(['email' => 'ana@example.ro', 'name' => 'Ana', 'email_verified_at' => now()]);
+    $this->actingAs($reader, 'reader');
+    donateOnDemo($this->post('/donatii', ['amount' => 25, 'frequency' => 'monthly']));
+    $donation = Donation::query()->sole();
+    $payment = Payment::query()->sole();
+    $next = $donation->next_charge_at;
+
+    // The same answer again: nothing moves.
+    resolve(App\Modules\Membership\Engine\Donations::class)->paid(new App\Modules\Membership\Data\PaymentSettled($payment->id, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
+    expect($donation->refresh()->next_charge_at->equalTo($next))->toBeTrue();
+
+    $this->post('/cont/abonament/donation/'.$donation->id.'/cancel');
+    resolve(App\Modules\Membership\Engine\Donations::class)->paid(new App\Modules\Membership\Data\PaymentSettled($payment->id + 1, 'donation', $donation->id, $reader->id, 'demo', $payment->money()));
+    expect($donation->refresh()->status)->toBe('cancelled');
+});
