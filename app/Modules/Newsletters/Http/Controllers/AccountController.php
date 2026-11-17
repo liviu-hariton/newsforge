@@ -35,7 +35,8 @@ final readonly class AccountController
             return redirect()->to($this->pages->url('login', $locale));
         }
 
-        $pending = Subscription::query()->where('email', $reader->email)->where('status', SubscriptionStatus::Pending)->pluck('list_id')->all();
+        // Subscriptions belong to an address: only an account that proved it may see or change them.
+        $pending = $reader->verified ? Subscription::query()->where('email', $reader->email)->where('status', SubscriptionStatus::Pending)->pluck('list_id')->all() : [];
 
         return response()->view('newsletters.public.account', [
             'locale' => $locale,
@@ -44,7 +45,7 @@ final readonly class AccountController
             'section' => 'newsletters',
             'title' => __('newsletters.account.title'),
             'lists' => PublicController::lists($locale),
-            'subscribed' => PublicController::confirmedLists($reader->email),
+            'subscribed' => $reader->verified ? PublicController::confirmedLists($reader->email) : [],
             'pending' => Ids::of($pending),
             'action' => $this->links->account($locale),
         ])->header('Cache-Control', 'no-store');
@@ -54,19 +55,19 @@ final readonly class AccountController
     {
         $locale = $this->locale($request);
         $reader = $this->readers->current();
-        abort_unless($reader instanceof ReaderView, 403);
+        abort_unless($reader instanceof ReaderView && $reader->verified, 403);
         $available = PublicController::lists($locale)->modelKeys();
         $request->validate(['lists' => ['array'], 'lists.*' => ['integer', Rule::in($available)]]);
         $wanted = Ids::of($request->input('lists', []));
         $current = PublicController::confirmedLists($reader->email);
 
-        $subscribe->handle($reader->email, array_values(array_diff($wanted, $current)), $locale, 'account', $reader->id, $reader->verified);
+        $subscribe->handle($reader->email, array_values(array_diff($wanted, $current)), $locale, 'account', $reader->id, true);
 
         foreach (Subscription::query()->where('email', $reader->email)->whereIn('list_id', array_values(array_diff($available, $wanted)))->get() as $subscription) {
             $unsubscribe->handle($subscription);
         }
 
-        return redirect()->to($this->links->account($locale))->with('reader_status', $reader->verified ? __('newsletters.account.saved') : __('newsletters.public.check_inbox', ['email' => $reader->email]));
+        return redirect()->to($this->links->account($locale))->with('reader_status', __('newsletters.account.saved'));
     }
 
     private function locale(Request $request): string

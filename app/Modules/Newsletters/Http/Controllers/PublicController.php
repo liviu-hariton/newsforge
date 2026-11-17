@@ -42,7 +42,8 @@ final readonly class PublicController
             'action' => $this->links->url($locale),
             'canonical' => $this->links->url($locale),
             'reader' => $reader,
-            'subscribed' => $reader instanceof ReaderView ? self::confirmedLists($reader->email) : [],
+            // Only an account that proved its address sees that address's subscriptions.
+            'subscribed' => $reader instanceof ReaderView && $reader->verified ? self::confirmedLists($reader->email) : [],
             'privacy' => $pages->trustLinks($locale)['privacy']['url'] ?? null,
         ]);
     }

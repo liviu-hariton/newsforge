@@ -29,6 +29,17 @@ A list's **Subscribers** page shows each address, its state (unconfirmed, subscr
 
 Erasing a reader account also removes the subscriptions made with its address.
 
+## Issues
+
+**Newsletters → Issues** lists what went out, what is scheduled and the drafts. **New issue** asks which newsletter it is for, then:
+
+- a **subject**, a **preview line** (shown next to the subject in the inbox) and an optional **introduction** (separate paragraphs with an empty line);
+- the **stories**, from the edition's newest. Members-only stories appear by headline and standfirst only.
+
+**Preview** shows the e-mail as subscribers will see it; **Send me a test** sends it to your own address. **Send** goes out now or at a set time; until then **Stop the schedule** turns it back into a draft. Once sending starts, the issue page counts how many went out and how many failed.
+
+Each subscriber gets an issue once, even if a send is interrupted and picked up again. Someone who unsubscribes while an issue is going out is skipped. Automatic digests appear here by themselves, marked *Automatic digest*: one a day on the chosen days, after the chosen time, only when there are new stories.
+
 ## Sending
 
 Newsletters go out through the e-mail provider switched on in **Settings → Integrations → E-mail**. With none switched on, Newsforge uses the mail settings in `.env` (SMTP, Amazon SES and others). Premium stories appear in newsletters by headline and standfirst only; their text stays behind the paywall.
