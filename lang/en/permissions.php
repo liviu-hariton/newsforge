@@ -23,6 +23,8 @@ return [
         'content.unpublish' => 'Take published stories down',
         'authors.manage' => 'Manage authors and their pages',
         'pages.manage' => 'Manage pages (about, policies, contact)',
+        'contacts.view' => 'Use the contacts directory (seeing details is logged)',
+        'contacts.manage' => 'Manage all contacts: edit, export, delete',
         'tips.manage' => 'Configure the tip page and delete tips',
         'tips.read' => 'Read confidential tips',
         'live.post' => 'Post in their desk’s live coverage',

@@ -28,5 +28,9 @@ final readonly class StoryData
         public CarbonImmutable $updatedAt,
         public string $editUrl,
         public bool $isEmbargo = false,
+        /** @var list<int> */
+        public array $tagIds = [],
+        /** @var list<int> */
+        public array $topicIds = [],
     ) {}
 }
