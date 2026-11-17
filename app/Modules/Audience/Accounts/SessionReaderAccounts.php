@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Audience\Accounts;
 
+use App\Modules\Audience\Actions\EraseReader;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Data\AccountRefused;
-use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Audience\Data\ReaderRegistered;
 use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Audience\Models\Reader;
@@ -337,9 +337,7 @@ final readonly class SessionReaderAccounts implements ReaderAccounts
             throw new AccountRefused('password');
         }
 
-        $email = $reader->email;
-        $reader->delete();
-        event(new ReaderDeleted($id, $email));
+        resolve(EraseReader::class)->handle($reader);
     }
 
     private function login(Reader $reader, bool $remember = false): void

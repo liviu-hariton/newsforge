@@ -13,6 +13,7 @@ enum PermissionGroup: string
     case Access = 'access';
     case Settings = 'settings';
     case Content = 'content';
+    case Readers = 'readers';
     case System = 'system';
 
     public function label(): string
