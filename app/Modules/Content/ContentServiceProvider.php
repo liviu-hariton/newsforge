@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Content;
 
 use App\Enums\Permission;
+use App\Modules\Ai\Contracts\AiFeatures;
+use App\Modules\Ai\Data\AiFeatureDefinition;
 use App\Modules\Api\Contracts\ApiResources;
+use App\Modules\Content\Ai\SeoFields;
 use App\Modules\Content\Api\ArticlesResource;
 use App\Modules\Content\Api\AuthorsResource;
 use App\Modules\Content\Api\PagesResource;
@@ -75,6 +78,9 @@ final class ContentServiceProvider extends ModuleServiceProvider
         $this->app->make(ApiResources::class)->add(ArticlesResource::class);
         $this->app->make(ApiResources::class)->add(PagesResource::class);
         $this->app->make(ApiResources::class)->add(AuthorsResource::class);
+
+        // The first AI feature: search title, description and standfirst proposed for the editor (Settings → AI).
+        $this->app->make(AiFeatures::class)->add(new AiFeatureDefinition(SeoFields::KEY, 'content.ai.feature.label', 'content.ai.feature.help', AiFeatureDefinition::QUICK, SeoFields::class, 10, 'content.ai.fields'));
 
         // Videos, posts and maps from other services set their own cookies: they load on a click, or at once with consent.
         $this->app->make(Consent::class)->register(new ConsentPurpose('external', 'consent.purposes.external.label', 'consent.purposes.external.help', static fn (): bool => true, 30));

@@ -1040,3 +1040,52 @@ $stage-kinds: (
     min-width: 16rem;
     overflow-wrap: anywhere;
 }
+
+// The story editor's AI proposals (SEO tab): the AI tint marks what came from a model, until someone picks it.
+.nf-ai-suggest {
+    margin-bottom: 1rem;
+    padding: .875rem 1rem;
+    border-radius: var(--tblr-border-radius);
+    background: var(--nf-ai-tint);
+
+    h3 .icon {
+        color: var(--nf-ai);
+    }
+}
+
+.nf-ai-suggest__group {
+    margin-top: 1rem;
+}
+
+.nf-ai-suggest__field {
+    margin-bottom: .375rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--tblr-secondary);
+}
+
+.nf-ai-suggest__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nf-ai-suggest__item {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: .5rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--nf-ai) 18%, transparent);
+
+    .btn {
+        flex-shrink: 0;
+    }
+}
+
+.nf-ai-suggest__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

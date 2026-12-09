@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Content\Http\Controllers;
 
 use App\Models\User;
+use App\Modules\Ai\Contracts\AiDisclosures;
+use App\Modules\Ai\Contracts\Assistant;
 use App\Modules\Content\Actions\AddArticleUpdate;
 use App\Modules\Content\Actions\CreateTranslation;
 use App\Modules\Content\Actions\PublishArticle;
@@ -12,6 +14,7 @@ use App\Modules\Content\Actions\RecordRevision;
 use App\Modules\Content\Actions\RestoreRevision;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Actions\UnpublishArticle;
+use App\Modules\Content\Ai\SeoFields;
 use App\Modules\Content\Body\Document;
 use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
@@ -124,6 +127,7 @@ final class ArticleController
         }
 
         $save->handle($article, $request->article(), $this->user($request)->id);
+        $this->recordAiAssists($request, $article);
 
         return $this->afterSave($request, $article, __('content.articles.saved'));
     }
@@ -273,6 +277,9 @@ final class ArticleController
             'panels' => $exists && auth()->user() instanceof User ? resolve(EditorPanels::class)->all() : [],
             // An embargoed story's images that are already public: anyone with the address could see them early.
             'publicMedia' => $exists && $article->is_embargo ? $this->publicMedia($article) : [],
+            // AI proposes, the editor decides (PLAN › AI features); what AI helped write is recorded per field.
+            'aiSuggest' => $exists && resolve(Assistant::class)->available(SeoFields::KEY),
+            'aiAssists' => $exists ? resolve(AiDisclosures::class)->for(Article::TYPE, $article->id) : [],
         ]);
     }
 
@@ -282,6 +289,26 @@ final class ArticleController
         $ids = array_values(array_unique(array_filter([$article->lead_media_id, ...Document::mediaIds($article->body)])));
 
         return array_values(array_diff($ids, resolve(MediaLibrary::class)->privateAmong($ids)));
+    }
+
+    /**
+     * AI Act Art. 50: a field saved with a suggestion the editor picked is recorded as AI-assisted, reviewed by
+     * whoever saved it. A field left empty is not.
+     */
+    private function recordAiAssists(Request $request, Article $article): void
+    {
+        $tokens = [];
+        $sent = $request->input('ai_assist', []);
+
+        foreach (is_array($sent) ? $sent : [] as $field => $token) {
+            if (is_string($field) && is_string($token) && array_key_exists($field, SeoFields::FIELDS) && is_string($value = $article->getAttribute($field)) && trim($value) !== '') {
+                $tokens[$field] = $token;
+            }
+        }
+
+        if ($tokens !== []) {
+            resolve(AiDisclosures::class)->record(Article::TYPE, $article->id, $tokens, $this->user($request)->id);
+        }
     }
 
     private function user(Request $request): User

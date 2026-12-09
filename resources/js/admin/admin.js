@@ -5,6 +5,7 @@ import '@tabler/core/js/src/bootstrap/collapse';
 import '@tabler/core/js/src/dropdown';
 import '@tabler/core/js/src/tooltip';
 
+import { aiSuggest } from './ai-suggest';
 import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
 import { initCopy } from './copy';
@@ -21,6 +22,7 @@ initRefresh();
 // Pinning stories on a front: search published stories, keep an ordered list.
 document.addEventListener('alpine:init', () => {
     initAlerts(window.Alpine);
+    window.Alpine.data('nfAiSuggest', aiSuggest);
     window.Alpine.data('nfStoryPicker', (config) => ({
         query: '',
         results: [],

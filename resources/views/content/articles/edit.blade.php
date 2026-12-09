@@ -211,12 +211,59 @@
                 </div>
 
                 <div class="nf-panel__body" x-show="tab === 'seo'" x-cloak role="tabpanel">
+                    @if ($aiSuggest && $canEdit)
+                        <section class="nf-ai-suggest" aria-labelledby="ai-suggest-title" x-data="nfAiSuggest({ url: @js(route('admin.content.articles.suggest', $article)), failed: @js(__('content.ai.failed')) })">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <h3 class="h5 mb-0" id="ai-suggest-title"><x-icon name="nf-ai" class="me-1" />{{ __('content.ai.title') }}</h3>
+                                <button type="button" class="btn btn-sm" x-on:click="ask()" :disabled="busy" :aria-busy="busy ? 'true' : 'false'">
+                                    <span x-show="!busy" x-text="proposals ? @js(__('content.ai.again')) : @js(__('content.ai.suggest'))">{{ __('content.ai.suggest') }}</span>
+                                    <span x-show="busy" x-cloak>{{ __('content.ai.suggesting') }}</span>
+                                </button>
+                            </div>
+                            <p class="form-text mb-0">{{ __('content.ai.intro') }}</p>
+                            <p class="text-danger small mt-2 mb-0" x-show="error" x-text="error" role="alert" x-cloak></p>
+                            <p class="text-secondary small mt-2 mb-0" x-show="demo" x-cloak>{{ __('content.ai.demo') }}</p>
+                            <div aria-live="polite">
+                                <template x-if="proposals">
+                                    <div>
+                                        @foreach (\App\Modules\Content\Ai\SeoFields::FIELDS as $field => $limits)
+                                            <div class="nf-ai-suggest__group" x-show="(proposals['{{ $field }}'] ?? []).length">
+                                                <h4 class="nf-ai-suggest__field">{{ __('content.ai.fields.'.$field) }}</h4>
+                                                <ul class="nf-ai-suggest__list">
+                                                    <template x-for="text in (proposals['{{ $field }}'] ?? [])" :key="text">
+                                                        <li class="nf-ai-suggest__item">
+                                                            <span class="nf-ai-suggest__text" x-text="text"></span>
+                                                            <button type="button" class="btn btn-sm" x-on:click="use('{{ $field }}', text)" :class="{ 'btn-primary': chosen['{{ $field }}'] === text }"
+                                                                    :aria-pressed="chosen['{{ $field }}'] === text ? 'true' : 'false'"
+                                                                    x-text="chosen['{{ $field }}'] === text ? @js(__('content.ai.used')) : @js(__('content.ai.use'))"></button>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                                <input type="hidden" name="ai_assist[{{ $field }}]" :value="tokens['{{ $field }}'] ?? ''" :disabled="!tokens['{{ $field }}']">
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </template>
+                            </div>
+                        </section>
+                    @endif
                     <x-form.field name="slug" :label="__('content.editor.slug')" :value="old('slug', $article->slug)" prefix="/" class="font-monospace" :help="__('content.editor.slug_help')" />
                     <x-form.field name="seo_title" :label="__('content.editor.seo_title')" :value="$article->seo_title" maxlength="70" :help="__('content.editor.seo_title_help')" />
                     <x-form.field name="seo_description" type="textarea" rows="3" :label="__('content.editor.seo_description')" :value="$article->seo_description" maxlength="170" :help="__('content.editor.seo_description_help')" />
                     <x-form.field name="subheadline" :label="__('content.editor.subheadline')" :value="$article->subheadline" maxlength="300" />
                     <x-form.field name="social_title" :label="__('content.editor.social_title')" :value="$article->social_title" maxlength="120" />
                     <x-form.field name="social_description" type="textarea" rows="2" :label="__('content.editor.social_description')" :value="$article->social_description" maxlength="300" />
+
+                    @if ($aiAssists !== [])
+                        <section class="nf-panel__group" aria-labelledby="ai-assisted-title">
+                            <h3 class="h5" id="ai-assisted-title"><x-icon name="nf-ai" class="me-1" />{{ __('content.ai.assisted') }}</h3>
+                            <ul class="list-unstyled small text-secondary mb-0">
+                                @foreach ($aiAssists as $assist)
+                                    <li>{{ __('content.ai.assisted_line', ['field' => __('content.ai.fields.'.$assist->field), 'feature' => $assist->featureLabel, 'model' => $assist->model, 'name' => $assist->reviewerName ?? __('content.ai.nobody'), 'date' => $assist->at->timezone($timezone)->translatedFormat('j M Y, H:i')]) }}</li>
+                                @endforeach
+                            </ul>
+                        </section>
+                    @endif
                 </div>
 
                 <div class="nf-panel__body" x-show="tab === 'history'" x-cloak role="tabpanel">

@@ -561,6 +561,7 @@ return [
             'sent_back' => 'Un articol ți-a fost trimis înapoi',
             'ready' => 'Un articol e gata de publicare',
             'editing_taken' => 'Cineva a preluat editarea',
+            'ai_budget' => 'O funcție AI se apropie de bugetul lunar',
         ],
     ],
 ];

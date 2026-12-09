@@ -16,6 +16,8 @@ enum AlertType: string
     case SentBack = 'sent_back';
     case Ready = 'ready';
     case EditingTaken = 'editing_taken';
+    /** An AI feature used most of its monthly budget (Settings → AI). */
+    case AiBudget = 'ai_budget';
 
     public function label(): string
     {
@@ -26,7 +28,7 @@ enum AlertType: string
 
     public function mailByDefault(): bool
     {
-        return in_array($this, [self::Assigned, self::SignoffRequested, self::SentBack], true);
+        return in_array($this, [self::Assigned, self::SignoffRequested, self::SentBack, self::AiBudget], true);
     }
 
     public function icon(): string
@@ -37,6 +39,7 @@ enum AlertType: string
             self::SentBack => 'arrow-back-up',
             self::Ready => 'circle-check',
             self::EditingTaken => 'pencil',
+            self::AiBudget => 'coins',
         };
     }
 }

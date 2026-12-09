@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Permission;
 use App\Modules\Content\Http\Controllers\ArticleController;
+use App\Modules\Content\Http\Controllers\ArticleSuggestionController;
 use App\Modules\Content\Http\Controllers\AuthorController;
 use App\Modules\Content\Http\Controllers\PageController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
@@ -24,6 +25,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::post('articles/{article}/revisions/{revision}/restore', [ArticleController::class, 'restore'])->name('articles.restore');
             Route::get('articles/{article}/revisions/{revision}', [ArticleController::class, 'diff'])->name('articles.diff');
             Route::post('articles/{article}/translations', [ArticleController::class, 'translate'])->name('articles.translate');
+            Route::post('articles/{article}/suggest', ArticleSuggestionController::class)->middleware('throttle:30,1')->name('articles.suggest');
         });
 
         Route::middleware('can:'.Permission::AuthorsManage->value)->group(static function (): void {

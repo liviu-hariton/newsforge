@@ -10,7 +10,7 @@
 - External content (YouTube, Vimeo, X, Facebook, Instagram, TikTok, Spotify, SoundCloud, Datawrapper, Flourish, maps) loads on the site only when the reader presses *Încarcă*, so nothing reaches those services before that.
 - Text pasted with cedilla letters (ş ţ) gets the correct comma-below letters (ș ț).
 
-The side panel holds the story's choices: **genre** (news, opinion, analysis, interview, explainer, review, recipe, obituary, sponsored content, press release; some genres add their own fields, such as the sponsor or the review's rating), **category**, **authors** in byline order, **tags** (type them, separated by commas; new tags are created), **topics and series**, the **lead image** and **Members only**. The SEO tab has the address, the search title and description, the subheadline and the social texts.
+The side panel holds the story's choices: **genre** (news, opinion, analysis, interview, explainer, review, recipe, obituary, sponsored content, press release; some genres add their own fields, such as the sponsor or the review's rating), **category**, **authors** in byline order, **tags** (type them, separated by commas; new tags are created), **topics and series**, the **lead image** and **Members only**. The SEO tab has the address, the search title and description, the subheadline and the social texts; when the newsroom has switched on AI suggestions, it also proposes search titles, descriptions and standfirsts to pick from (see [AI features](ai.md)).
 
 ## Publishing
 

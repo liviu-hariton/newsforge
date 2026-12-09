@@ -54,6 +54,7 @@ return [
         'system.view' => 'See system health and queues',
         'import.run' => 'Import a WordPress site (stories, pages, authors, images, comments)',
         'api.manage' => 'Manage API keys and webhooks',
+        'ai.manage' => 'Set up the AI features: providers, models, budgets',
     ],
 
     'roles' => [

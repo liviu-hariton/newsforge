@@ -561,6 +561,7 @@ return [
             'sent_back' => 'A story was sent back to you',
             'ready' => 'A story is ready to publish',
             'editing_taken' => 'Someone took over editing',
+            'ai_budget' => 'An AI feature is close to its monthly budget',
         ],
     ],
 ];

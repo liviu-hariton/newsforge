@@ -65,12 +65,13 @@ enum Permission: string
     case SystemView = 'system.view';
     case ImportRun = 'import.run';
     case ApiManage = 'api.manage';
+    case AiManage = 'ai.manage';
 
     public function group(): PermissionGroup
     {
         return match ($this) {
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
-            self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
+            self::SettingsManage, self::SchedulerManage, self::AiManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
             self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
             self::SystemView, self::ImportRun, self::ApiManage => PermissionGroup::System,
@@ -86,7 +87,7 @@ enum Permission: string
     public function defaultRoles(): array
     {
         return match ($this) {
-            self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView, self::ImportRun, self::ApiManage => [],
+            self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView, self::ImportRun, self::ApiManage, self::AiManage => [],
             self::ContentCreate => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer, SystemRole::Contributor],
             self::ContentEditAny, self::ContentCorrect => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor],
             self::ContentPublish, self::ContentUnpublish => [SystemRole::EditorInChief, SystemRole::DeskEditor],

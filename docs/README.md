@@ -17,6 +17,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Storage](development/storage.md): the media disks, the bucket settings and moving files
 - [Search](development/search.md): the search contract, the PostgreSQL engine, the outbox and reconciliation
 - [The REST API](development/api.md): declaring a resource, scopes and permissions, webhook events
+- [AI features](development/ai.md): the gate, adding a feature, Article 50 records, providers
 
 ## For newsroom staff
 
@@ -47,6 +48,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [SEO and AI crawlers](admin/seo-and-ai.md)
 - [Search](admin/search.md)
 - [Integrations](admin/integrations.md)
+- [AI features](admin/ai.md): providers, models, budgets and prices, the test bench, search-field suggestions, Article 50 records
 - [Importing from WordPress](admin/import.md): export file or REST API, what arrives, redirects, the console command
 - [The API and webhooks](admin/api.md): keys and what they may do, the reference, signed webhooks and their deliveries
 - [Storage](admin/storage.md)
