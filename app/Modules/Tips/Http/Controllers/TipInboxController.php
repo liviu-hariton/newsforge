@@ -82,12 +82,13 @@ final class TipInboxController
 
     public function saveSettings(Request $request, TipSettings $settings): RedirectResponse
     {
-        $request->validate(['signal' => ['nullable', 'string', 'max:100'], 'securedrop' => ['nullable', 'string', 'max:300'], 'retention_days' => ['required', 'integer', 'between:7,730']]);
+        $request->validate(['enabled' => ['boolean'], 'signal' => ['nullable', 'string', 'max:100'], 'securedrop' => ['nullable', 'string', 'max:300'], 'retention_days' => ['required', 'integer', 'between:7,730']]);
+        $settings->enabled = $request->boolean('enabled');
         $settings->signal = $request->filled('signal') ? $request->string('signal')->value() : null;
         $settings->securedrop = $request->filled('securedrop') ? $request->string('securedrop')->value() : null;
         $settings->retention_days = $request->integer('retention_days');
         $settings->save();
-        activity('tips')->causedBy($this->user($request))->withProperties(['signal' => $settings->signal, 'securedrop' => $settings->securedrop, 'retention_days' => $settings->retention_days])->log('changed the tip page settings');
+        activity('tips')->causedBy($this->user($request))->withProperties(['enabled' => $settings->enabled, 'signal' => $settings->signal, 'securedrop' => $settings->securedrop, 'retention_days' => $settings->retention_days])->log('changed the tip page settings');
 
         return to_route('admin.tips.settings')->with('status', __('tips.inbox.saved'));
     }

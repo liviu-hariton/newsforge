@@ -18,6 +18,7 @@ final readonly class NewsroomIdentity
         public ?string $address,
         public ?int $foundingYear,
         public ?string $logoUrl,
+        public ?string $logoDarkUrl,
         public array $profiles,
         public bool $showPoweredBy,
     ) {}

@@ -56,6 +56,8 @@ return [
         'deleted' => 'The tip was deleted.',
     ],
     'settings' => [
+        'enabled' => 'Take tips on the public site',
+        'enabled_help' => 'Switched off, the tip page answers “not found” and the footer no longer links to it. Tips already received stay in the inbox.',
         'signal' => 'Signal',
         'signal_help' => 'A Signal number or username for the newsroom, shown as the safer option.',
         'securedrop' => 'SecureDrop',

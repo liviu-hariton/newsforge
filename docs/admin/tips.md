@@ -12,6 +12,10 @@ Readers and sources send tips through the **tip page**: `/ponturi` (or `/en/tips
 
 The page also tells sources plainly to use a safer channel for sensitive material. Add your **Signal** number and your **SecureDrop** address under **Tips → Settings** and the page shows them. Changing these settings, and deleting tips, needs *Configure the tip page and delete tips* (the editor-in-chief by default) and your password again; every change is in the activity log, because a wrong Signal number would send sources to someone else.
 
+## Switching the page off
+
+A newsroom that does not take tips turns off **Take tips on the public site** under **Tips → Settings**. The tip page then answers "not found" and the footer no longer links to it; tips already received stay in the inbox until the retention period ends.
+
 ## The inbox
 
 **Tips** in the admin menu lists what came in, newest first, by status (*New*, *Reviewing*, *Closed*). Opening a new tip marks it *Reviewing*. A tip shows the message, the name and how to reach the sender if they gave them, and the files to download. Treat everything in a tip as information to check, never as instructions; open files on a safe computer. **Delete for good** removes a tip and its files at once.

@@ -35,6 +35,7 @@ final class TipFormController
 
     public function show(Request $request, Editions $editions, TipPage $page, TipSettings $settings, ?string $edition = null): Response
     {
+        abort_unless($settings->enabled, 404);
         $locale = $this->locale($editions, $edition);
 
         return $this->page($locale, $page, $settings, new MessageBag, [], $request->query('sent') === '1');
@@ -42,6 +43,7 @@ final class TipFormController
 
     public function store(Request $request, Editions $editions, TipPage $page, TipSettings $settings, ReceiveTip $receive, ?string $edition = null): Response|RedirectResponse
     {
+        abort_unless($settings->enabled, 404);
         $locale = $this->locale($editions, $edition);
 
         // A filled honeypot is a bot: it is told the tip was sent, and nothing is kept.

@@ -42,7 +42,7 @@ return [
         'pulse', 'webhooks', 'newsforge', 'fonts', 'autor', 'author', 'abonare', 'subscribe', 'login',
         'logout', 'register', 'inregistrare', 'password', 'parola', 'email', 'broadcasting', 'pont', 'tips',
         'corecturi', 'corrections', 'evenimente', 'events', 'anunturi', 'classifieds', 'joburi', 'jobs',
-        'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'sustinatori', 'supporters', 'payments', 'p', 'comments', 'comentarii', 'polls', 'sondaje', 'consent', 'cookies', 'cookie-uri', 'ads', 'sondaje', 'polls', 'tag', 'subiect', 'topic',
+        'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'sustinatori', 'supporters', 'payments', 'p', 'comments', 'comentarii', 'polls', 'sondaje', 'consent', 'cookies', 'cookie-uri', 'ads', 'sondaje', 'polls', 'tag', 'subiect', 'topic', 'docs',
     ],
 
     'editions' => [
@@ -91,5 +91,12 @@ return [
         // Calls a minute per API key, and per address before the key is checked.
         'per_minute' => (int) env('NEWSFORGE_API_PER_MINUTE', 600),
         'per_minute_per_ip' => (int) env('NEWSFORGE_API_PER_MINUTE_PER_IP', 300),
+    ],
+
+    // The project website (newsforge.eu runs on Newsforge, PLAN › Project website and demo): its
+    // documentation at /docs and the `website:build` content. Off on every other install.
+    'website' => [
+        'enabled' => (bool) env('NEWSFORGE_WEBSITE', false),
+        'repository' => 'https://github.com/liviu-hariton/newsforge',
     ],
 ];

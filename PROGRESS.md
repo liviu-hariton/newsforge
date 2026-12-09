@@ -72,7 +72,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] REST API v1 and webhooks — done 2026-12-10 (Sanctum keys acting as their maker, scopes per resource; articles, sections, tags, topics, authors, pages, listings, media; draft and image writes; paywall through AccessPolicy::forApi; generated OpenAPI 3.1 + Postman; signed webhooks with retries, delivery log and auto switch-off)
 - [x] `Ai\Assistant` gate, Article 50 records and labels (first feature: search title, description and standfirst suggestions)
 - [x] Security review (10 December 2026; findings and accepted risks in `docs/development/security.md`)
-- [ ] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset
+- [ ] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset — site code done 2026-12-10 (`app/Website`: /docs from `docs/*.md`, `website:build` with English and Romanian content, dark-theme logo, tip page switch, outlined lockup); server setup, mail (SPF/DKIM/DMARC) and the first release pending; then the demo
 - [ ] **Release 1.0:** the first newsroom runs on Newsforge
 
 ## 1.x

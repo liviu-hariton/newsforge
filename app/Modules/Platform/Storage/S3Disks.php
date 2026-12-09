@@ -37,11 +37,9 @@ final readonly class S3Disks
             return;
         }
 
-        $settings = rescue(static fn (): StorageSettings => resolve(StorageSettings::class), null, report: false);
-
-        if ($settings instanceof StorageSettings) {
-            $this->configure($settings);
-        }
+        // Settings load lazily: reading them fails, not resolving them, when the table is missing
+        // (a database wiped under an install marker), and the server's disk stays.
+        rescue(fn () => $this->configure(resolve(StorageSettings::class)), report: false);
     }
 
     public function configure(StorageSettings $settings): void

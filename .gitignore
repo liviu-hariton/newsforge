@@ -32,3 +32,4 @@ CLAUDE.local.md
 
 # Deployer hosts: server details, never committed (see deploy/hosts.example.yml)
 /deploy/hosts.yml
+/deploy/*.local.md

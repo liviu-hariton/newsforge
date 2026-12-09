@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Permission;
 use App\Enums\SystemRole;
 use App\Modules\Tips\Models\Tip;
+use App\Modules\Tips\Settings\TipSettings;
 use App\Modules\Tips\Support\FormToken;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -77,4 +78,20 @@ it('refuses tips without a fresh form token, and keeps settings to those who man
     $this->actingAs($reader)->get(route('admin.tips.index'))->assertOk();
     $this->actingAs($reader)->get(route('admin.tips.settings'))->assertForbidden();
     $this->actingAs($reader)->put(route('admin.tips.settings.save'), ['signal' => '+40 799 999 999', 'retention_days' => 90])->assertForbidden();
+});
+
+it('switches the tip page off, with its footer link', function (): void {
+    publishedArticle();
+    $this->get('/')->assertSee('/ponturi', false);
+
+    $owner = adminUser();
+    $this->actingAs($owner)->withSession(['auth.password_confirmed_at' => time()])
+        ->put(route('admin.tips.settings.save'), ['enabled' => '0', 'retention_days' => 90])->assertRedirect();
+
+    expect(resolve(TipSettings::class)->enabled)->toBeFalse();
+    auth()->logout();
+    $this->get('/ponturi')->assertNotFound();
+    $this->post('/ponturi', ['t' => FormToken::issue(time() - 10), 'message' => 'Un mesaj după oprire.'])->assertNotFound();
+    $this->get('/')->assertDontSee('/ponturi', false);
+    expect(Tip::query()->count())->toBe(0);
 });

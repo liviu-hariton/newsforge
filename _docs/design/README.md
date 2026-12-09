@@ -104,7 +104,7 @@ They are Claude Design artboards. They open on the canvas, not standalone, becau
 
 ## Open items
 
-- [ ] Outline the wordmark and the lockup text to SVG paths (`brand/*wordmark*.svg` still use live text).
+- [x] Outline the wordmark and the lockup text to SVG paths (done 10 December 2026, from IBM Plex Sans SemiBold with kerning; the period square sits where the full stop would).
 - [ ] Export favicon PNG (32, 180, 512) and `favicon.ico`; build the `site.webmanifest`.
 - [ ] Build the Tabler Icons sprite from the icons actually used, plus the 4 custom glyphs.
 - [ ] Add a CI/build check: accent contrast ≥4.5:1, font subsets contain U+0218–U+021B.

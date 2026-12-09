@@ -80,7 +80,7 @@
 
             <div class="nf-container nf-masthead">
                 <a class="nf-masthead__name" href="{{ $c['home'] }}" @if (request()->url() === $c['home']) aria-current="page" @endif>
-                    @if ($newsroom->logoUrl)<img src="{{ $newsroom->logoUrl }}" alt="{{ $newsroom->name }}" height="40">@else{{ $newsroom->name }}@endif
+                    @if ($newsroom->logoUrl)<img src="{{ $newsroom->logoUrl }}" alt="{{ $newsroom->name }}" height="40" @class(['nf-masthead__logo--light' => $newsroom->logoDarkUrl])>@if ($newsroom->logoDarkUrl)<img class="nf-masthead__logo--dark" src="{{ $newsroom->logoDarkUrl }}" alt="{{ $newsroom->name }}" height="40">@endif @else{{ $newsroom->name }}@endif
                 </a>
                 <div class="nf-masthead__tools">
                     @if ($c['search'] ?? null)

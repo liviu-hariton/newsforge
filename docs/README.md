@@ -19,6 +19,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [The REST API](development/api.md): declaring a resource, scopes and permissions, webhook events
 - [AI features](development/ai.md): the gate, adding a feature, Article 50 records, providers
 - [Security model](development/security.md): who is who, permissions, untrusted text, outbound and inbound requests, files, headers, accepted risks
+- [The project website](development/website.md): newsforge.eu's /docs pages and first content
 
 ## For newsroom staff
 

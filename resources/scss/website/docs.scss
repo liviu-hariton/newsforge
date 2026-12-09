@@ -1,0 +1,235 @@
+// =============================================================================
+// newsforge.eu/docs (App\Website): the guide list beside one page of docs/.
+// Loaded only on the docs pages, after the public theme; the public theme's
+// custom properties carry the colours, so light and dark both follow.
+// Read mode: the page is for reading and copying commands, nothing else moves.
+// =============================================================================
+@import '../newsforge-tokens';
+
+$nf-docs-lg: 992px;
+
+.nf-docs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); // long code lines scroll inside their block, not the page
+    gap: 1.5rem;
+    padding-block: 1.5rem 4rem;
+
+    @media (min-width: $nf-docs-lg) {
+        grid-template-columns: 15rem minmax(0, 46rem);
+        justify-content: center;
+        gap: 4rem;
+        padding-top: 2.5rem;
+    }
+}
+
+// --- The guide list ----------------------------------------------------------
+
+.nf-docs__nav {
+    font: 400 0.9375rem/1.4 $nf-font-ui;
+
+    @media (min-width: $nf-docs-lg) {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--nf-border-strong) transparent;
+        padding-inline-end: 0.5rem;
+    }
+
+    ul {
+        margin: 0 0 1.25rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: block;
+        padding: 0.3125rem 0 0.3125rem 0.75rem;
+        border-inline-start: 1px solid var(--nf-border);
+        color: var(--nf-text-secondary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--nf-text);
+            border-inline-start-color: var(--nf-border-strong);
+        }
+
+        &[aria-current='page'] {
+            color: var(--nf-text);
+            font-weight: 600;
+            border-inline-start: 2px solid var(--nf-accent);
+            padding-inline-start: calc(0.75rem - 1px);
+        }
+    }
+}
+
+.nf-docs__toc > summary {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--nf-border-strong);
+    border-radius: $nf-radius-public;
+    font-weight: 600;
+    cursor: pointer;
+
+    @media (min-width: $nf-docs-lg) {
+        display: none;
+    }
+}
+
+.nf-docs__toc[open] > summary {
+    margin-bottom: 1rem;
+}
+
+.nf-docs__home {
+    margin-bottom: 1.25rem;
+}
+
+.nf-docs__group {
+    margin: 0 0 0.5rem;
+    font: 600 0.8125rem/1.3 $nf-font-ui;
+    color: var(--nf-text-muted);
+}
+
+// --- One page ----------------------------------------------------------------
+
+.nf-doc {
+    font: 400 1.0625rem/1.65 $nf-font-text;
+    overflow-wrap: break-word;
+
+    @media (min-width: $nf-docs-lg) {
+        font-size: 1.125rem;
+    }
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: $nf-font-ui;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+        scroll-margin-top: 1.5rem;
+    }
+
+    h1 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+        letter-spacing: -0.02em;
+    }
+
+    h2 {
+        margin: 2.75rem 0 0.75rem;
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        margin: 2rem 0 0.5rem;
+        font-size: 1.1875rem;
+    }
+
+    h4 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 1rem;
+    }
+
+    p,
+    ul,
+    ol,
+    pre,
+    table,
+    blockquote {
+        margin: 0 0 1.125rem;
+    }
+
+    li + li {
+        margin-top: 0.25rem;
+    }
+
+    a {
+        color: var(--bs-link-color);
+        text-underline-offset: 0.15em;
+    }
+
+    code {
+        padding: 0.0625rem 0.3125rem;
+        border-radius: $nf-radius-public;
+        background: var(--nf-surface-sunken);
+        color: var(--nf-text);
+        font: 400 0.875em/1.4 $nf-font-mono;
+    }
+
+    pre {
+        padding: 1rem 1.125rem;
+        border: 1px solid var(--nf-border);
+        border-radius: $nf-radius-public;
+        background: var(--nf-surface-sunken);
+        overflow-x: auto;
+        scrollbar-width: thin;
+        tab-size: 4;
+
+        code {
+            padding: 0;
+            background: none;
+            font-size: 0.8125rem;
+            line-height: 1.6;
+        }
+    }
+
+    blockquote {
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--nf-border);
+        border-radius: $nf-radius-public;
+        background: var(--nf-surface-sunken);
+        font-size: 0.9375em;
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font: 400 0.9375rem/1.45 $nf-font-ui;
+        font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+        padding: 0.5rem 0.75rem 0.5rem 0;
+        border-bottom: 1px solid var(--nf-border);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    th {
+        font-weight: 600;
+        border-bottom-color: var(--nf-border-strong);
+    }
+
+    hr {
+        margin: 2.5rem 0;
+        border: 0;
+        border-top: 1px solid var(--nf-border);
+    }
+}
+
+.nf-docs__source {
+    margin: 3rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--nf-border);
+    font: 400 0.875rem/1.4 $nf-font-ui;
+
+    a {
+        color: var(--nf-text-secondary);
+    }
+}

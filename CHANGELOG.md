@@ -6,6 +6,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- The project website's own code (`app/Website`, on only with `NEWSFORGE_WEBSITE=true`): the documentation in `docs/` published at `/docs` with a guide list, heading anchors and a Markdown copy of each page, and `php artisan website:build` for newsforge.eu's first content in English and Romanian.
+- A logo for the dark theme (`logo_dark_path` in the newsroom settings), shown when the page is dark.
+- Tips → Settings can switch the tip page off: it answers "not found" and the footer no longer links to it.
+
 - AI features on the newsroom's own provider account (Settings → AI): OpenAI, Anthropic, Gemini, Mistral, Groq, DeepSeek, xAI, OpenRouter or any OpenAI-compatible endpoint, connected in Settings → Integrations, plus a demo provider that sends nothing. Each feature is off until switched on and has its own provider, model, fallback, and daily and monthly budget counted from a price table; a test bench tries a feature on a sample first. Only call metadata is kept (feature, model, tokens, cost, time), never the text sent or received; an alert at 80% of a monthly budget. First feature: in the story editor's SEO tab, proposals for the search title, search description and standfirst, which the editor picks or ignores. A kept proposal is recorded with the feature, model and the person who saved it (AI Act Art. 50). New permission: *Set up the AI features*.
 - REST API v1 (Settings → API and webhooks): keys that act as the person who made them, with read and write rights per resource; live articles, sections, tags, topics, authors, pages, listings and images, filtered and paged; drafts and images sent in; members-only text only for keys given the full text. The OpenAPI 3.1 document and a Postman collection are generated from the API. Signed webhooks (`article.published`, `.updated`, `.corrected`, `.unpublished`) with retries, a delivery log, a test ping and automatic switch-off after repeated failures. New permission: *Manage API keys and webhooks*.
 - Import from WordPress (Settings → Import from WordPress, or `php artisan newsforge:import-wordpress`): from an export file or the site's REST API, posts, pages, authors, categories, tags, images, galleries, embeds and comments, with the original dates and 301 redirects from the old addresses. Runs on the queue with progress, can be stopped, and brings only what is new when run again. Commenters' e-mail addresses are not kept.
@@ -22,6 +26,11 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - Settings → Users and Roles: invite staff by email, assign roles, reset a colleague's two-factor authentication, and adjust what each role may do.
 - Staff sign-in at `/admin` with two-factor authentication required, password reset, and an account and security page.
 - A holding page at `/` until the public theme arrives, kept out of search indexes.
+
+### Fixed
+
+- The section menu on wide screens lines up with the page instead of the window's left edge.
+- An install whose database was emptied under its "installed" marker can run `migrate` again (the storage settings no longer stop the boot).
 
 ### Security
 

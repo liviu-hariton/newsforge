@@ -26,6 +26,7 @@ final readonly class SettingsNewsroom implements Newsroom
             address: $s->address,
             foundingYear: $s->founding_year,
             logoUrl: $s->logo_path === null ? null : $this->storage->disk('public')->url($s->logo_path),
+            logoDarkUrl: $s->logo_path === null || $s->logo_dark_path === null ? null : $this->storage->disk('public')->url($s->logo_dark_path),
             profiles: $s->profiles,
             showPoweredBy: $s->show_powered_by,
         );

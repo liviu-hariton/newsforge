@@ -9,6 +9,9 @@ use Spatie\LaravelSettings\Settings;
 /** How sources can reach the newsroom safely, and how long tips are kept. */
 final class TipSettings extends Settings
 {
+    /** Whether the public tip page exists (and the footer links to it). */
+    public bool $enabled = true;
+
     /** A Signal number or username, shown as the safer channel. */
     public ?string $signal = null;
 

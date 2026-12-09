@@ -30,6 +30,9 @@ final class NewsroomSettings extends Settings
     /** Public path of the logo under storage/app/public, e.g. "newsroom/logo.svg". */
     public ?string $logo_path = null;
 
+    /** The logo for the dark theme (light lettering), under storage/app/public; null uses the logo in both. */
+    public ?string $logo_dark_path = null;
+
     /** @var list<string> profile URLs (sameAs) */
     public array $profiles = [];
 

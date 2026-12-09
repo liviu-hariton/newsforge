@@ -56,6 +56,8 @@ return [
         'deleted' => 'Pontul a fost șters.',
     ],
     'settings' => [
+        'enabled' => 'Primește ponturi pe site-ul public',
+        'enabled_help' => 'Când e oprită, pagina de ponturi răspunde „nu există”, iar subsolul nu mai trimite la ea. Ponturile primite rămân în inbox.',
         'signal' => 'Signal',
         'signal_help' => 'Un număr sau un nume de utilizator Signal al redacției, afișat ca variantă mai sigură.',
         'securedrop' => 'SecureDrop',
