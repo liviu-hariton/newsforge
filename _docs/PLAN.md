@@ -461,7 +461,7 @@ Settled on 17 November 2026:
 
 Settled on 19 November 2026: reader sign-in at 1.0 is Google, Facebook and X (Socialite's own providers); Apple is left out until later (it needs `socialiteproviders/apple`).
 
-Settled on 22 November 2026: `npm audit` runs through `scripts/quality/npm-audit.mjs`, which fails on any moderate-or-worse advisory except those in `scripts/quality/npm-audit-allow.json`, each with a reason and an expiry date after which it fails again. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no fixed release; reached only through Vite at build time), until 31 December 2026. A generic PDF invoice for newsrooms outside Romania uses `dompdf/dompdf`.
+Settled on 22 November 2026: `npm audit` runs through `scripts/quality/npm-audit.mjs`, which fails on any moderate-or-worse advisory except those in `scripts/quality/npm-audit-allow.json`, each with a reason and an expiry date after which it fails again. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no fixed release; reached only through Vite at build time), until 31 December 2026; removed on 9 December 2026, when `npm audit` stopped reporting it. A generic PDF invoice for newsrooms outside Romania uses `dompdf/dompdf`.
 
 Still open (defaults until decided): ad-server drivers at 1.0 = house ads + Google Ad Manager (GPT tags, consent-gated); ESP drivers at 1.0 = SMTP, Amazon SES, Brevo, Mailgun.
 
