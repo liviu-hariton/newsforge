@@ -288,7 +288,9 @@ it('turns HTML into body blocks, leaving out what Newsforge does not render', fu
 
 it('never lets imported text point at media the import did not bring', function (): void {
     $secret = MediaItem::query()->value('id') ?? 4242;
-    $html = '<p>Text</p><img/data-nf-media="'.$secret.'" src="https://alt.example.com/x.jpg"><div DATA-NF-GALLERY="'.$secret.','.$secret.'"></div><figure data-nf-embed="https://www.youtube.com/watch?v=x"></figure>[gallery ids="1"]<span data-wp-gallery="10">x</span>';
+    $html = '<p>Text</p><img/data-nf-media="'.$secret.'" src="https://alt.example.com/x.jpg"><div DATA-NF-GALLERY="'.$secret.','.$secret.'"></div><figure data-nf-embed="https://www.youtube.com/watch?v=x"></figure>[gallery ids="1"]<span data-wp-gallery="10">x</span>'
+        // Assembled by the text rewrites: a shortcode inside the name, and a marker breaking out of an attribute.
+        .'<p><img data-nf[x]-media="'.$secret.'"><img alt="[gallery ids=2]" data-nf-media="'.$secret.'"><b data-nf-ref="0123">r</b></p>';
     $asked = [];
     $prepared = Markup::prepare($html, false, 'https://vechi.example.ro', static fn (): ?int => null, static function (array $ids) use (&$asked): array {
         $asked[] = $ids;
@@ -297,7 +299,8 @@ it('never lets imported text point at media the import did not bring', function 
     });
     $doc = HtmlImport::document($prepared);
 
-    expect($prepared)->not->toContain((string) $secret)
+    // The id may survive as visible text; never as a marker on a tag.
+    expect($prepared)->not->toMatch('/<[^>]*data-(nf|wp)-/i')
         ->and(array_column($doc['content'], 'type'))->not->toContain('nfImage')
         ->and(array_column($doc['content'], 'type'))->not->toContain('nfGallery')
         ->and($asked)->toBe([['1']]);

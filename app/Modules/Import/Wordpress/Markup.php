@@ -26,10 +26,12 @@ final class Markup
      */
     public static function prepare(string $html, bool $rendered, string $site, Closure $media, Closure $gallery): string
     {
-        $html = self::unmarked((string) preg_replace('/<!--\s*\/?wp:.*?-->/s', '', $html));
+        $html = (string) preg_replace('/<!--\s*\/?wp:.*?-->/s', '', $html);
+        // What the shortcode pass made, by a key the source cannot guess: the markup carries only the key.
+        $refs = [];
 
         if (! $rendered) {
-            $html = self::autop(self::shortcodes($html));
+            $html = self::autop(self::shortcodes($html, $refs));
         }
 
         if (trim($html) === '') {
@@ -43,9 +45,32 @@ final class Markup
             return '';
         }
 
-        foreach ($body->querySelectorAll('[data-wp-gallery]') as $node) {
-            $ids = $gallery(array_values(array_filter(explode(',', (string) $node->getAttribute('data-wp-gallery')), ctype_digit(...))));
-            self::replace($node, $ids === [] ? null : self::galleryElement($dom, $ids));
+        // Only the importer points a story at library media or an embed. Whatever the source
+        // carries in the markers' names goes, whichever way it got there (written by the
+        // author, or assembled by the text rewrites above); then the shortcode pass's own
+        // galleries and embeds are restored from $refs, each key once.
+        foreach ($body->querySelectorAll('*') as $node) {
+            $ref = (string) $node->getAttribute('data-nf-ref');
+
+            foreach (iterator_to_array($node->attributes) as $attribute) {
+                if (str_starts_with($attribute->name, 'data-nf-') || str_starts_with($attribute->name, 'data-wp-')) {
+                    $node->removeAttribute($attribute->name);
+                }
+            }
+
+            if ($ref === '' || ! isset($refs[$ref])) {
+                continue;
+            }
+
+            [$kind, $value] = $refs[$ref];
+            unset($refs[$ref]);
+
+            if ($kind === 'gallery') {
+                $ids = $gallery(array_values(array_filter(explode(',', $value), ctype_digit(...))));
+                self::replace($node, $ids === [] ? null : self::galleryElement($dom, $ids));
+            } else {
+                $node->setAttribute('data-nf-embed', $value);
+            }
         }
 
         foreach ($body->querySelectorAll('img') as $image) {
@@ -126,38 +151,8 @@ final class Markup
         return ($path === '' ? '/' : $path).(isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
     }
 
-    /**
-     * The source's own copies of the markers the importer writes are dropped
-     * first: only the importer may point a story at library media (an
-     * imported post naming data-nf-media="42" would otherwise show any
-     * image, embargoed ones included). Parsed rather than matched, so no
-     * spelling of an attribute gets past.
-     */
-    private static function unmarked(string $html): string
-    {
-        if (stripos($html, 'data-nf-') === false && stripos($html, 'data-wp-') === false) {
-            return $html;
-        }
-
-        $dom = HTMLDocument::createFromString('<!DOCTYPE html><html><body>'.$html.'</body></html>', LIBXML_NOERROR, 'UTF-8');
-        $body = $dom->body;
-
-        if (! $body instanceof Element) {
-            return '';
-        }
-
-        foreach ($body->querySelectorAll('*') as $element) {
-            foreach (iterator_to_array($element->attributes) as $attribute) {
-                if (str_starts_with($attribute->name, 'data-nf-') || str_starts_with($attribute->name, 'data-wp-')) {
-                    $element->removeAttribute($attribute->name);
-                }
-            }
-        }
-
-        return $body->innerHTML;
-    }
-
-    private static function shortcodes(string $html): string
+    /** @param  array<string, array{0: 'gallery'|'embed', 1: string}>  $refs */
+    private static function shortcodes(string $html, array &$refs): string
     {
         // [caption]<img> Text[/caption] => a figure with its caption.
         $html = (string) preg_replace_callback('~\[caption[^\]]*\](.*?)\[/caption\]~is', static function (array $m): string {
@@ -172,16 +167,20 @@ final class Markup
             return "\n\n<figure>".$parts[1].($caption !== '' ? '<figcaption>'.$caption.'</figcaption>' : '')."</figure>\n\n";
         }, $html);
 
-        $html = (string) preg_replace_callback('~\[gallery([^\]]*)\]~i', static function (array $m): string {
+        $html = (string) preg_replace_callback('~\[gallery([^\]]*)\]~i', static function (array $m) use (&$refs): string {
             preg_match('~\bids\s*=\s*["\']?([\d,\s]+)~i', $m[1], $ids);
 
-            return isset($ids[1]) ? "\n\n<div data-wp-gallery=\"".e((string) preg_replace('/\s+/', '', $ids[1]))."\"></div>\n\n" : '';
+            return isset($ids[1]) ? "\n\n<div data-nf-ref=\"".self::ref($refs, 'gallery', (string) preg_replace('/\s+/', '', $ids[1]))."\"></div>\n\n" : '';
         }, $html);
 
-        $html = (string) preg_replace_callback('~\[embed[^\]]*\](.*?)\[/embed\]~is', static fn (array $m): string => self::embed(trim($m[1])), $html);
+        $html = (string) preg_replace_callback('~\[embed[^\]]*\](.*?)\[/embed\]~is', static function (array $m) use (&$refs): string {
+            return self::embed($refs, trim($m[1]));
+        }, $html);
 
         // A link alone on its line: WordPress shows the embed (oEmbed).
-        $html = (string) preg_replace_callback('~^\s*(https?://[^\s<"]+)\s*$~m', static fn (array $m): string => self::embed($m[1]), $html);
+        $html = (string) preg_replace_callback('~^\s*(https?://[^\s<"]+)\s*$~m', static function (array $m) use (&$refs): string {
+            return self::embed($refs, $m[1]);
+        }, $html);
 
         // Media players and plugins' shortcodes: those with a closing tag keep their text, the rest go.
         $html = (string) preg_replace('~\[(video|audio|playlist)\b[^\]]*\](.*?\[/\1\])?~is', '', $html);
@@ -190,9 +189,22 @@ final class Markup
         return (string) preg_replace('~\[[a-z][a-z0-9_-]*\s+[a-z_-]+=[^\]]*\]~', '', $html);
     }
 
-    private static function embed(string $url): string
+    /** @param  array<string, array{0: 'gallery'|'embed', 1: string}>  $refs */
+    private static function embed(array &$refs, string $url): string
     {
-        return "\n\n<figure data-nf-embed=\"".e($url).'"><a href="'.e($url).'">'.e($url)."</a></figure>\n\n";
+        return "\n\n<figure data-nf-ref=\"".self::ref($refs, 'embed', $url).'"><a href="'.e($url).'">'.e($url)."</a></figure>\n\n";
+    }
+
+    /**
+     * @param  array<string, array{0: 'gallery'|'embed', 1: string}>  $refs
+     * @param  'gallery'|'embed'  $kind
+     */
+    private static function ref(array &$refs, string $kind, string $value): string
+    {
+        $key = bin2hex(random_bytes(16));
+        $refs[$key] = [$kind, $value];
+
+        return $key;
     }
 
     /** WordPress's paragraphs: text between blank lines, single line breaks kept. */
