@@ -45,6 +45,52 @@ final readonly class PinnedWeb implements PublicWeb
         return $response;
     }
 
+    public function post(string $url, string $body, array $headers = [], int $timeout = 10, int $maxBytes = 65_536): ?WebResponse
+    {
+        $pin = $this->addresses->pin($url);
+
+        if ($pin === null) {
+            return null;
+        }
+
+        try {
+            $response = $this->http->withoutRedirecting()->timeout($timeout)->connectTimeout(min(8, $timeout))
+                ->withHeaders(['User-Agent' => 'Newsforge', ...$headers])
+                ->withOptions($this->options($pin, $maxBytes))
+                ->withBody($body, $headers['Content-Type'] ?? 'application/json')
+                ->post($url);
+        } catch (Throwable) {
+            return null;
+        }
+
+        return new WebResponse($url, $response->status(), $this->headers($response), $response->body());
+    }
+
+    public function allows(string $url): bool
+    {
+        return $this->addresses->pin($url) !== null;
+    }
+
+    /**
+     * Curl pinned to the address checked, and a body larger than allowed refused, whether announced or not.
+     *
+     * @param  array{host: string, port: int, ip: string}  $pin
+     * @return array<string, mixed>
+     */
+    private function options(array $pin, int $maxBytes): array
+    {
+        $ip = str_contains($pin['ip'], ':') ? '['.$pin['ip'].']' : $pin['ip'];
+
+        return [
+            'curl' => [CURLOPT_RESOLVE => [$pin['host'].':'.$pin['port'].':'.$ip]],
+            'progress' => static function (int|float $expected, int|float $received) use ($maxBytes): void {
+                if ($expected > $maxBytes || $received > $maxBytes) {
+                    throw new RuntimeException('Response larger than allowed.');
+                }
+            },
+        ];
+    }
+
     /** @param array<string, string> $headers */
     private function fetch(string $url, int $maxBytes, array $headers, ?string $sink): ?WebResponse
     {
@@ -55,16 +101,7 @@ final readonly class PinnedWeb implements PublicWeb
                 return null;
             }
 
-            $ip = str_contains($pin['ip'], ':') ? '['.$pin['ip'].']' : $pin['ip'];
-            $options = [
-                'curl' => [CURLOPT_RESOLVE => [$pin['host'].':'.$pin['port'].':'.$ip]],
-                // Refuse a body larger than allowed, whether announced or not.
-                'progress' => static function (int|float $expected, int|float $received) use ($maxBytes): void {
-                    if ($expected > $maxBytes || $received > $maxBytes) {
-                        throw new RuntimeException('Response larger than allowed.');
-                    }
-                },
-            ];
+            $options = $this->options($pin, $maxBytes);
 
             if ($sink !== null) {
                 $options['sink'] = $sink;

@@ -7,6 +7,7 @@ import '@tabler/core/js/src/tooltip';
 
 import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
+import { initCopy } from './copy';
 import { initRefresh } from './refresh';
 import { initSearchShortcut } from './search-shortcut';
 import { initThemeSwitch } from './theme';
@@ -14,6 +15,7 @@ import { initThemeSwitch } from './theme';
 initThemeSwitch();
 initSearchShortcut();
 initConfirm();
+initCopy();
 initRefresh();
 
 // Pinning stories on a front: search published stories, keep an ordered list.

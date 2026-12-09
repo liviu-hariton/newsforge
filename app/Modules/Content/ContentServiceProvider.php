@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Content;
 
 use App\Enums\Permission;
+use App\Modules\Api\Contracts\ApiResources;
+use App\Modules\Content\Api\ArticlesResource;
+use App\Modules\Content\Api\AuthorsResource;
+use App\Modules\Content\Api\PagesResource;
 use App\Modules\Content\Console\PublishDueCommand;
 use App\Modules\Content\Contracts\ArticleDocuments;
 use App\Modules\Content\Contracts\Articles;
@@ -66,6 +70,11 @@ final class ContentServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // Its records in the REST API.
+        $this->app->make(ApiResources::class)->add(ArticlesResource::class);
+        $this->app->make(ApiResources::class)->add(PagesResource::class);
+        $this->app->make(ApiResources::class)->add(AuthorsResource::class);
 
         // Videos, posts and maps from other services set their own cookies: they load on a click, or at once with consent.
         $this->app->make(Consent::class)->register(new ConsentPurpose('external', 'consent.purposes.external.label', 'consent.purposes.external.help', static fn (): bool => true, 30));

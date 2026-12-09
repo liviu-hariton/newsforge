@@ -53,6 +53,7 @@ return [
         'media.manage' => 'Change and delete any image in the library',
         'system.view' => 'See system health and queues',
         'import.run' => 'Import a WordPress site (stories, pages, authors, images, comments)',
+        'api.manage' => 'Manage API keys and webhooks',
     ],
 
     'roles' => [

@@ -2,6 +2,7 @@
     "$comment": "Icons the app may render with <x-icon>. Add a name here, then run `npm run assets`. Tabler Icons (MIT) outline set; `nf-*` are Newsforge's own from _docs/design/icons.",
     "tabler": [
         "adjustments",
+        "api",
         "alert-triangle",
         "archive",
         "arrow-back-up",
@@ -123,7 +124,9 @@
         "user-edit",
         "users",
         "world",
-        "x"
+        "x",
+        "send",
+        "webhook"
     ],
     "nf": [
         "nf-ai",

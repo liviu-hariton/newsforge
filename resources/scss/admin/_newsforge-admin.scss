@@ -1034,3 +1034,9 @@ $stage-kinds: (
 .table-responsive {
     position: relative;
 }
+
+// A web address in a table: wide enough to read on a phone (the table scrolls), broken anywhere only when it must.
+.nf-cell-url {
+    min-width: 16rem;
+    overflow-wrap: anywhere;
+}

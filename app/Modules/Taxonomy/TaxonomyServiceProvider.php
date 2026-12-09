@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Taxonomy;
 
 use App\Enums\Permission;
+use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Taxonomy\Api\CategoriesResource;
+use App\Modules\Taxonomy\Api\TagsResource;
+use App\Modules\Taxonomy\Api\TopicsResource;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\TaxonomyImport;
@@ -42,6 +46,11 @@ final class TaxonomyServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // Its records in the REST API.
+        $this->app->make(ApiResources::class)->add(CategoriesResource::class);
+        $this->app->make(ApiResources::class)->add(TagsResource::class);
+        $this->app->make(ApiResources::class)->add(TopicsResource::class);
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
 

@@ -7,6 +7,7 @@ namespace App\Modules;
 use App\Modules\Ads\AdsServiceProvider;
 use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Analytics\AnalyticsServiceProvider;
+use App\Modules\Api\ApiServiceProvider;
 use App\Modules\Audience\AudienceServiceProvider;
 use App\Modules\Comments\CommentsServiceProvider;
 use App\Modules\Contacts\ContactsServiceProvider;
@@ -40,6 +41,7 @@ final class Modules
         AdsServiceProvider::class,
         AiServiceProvider::class,
         AnalyticsServiceProvider::class,
+        ApiServiceProvider::class,
         AudienceServiceProvider::class,
         CommentsServiceProvider::class,
         ContactsServiceProvider::class,

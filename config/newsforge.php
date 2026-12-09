@@ -86,4 +86,10 @@ return [
         // IndexNow shares each ping with every participating search engine.
         'indexnow_endpoint' => 'https://api.indexnow.org/indexnow',
     ],
+
+    'api' => [
+        // Calls a minute per API key, and per address before the key is checked.
+        'per_minute' => (int) env('NEWSFORGE_API_PER_MINUTE', 600),
+        'per_minute_per_ip' => (int) env('NEWSFORGE_API_PER_MINUTE_PER_IP', 300),
+    ],
 ];

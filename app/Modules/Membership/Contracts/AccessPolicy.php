@@ -21,6 +21,12 @@ interface AccessPolicy
     /** The story page counts a story the reader opened in full under the meter (once a month per story). */
     public function remember(Request $request, Response $response, ArticleAccess $article, AccessDecision $decision): void;
 
+    /**
+     * A read through an API key. Members-only stories give their teaser, unless the newsroom gave the key the full
+     * text (a scope, for its own app or a syndication partner); the meter never applies: there is no reader to count.
+     */
+    public function forApi(ArticleAccess $article, bool $fullText): AccessDecision;
+
     /** Whether the story is behind the paywall for someone (its markup then says it is not free). */
     public function gated(ArticleAccess $article): bool;
 }

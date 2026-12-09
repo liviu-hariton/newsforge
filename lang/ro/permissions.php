@@ -53,6 +53,7 @@ return [
         'media.manage' => 'Modifică și șterge orice imagine din bibliotecă',
         'system.view' => 'Vede starea sistemului și cozile',
         'import.run' => 'Importă un site WordPress (articole, pagini, autori, imagini, comentarii)',
+        'api.manage' => 'Gestionează cheile API și webhook-urile',
     ],
 
     'roles' => [

@@ -81,6 +81,11 @@ final readonly class MembershipAccessPolicy implements AccessPolicy
         }
     }
 
+    public function forApi(ArticleAccess $article, bool $fullText): AccessDecision
+    {
+        return $fullText || ! $article->isPremium ? AccessDecision::full() : new AccessDecision(false, max(1, $this->settings->teaser_blocks), AccessDecision::PREMIUM);
+    }
+
     public function gated(ArticleAccess $article): bool
     {
         return $article->isPremium || $this->metered($article);

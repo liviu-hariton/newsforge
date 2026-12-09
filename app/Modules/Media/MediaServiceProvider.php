@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Media;
 
 use App\Enums\Permission;
+use App\Modules\Api\Contracts\ApiResources;
+use App\Modules\Media\Api\MediaResource;
 use App\Modules\Media\Contracts\MediaImport;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Media\Contracts\MediaUsages;
@@ -35,6 +37,9 @@ final class MediaServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // Its records in the REST API.
+        $this->app->make(ApiResources::class)->add(MediaResource::class);
 
         Route::model('item', MediaItem::class);
         $this->loadRoutesFrom($this->path('Routes/admin.php'));

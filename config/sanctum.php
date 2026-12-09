@@ -39,7 +39,8 @@ return [
     |
     */
 
-    'guard' => ['web'],
+    // The API takes bearer keys only (Api\Http\Middleware\AuthenticateApiKey); no session ever authenticates it.
+    'guard' => [],
 
     /*
     |--------------------------------------------------------------------------
@@ -67,7 +68,7 @@ return [
     |
     */
 
-    'token_prefix' => env('SANCTUM_TOKEN_PREFIX', ''),
+    'token_prefix' => env('SANCTUM_TOKEN_PREFIX', 'nfk_'),
 
     /*
     |--------------------------------------------------------------------------

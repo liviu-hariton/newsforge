@@ -7,8 +7,8 @@ namespace App\Modules\Platform\Contracts;
 use App\Modules\Platform\Data\WebResponse;
 
 /**
- * Fetches public web addresses for features that read another site (the
- * WordPress importer). Only http(s) to hosts whose every address is public:
+ * Fetches public web addresses for features that reach another site (the
+ * WordPress importer, webhooks). Only http(s) to hosts whose every address is public:
  * loopback, private, link-local and reserved addresses are never reached,
  * redirects are checked again hop by hop, and a body over the limit is cut
  * off. The address that was checked is the one connected to.
@@ -27,4 +27,15 @@ interface PublicWeb
      * @return WebResponse|null with $path set and $body empty
      */
     public function download(string $url, int $maxBytes): ?WebResponse;
+
+    /**
+     * Posts a body and returns the answer, whatever its status. Redirects are not followed (a 3xx is the answer).
+     *
+     * @param  array<string, string>  $headers
+     * @return WebResponse|null null when the address may not be reached, does not answer in time or answers too much
+     */
+    public function post(string $url, string $body, array $headers = [], int $timeout = 10, int $maxBytes = 65_536): ?WebResponse;
+
+    /** Whether an address may be reached at all (http or https, every address of its host public), without reaching it. */
+    public function allows(string $url): bool;
 }

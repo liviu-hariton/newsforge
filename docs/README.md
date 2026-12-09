@@ -16,6 +16,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Drivers](development/drivers.md): registering drivers, credentials, the call log and webhooks
 - [Storage](development/storage.md): the media disks, the bucket settings and moving files
 - [Search](development/search.md): the search contract, the PostgreSQL engine, the outbox and reconciliation
+- [The REST API](development/api.md): declaring a resource, scopes and permissions, webhook events
 
 ## For newsroom staff
 
@@ -47,6 +48,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Search](admin/search.md)
 - [Integrations](admin/integrations.md)
 - [Importing from WordPress](admin/import.md): export file or REST API, what arrives, redirects, the console command
+- [The API and webhooks](admin/api.md): keys and what they may do, the reference, signed webhooks and their deliveries
 - [Storage](admin/storage.md)
 
 More guides are added as the features land.

@@ -22,7 +22,7 @@
     </source>
     <php>
         <!-- A parallel worker loads most of the app across the files it runs; PHP's 128M CLI default is too tight. -->
-        <ini name="memory_limit" value="512M"/>
+        <ini name="memory_limit" value="1G"/>
         <server name="APP_ENV" value="testing"/>
         <server name="APP_MAINTENANCE_DRIVER" value="file"/>
         <server name="ADMIN_TWO_FACTOR_REQUIRED" value="true"/>

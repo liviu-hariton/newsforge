@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Listings;
 
 use App\Enums\Permission;
+use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Listings\Actions\Publication;
+use App\Modules\Listings\Api\ListingsResource;
 use App\Modules\Listings\Console\SweepListingsCommand;
 use App\Modules\Listings\Contracts\Listings;
 use App\Modules\Listings\Models\Listing;
@@ -46,6 +48,9 @@ final class ListingsServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        // Its records in the REST API.
+        $this->app->make(ApiResources::class)->add(ListingsResource::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([SweepListingsCommand::class]);
