@@ -165,7 +165,7 @@ final readonly class BrowseController
             'ics' => $this->pages->show($listing, '.ics'),
             'report' => route('listings.report', $listing->id),
             'jsonLd' => $jsonLd,
-        ])->header('Cache-Control', $preview ? 'no-store' : 'public, max-age=0');
+        ])->header('Cache-Control', $preview ? 'no-store' : 'private, no-cache'); // the contact form carries the session's CSRF token and the reader's name and e-mail: never for a shared cache
     }
 
     /** The event for a calendar app (RFC 5545), repeating as it does on the site. */

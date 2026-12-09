@@ -231,7 +231,8 @@ it('lists events by date with Event markup, a calendar file and a month view, an
     $this->get('/evenimente')->assertOk()->assertSee('Concert caritabil la Tulcea')->assertSee('<link rel="canonical" href="'.url('/evenimente').'">', false);
     $this->get('/evenimente?month='.CarbonImmutable::now()->addDays(3)->format('Y-m'))->assertOk()->assertSee('nf-calendar', false)->assertSee('Concert caritabil la Tulcea');
 
-    $page = $this->get('/evenimente/'.$event->key())->assertOk()
+    // The contact form carries the session's CSRF token: never for a shared cache.
+    $page = $this->get('/evenimente/'.$event->key())->assertOk()->assertHeader('Cache-Control', 'no-cache, private')
         ->assertSee('"@type":"Event"', false)->assertSee('"eventAttendanceMode"', false)
         ->assertSee('În fiecare săptămână')->assertSee('Adaugă în calendar');
     expect((string) $page->getContent())->not->toContain('noindex');
@@ -277,10 +278,11 @@ it('relays a message to the seller and a job application with the CV, keeping no
         return $to->routes['mail'] === 'vanzator@example.ro' && $mail->replyTo === [['radu@example.ro', 'Radu']];
     });
 
-    $cv = UploadedFile::fake()->create('cv.pdf', 200, 'application/pdf');
+    // A PDF sent under another name still arrives as a PDF: the extension comes from the content.
+    $cv = UploadedFile::fake()->create('cv.html', 200, 'application/pdf');
     $this->post('/joburi/'.$job->key().'/contact', ['name' => 'Radu', 'email' => 'radu@example.ro', 'message' => 'Aș dori să aplic pentru post.', 'consent' => '1', 'cv' => $cv])
         ->assertSessionHas('listing_status', __('listings.contact.applied'));
-    Notification::assertSentOnDemand(ListingMessage::class, static fn (ListingMessage $n): bool => $n->kind === 'application' && $n->attachment !== null);
+    Notification::assertSentOnDemand(ListingMessage::class, static fn (ListingMessage $n): bool => $n->kind === 'application' && $n->attachment !== null && $n->attachment['name'] === 'CV-radu.pdf');
 
     $this->post('/anunturi/'.$ad->key().'/contact', ['name' => 'Bot', 'email' => 'bot@example.ro', 'message' => 'Cumpără acum ieftin.', 'consent' => '1', 'website' => 'http://spam.test']);
     Notification::assertSentOnDemandTimes(ListingMessage::class, 2);

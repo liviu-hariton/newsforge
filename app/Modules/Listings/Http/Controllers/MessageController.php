@@ -54,9 +54,17 @@ final readonly class MessageController
             body: $request->string('message')->trim()->value(),
             site: $newsroom->identity()->name,
             language: $locale,
-            attachment: $cv instanceof UploadedFile ? ['name' => 'CV-'.str($request->string('name')->value())->slug()->limit(40, '')->value().'.'.$cv->getClientOriginalExtension(), 'mime' => (string) $cv->getMimeType(), 'data' => (string) $cv->get()] : null,
+            attachment: $cv instanceof UploadedFile ? ['name' => 'CV-'.str($request->string('name')->value())->slug()->limit(40, '')->value().'.'.$this->extension($cv), 'mime' => (string) $cv->getMimeType(), 'data' => (string) $cv->get()] : null,
         ));
 
         return redirect()->to($back)->with('listing_status', __($listing->type === 'job' ? 'listings.contact.applied' : 'listings.contact.sent'));
+    }
+
+    /** The CV's extension as its content shows it (validation allowed only these), never the name the sender gave it. */
+    private function extension(UploadedFile $cv): string
+    {
+        $guessed = $cv->guessExtension();
+
+        return in_array($guessed, ['pdf', 'doc', 'docx', 'odt'], true) ? $guessed : 'pdf';
     }
 }
