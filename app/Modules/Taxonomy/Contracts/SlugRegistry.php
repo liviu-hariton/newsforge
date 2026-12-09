@@ -25,6 +25,15 @@ interface SlugRegistry
      */
     public function claim(string $type, int $id, string $locale, string $path, bool $underReserved = false): void;
 
+    /**
+     * Records an old address of the record (an imported site's permalink): it
+     * redirects (301) to the record's current path. Nothing is taken from
+     * another record, and a reserved single segment is refused.
+     *
+     * @return bool whether the path now redirects to the record
+     */
+    public function redirect(string $type, int $id, string $locale, string $path): bool;
+
     /** Whether the record could claim $path (reserved paths and other owners' current paths are not). */
     public function isAvailable(string $locale, string $path, ?string $type = null, ?int $id = null): bool;
 

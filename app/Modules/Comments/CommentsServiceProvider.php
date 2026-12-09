@@ -6,9 +6,11 @@ namespace App\Modules\Comments;
 
 use App\Enums\Permission;
 use App\Modules\Audience\Data\ReaderDeleted;
+use App\Modules\Comments\Contracts\CommentImport;
 use App\Modules\Comments\Contracts\CommentThreads;
 use App\Modules\Comments\Models\Comment;
 use App\Modules\Comments\Panels\CommentsPanel;
+use App\Modules\Comments\Support\ImportedComments;
 use App\Modules\Comments\Support\Threads;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\ModuleServiceProvider;
@@ -29,6 +31,7 @@ final class CommentsServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->scoped(CommentThreads::class, Threads::class);
+        $this->app->bind(CommentImport::class, ImportedComments::class);
     }
 
     #[Override]

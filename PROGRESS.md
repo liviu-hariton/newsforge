@@ -68,7 +68,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 ## Phase 4 — Listings and launch
 
 - [x] Listings: events, classifieds, jobs; submission, payment, moderation, expiry, markup — done 2026-12-09 (reader submissions from the account, approval before publishing, payment after approval with invoices, promotion, renewal, hourly expiry with reminders, e-mail contact relay with CV, events calendar and `.ics`, Event and JobPosting markup, listings sitemap, reports and statements of reasons, transparency figures; Gazeta Deltei demo listings; planning items linked to events)
-- [ ] WordPress importer (WXR and REST)
+- [x] WordPress importer (WXR and REST) — done 2026-12-09 (export file or public REST API; posts, pages, authors, categories, tags, images, galleries, embeds, comments; original dates; 301s from old addresses; queued in batches with progress and stop; re-runs bring only what is new; console command)
 - [ ] REST API v1 and webhooks
 - [ ] `Ai\Assistant` gate, Article 50 records and labels
 - [ ] Security review

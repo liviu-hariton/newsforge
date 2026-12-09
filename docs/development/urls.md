@@ -3,6 +3,7 @@
 Every public path resolves through the slug registry (`Taxonomy\Contracts\SlugRegistry`, table `slugs`): one row per path and edition, with the record that owns it (`sluggable_type`, `sluggable_id`) and whether it is that record's current path.
 
 - `claim($type, $id, $locale, $path)` makes a path the record's current one. Its previous path stays with `is_current = false` and answers 301. Another record's current path cannot be taken (`SlugTaken`); another record's old path can, and its redirect goes.
+- `redirect($type, $id, $locale, $path)` records an old address (an imported site's permalink) that answers 301 to the record's current path; it never takes a path from another record.
 - `retire($type, $id)` drops a record's current paths: its old addresses answer 410.
 - `isAvailable()` checks a path without claiming it (forms). Reserved first segments come from `config('newsforge.reserved_paths')` plus every interface locale, which prefix the editions.
 - `url()` / `urls()` build absolute URLs with the edition prefix; `urls()` gives every edition for hreflang, the default first.

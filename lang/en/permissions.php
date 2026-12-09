@@ -52,6 +52,7 @@ return [
         'media.upload' => 'Upload and use images from the library',
         'media.manage' => 'Change and delete any image in the library',
         'system.view' => 'See system health and queues',
+        'import.run' => 'Import a WordPress site (stories, pages, authors, images, comments)',
     ],
 
     'roles' => [

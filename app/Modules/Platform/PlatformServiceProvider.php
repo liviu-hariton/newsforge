@@ -23,6 +23,7 @@ use App\Modules\Platform\Contracts\ExchangeRates;
 use App\Modules\Platform\Contracts\IntegrationLog;
 use App\Modules\Platform\Contracts\MediaDisks;
 use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Platform\Contracts\PublicWeb;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Contracts\StaffNotifier;
@@ -42,6 +43,7 @@ use App\Modules\Platform\Notifications\DatabaseStaffNotifier;
 use App\Modules\Platform\Scheduler\Registry;
 use App\Modules\Platform\Storage\ConfiguredMediaDisks;
 use App\Modules\Platform\Storage\S3Disks;
+use App\Modules\Platform\Web\PinnedWeb;
 use App\Modules\Platform\Webhooks\WebhookRegistry;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Routing\Router;
@@ -64,6 +66,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(WebhookHandlers::class, WebhookRegistry::class);
         $this->app->bind(IntegrationLog::class, DatabaseIntegrationLog::class);
         $this->app->bind(MediaDisks::class, ConfiguredMediaDisks::class);
+        $this->app->bind(PublicWeb::class, PinnedWeb::class);
     }
 
     #[Override]

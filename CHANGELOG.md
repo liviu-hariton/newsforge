@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- Import from WordPress (Settings → Import from WordPress, or `php artisan newsforge:import-wordpress`): from an export file or the site's REST API, posts, pages, authors, categories, tags, images, galleries, embeds and comments, with the original dates and 301 redirects from the old addresses. Runs on the queue with progress, can be stopped, and brings only what is new when run again. Commenters' e-mail addresses are not kept.
 - Listings: events, classifieds and jobs, posted by readers with a confirmed account or by the newsroom. Approval before anything goes up, payment after approval when the newsroom charges (invoiced like memberships), promotion, renewal, hourly expiry with reminders, the contact relay (messages and job applications by e-mail, nothing kept), an events calendar and `.ics` downloads, `Event` and `JobPosting` markup, the listings sitemap, reports for everyone and statements of reasons (DSA Art. 16 and 17), and the figures in the transparency report.
 - Planning: link an item to an event; the published story appears on the event's page.
 - Laravel 13 application on PHP 8.5 and PostgreSQL 18, with the `citext`, `unaccent`, `pg_trgm` and `ltree` extensions.

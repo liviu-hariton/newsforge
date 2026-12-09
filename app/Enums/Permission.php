@@ -63,6 +63,7 @@ enum Permission: string
 
     // System
     case SystemView = 'system.view';
+    case ImportRun = 'import.run';
 
     public function group(): PermissionGroup
     {
@@ -71,7 +72,7 @@ enum Permission: string
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
             self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
-            self::SystemView => PermissionGroup::System,
+            self::SystemView, self::ImportRun => PermissionGroup::System,
         };
     }
 
@@ -84,7 +85,7 @@ enum Permission: string
     public function defaultRoles(): array
     {
         return match ($this) {
-            self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView => [],
+            self::UsersManage, self::RolesManage, self::SettingsManage, self::SchedulerManage, self::SystemView, self::ImportRun => [],
             self::ContentCreate => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer, SystemRole::Contributor],
             self::ContentEditAny, self::ContentCorrect => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor],
             self::ContentPublish, self::ContentUnpublish => [SystemRole::EditorInChief, SystemRole::DeskEditor],

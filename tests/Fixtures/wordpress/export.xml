@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- A small WordPress export (WXR 1.2) of a made-up local paper, for the importer's tests. -->
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>Ziarul Vechi</title>
+	<link>https://vechi.example.ro</link>
+	<language>ro-RO</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://vechi.example.ro</wp:base_site_url>
+	<wp:base_blog_url>https://vechi.example.ro</wp:base_blog_url>
+
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[ana]]></wp:author_login><wp:author_email><![CDATA[ana@vechi.example.ro]]></wp:author_email><wp:author_display_name><![CDATA[Ana Popescu]]></wp:author_display_name><wp:author_first_name><![CDATA[Ana]]></wp:author_first_name><wp:author_last_name><![CDATA[Popescu]]></wp:author_last_name></wp:author>
+	<wp:author><wp:author_id>2</wp:author_id><wp:author_login><![CDATA[mihai]]></wp:author_login><wp:author_email><![CDATA[mihai@vechi.example.ro]]></wp:author_email><wp:author_display_name><![CDATA[Mihai Ionescu]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+
+	<wp:category><wp:term_id>1</wp:term_id><wp:category_nicename><![CDATA[uncategorized]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[Uncategorized]]></wp:cat_name></wp:category>
+	<wp:category><wp:term_id>2</wp:term_id><wp:category_nicename><![CDATA[stiri]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[Știri]]></wp:cat_name><wp:category_description><![CDATA[Ce se întâmplă în județ]]></wp:category_description></wp:category>
+	<wp:category><wp:term_id>3</wp:term_id><wp:category_nicename><![CDATA[local]]></wp:category_nicename><wp:category_parent><![CDATA[stiri]]></wp:category_parent><wp:cat_name><![CDATA[Local]]></wp:cat_name></wp:category>
+	<wp:category><wp:term_id>4</wp:term_id><wp:category_nicename><![CDATA[sport-local]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[Sport &amp; timp liber]]></wp:cat_name></wp:category>
+
+	<wp:tag><wp:term_id>10</wp:term_id><wp:tag_slug><![CDATA[apa]]></wp:tag_slug><wp:tag_name><![CDATA[Apă]]></wp:tag_name></wp:tag>
+	<wp:tag><wp:term_id>11</wp:term_id><wp:tag_slug><![CDATA[primarie]]></wp:tag_slug><wp:tag_name><![CDATA[Primărie]]></wp:tag_name></wp:tag>
+	<wp:tag><wp:term_id>12</wp:term_id><wp:tag_slug><![CDATA[nefolosita]]></wp:tag_slug><wp:tag_name><![CDATA[Nefolosită]]></wp:tag_name></wp:tag>
+
+	<item>
+		<title>port</title>
+		<link>https://vechi.example.ro/2024/05/03/apa-calda-revine/port/</link>
+		<dc:creator><![CDATA[ana]]></dc:creator>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Portul Tulcea, dimineața]]></excerpt:encoded>
+		<wp:post_id>10</wp:post_id>
+		<wp:post_date_gmt><![CDATA[2024-05-03 06:00:00]]></wp:post_date_gmt>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>100</wp:post_parent>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:attachment_url><![CDATA[https://vechi.example.ro/wp-content/uploads/2024/05/port.jpg]]></wp:attachment_url>
+		<wp:postmeta><wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key><wp:meta_value><![CDATA[Bărci în portul Tulcea]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>dig</title>
+		<link>https://vechi.example.ro/dig/</link>
+		<dc:creator><![CDATA[ana]]></dc:creator>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>11</wp:post_id>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:attachment_url><![CDATA[https://vechi.example.ro/wp-content/uploads/2024/05/dig.jpg]]></wp:attachment_url>
+	</item>
+
+	<item>
+		<title>Apa caldă revine în cartierul Neptun</title>
+		<link>https://vechi.example.ro/2024/05/03/apa-calda-revine/</link>
+		<dc:creator><![CDATA[ana]]></dc:creator>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->Furnizorul a anunțat <strong>vineri</strong> că lucrările s-au încheiat.
+Echipele au lucrat toată noaptea.
+
+[caption id="attachment_10" align="aligncenter" width="1024"]<a href="https://vechi.example.ro/wp-content/uploads/2024/05/port.jpg"><img class="size-large wp-image-10" src="https://vechi.example.ro/wp-content/uploads/2024/05/port-1024x768.jpg" alt="" width="1024" height="768" /></a> Portul la răsărit[/caption]
+
+Detalii în <a href="https://vechi.example.ro/2024/04/20/avarie-pe-magistrala/">articolul despre avarie</a> și pe <a href="https://primaria.example.ro/anunt">site-ul primăriei</a>.
+
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+<h3>Ce urmează</h3>
+<ul>
+<li>verificări în blocuri</li>
+<li>program normal de luni</li>
+</ul>
+
+[gallery ids="10,11"]
+
+<img src="https://alt.example.com/imagine.jpg" alt="De pe alt site" />
+
+[foto] Imagine de arhivă.
+
+[contact-form-7 id="5" title="Contact"]
+
+<script>alert('x')</script><!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[Locuitorii din Neptun au din nou apă caldă după trei zile.]]></excerpt:encoded>
+		<wp:post_id>100</wp:post_id>
+		<wp:post_date><![CDATA[2024-05-03 09:30:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2024-05-03 06:30:00]]></wp:post_date_gmt>
+		<wp:post_modified_gmt><![CDATA[2024-05-04 08:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[open]]></wp:comment_status>
+		<wp:post_name><![CDATA[apa-calda-revine]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<category domain="category" nicename="local"><![CDATA[Local]]></category>
+		<category domain="category" nicename="sport-local"><![CDATA[Sport &amp; timp liber]]></category>
+		<category domain="post_tag" nicename="apa"><![CDATA[Apă]]></category>
+		<category domain="post_tag" nicename="primarie"><![CDATA[Primărie]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key><wp:meta_value><![CDATA[11]]></wp:meta_value></wp:postmeta>
+		<wp:comment><wp:comment_id>1</wp:comment_id><wp:comment_author><![CDATA[Ion]]></wp:comment_author><wp:comment_author_email><![CDATA[ion@example.ro]]></wp:comment_author_email><wp:comment_author_IP><![CDATA[192.0.2.10]]></wp:comment_author_IP><wp:comment_date_gmt><![CDATA[2024-05-03 07:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[În sfârșit! <b>Mulțumim</b>.]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent></wp:comment>
+		<wp:comment><wp:comment_id>2</wp:comment_id><wp:comment_author><![CDATA[Maria]]></wp:comment_author><wp:comment_author_email><![CDATA[maria@example.ro]]></wp:comment_author_email><wp:comment_date_gmt><![CDATA[2024-05-03 07:10:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[La noi încă nu e.]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[]]></wp:comment_type><wp:comment_parent>1</wp:comment_parent></wp:comment>
+		<wp:comment><wp:comment_id>3</wp:comment_id><wp:comment_author><![CDATA[Ion]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2024-05-03 07:20:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Pe ce stradă?]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>2</wp:comment_parent></wp:comment>
+		<wp:comment><wp:comment_id>4</wp:comment_id><wp:comment_author><![CDATA[Anonim]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2024-05-03 08:00:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Comentariu în așteptare]]></wp:comment_content><wp:comment_approved><![CDATA[0]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent></wp:comment>
+		<wp:comment><wp:comment_id>5</wp:comment_id><wp:comment_author><![CDATA[Spammer]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2024-05-03 08:10:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Cumpără acum]]></wp:comment_content><wp:comment_approved><![CDATA[spam]]></wp:comment_approved><wp:comment_type><![CDATA[comment]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent></wp:comment>
+		<wp:comment><wp:comment_id>6</wp:comment_id><wp:comment_author><![CDATA[Alt blog]]></wp:comment_author><wp:comment_date_gmt><![CDATA[2024-05-03 08:20:00]]></wp:comment_date_gmt><wp:comment_content><![CDATA[Pingback]]></wp:comment_content><wp:comment_approved><![CDATA[1]]></wp:comment_approved><wp:comment_type><![CDATA[pingback]]></wp:comment_type><wp:comment_parent>0</wp:comment_parent></wp:comment>
+	</item>
+
+	<item>
+		<title>Ciornă nepublicată</title>
+		<link>https://vechi.example.ro/?p=101</link>
+		<dc:creator><![CDATA[mihai]]></dc:creator>
+		<content:encoded><![CDATA[Text de lucru.]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>101</wp:post_id>
+		<wp:post_date_gmt><![CDATA[0000-00-00 00:00:00]]></wp:post_date_gmt>
+		<wp:post_name><![CDATA[]]></wp:post_name>
+		<wp:status><![CDATA[draft]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<category domain="category" nicename="uncategorized"><![CDATA[Uncategorized]]></category>
+	</item>
+
+	<item>
+		<title>Programul sărbătorilor de iarnă</title>
+		<link>https://vechi.example.ro/2030/12/01/programul-sarbatorilor/</link>
+		<dc:creator><![CDATA[mihai]]></dc:creator>
+		<content:encoded><![CDATA[Programul complet al instituțiilor.]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>102</wp:post_id>
+		<wp:post_date_gmt><![CDATA[2030-12-01 08:00:00]]></wp:post_date_gmt>
+		<wp:post_name><![CDATA[programul-sarbatorilor]]></wp:post_name>
+		<wp:status><![CDATA[future]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<category domain="category" nicename="stiri"><![CDATA[Știri]]></category>
+	</item>
+
+	<item>
+		<title>Doar pentru abonați</title>
+		<link>https://vechi.example.ro/2024/05/10/doar-abonati/</link>
+		<dc:creator><![CDATA[ana]]></dc:creator>
+		<content:encoded><![CDATA[Text protejat.]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>103</wp:post_id>
+		<wp:post_date_gmt><![CDATA[2024-05-10 08:00:00]]></wp:post_date_gmt>
+		<wp:post_name><![CDATA[doar-abonati]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[secret]]></wp:post_password>
+	</item>
+
+	<item>
+		<title>Despre noi</title>
+		<link>https://vechi.example.ro/despre-noi/</link>
+		<dc:creator><![CDATA[ana]]></dc:creator>
+		<content:encoded><![CDATA[<p>Suntem un ziar local din <em>Tulcea</em>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>200</wp:post_id>
+		<wp:post_date_gmt><![CDATA[2019-01-01 10:00:00]]></wp:post_date_gmt>
+		<wp:post_name><![CDATA[despre-noi]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+	</item>
+
+	<item>
+		<title>Acasă</title>
+		<link>https://vechi.example.ro/acasa/</link>
+		<wp:post_id>300</wp:post_id>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+	</item>
+</channel>
+</rss>

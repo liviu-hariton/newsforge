@@ -46,6 +46,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [SEO and AI crawlers](admin/seo-and-ai.md)
 - [Search](admin/search.md)
 - [Integrations](admin/integrations.md)
+- [Importing from WordPress](admin/import.md): export file or REST API, what arrives, redirects, the console command
 - [Storage](admin/storage.md)
 
 More guides are added as the features land.

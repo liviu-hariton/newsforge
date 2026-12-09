@@ -7,12 +7,14 @@ import '@tabler/core/js/src/tooltip';
 
 import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
+import { initRefresh } from './refresh';
 import { initSearchShortcut } from './search-shortcut';
 import { initThemeSwitch } from './theme';
 
 initThemeSwitch();
 initSearchShortcut();
 initConfirm();
+initRefresh();
 
 // Pinning stories on a front: search published stories, keep an ordered list.
 document.addEventListener('alpine:init', () => {

@@ -997,3 +997,40 @@ $stage-kinds: (
         background: var(--primary);
     }
 }
+
+// Import: what an import brought in, as a row of counts that wraps (4 across, 2 on a phone).
+.nf-import-counts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+
+    @media (min-width: 576px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    dt {
+        color: var(--secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+}
+
+// The newest warnings first, in a list that scrolls instead of stretching the page.
+.nf-import-warnings {
+    max-height: 28rem;
+    overflow-y: auto;
+}
+
+// A table that scrolls sideways keeps its visually hidden labels inside it: they are absolutely
+// positioned, and would otherwise widen the whole page on a phone.
+.table-responsive {
+    position: relative;
+}

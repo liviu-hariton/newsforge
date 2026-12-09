@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Modules\Media;
 
 use App\Enums\Permission;
+use App\Modules\Media\Contracts\MediaImport;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\Media\Library\EloquentMediaLibrary;
+use App\Modules\Media\Library\ImportedMedia;
 use App\Modules\Media\Library\UsageRegistry;
 use App\Modules\Media\Models\MediaItem;
 use App\Modules\ModuleServiceProvider;
@@ -25,6 +27,7 @@ final class MediaServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(MediaLibrary::class, EloquentMediaLibrary::class);
+        $this->app->bind(MediaImport::class, ImportedMedia::class);
         $this->app->singleton(MediaUsages::class, UsageRegistry::class);
     }
 

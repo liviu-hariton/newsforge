@@ -23,6 +23,29 @@ final readonly class DatabaseSlugRegistry implements SlugRegistry
         private SlugPathCache $cache,
     ) {}
 
+    public function redirect(string $type, int $id, string $locale, string $path): bool
+    {
+        $path = $this->normalise($path);
+
+        if ($path === '' || mb_strlen($path) > 500 || ($this->isReserved($path) && ! str_contains($path, '/'))) {
+            return false;
+        }
+
+        $this->cache->forget($type, $id);
+
+        return $this->db->transaction(static function () use ($type, $id, $locale, $path): bool {
+            $existing = Slug::query()->where('locale', $locale)->whereRaw('path = ?::citext', [$path])->lockForUpdate()->first();
+
+            if ($existing !== null) {
+                return $existing->sluggable_type === $type && $existing->sluggable_id === $id;
+            }
+
+            Slug::query()->create(['locale' => $locale, 'path' => $path, 'sluggable_type' => $type, 'sluggable_id' => $id, 'is_current' => false]);
+
+            return true;
+        });
+    }
+
     public function claim(string $type, int $id, string $locale, string $path, bool $underReserved = false): void
     {
         $this->cache->forget($type, $id);
