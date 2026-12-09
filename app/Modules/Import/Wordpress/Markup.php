@@ -26,7 +26,7 @@ final class Markup
      */
     public static function prepare(string $html, bool $rendered, string $site, Closure $media, Closure $gallery): string
     {
-        $html = (string) preg_replace('/<!--\s*\/?wp:.*?-->/s', '', $html);
+        $html = self::unmarked((string) preg_replace('/<!--\s*\/?wp:.*?-->/s', '', $html));
 
         if (! $rendered) {
             $html = self::autop(self::shortcodes($html));
@@ -124,6 +124,37 @@ final class Markup
         }
 
         return ($path === '' ? '/' : $path).(isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
+    }
+
+    /**
+     * The source's own copies of the markers the importer writes are dropped
+     * first: only the importer may point a story at library media (an
+     * imported post naming data-nf-media="42" would otherwise show any
+     * image, embargoed ones included). Parsed rather than matched, so no
+     * spelling of an attribute gets past.
+     */
+    private static function unmarked(string $html): string
+    {
+        if (stripos($html, 'data-nf-') === false && stripos($html, 'data-wp-') === false) {
+            return $html;
+        }
+
+        $dom = HTMLDocument::createFromString('<!DOCTYPE html><html><body>'.$html.'</body></html>', LIBXML_NOERROR, 'UTF-8');
+        $body = $dom->body;
+
+        if (! $body instanceof Element) {
+            return '';
+        }
+
+        foreach ($body->querySelectorAll('*') as $element) {
+            foreach (iterator_to_array($element->attributes) as $attribute) {
+                if (str_starts_with($attribute->name, 'data-nf-') || str_starts_with($attribute->name, 'data-wp-')) {
+                    $element->removeAttribute($attribute->name);
+                }
+            }
+        }
+
+        return $body->innerHTML;
     }
 
     private static function shortcodes(string $html): string

@@ -13,6 +13,7 @@ use App\Modules\Import\Actions\StartImport;
 use App\Modules\Import\Jobs\RunImport;
 use App\Modules\Import\Models\ImportRun;
 use App\Modules\Import\Support\WordpressImporter;
+use App\Modules\Import\Wordpress\Markup;
 use App\Modules\Media\Models\MediaItem;
 use App\Modules\Platform\Contracts\PublicWeb;
 use App\Modules\Platform\Storage\PublicAddress;
@@ -283,4 +284,21 @@ it('turns HTML into body blocks, leaving out what Newsforge does not render', fu
         ->and($doc['content'][0]['attrs']['level'])->toBe(2)
         ->and($doc['content'][2]['attrs']['start'])->toBe(3)
         ->and(collect($doc['content'][1]['content'])->flatMap(fn (array $n): array => $n['marks'] ?? [])->pluck('attrs.href')->filter()->values()->all())->toBe(['/bun']);
+});
+
+it('never lets imported text point at media the import did not bring', function (): void {
+    $secret = MediaItem::query()->value('id') ?? 4242;
+    $html = '<p>Text</p><img/data-nf-media="'.$secret.'" src="https://alt.example.com/x.jpg"><div DATA-NF-GALLERY="'.$secret.','.$secret.'"></div><figure data-nf-embed="https://www.youtube.com/watch?v=x"></figure>[gallery ids="1"]<span data-wp-gallery="10">x</span>';
+    $asked = [];
+    $prepared = Markup::prepare($html, false, 'https://vechi.example.ro', static fn (): ?int => null, static function (array $ids) use (&$asked): array {
+        $asked[] = $ids;
+
+        return [];
+    });
+    $doc = HtmlImport::document($prepared);
+
+    expect($prepared)->not->toContain((string) $secret)
+        ->and(array_column($doc['content'], 'type'))->not->toContain('nfImage')
+        ->and(array_column($doc['content'], 'type'))->not->toContain('nfGallery')
+        ->and($asked)->toBe([['1']]);
 });
