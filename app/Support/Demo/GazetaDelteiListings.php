@@ -1,0 +1,169 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Support\Demo;
+
+use App\Modules\Listings\Actions\Publication;
+use App\Modules\Listings\Models\Listing;
+use App\Modules\Listings\Models\ListingCategory;
+use App\Modules\Listings\Support\Photos;
+use Carbon\CarbonImmutable;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
+
+/**
+ * The demo newsroom's events, classifieds and jobs: invented, like everything
+ * in Gazeta Deltei. Built with the module's own publishing step, so expiry,
+ * promotion and the public pages work as for a real newsroom.
+ */
+final readonly class GazetaDelteiListings
+{
+    /** @var array<string, array<string, array{ro: string, en: string}>> */
+    private const array CATEGORIES = [
+        'event' => [
+            'concerte' => ['ro' => 'Concerte', 'en' => 'Concerts'],
+            'targuri' => ['ro' => 'Târguri', 'en' => 'Fairs'],
+            'comunitate' => ['ro' => 'Comunitate', 'en' => 'Community'],
+            'natura' => ['ro' => 'Natură', 'en' => 'Nature'],
+        ],
+        'classified' => [
+            'imobiliare' => ['ro' => 'Imobiliare', 'en' => 'Property'],
+            'barci' => ['ro' => 'Bărci și pescuit', 'en' => 'Boats and fishing'],
+            'auto' => ['ro' => 'Auto', 'en' => 'Cars'],
+            'casa' => ['ro' => 'Casă și grădină', 'en' => 'Home and garden'],
+        ],
+        'job' => [
+            'productie' => ['ro' => 'Producție', 'en' => 'Production'],
+            'turism' => ['ro' => 'Turism', 'en' => 'Tourism'],
+            'sanatate' => ['ro' => 'Sănătate', 'en' => 'Health'],
+        ],
+    ];
+
+    public function __construct(private Publication $publication, private Photos $photos) {}
+
+    /** @return int how many listings were built */
+    public function build(?int $userId = null): int
+    {
+        $categories = [];
+
+        foreach (self::CATEGORIES as $type => $names) {
+            foreach (array_keys($names) as $position => $slug) {
+                $categories[$type][$slug] = ListingCategory::query()->create(['type' => $type, 'name' => $names[$slug], 'slug' => $slug, 'position' => $position])->id;
+            }
+        }
+
+        $today = CarbonImmutable::now(config()->string('app.timezone'))->startOfDay();
+        $rows = [
+            ...array_map(static fn (array $row): array => ['event', $row], $this->events($today)),
+            ...array_map(static fn (array $row): array => ['classified', $row], $this->classifieds()),
+            ...array_map(static fn (array $row): array => ['job', $row], $this->jobs($today)),
+        ];
+
+        foreach ($rows as $seed => [$type, $row]) {
+            $this->make($type, $categories[$type] ?? [], $row, $userId, $seed);
+        }
+
+        return count($rows);
+    }
+
+    /**
+     * One listing: the row's own fields, plus its category, an optional
+     * illustration ("scene") and promotion days, then published.
+     *
+     * @param  array<string, int>  $categories  the type's categories by slug
+     * @param  array<string, mixed>  $row
+     */
+    private function make(string $type, array $categories, array $row, ?int $userId, int $seed): void
+    {
+        $category = is_string($row['category'] ?? null) ? ($categories[$row['category']] ?? null) : null;
+        $scene = is_string($row['scene'] ?? null) ? $row['scene'] : null;
+        $featured = is_int($row['featured'] ?? null) ? $row['featured'] : 0;
+        unset($row['category'], $row['scene'], $row['featured']);
+
+        $listing = new Listing;
+
+        foreach ([
+            'type' => $type,
+            'status' => 'pending',
+            'locale' => 'ro',
+            'category_id' => $category,
+            'slug' => Str::slug(is_string($row['title'] ?? null) ? $row['title'] : ''),
+            'user_id' => $userId,
+            'contact_name' => 'Redacția Gazeta Deltei',
+            'contact_email' => 'anunturi@gazeta-deltei.test',
+            'country' => 'RO',
+            'region' => 'Tulcea',
+            'featured_days' => $featured,
+            'submitted_at' => now(),
+            ...$row,
+        ] as $field => $value) {
+            $listing->setAttribute($field, $value);
+        }
+
+        $listing->save();
+
+        if ($scene !== null) {
+            $path = sys_get_temp_dir().'/nf-demo-listing-'.bin2hex(random_bytes(6)).'.jpg';
+            file_put_contents($path, SampleImages::scene($scene, 40 + $seed));
+            $this->photos->add($listing, [new UploadedFile($path, 'anunt.jpg', 'image/jpeg', null, true)]);
+        }
+
+        $this->publication->publish($listing);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function events(CarbonImmutable $today): array
+    {
+        $saturday = $today->next(CarbonImmutable::SATURDAY);
+
+        return [
+            ['category' => 'concerte', 'title' => 'Concert caritabil pentru familiile din Crișan', 'venue' => 'Casa de Cultură Tulcea', 'street' => 'Str. Isaccei 20', 'locality' => 'Tulcea', 'latitude' => 45.178, 'longitude' => 28.805, 'starts_at' => $saturday->setTime(19, 0), 'ends_at' => $saturday->setTime(21, 30), 'price' => 0, 'organiser' => 'Asociația Delta Unită', 'featured' => 7,
+                'body' => "Trupe din Tulcea și din Sulina cântă pentru familiile care și-au pierdut casele la apele mari din primăvară.\n\nIntrarea este liberă; la ușă se strâng donații. Banii ajung la cele 14 familii din Crișan prin asociație, care publică lista cheltuielilor."],
+            ['category' => 'targuri', 'title' => 'Târgul de pește și produse locale', 'venue' => 'Faleza Dunării', 'locality' => 'Tulcea', 'starts_at' => $today->addDays(2)->setTime(9, 0), 'ends_at' => $today->addDays(2)->setTime(15, 0), 'price' => 0, 'recurrence' => 'weekly', 'recurrence_until' => $today->addMonths(3), 'organiser' => 'Primăria Tulcea',
+                'body' => "Pescari și producători din Deltă vând direct: pește proaspăt și afumat, miere, brânzeturi și dulcețuri.\n\nTârgul se ține în fiecare săptămână, cu excepția zilelor cu cod de vreme rea."],
+            ['category' => 'natura', 'title' => 'Tură de observat păsări la lacul Fortuna', 'venue' => 'Debarcaderul Maliuc', 'locality' => 'Maliuc', 'starts_at' => $today->addDays(5)->setTime(6, 30), 'ends_at' => $today->addDays(5)->setTime(11, 0), 'price' => 12000, 'currency' => 'RON', 'ticket_url' => 'https://example.org/bilete-fortuna', 'organiser' => 'Clubul Ornitologic Delta',
+                'body' => "O dimineață cu barca pe canalele dinspre lacul Fortuna, cu un ghid al clubului. Locuri pentru 12 persoane; binoclurile se împrumută.\n\nÎmbrăcați-vă în straturi: dimineața pe apă e rece chiar și în sezonul cald."],
+            ['category' => 'comunitate', 'title' => 'Ședință publică: planul de apărare împotriva inundațiilor', 'venue' => 'Căminul cultural', 'street' => 'Str. Principală 1', 'locality' => 'Mila 23', 'starts_at' => $today->addDays(9)->setTime(17, 0), 'ends_at' => $today->addDays(9)->setTime(19, 0), 'price' => 0, 'organiser' => 'Consiliul Local Crișan',
+                'body' => 'Primăria prezintă planul pentru digurile din zonă și răspunde la întrebări. Locuitorii pot depune propuneri scrise până la ședință.'],
+            ['category' => 'concerte', 'title' => 'Seară de muzică lipovenească', 'venue' => 'Biserica de rit vechi, curtea', 'locality' => 'Jurilovca', 'starts_at' => $today->addDays(16)->setTime(18, 0), 'price' => 2500, 'currency' => 'RON', 'organiser' => 'Comunitatea Rușilor Lipoveni Jurilovca',
+                'body' => 'Corul comunității cântă piese tradiționale, urmate de o masă cu preparate pescărești. Biletul include masa.'],
+            ['category' => 'comunitate', 'title' => 'Atelier online: cum ceri despăgubiri după inundații', 'online' => true, 'online_url' => 'https://example.org/atelier-despagubiri', 'starts_at' => $today->addDays(4)->setTime(18, 30), 'ends_at' => $today->addDays(4)->setTime(19, 30), 'price' => 0, 'organiser' => 'Gazeta Deltei',
+                'body' => 'Un jurist explică pașii pentru asigurare și pentru ajutorul de la stat, ce acte trebuie păstrate și termenele. Întrebările se pun în chat.'],
+        ];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function classifieds(): array
+    {
+        return [
+            ['category' => 'imobiliare', 'title' => 'Casă cu ponton, Murighiol, 80 m²', 'offer' => 'sale', 'seller' => 'private', 'locality' => 'Murighiol', 'price' => 6500000, 'currency' => 'EUR', 'negotiable' => true, 'scene' => 'harbour', 'contact_phone' => '0740 000 111', 'featured' => 7,
+                'body' => "Casă din cărămidă, renovată în 2022, cu trei camere, bucătărie și baie. Ponton propriu pe canal, curte de 600 m².\n\nActe la zi, intabulată. Vizionări în weekend."],
+            ['category' => 'barci', 'title' => 'Barcă de pescuit 4,5 m cu motor de 25 CP', 'offer' => 'sale', 'seller' => 'private', 'locality' => 'Sulina', 'price' => 1450000, 'currency' => 'RON', 'scene' => 'harbour',
+                'body' => "Barcă din fibră, motor în patru timpi revizuit anul acesta. Se vinde cu remorcă și două vâsle.\n\nSe poate vedea pe apă, la Sulina."],
+            ['category' => 'casa', 'title' => 'Lemne de foc, salcâm uscat', 'offer' => 'sale', 'seller' => 'business', 'locality' => 'Tulcea', 'price' => 35000, 'currency' => 'RON', 'scene' => 'field',
+                'body' => 'Salcâm tăiat și despicat, uscat un an. Prețul este pentru un metru ster; transport gratuit în Tulcea pentru minimum trei metri.'],
+            ['category' => 'imobiliare', 'title' => 'Apartament 2 camere de închiriat, zona Faleză', 'offer' => 'rent', 'seller' => 'private', 'locality' => 'Tulcea', 'price' => 230000, 'currency' => 'RON', 'scene' => 'town',
+                'body' => "Etajul 3 din 4, mobilat, centrală proprie. Contract pe minimum un an, o garanție.\n\nNu se acceptă animale."],
+            ['category' => 'casa', 'title' => 'Ofer gratuit: mobilă de bucătărie', 'offer' => 'free', 'seller' => 'private', 'locality' => 'Mahmudia', 'scene' => 'town',
+                'body' => 'Corpuri de bucătărie în stare bună, se ridică de la domiciliu până la sfârșitul lunii.'],
+            ['category' => 'auto', 'title' => 'Caut remorcă pentru barcă', 'offer' => 'wanted', 'seller' => 'private', 'locality' => 'Tulcea', 'price' => 300000, 'currency' => 'RON',
+                'body' => 'Caut remorcă înmatriculată pentru o barcă de 5 m. Ofer până la suma de mai sus, în funcție de stare.'],
+        ];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function jobs(CarbonImmutable $today): array
+    {
+        return [
+            ['category' => 'productie', 'title' => 'Operator linie de producție (80 de posturi)', 'employer' => 'Fabrica de conserve Babadag', 'employment' => 'full_time', 'locality' => 'Babadag', 'price' => 380000, 'price_max' => 450000, 'price_unit' => 'month', 'currency' => 'RON', 'deadline' => $today->addDays(20), 'featured' => 7,
+                'body' => "Fabrica angajează pentru sezonul de toamnă și pe termen nedeterminat. Nu este nevoie de experiență; instruirea se face la angajare.\n\nOferim transport din Tulcea și din comunele din jur, masă caldă și bonusuri de producție."],
+            ['category' => 'turism', 'title' => 'Ghid turistic cu barca, sezonul 2027', 'employer' => 'Pensiunea Lotca', 'employment' => 'temporary', 'locality' => 'Crișan', 'price' => 6000, 'price_unit' => 'hour', 'currency' => 'RON', 'deadline' => $today->addDays(45),
+                'body' => "Căutăm doi ghizi pentru turele cu barca, din aprilie până în octombrie. Permis de conducere ambarcațiuni obligatoriu; engleza este un avantaj.\n\nCazare asigurată în pensiune."],
+            ['category' => 'sanatate', 'title' => 'Asistent medical, dispensarul comunal', 'employer' => 'Primăria Comunei Crișan', 'employment' => 'full_time', 'locality' => 'Crișan', 'price' => 520000, 'price_unit' => 'month', 'currency' => 'RON', 'apply_url' => 'https://example.org/concurs-asistent',
+                'body' => 'Concurs pentru un post de asistent medical generalist. Dosarele se depun la registratura primăriei; condițiile complete sunt în anunțul oficial.'],
+            ['category' => 'turism', 'title' => 'Bucătar pentru restaurant pescăresc', 'employer' => 'Restaurant Cherhana', 'employment' => 'part_time', 'locality' => 'Jurilovca',
+                'body' => 'Restaurant cu specific pescăresc caută bucătar pentru weekend. Program de vineri până duminică.'],
+        ];
+    }
+}

@@ -35,6 +35,8 @@ return [
         'comments.moderate' => 'Moderează comentariile și raportările',
         'comments.manage' => 'Stabilește regulile comentariilor',
         'polls.manage' => 'Creează și închide sondaje',
+        'listings.moderate' => 'Aprobă, respinge și elimină anunțuri; răspunde la raportări',
+        'listings.manage' => 'Scrie anunțuri, gestionează categoriile, prețurile și setările anunțurilor',
         'ads.manage' => 'Gestionează campaniile de reclame',
         'analytics.view' => 'Vede numărul de citiri și rapoartele',
         'tips.manage' => 'Configurează pagina de ponturi și șterge ponturi',

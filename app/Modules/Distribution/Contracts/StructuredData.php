@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Distribution\Contracts;
 
 use App\Modules\Distribution\Data\ArticleMarkup;
+use App\Modules\Distribution\Data\EventMarkup;
+use App\Modules\Distribution\Data\JobMarkup;
 
 /**
  * The only source of JSON-LD (CLAUDE.md › SEO): each method returns the
@@ -29,6 +31,12 @@ interface StructuredData
      * @return list<array<string, mixed>> an author's page
      */
     public function person(string $name, string $url, ?string $jobTitle, ?string $description, ?string $image, array $sameAs, ?string $email): array;
+
+    /** @return list<array<string, mixed>> an event listing: Event and its breadcrumbs */
+    public function event(EventMarkup $event): array;
+
+    /** @return list<array<string, mixed>> a job listing: JobPosting and its breadcrumbs */
+    public function jobPosting(JobMarkup $job): array;
 
     /** @return array<string, mixed> the NewsMediaOrganization node */
     public function organization(?string $locale = null): array;

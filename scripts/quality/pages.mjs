@@ -94,6 +94,25 @@ export async function pages(base, { admin = true } = {}) {
         list.push({ name: 'donate', url: `${base}/donatii` });
     }
 
+    // Listings: each section the newsroom shows, the events calendar, and one listing of each kind.
+    for (const [name, path, detail] of [['events', '/evenimente', 'event'], ['classifieds', '/anunturi', 'classified'], ['jobs', '/joburi', 'job']]) {
+        if (!(await fetch(`${base}${path}`).catch(() => null))?.ok) {
+            continue;
+        }
+
+        list.push({ name, url: `${base}${path}` });
+
+        if (detail === 'event') {
+            list.push({ name: 'events calendar', url: `${base}${path}?month=${new Date().toISOString().slice(0, 7)}` });
+        }
+
+        const one = await first('listings', (url) => new URL(url).pathname.startsWith(`${path}/`));
+
+        if (one) {
+            list.push({ name: detail, url: one });
+        }
+    }
+
     const english = await fetch(`${base}/en`).catch(() => null);
 
     if (english?.ok) {

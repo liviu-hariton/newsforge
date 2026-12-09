@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Modules\Content\Contracts\Stories;
 use App\Modules\Editorial\Contracts\Desks;
 use App\Modules\Editorial\Data\DeskData;
+use App\Modules\Listings\Contracts\Listings;
+use App\Modules\Listings\Data\EventSummary;
 use App\Modules\Planning\Actions\SaveItem;
 use App\Modules\Planning\Actions\StartStory;
 use App\Modules\Planning\Data\ItemFormat;
@@ -100,11 +102,30 @@ final class PlanningController
             'staff' => User::query()->orderBy('name')->get(['id', 'name']),
             'canAssign' => PlanningRules::canAssign($user),
             'story' => $item->article_id !== null ? resolve(Stories::class)->find($item->article_id) : null,
+            'events' => $this->events($item),
         ]);
     }
 
     /**
-     * @return array{title: string, angle: ?string, desk_id: ?int, day: ?string, due_at: ?string, length: ?string, format: string, needs_photo: bool, photo_note: ?string, assignee_id?: ?int, photographer_id?: ?int}
+     * Events that have not ended, plus the one already linked.
+     *
+     * @return list<EventSummary>
+     */
+    private function events(PlanningItem $item): array
+    {
+        $listings = resolve(Listings::class);
+        $events = $listings->upcomingEvents(limit: 200);
+        $linked = $item->event_id !== null ? $listings->event($item->event_id) : null;
+
+        if ($linked instanceof EventSummary && ! in_array($linked->id, array_map(static fn (EventSummary $e): int => $e->id, $events), true)) {
+            array_unshift($events, $linked);
+        }
+
+        return $events;
+    }
+
+    /**
+     * @return array{title: string, angle: ?string, desk_id: ?int, day: ?string, due_at: ?string, length: ?string, format: string, needs_photo: bool, photo_note: ?string, event_id: ?int, assignee_id?: ?int, photographer_id?: ?int}
      */
     private function validated(Request $request, User $user): array
     {
@@ -117,6 +138,7 @@ final class PlanningController
             'length' => ['nullable', 'string', 'max:40'],
             'format' => ['required', Rule::enum(ItemFormat::class)],
             'photo_note' => ['nullable', 'string', 'max:300'],
+            'event_id' => ['nullable', 'integer', Rule::exists('listings', 'id')->where('type', 'event')],
             'assignee_id' => ['nullable', 'integer', 'exists:users,id'],
             'photographer_id' => ['nullable', 'integer', 'exists:users,id'],
         ]);
@@ -131,6 +153,7 @@ final class PlanningController
             'format' => $request->string('format')->value(),
             'needs_photo' => $request->boolean('needs_photo'),
             'photo_note' => $request->filled('photo_note') ? $request->string('photo_note')->value() : null,
+            'event_id' => $request->filled('event_id') ? $request->integer('event_id') : null,
         ];
 
         // Without planning rights, a pitch goes only to a desk its author belongs to.

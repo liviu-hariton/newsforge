@@ -47,7 +47,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 - [x] Editorial: desks, configurable stages and transitions, sign-off, notes, state machine — done 2026-11-17 (data-driven workflow, see PLAN › Settled; Content's PublishGate and EditorPanels)
 - [x] Locks and presence over Reverb; revision diff and restore — done 2026-11-17 (heartbeat + Reverb presence channel; paragraph-then-word diff)
-- [x] Planning: ideas, daily budget, assignments, coverage linked to events — done 2026-11-17 (board, pitches, assignments, start the story; linking to events comes with the Events listings in Phase 4)
+- [x] Planning: ideas, daily budget, assignments, coverage linked to events — done 2026-11-17 (board, pitches, assignments, start the story; linking to events done 2026-12-09 with Listings)
 - [x] Embargo and scheduled publish/unpublish — done 2026-11-17 (embargo flag, public-image warning, unpublish_at)
 - [x] Live articles with Reverb updates and LiveBlogPosting markup — done 2026-11-18 (console, summary, key moments, pinned post, new-updates pill; 20 s poll + Reverb)
 - [x] Staff notifications (in-app, email, browser) — done 2026-11-18 (bell, e-mail, browser alerts over Reverb while the admin is open; Web Push stays in 1.x)
@@ -67,7 +67,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## Phase 4 — Listings and launch
 
-- [ ] Listings: events, classifieds, jobs; submission, payment, moderation, expiry, markup
+- [x] Listings: events, classifieds, jobs; submission, payment, moderation, expiry, markup — done 2026-12-09 (reader submissions from the account, approval before publishing, payment after approval with invoices, promotion, renewal, hourly expiry with reminders, e-mail contact relay with CV, events calendar and `.ics`, Event and JobPosting markup, listings sitemap, reports and statements of reasons, transparency figures; Gazeta Deltei demo listings; planning items linked to events)
 - [ ] WordPress importer (WXR and REST)
 - [ ] REST API v1 and webhooks
 - [ ] `Ai\Assistant` gate, Article 50 records and labels

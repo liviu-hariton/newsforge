@@ -43,7 +43,7 @@ final class DemoNewsroomCommand extends Command
         $owner = rescue(static fn (): mixed => User::query()->role(SystemRole::Owner->value)->value('id'), null, report: false);
         $built = $demo->build(is_numeric($owner) ? (int) $owner : null);
 
-        $this->components->info(sprintf('Gazeta Deltei is ready: %d stories, %d pages, %d authors.', $built['articles'], $built['pages'], $built['authors']));
+        $this->components->info(sprintf('Gazeta Deltei is ready: %d stories, %d pages, %d authors, %d listings.', $built['articles'], $built['pages'], $built['authors'], $built['listings']));
 
         return self::SUCCESS;
     }

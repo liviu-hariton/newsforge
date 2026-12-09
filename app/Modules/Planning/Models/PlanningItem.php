@@ -29,13 +29,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $photographer_id
  * @property string|null $photo_note
  * @property int|null $article_id
+ * @property int|null $event_id the event it covers (Listings)
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
  * @property-read User|null $pitcher
  * @property-read User|null $assignee
  * @property-read User|null $photographer
  */
-#[Fillable(['title', 'angle', 'desk_id', 'day', 'due_at', 'length', 'format', 'status', 'source', 'pitched_by', 'assignee_id', 'needs_photo', 'photographer_id', 'photo_note', 'article_id'])]
+#[Fillable(['title', 'angle', 'desk_id', 'day', 'due_at', 'length', 'format', 'status', 'source', 'pitched_by', 'assignee_id', 'needs_photo', 'photographer_id', 'photo_note', 'article_id', 'event_id'])]
 final class PlanningItem extends Model
 {
     /** @return BelongsTo<User, $this> */

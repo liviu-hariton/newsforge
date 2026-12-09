@@ -88,9 +88,10 @@ final readonly class GazetaDeltei
         private SavePage $pages,
         private SaveOwnership $ownership,
         private RebuildSearchIndex $search,
+        private GazetaDelteiListings $listings,
     ) {}
 
-    /** @return array{articles: int, pages: int, authors: int} what was built */
+    /** @return array{articles: int, pages: int, authors: int, listings: int} what was built */
     public function build(?int $userId = null): array
     {
         $this->identity();
@@ -187,9 +188,10 @@ final readonly class GazetaDeltei
 
         $pages = $this->trustPages($userId);
         $this->disclosure();
+        $listings = $this->listings->build($userId);
         $this->search->handle();
 
-        return ['articles' => Article::query()->count(), 'pages' => $pages, 'authors' => count($people)];
+        return ['articles' => Article::query()->count(), 'pages' => $pages, 'authors' => count($people), 'listings' => $listings];
     }
 
     /**

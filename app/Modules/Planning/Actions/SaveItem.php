@@ -16,7 +16,7 @@ use Carbon\CarbonImmutable;
 final readonly class SaveItem
 {
     /**
-     * @param  array{title: string, angle: ?string, desk_id: ?int, day: ?string, due_at: ?string, length: ?string, format: string, needs_photo: bool, photo_note: ?string, assignee_id?: ?int, photographer_id?: ?int, source?: string}  $data
+     * @param  array{title: string, angle: ?string, desk_id: ?int, day: ?string, due_at: ?string, length: ?string, format: string, needs_photo: bool, photo_note: ?string, event_id?: ?int, assignee_id?: ?int, photographer_id?: ?int, source?: string}  $data
      */
     public function handle(PlanningItem $item, array $data, int $userId): PlanningItem
     {
@@ -34,6 +34,10 @@ final readonly class SaveItem
             'needs_photo' => $data['needs_photo'],
             'photo_note' => $data['photo_note'] !== null && trim($data['photo_note']) !== '' ? trim($data['photo_note']) : null,
         ]);
+
+        if (array_key_exists('event_id', $data)) {
+            $item->event_id = $data['event_id'];
+        }
 
         if (array_key_exists('assignee_id', $data)) {
             $item->assignee_id = $data['assignee_id'];

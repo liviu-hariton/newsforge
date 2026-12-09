@@ -148,6 +148,14 @@
                         </ul>
                     </nav>
                 @endif
+                @if (($c['listings'] ?? []) !== [])
+                    <nav aria-labelledby="footer-listings">
+                        <h2 class="nf-site-footer__heading" id="footer-listings">{{ __('public.community') }}</h2>
+                        <ul>
+                            @foreach ($c['listings'] as $kind => $url)<li><a href="{{ $url }}">{{ __('listings.public.titles.'.$kind) }}</a></li>@endforeach
+                        </ul>
+                    </nav>
+                @endif
                 @php($team = array_intersect_key($c['trust'], array_flip(['about', 'masthead', 'contact', 'terms', 'privacy'])))
                 @if ($team !== [] || $c['footerMenu'] !== [] || ($c['tips'] ?? null) || ($c['newsletters'] ?? null))
                     <nav aria-labelledby="footer-newsroom">

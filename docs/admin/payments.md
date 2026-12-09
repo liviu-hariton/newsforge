@@ -1,6 +1,6 @@
 # Card payments
 
-Memberships and donations (and, later, paid listings) are paid by card through the processor you switch on in **Settings → Integrations → Online payments**. Mark one as the default: that is the one readers are sent to.
+Memberships, donations and paid listings are paid by card through the processor you switch on in **Settings → Integrations → Online payments**. Mark one as the default: that is the one readers are sent to.
 
 | Processor | Currencies | Keeps a card for renewals |
 |---|---|---|

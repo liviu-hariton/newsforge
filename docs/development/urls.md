@@ -18,6 +18,10 @@ Categories nest the slugs of their ancestors (`sport/fotbal`); `SyncCategorySlug
 
 Editions: `Platform\Contracts\Editions` (`default()`, `enabled()`, `prefix()`, `current()`), stored in `EditionSettings`.
 
+## Module sections under reserved words
+
+Some modules own a whole section under a reserved first segment instead of claiming slugs: listings answer at `/evenimente`, `/anunturi`, `/joburi` (and `/events`, `/classifieds`, `/jobs`, per interface language, in every edition) through their own routes (`Listings\Support\ListingPages`). A listing's path is `{section}/{id}-{slug}`: the id finds it, and any other slug redirects (301) to the current one, so a title change needs no slug history. An expired or removed listing answers 410.
+
 ## Feeds and Markdown versions
 
 The resolver understands two suffixes on any resolved path:
@@ -29,9 +33,9 @@ An old path with either suffix redirects (301) to the current path with the same
 
 ## Structured data
 
-JSON-LD comes only from `Distribution\Contracts\StructuredData`: `article()` (with `ArticleMarkup`), `home()`, `collection()`, `person()` and `organization()`. Handlers pass its graphs to the layout as `jsonLd`. A property is written only when it has a real value; a premium story gets `isAccessibleForFree: false` and a `hasPart` that names the gated element. The organisation's trust properties (`ethicsPolicy`, `correctionsPolicy`, `ownershipFundingInfo`, `masthead` and the rest) come from the standing pages with a trust role.
+JSON-LD comes only from `Distribution\Contracts\StructuredData`: `article()` (with `ArticleMarkup`), `home()`, `collection()`, `person()`, `organization()`, `event()` (with `EventMarkup`) and `jobPosting()` (with `JobMarkup`). Handlers pass its graphs to the layout as `jsonLd`. A property is written only when it has a real value; a premium story gets `isAccessibleForFree: false` and a `hasPart` that names the gated element. The organisation's trust properties (`ethicsPolicy`, `correctionsPolicy`, `ownershipFundingInfo`, `masthead` and the rest) come from the standing pages with a trust role.
 
 ## Files for crawlers
 
-`Distribution/Routes/web.php` serves `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/news.xml`, `sitemaps/{articles|sections|pages}-{locale}-{n}.xml`, `.well-known/tdmrep.json`, `.well-known/security.txt` and the IndexNow key file, outside the `web` middleware group (no session, no cookies). None of them may exist as a file in `public/`: a test checks that nothing in `public/` shadows a route. Sitemaps are cached for an hour (the news sitemap for ten minutes) and only files the index lists are built. Story events (`ArticlePublished`, `ArticleEdited`, `ArticleCorrected`, `ArticleUnpublished`) clear the cache and queue the story's address for IndexNow (table `indexnow_pending`); the `distribution:indexnow` task sends the queue every five minutes, in production only.
+`Distribution/Routes/web.php` serves `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/news.xml`, `sitemaps/{articles|sections|pages|listings}-{locale}-{n}.xml`, `.well-known/tdmrep.json`, `.well-known/security.txt` and the IndexNow key file, outside the `web` middleware group (no session, no cookies). None of them may exist as a file in `public/`: a test checks that nothing in `public/` shadows a route. Sitemaps are cached for an hour (the news sitemap for ten minutes) and only files the index lists are built. Story events (`ArticlePublished`, `ArticleEdited`, `ArticleCorrected`, `ArticleUnpublished`) clear the cache and queue the story's address for IndexNow (table `indexnow_pending`); the `distribution:indexnow` task sends the queue every five minutes, in production only.
 

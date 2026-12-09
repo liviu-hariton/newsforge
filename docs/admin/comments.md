@@ -24,6 +24,6 @@ Every comment has **Report**, for anyone, signed in or not: the reason, an expla
 
 ## Transparency report (DSA Art. 15 and 24)
 
-**Comments → Transparency report** gives a year's figures from the moderation log: reports received by reason and outcome, the median time to a decision, removals after reports and on your own initiative, by ground and reason, comments refused or held automatically, restorations and statements of reasons sent. **CSV** downloads them for publishing.
+**Comments → Transparency report** gives a year's figures from the moderation log, for comments and for listings (events, classifieds, jobs): reports received by reason and outcome, the median time to a decision, removals after reports and on your own initiative, by ground and reason, comments refused or held automatically, restorations and statements of reasons sent. **CSV** downloads them for publishing.
 
 Your terms and community rules pages (*Trust pages*) are linked from every comment section.

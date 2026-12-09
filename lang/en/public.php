@@ -10,6 +10,7 @@ return [
     'editions' => 'Edition',
     'transparency' => 'Transparency',
     'newsroom' => 'Newsroom',
+    'community' => 'Around here',
     'corrections' => 'Corrections',
     'published_with' => 'Published with Newsforge',
     'rights' => '© :year :name',

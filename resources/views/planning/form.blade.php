@@ -29,6 +29,12 @@
                             <div class="col-md-4"><x-form.field name="day" type="date" :label="__('planning.fields.day')" :value="$item->day?->toDateString()" :help="__('planning.fields.day_help')" /></div>
                             <div class="col-md-4"><x-form.field name="due_at" type="datetime-local" :label="__('planning.fields.due_at')" :value="$item->due_at?->timezone($tz)->format('Y-m-d\TH:i')" class="nf-num" /></div>
                             <div class="col-md-4"><x-form.field name="length" :label="__('planning.fields.length')" :value="$item->length" placeholder="800 w" maxlength="40" /></div>
+                            <div class="col-12">
+                                <x-form.field name="event_id" type="select" :label="__('planning.fields.event')" :help="__('planning.fields.event_help')">
+                                    <option value="">{{ __('planning.no_event') }}</option>
+                                    @foreach ($events as $event)<option value="{{ $event->id }}" @selected((int) old('event_id', $item->event_id) === $event->id)>{{ $event->startsAt?->timezone($tz)->translatedFormat('j M, H:i') }} · {{ $event->title }}@if ($event->place) · {{ $event->place }}@endif</option>@endforeach
+                                </x-form.field>
+                            </div>
                         </div>
                     </div>
                 </section>

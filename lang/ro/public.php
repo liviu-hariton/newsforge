@@ -10,6 +10,7 @@ return [
     'editions' => 'Ediția',
     'transparency' => 'Transparență',
     'newsroom' => 'Redacția',
+    'community' => 'Prin zonă',
     'corrections' => 'Corecturi',
     'published_with' => 'Publicat cu Newsforge',
     'rights' => '© :year :name',

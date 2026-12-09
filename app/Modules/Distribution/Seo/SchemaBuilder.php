@@ -7,8 +7,13 @@ namespace App\Modules\Distribution\Seo;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Data\ArticleMarkup;
+use App\Modules\Distribution\Data\EventMarkup;
+use App\Modules\Distribution\Data\JobMarkup;
+use App\Modules\Distribution\Data\PostalAddress;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
+use Brick\Money\Money;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -149,6 +154,87 @@ final readonly class SchemaBuilder implements StructuredData
         ])];
     }
 
+    public function event(EventMarkup $event): array
+    {
+        $place = $event->online ? null : self::filter([
+            '@type' => 'Place',
+            'name' => $event->venue ?? $event->address?->locality,
+            'address' => $this->address($event->address),
+            'geo' => $event->latitude === null || $event->longitude === null ? null : ['@type' => 'GeoCoordinates', 'latitude' => $event->latitude, 'longitude' => $event->longitude],
+        ]);
+        $date = static fn (CarbonImmutable $time): string => $event->allDay ? $time->toDateString() : $time->toIso8601String();
+
+        return array_values(array_filter([
+            self::filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'Event',
+                '@id' => $event->url.'#event',
+                'url' => $event->url,
+                'name' => $event->name,
+                'description' => mb_strimwidth($event->description, 0, 500, '…'),
+                'startDate' => $date($event->start),
+                'endDate' => $event->end instanceof CarbonImmutable ? $date($event->end) : null,
+                'eventStatus' => 'https://schema.org/EventScheduled',
+                'eventAttendanceMode' => $event->online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+                'location' => $event->online ? self::filter(['@type' => 'VirtualLocation', 'url' => $event->onlineUrl]) : $place,
+                'image' => $event->images === [] ? null : $event->images,
+                'organizer' => $event->organiser === null ? null : self::filter(['@type' => 'Organization', 'name' => $event->organiser, 'url' => $event->organiserUrl]),
+                'isAccessibleForFree' => $event->price instanceof Money && $event->price->isZero() ? true : null,
+                'offers' => $event->price instanceof Money || $event->ticketUrl !== null ? self::filter([
+                    '@type' => 'Offer',
+                    'price' => $event->price?->getAmount()->__toString(),
+                    'priceCurrency' => $event->price?->getCurrency()->getCurrencyCode(),
+                    'url' => $event->ticketUrl ?? $event->url,
+                ]) : null,
+                'eventSchedule' => $event->repeatFrequency === null ? null : self::filter([
+                    '@type' => 'Schedule',
+                    'repeatFrequency' => $event->repeatFrequency,
+                    'startDate' => $event->start->toDateString(),
+                    'endDate' => $event->repeatUntil?->toDateString(),
+                    'startTime' => $event->allDay ? null : $event->start->format('H:i'),
+                    'scheduleTimezone' => config()->string('app.timezone'),
+                ]),
+            ]),
+            $this->breadcrumbs($event->trail, $event->name, $event->url),
+        ]));
+    }
+
+    public function jobPosting(JobMarkup $job): array
+    {
+        $salary = $job->salaryMin instanceof Money ? self::filter([
+            '@type' => 'MonetaryAmount',
+            'currency' => $job->salaryMin->getCurrency()->getCurrencyCode(),
+            'value' => self::filter([
+                '@type' => 'QuantitativeValue',
+                'minValue' => (float) $job->salaryMin->getAmount()->__toString(),
+                'maxValue' => $job->salaryMax instanceof Money ? (float) $job->salaryMax->getAmount()->__toString() : null,
+                'unitText' => $job->salaryUnit,
+            ]),
+        ]) : null;
+
+        return array_values(array_filter([
+            self::filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'JobPosting',
+                '@id' => $job->url.'#job',
+                'url' => $job->url,
+                'title' => $job->title,
+                'description' => $job->descriptionHtml,
+                'identifier' => ['@type' => 'PropertyValue', 'name' => $this->newsroom->identity()->name, 'value' => $job->identifier],
+                'datePosted' => $job->posted->toIso8601String(),
+                'validThrough' => $job->validThrough?->toIso8601String(),
+                'employmentType' => $job->employmentType,
+                'hiringOrganization' => self::filter(['@type' => 'Organization', 'name' => $job->employer, 'sameAs' => $job->employerUrl, 'logo' => $job->employerLogo]),
+                'jobLocation' => $job->address instanceof PostalAddress && ($job->address->locality !== null || $job->address->street !== null) ? ['@type' => 'Place', 'address' => $this->address($job->address)] : null,
+                'jobLocationType' => $job->remote ? 'TELECOMMUTE' : null,
+                'applicantLocationRequirements' => $job->remote && $job->address?->country !== null ? ['@type' => 'Country', 'name' => $job->address->country] : null,
+                'baseSalary' => $salary,
+                'directApply' => $job->directApply,
+            ]),
+            $this->breadcrumbs($job->trail, $job->title, $job->url),
+        ]));
+    }
+
     public function organization(?string $locale = null): array
     {
         $identity = $this->newsroom->identity();
@@ -201,6 +287,18 @@ final readonly class SchemaBuilder implements StructuredData
         }
 
         return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items];
+    }
+
+    /** @return array<string, mixed>|null */
+    private function address(?PostalAddress $address): ?array
+    {
+        if (! $address instanceof PostalAddress) {
+            return null;
+        }
+
+        $node = self::filter(['@type' => 'PostalAddress', 'streetAddress' => $address->street, 'addressLocality' => $address->locality, 'addressRegion' => $address->region, 'addressCountry' => $address->country]);
+
+        return count($node) > 1 ? $node : null;
     }
 
     /**

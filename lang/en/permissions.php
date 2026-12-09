@@ -35,6 +35,8 @@ return [
         'comments.moderate' => 'Moderate comments and reports',
         'comments.manage' => 'Set the comment rules',
         'polls.manage' => 'Create and close polls',
+        'listings.moderate' => 'Approve, refuse and remove listings; answer reports',
+        'listings.manage' => 'Write listings, manage listing categories, prices and settings',
         'ads.manage' => 'Run ad campaigns',
         'analytics.view' => 'See page counts and reports',
         'tips.manage' => 'Configure the tip page and delete tips',

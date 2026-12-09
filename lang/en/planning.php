@@ -32,7 +32,10 @@ return [
     'statuses' => ['idea' => 'Idea', 'assigned' => 'Assigned', 'started' => 'Started', 'spiked' => 'Spiked'],
     'assignment' => 'Who does it',
     'nobody' => 'Nobody yet',
+    'no_event' => 'No event',
     'fields' => [
+        'event' => 'Event covered',
+        'event_help' => 'From Listings → Events. The event’s page shows the stories published about it.',
         'title' => 'Story',
         'angle' => 'Angle',
         'angle_help' => 'What we want to find out, whom to call, which figures we need.',

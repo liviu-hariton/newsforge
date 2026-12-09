@@ -1502,8 +1502,11 @@ a {
     gap: 2rem;
     padding-block: 2.5rem;
 
+    // The newsroom's name, then one column per group of links, however many there are.
     @include media-breakpoint-up(md) {
-        grid-template-columns: 2fr 1fr 1fr;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        grid-template-columns: minmax(0, 2fr);
     }
 }
 

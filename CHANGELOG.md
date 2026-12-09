@@ -6,6 +6,8 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- Listings: events, classifieds and jobs, posted by readers with a confirmed account or by the newsroom. Approval before anything goes up, payment after approval when the newsroom charges (invoiced like memberships), promotion, renewal, hourly expiry with reminders, the contact relay (messages and job applications by e-mail, nothing kept), an events calendar and `.ics` downloads, `Event` and `JobPosting` markup, the listings sitemap, reports for everyone and statements of reasons (DSA Art. 16 and 17), and the figures in the transparency report.
+- Planning: link an item to an event; the published story appears on the event's page.
 - Laravel 13 application on PHP 8.5 and PostgreSQL 18, with the `citext`, `unaccent`, `pg_trgm` and `ltree` extensions.
 - The 23 business modules as skeletons (Platform, Content, Taxonomy, Media, Editorial, Planning, Live, Fronts, Audience, Membership, Newsletters, Comments, Engagement, Listings, Ads, Search, Distribution, Trust, Tips, Contacts, Ai, Analytics, Import), with architecture tests that enforce their boundaries.
 - Quality gates in one command, `composer check`, run by git hooks before every push and before every release.

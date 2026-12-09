@@ -8,6 +8,8 @@ use App\Modules\Content\Contracts\Articles;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleSummary;
+use App\Modules\Listings\Contracts\Listings;
+use App\Modules\Listings\Data\ListingLink;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
@@ -16,8 +18,9 @@ use Carbon\CarbonImmutable;
 
 /**
  * Sitemaps (PLAN › Distribution): an index, then per-edition files for
- * stories (with their lead images), sections (categories, tags, topics) and
- * standing pages, plus the Google News sitemap of the last 48 hours.
+ * stories (with their lead images), sections (categories, tags, topics),
+ * standing pages and published listings (events, classifieds, jobs), plus
+ * the Google News sitemap of the last 48 hours.
  * Embargoed and unpublished stories never appear: only live ones are read.
  */
 final readonly class Sitemaps
@@ -31,6 +34,7 @@ final readonly class Sitemaps
         private MediaLibrary $media,
         private Editions $editions,
         private Newsroom $newsroom,
+        private Listings $listings,
     ) {}
 
     /** @return list<string> the files the index lists, e.g. "articles-ro-1.xml" */
@@ -47,6 +51,7 @@ final readonly class Sitemaps
 
             $files[] = 'sections-'.$locale.'-1.xml';
             $files[] = 'pages-'.$locale.'-1.xml';
+            $files[] = 'listings-'.$locale.'-1.xml';
         }
 
         return $files;
@@ -69,6 +74,7 @@ final readonly class Sitemaps
             'articles' => $this->articleEntries($locale, $page),
             'sections' => $this->sectionEntries($locale),
             'pages' => array_map(static fn (array $entry): array => ['loc' => $entry['url'], 'lastmod' => $entry['lastmod'], 'images' => []], $this->pages->standingUrls($locale)),
+            'listings' => $page === 1 ? array_map(static fn (ListingLink $link): array => ['loc' => $link->url, 'lastmod' => $link->modifiedAt, 'images' => $link->images], $this->listings->published($locale)) : null,
             default => null,
         };
 

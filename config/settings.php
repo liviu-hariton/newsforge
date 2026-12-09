@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Comments\Settings\CommentSettings;
 use App\Modules\Distribution\Settings\DistributionSettings;
+use App\Modules\Listings\Settings\ListingSettings;
 use App\Modules\Membership\Settings\DonationSettings;
 use App\Modules\Membership\Settings\InvoiceSettings;
 use App\Modules\Membership\Settings\MembershipSettings;
@@ -42,6 +43,7 @@ return [
         DonationSettings::class,
         CommentSettings::class,
         StorageSettings::class,
+        ListingSettings::class,
     ],
 
     /*
@@ -63,6 +65,7 @@ return [
         app_path('Modules/Tips/Database/Settings'),
         app_path('Modules/Membership/Database/Settings'),
         app_path('Modules/Comments/Database/Settings'),
+        app_path('Modules/Listings/Database/Settings'),
     ],
 
     /*

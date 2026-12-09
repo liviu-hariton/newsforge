@@ -7,6 +7,7 @@ namespace App\Modules\Comments\Http\Controllers\Admin;
 use App\Modules\Comments\Models\Comment;
 use App\Modules\Comments\Models\CommentDecision;
 use App\Modules\Comments\Models\CommentReport;
+use App\Modules\Listings\Contracts\Listings;
 use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -16,7 +17,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * The yearly transparency report (DSA Art. 15 and 24), from the moderation
- * log: notices and what came of them, decisions on the newsroom's own
+ * logs of comments and listings: notices and what came of them, decisions on the newsroom's own
  * initiative, automated holds and refusals, statements of reasons sent.
  */
 final class TransparencyController
@@ -26,7 +27,8 @@ final class TransparencyController
         $year = max(2020, min((int) now()->format('Y'), $request->integer('year', (int) now()->format('Y'))));
         $from = CarbonImmutable::parse($year.'-01-01 00:00:00', config()->string('app.timezone'));
         $to = $from->addYear();
-        $report = self::figures($from, $to);
+        // One report for the whole service: comments and listings (events, classifieds, jobs).
+        $report = [...self::figures($from, $to), ...resolve(Listings::class)->moderationFigures($from, $to)];
 
         if ($request->string('format')->value() === 'csv') {
             return response()->streamDownload(static function () use ($report, $year): void {

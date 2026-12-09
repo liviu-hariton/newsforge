@@ -56,6 +56,8 @@ enum Permission: string
     case CommentsModerate = 'comments.moderate';
     case CommentsManage = 'comments.manage';
     case PollsManage = 'polls.manage';
+    case ListingsModerate = 'listings.moderate';
+    case ListingsManage = 'listings.manage';
     case AdsManage = 'ads.manage';
     case AnalyticsView = 'analytics.view';
 
@@ -68,7 +70,7 @@ enum Permission: string
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage => PermissionGroup::Content,
-            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
+            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
             self::SystemView => PermissionGroup::System,
         };
     }
@@ -106,6 +108,8 @@ enum Permission: string
             self::AdsManage => [SystemRole::AdManager],
             self::AnalyticsView => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager, SystemRole::AdManager],
             self::PollsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager],
+            self::ListingsModerate => [SystemRole::Moderator, SystemRole::EditorInChief, SystemRole::AudienceManager],
+            self::ListingsManage => [SystemRole::EditorInChief, SystemRole::AudienceManager],
         };
     }
 

@@ -10,6 +10,7 @@ use App\Modules\Content\Contracts\Pages;
 use App\Modules\Distribution\Contracts\TdmPolicy;
 use App\Modules\Fronts\Contracts\SiteChrome;
 use App\Modules\Fronts\Data\MenuLink;
+use App\Modules\Listings\Contracts\Listings;
 use App\Modules\Newsletters\Contracts\NewsletterPages;
 use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Editions;
@@ -43,6 +44,7 @@ final class PublicChrome
         private readonly ReaderAccounts $readers,
         private readonly ReaderPages $readerPages,
         private readonly NewsletterPages $newsletters,
+        private readonly Listings $listings,
     ) {}
 
     public function compose(View $view): void
@@ -71,6 +73,7 @@ final class PublicChrome
             'search' => $this->search->url($locale),
             'corrections' => $this->pages->correctionsUrl($locale),
             'tips' => $this->tips->url($locale),
+            'listings' => $this->listings->sections($locale),
             'account' => $this->readerPages->url('account', $locale),
             'newsletters' => $this->newsletters->available($locale) ? $this->newsletters->url($locale) : null,
             'signIn' => $this->readerPages->url('login', $locale),

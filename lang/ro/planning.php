@@ -32,7 +32,10 @@ return [
     'statuses' => ['idea' => 'Idee', 'assigned' => 'Atribuit', 'started' => 'Început', 'spiked' => 'Renunțat'],
     'assignment' => 'Cine îl face',
     'nobody' => 'Nimeni încă',
+    'no_event' => 'Niciun eveniment',
     'fields' => [
+        'event' => 'Evenimentul acoperit',
+        'event_help' => 'Din Anunțuri → Evenimente. Pagina evenimentului arată materialele publicate despre el.',
         'title' => 'Subiectul',
         'angle' => 'Unghiul',
         'angle_help' => 'Ce vrem să aflăm, pe cine sunăm, ce cifre ne trebuie.',

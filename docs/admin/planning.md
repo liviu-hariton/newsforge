@@ -30,4 +30,6 @@ Planners open an item and choose the **reporter** and, if it **needs a photo**, 
 
 **Start the story** (the reporter or a planner) creates a draft with the item's title as headline and the angle as standfirst, bylined to the reporter, on the planned desk, and opens it in the editor. From then on the card follows the story through the workflow. The story editor shows the plan behind it: deadline, length, angle and photo assignment.
 
+**Event covered**: link the item to an upcoming event from *Listings*. Once the story is published, it appears on the event's page under *Our coverage*.
+
 **Spike it** removes an item nobody will do from the board.

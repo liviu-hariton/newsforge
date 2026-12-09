@@ -10,6 +10,7 @@ use App\Modules\Membership\Access\MembershipAccessPolicy;
 use App\Modules\Membership\Console\RenewDonationsCommand;
 use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\Invoiceables;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Contracts\Prompts;
@@ -35,6 +36,7 @@ use App\Modules\Membership\Payments\Drivers\Netopia\NetopiaDriver;
 use App\Modules\Membership\Payments\Drivers\PayU\PayUDriver;
 use App\Modules\Membership\Payments\Drivers\Stripe\StripeDriver;
 use App\Modules\Membership\Payments\PaymentWebhooks;
+use App\Modules\Membership\Support\InvoiceableRegistry;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
@@ -61,6 +63,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         $this->app->scoped(AccessPolicy::class, MembershipAccessPolicy::class);
         $this->app->scoped(Crawlers::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
+        $this->app->singleton(Invoiceables::class, InvoiceableRegistry::class);
         $this->app->scoped(Memberships::class, DatabaseMemberships::class);
         $this->app->scoped(Prompts::class, DatabasePrompts::class);
     }
@@ -166,7 +169,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
             CredentialField::textarea('notes', 'membership.invoicing.pdf.fields.notes', help: 'membership.invoicing.pdf.help.notes'),
         ]));
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
-            if ($payment->payableType === Lifecycle::PAYABLE) {
+            if ($payment->payableType === Lifecycle::PAYABLE || resolve(Invoiceables::class)->has($payment->payableType)) {
                 dispatch(new IssueInvoice($payment->paymentId));
             }
         });

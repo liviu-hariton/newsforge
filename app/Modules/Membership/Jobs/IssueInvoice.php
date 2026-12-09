@@ -6,10 +6,12 @@ namespace App\Modules\Membership\Jobs;
 
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Data\ReaderView;
+use App\Modules\Membership\Contracts\Invoiceables;
 use App\Modules\Membership\Contracts\InvoiceDriver;
 use App\Modules\Membership\Data\InvoiceDraft;
 use App\Modules\Membership\Data\InvoiceLine;
 use App\Modules\Membership\Data\InvoiceParty;
+use App\Modules\Membership\Data\InvoiceSubject;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Models\Payment;
@@ -30,7 +32,8 @@ use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 /**
- * Issues the invoice for a membership payment through the newsroom's
+ * Issues the invoice for a membership payment (or anything another module
+ * registered in Invoiceables, such as a paid listing) through the newsroom's
  * invoicing service: once per payment (a unique row claims it), retried on
  * failure, the service's refusal kept for the admin. No invoicing service
  * switched on: nothing to do.
@@ -45,22 +48,23 @@ final class IssueInvoice implements ShouldQueue
 
     public function __construct(public readonly int $paymentId) {}
 
-    public function handle(Drivers $drivers, ReaderAccounts $readers, InvoiceSettings $settings): void
+    public function handle(Drivers $drivers, ReaderAccounts $readers, InvoiceSettings $settings, Invoiceables $invoiceables): void
     {
         $definition = $drivers->default(DriverFamily::Invoice);
         $payment = Payment::query()->find($this->paymentId);
 
-        if (! $definition instanceof DriverDefinition || ! $payment instanceof Payment || $payment->payable_type !== 'membership') {
+        if (! $definition instanceof DriverDefinition || ! $payment instanceof Payment) {
             return;
         }
 
-        $membership = Membership::query()->with('plan')->find($payment->payable_id);
+        $membership = $payment->payable_type === 'membership' ? Membership::query()->with('plan')->find($payment->payable_id) : null;
+        $subject = $payment->payable_type === 'membership' ? null : $invoiceables->describe($payment->payable_type, $payment->payable_id);
 
-        if (! $membership instanceof Membership) {
+        if (! $membership instanceof Membership && ! $subject instanceof InvoiceSubject) {
             return;
         }
 
-        Invoice::query()->insertOrIgnore(['payment_id' => $payment->id, 'reader_id' => $payment->reader_id, 'membership_id' => $membership->id, 'driver' => $definition->key, 'status' => 'failed', 'amount' => $payment->amount, 'currency' => $payment->currency, 'created_at' => now(), 'updated_at' => now()]);
+        Invoice::query()->insertOrIgnore(['payment_id' => $payment->id, 'reader_id' => $payment->reader_id, 'membership_id' => $membership?->id, 'driver' => $definition->key, 'status' => 'failed', 'amount' => $payment->amount, 'currency' => $payment->currency, 'created_at' => now(), 'updated_at' => now()]);
 
         // One run at a time: the claim is a single conditional update, so a queued retry and the admin's
         // "Try again" can never both reach the service. A claim older than 15 minutes was abandoned.
@@ -75,12 +79,12 @@ final class IssueInvoice implements ShouldQueue
 
         $reader = $payment->reader_id !== null ? $readers->find($payment->reader_id) : null;
         $draft = new InvoiceDraft(
-            reference: (string) $membership->number,
-            mention: 'Abonament '.$membership->number,
+            reference: $membership instanceof Membership ? (string) $membership->number : (string) $subject?->reference,
+            mention: $membership instanceof Membership ? 'Abonament '.$membership->number : (string) $subject?->mention,
             issuedOn: CarbonImmutable::today(config()->string('app.timezone')),
             currency: $payment->currency,
-            buyer: $this->buyer($membership, $reader),
-            lines: [new InvoiceLine(str_replace(':plan', $membership->plan->nameIn('ro'), $settings->line), 1, $payment->money(), BigDecimal::of(is_numeric($settings->vat_percent) ? $settings->vat_percent : '0'), InvoiceLine::PRODUCT)],
+            buyer: $membership instanceof Membership ? $this->buyer($membership, $reader) : ($subject->buyer ?? $this->person($reader)),
+            lines: [new InvoiceLine($membership instanceof Membership ? str_replace(':plan', $membership->plan->nameIn('ro'), $settings->line) : (string) $subject?->line, 1, $payment->money(), BigDecimal::of(is_numeric($settings->vat_percent) ? $settings->vat_percent : '0'), InvoiceLine::PRODUCT)],
             total: $payment->money(),
             paymentMethod: 'Card',
             paid: true,
@@ -114,6 +118,12 @@ final class IssueInvoice implements ShouldQueue
             'error' => null,
             'attempts' => $invoice->attempts + 1,
         ]);
+    }
+
+    /** The reader by name, when nothing else says who pays. */
+    private function person(?ReaderView $reader): InvoiceParty
+    {
+        return new InvoiceParty(name: $reader->name ?? 'Cititor', company: null, taxId: null, registration: null, street: '-', locality: '-', county: '-', postalCode: null, email: $reader?->email);
     }
 
     /** A company when the reader gave one when joining, else the reader by name. */

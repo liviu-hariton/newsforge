@@ -45,7 +45,7 @@ Search engines verified by their published method (reverse DNS to googlebot.com 
 
 ## Invoices
 
-Each membership payment is invoiced through the invoicing service marked as default in **Settings → Integrations → Invoicing**: **SmartBill**, **Oblio** or **FGO** (they number the invoice in your series, send it to e-Factura and make the PDF). With none switched on, no invoice is issued.
+Each membership payment (and each paid listing, see [Listings](listings.md)) is invoiced through the invoicing service marked as default in **Settings → Integrations → Invoicing**: **SmartBill**, **Oblio** or **FGO** (they number the invoice in your series, send it to e-Factura and make the PDF). With none switched on, no invoice is issued.
 
 Outside Romania, or without an invoicing service, choose **Newsforge PDF**: Newsforge issues the invoices itself. Fill in the seller's legal name and address, the VAT and registration numbers, an invoice **series** (for example `NF`), the language (`en` or `ro`) and an optional footer note (bank details, a mention your accountant asks for). Invoices are numbered in the series without gaps (`NF 000001`, `NF 000002`), with the VAT worked out per rate, and each one is kept exactly as issued, so its PDF never changes; a cancellation is a credit note in the same series. Newsforge PDF sends nothing to an e-invoicing network: where the law asks for one, use a service that does.
 

@@ -33,6 +33,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Audience](admin/analytics.md): page counts, most read, reports by section and author
 - [Ads](admin/ads.md): campaigns, slots, the ad server, sponsored stories
 - [Polls](admin/polls.md): questions readers vote on from inside a story
+- [Listings](admin/listings.md): events, classifieds and jobs, moderation, paid listings, expiry
 - [Memberships](admin/memberships.md): plans, joining, renewals, failed payments, cancelling
 - [Card payments](admin/payments.md): processors, currencies, renewals, the demo processor
 - [Newsletters](admin/newsletters.md): lists, double opt-in, subscribers, unsubscribing
