@@ -18,6 +18,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Search](development/search.md): the search contract, the PostgreSQL engine, the outbox and reconciliation
 - [The REST API](development/api.md): declaring a resource, scopes and permissions, webhook events
 - [AI features](development/ai.md): the gate, adding a feature, Article 50 records, providers
+- [Security model](development/security.md): who is who, permissions, untrusted text, outbound and inbound requests, files, headers, accepted risks
 
 ## For newsroom staff
 

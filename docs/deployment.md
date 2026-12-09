@@ -94,3 +94,11 @@ location ~ ^/(?:[a-z]{2}/)?(?:ponturi|tips)$ {
 
 Check it with `nginx -t`, reload, send a test tip and confirm the access log has no line for it.
 
+
+## Security headers
+
+Newsforge sets its own security headers on every response, so a server that adds none is still covered: `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, a `Content-Security-Policy` limited to `frame-ancestors`, `base-uri` and `object-src`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. On a live site (`APP_ENV=production`) served over https it adds `Strict-Transport-Security` for one year.
+
+If your web server adds the same headers (a hosting panel's security include, for instance), browsers receive them twice. Keep one source: remove them from the server, or leave them identical. Never add `includeSubDomains` or `preload` unless every subdomain of the domain is served over https for good.
+
+Session cookies are marked secure whenever `APP_URL` starts with `https://`; `php artisan newsforge:check` fails if they are not.

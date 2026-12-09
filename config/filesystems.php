@@ -35,7 +35,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Never served over HTTP (no signed /storage URLs): tips, embargoed media and exports live here.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

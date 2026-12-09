@@ -6,7 +6,7 @@ Setting up needs the *Set up the AI features: providers, models, budgets* permis
 
 ## 1. Connect a provider
 
-In **Settings → Integrations → AI**, open a provider, paste the API key from its console and switch it on. Newsforge speaks to OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI and OpenRouter, and to any **OpenAI-compatible** endpoint (a model you host yourself, for instance): give its base address and, if it asks for one, a key. Keys are stored encrypted and never shown again.
+In **Settings → Integrations → AI**, open a provider, paste the API key from its console and switch it on. Newsforge speaks to OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI and OpenRouter, and to any **OpenAI-compatible** endpoint (a model you host yourself, for instance): give its base address, starting with `http://` or `https://`, and a key if it asks for one. This address may be on your own network, so only people you trust with the integrations should be able to change it. Keys are stored encrypted and never shown again.
 
 The **Demo** provider sends nothing anywhere: each feature answers with its own non-AI proposal (for the search fields, the headline and the opening sentences). Use it to try the screens before you have a key.
 

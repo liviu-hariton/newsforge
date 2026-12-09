@@ -22,3 +22,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - Settings → Users and Roles: invite staff by email, assign roles, reset a colleague's two-factor authentication, and adjust what each role may do.
 - Staff sign-in at `/admin` with two-factor authentication required, password reset, and an account and security page.
 - A holding page at `/` until the public theme arrives, kept out of search indexes.
+
+### Security
+
+- Security review before 1.0 (see `docs/development/security.md`). Remote fetches (WordPress import, webhooks) now refuse the shared address space used by VPNs such as Tailscale, benchmark ranges and IPv6 forms of internal addresses. Every response carries security headers (`nosniff`, framing, referrer and permissions policies; HSTS on the live site). Horizon now needs two-factor authentication like the rest of the admin. Session cookies are secure by default on https sites. The private disk no longer has signed `/storage` routes. A notification link can no longer lead to a look-alike host.

@@ -42,12 +42,34 @@ final readonly class PublicAddress
         }
 
         foreach ($addresses as $address) {
-            if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            if (! self::isPublic($address)) {
                 return null;
             }
         }
 
         return ['host' => $host, 'port' => (int) ($parts['port'] ?? ($scheme === 'https' ? 443 : 80)), 'ip' => $addresses[0]];
+    }
+
+    /**
+     * Globally routable only: no private, loopback, link-local or reserved range, and no shared address space
+     * (100.64.0.0/10, where VPNs such as Tailscale put their hosts). IPv6 forms that carry an IPv4 address
+     * (IPv4-compatible ::/96, NAT64 64:ff9b::/96 and 64:ff9b:1::/48) are refused too.
+     */
+    public static function isPublic(string $address): bool
+    {
+        if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE) === false) {
+            return false;
+        }
+
+        if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false) {
+            return true;
+        }
+
+        $bytes = (string) inet_pton($address);
+
+        return ! str_starts_with($bytes, str_repeat("\0", 12))
+            && ! str_starts_with($bytes, "\x00\x64\xff\x9b".str_repeat("\0", 8))
+            && ! str_starts_with($bytes, "\x00\x64\xff\x9b\x00\x01");
     }
 
     /** @return list<string> */

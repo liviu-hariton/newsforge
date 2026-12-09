@@ -41,7 +41,9 @@ final class NotificationController
         $url = is_string($found->data['url'] ?? null) ? $found->data['url'] : route('admin.notifications.index');
 
         // Only addresses on this site: a stored link never sends anyone elsewhere.
-        return str_starts_with($url, url('/')) ? redirect()->to($url) : to_route('admin.notifications.index');
+        $home = rtrim(url('/'), '/');
+
+        return $url === $home || str_starts_with($url, $home.'/') ? redirect()->to($url) : to_route('admin.notifications.index');
     }
 
     public function readAll(Request $request): RedirectResponse

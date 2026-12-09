@@ -71,7 +71,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] WordPress importer (WXR and REST) — done 2026-12-09 (export file or public REST API; posts, pages, authors, categories, tags, images, galleries, embeds, comments; original dates; 301s from old addresses; queued in batches with progress and stop; re-runs bring only what is new; console command)
 - [x] REST API v1 and webhooks — done 2026-12-10 (Sanctum keys acting as their maker, scopes per resource; articles, sections, tags, topics, authors, pages, listings, media; draft and image writes; paywall through AccessPolicy::forApi; generated OpenAPI 3.1 + Postman; signed webhooks with retries, delivery log and auto switch-off)
 - [x] `Ai\Assistant` gate, Article 50 records and labels (first feature: search title, description and standfirst suggestions)
-- [ ] Security review
+- [x] Security review (10 December 2026; findings and accepted risks in `docs/development/security.md`)
 - [ ] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset
 - [ ] **Release 1.0:** the first newsroom runs on Newsforge
 

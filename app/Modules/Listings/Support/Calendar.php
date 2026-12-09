@@ -93,7 +93,7 @@ final class Calendar
 
     private static function escape(string $text): string
     {
-        return str_replace(['\\', ';', ',', "\r\n", "\n"], ['\\\\', '\;', '\\,', '\\n', '\\n'], $text);
+        return str_replace(['\\', ';', ',', "\r\n", "\n", "\r"], ['\\\\', '\;', '\\,', '\\n', '\\n', '\\n'], $text);
     }
 
     /** Lines longer than 75 octets continue on the next line after a space, never inside a character. */

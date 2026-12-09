@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Str;
 
 return [
@@ -85,7 +86,8 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    // Staff only, signed in with two-factor authentication like the rest of the admin; the gate asks for system.view.
+    'middleware' => ['web', 'auth', RequireTwoFactor::class],
 
     /*
     |--------------------------------------------------------------------------
