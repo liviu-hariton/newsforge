@@ -96,6 +96,8 @@ return [
     // The project website (newsforge.eu runs on Newsforge, PLAN › Project website and demo): its
     // documentation at /docs and the `website:build` content. Off on every other install.
     'website' => [
+        // Where the footer's "Buy me a beer" leads: a plain link, nothing is loaded from there.
+        'beer_url' => 'https://www.buymeacoffee.com/liviuhariton',
         'enabled' => (bool) env('NEWSFORGE_WEBSITE', false),
         'repository' => 'https://github.com/liviu-hariton/newsforge',
     ],

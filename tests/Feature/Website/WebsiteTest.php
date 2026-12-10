@@ -81,3 +81,13 @@ it('opens the site with its own front page, in each edition', function (): void 
         ->assertSeeInOrder(['Planifici', 'Editezi', 'Publici', 'Câștigi'])
         ->assertSee('href="/ro/instalare"', false);
 });
+
+it('offers "Buy me a beer" in the website’s footer, and nowhere else', function (): void {
+    $story = publishedArticle();
+
+    $this->get('/'.$story->slug)->assertOk()->assertSee('Cumpără-mi o bere')
+        ->assertSee('href="https://www.buymeacoffee.com/liviuhariton" rel="noopener"', false);
+
+    config(['newsforge.website.enabled' => false]);
+    $this->get('/'.$story->slug)->assertOk()->assertDontSee('buymeacoffee.com');
+});

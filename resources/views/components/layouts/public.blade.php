@@ -137,6 +137,8 @@
                 <div class="nf-site-footer__about">
                     <p class="nf-site-footer__name">{{ $newsroom->name }}</p>
                     @if ($newsroom->tagline)<p>{{ $newsroom->tagline }}</p>@endif
+                    {{-- Extra lines an add-on gives the footer (the project website's "Buy me a beer"); none on a newsroom's own install. --}}
+                    @foreach ($footerAbout ?? [] as $partial)@include($partial)@endforeach
                 </div>
                 @php($transparency = array_intersect_key($c['trust'], array_flip(['ownership', 'corrections_policy', 'ethics_policy', 'diversity_policy', 'feedback_policy', 'accessibility', 'community_rules'])))
                 @if ($transparency !== [] || ($c['corrections'] ?? null))

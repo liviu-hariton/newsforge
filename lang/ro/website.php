@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 // newsforge.eu, site-ul proiectului (App\Website).
 return [
+    'footer' => [
+        'beer_note' => 'Newsforge e gratuit și open source. Dacă îi scutește redacției tale ceva muncă:',
+        'beer' => 'Cumpără-mi o bere',
+    ],
     'docs' => [
         'title' => 'Documentație',
         'guides' => 'Toate ghidurile',

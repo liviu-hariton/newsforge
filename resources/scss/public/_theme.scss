@@ -1654,6 +1654,26 @@ a[href^="https://github.com/"]::before {
     font-weight: 700;
 }
 
+.nf-site-footer__note {
+    margin: 1rem 0 0.5rem;
+    color: var(--nf-text-secondary);
+    font-size: 0.875rem;
+}
+
+// A small outlined link under the name (the project website's "Buy me a beer"); scoped to
+// the footer so it outweighs the button styles, which load later.
+.nf-site-footer .nf-site-footer__support {
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    border-color: var(--nf-border-strong);
+    font-size: 0.9375rem;
+    font-weight: 500;
+
+    svg {
+        color: var(--nf-accent);
+    }
+}
+
 .nf-site-footer__heading {
     margin: 0 0 0.5rem;
     color: var(--nf-text-secondary);
