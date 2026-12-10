@@ -6,6 +6,7 @@ namespace App\View\Composers;
 
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderPages;
+use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Distribution\Contracts\TdmPolicy;
 use App\Modules\Fronts\Contracts\SiteChrome;
@@ -51,7 +52,15 @@ final class PublicChrome
     {
         // The reader is read on every render, never kept with the rest: under a long-running server
         // one request's reader must not reach the next.
-        $view->with('site', [...($this->data ??= $this->build()), 'reader' => request()->hasSession() ? $this->readers->current() : null, 'consent' => resolve(Consent::class)->grantedPurposes()]);
+        // An error page still renders when the newsroom cannot be read (the database is down, the
+        // install has not run): the layout then leaves out the header and footer.
+        $this->data ??= rescue(fn (): array => $this->build(), [], report: true);
+
+        $view->with('site', [
+            ...$this->data,
+            'reader' => $this->data !== [] && request()->hasSession() ? rescue(fn (): ?ReaderView => $this->readers->current()) : null,
+            'consent' => rescue(static fn (): array => resolve(Consent::class)->grantedPurposes(), [], report: false),
+        ]);
     }
 
     /** @return array<string, mixed> */

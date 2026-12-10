@@ -15,7 +15,7 @@
             </div>
 
             <details class="nf-search__filters" @if ($filters !== []) open @endif>
-                <summary>{{ __('search.filters') }}@if ($filters !== []) <span class="nf-search__count">({{ count($filters) }})</span>@endif</summary>
+                <summary>{{ __('search.filters') }}@if ($filters !== []) <span class="nf-search__count">({{ count($filters) }})</span>@endif<x-icon name="chevron-down" :size="18" /></summary>
                 <div class="nf-search__fields">
                     <div class="nf-search__field">
                         <label for="search-section">{{ __('search.section') }}</label>

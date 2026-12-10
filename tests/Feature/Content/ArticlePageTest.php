@@ -74,3 +74,13 @@ it('publishes standing pages and links trust pages from the footer', function ()
     $this->get('/politica-de-corecturi')->assertOk()->assertSee('Corectăm repede și transparent.');
     $this->get('/'.$article->slug)->assertSee('href="'.url('/politica-de-corecturi').'"', false)->assertSee('Transparență');
 });
+
+it('sets an author without a photo across the column and lists their links plainly', function (): void {
+    $author = newAuthor('Ioana Marin');
+    $author->forceFill(['profiles' => ['https://github.com/ioana']])->save();
+
+    $this->get('/autor/ioana-marin')->assertOk()
+        ->assertDontSee('nf-author--photo', false)
+        ->assertSee('<li><a href="https://github.com/ioana" rel="me noopener">github.com</a></li>', false)
+        ->assertDontSee('· <a href="https://github.com/ioana"', false);
+});

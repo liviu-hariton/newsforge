@@ -40,3 +40,9 @@ JSON-LD comes only from `Distribution\Contracts\StructuredData`: `article()` (wi
 
 `Distribution/Routes/web.php` serves `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/news.xml`, `sitemaps/{articles|sections|pages|listings}-{locale}-{n}.xml`, `.well-known/tdmrep.json`, `.well-known/security.txt` and the IndexNow key file, outside the `web` middleware group (no session, no cookies). None of them may exist as a file in `public/`: a test checks that nothing in `public/` shadows a route. Sitemaps are cached for an hour (the news sitemap for ten minutes) and only files the index lists are built. Story events (`ArticlePublished`, `ArticleEdited`, `ArticleCorrected`, `ArticleUnpublished`) clear the cache and queue the story's address for IndexNow (table `indexnow_pending`); the `distribution:indexnow` task sends the queue every five minutes, in production only.
 
+
+## Error pages
+
+An address that resolves to nothing answers 404 with the newsroom's own page: the header and footer, a search box and a link to the front page, in the edition's language. Every other error has its own plain-language page too (`resources/views/errors/`, one shared template, the words in `lang/{ro,en}/public.php` under `errors`). Error pages are `noindex, follow`.
+
+They never depend on the database: when the newsroom cannot be read (the database is down, the install has not run), the same page renders without the header, footer and cookie banner, and the failure is reported to the log.

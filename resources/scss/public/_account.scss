@@ -1674,6 +1674,15 @@ fieldset.nf-field {
     color: var(--nf-text-muted);
 }
 
+// The settings page: purposes, then the three choices, then where the reader stands.
+.nf-auth__form:has(.nf-consent__purposes--page) {
+    gap: 0.75rem;
+
+    .nf-consent__purposes {
+        margin-bottom: 1rem;
+    }
+}
+
 .nf-consent__choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

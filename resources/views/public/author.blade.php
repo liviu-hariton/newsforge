@@ -1,6 +1,6 @@
 <x-layouts.public :title="__('content.public.stories_by', ['name' => $author->name])" :description="$author->getTranslation('bio', $locale, false) ?: null" :canonical="$page === 1 ? $canonical : $canonical.'?page='.$page" :json-ld="$jsonLd ?? []">
     <div class="nf-container nf-listing">
-        <header class="nf-author">
+        <header @class(['nf-author', 'nf-author--photo' => $photo])>
             @if ($photo)<x-media.picture :media="$photo" ratio="square" sizes="120px" class="nf-author__photo" alt="" />@endif
             <div>
                 <div class="nf-front__title">
@@ -11,10 +11,10 @@
                 @if ($author->getTranslation('bio', $locale, false))<p class="nf-author__bio">{{ $author->getTranslation('bio', $locale, false) }}</p>@endif
                 @if ($author->getTranslation('expertise', $locale, false))<p class="nf-author__meta"><strong>{{ __('content.public.expertise') }}:</strong> {{ $author->getTranslation('expertise', $locale, false) }}</p>@endif
                 @if ($author->email || $author->profiles)
-                    <p class="nf-author__meta">
-                        @if ($author->email)<a href="mailto:{{ $author->email }}">{{ $author->email }}</a>@endif
-                        @foreach ($author->profiles ?? [] as $profile) · <a href="{{ $profile }}" rel="me noopener">{{ parse_url($profile, PHP_URL_HOST) }}</a>@endforeach
-                    </p>
+                    <ul class="nf-author__links">
+                        @if ($author->email)<li><a href="mailto:{{ $author->email }}">{{ $author->email }}</a></li>@endif
+                        @foreach ($author->profiles ?? [] as $profile)<li><a href="{{ $profile }}" rel="me noopener">{{ parse_url($profile, PHP_URL_HOST) }}</a></li>@endforeach
+                    </ul>
                 @endif
             </div>
         </header>

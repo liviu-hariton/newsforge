@@ -22,7 +22,8 @@ final class ConsentBanner extends Component
     #[Override]
     public function shouldRender(): bool
     {
-        return ! $this->consent->decided() && $this->consent->purposes() !== [] && ! request()->routeIs('consent.*');
+        // Left out, never an error, when the settings cannot be read (an error page with the database down).
+        return rescue(fn (): bool => ! $this->consent->decided() && $this->consent->purposes() !== [] && ! request()->routeIs('consent.*'), false, report: false);
     }
 
     #[Override]

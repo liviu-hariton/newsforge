@@ -400,6 +400,15 @@ a {
         margin: 0 0 1.25rem;
     }
 
+    // Editor lists wrap each item in a paragraph: items sit closer than paragraphs do.
+    li > p {
+        margin: 0;
+    }
+
+    li + li {
+        margin-top: 0.5rem;
+    }
+
     h2,
     h3,
     h4 {
@@ -719,9 +728,33 @@ a {
     display: grid;
     gap: 1.25rem;
     align-items: start;
+    max-width: 44rem;
+    margin-bottom: 2.5rem;
+}
 
+.nf-author--photo {
     @include media-breakpoint-up(sm) {
         grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+}
+
+.nf-author .nf-front__title {
+    margin-bottom: 0.5rem;
+}
+
+.nf-author__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
     }
 }
 
@@ -1341,12 +1374,84 @@ a {
 
     summary {
         display: inline-flex;
+        gap: 0.375rem;
         align-items: center;
         min-height: 2.75rem;
         color: var(--nf-text-secondary);
         font-weight: 600;
+        list-style: none;
         cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            color: var(--nf-text);
+        }
+
+        svg {
+            transition: transform 160ms ease-out;
+        }
     }
+
+    &[open] > summary svg {
+        transform: rotate(180deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nf-search__filters summary svg {
+        transition: none;
+    }
+}
+
+.nf-error {
+    max-width: 40rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.nf-error__title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+// The brand's full stop closes the sentence.
+.nf-error__dot {
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-inline-start: 0.06em;
+    background: var(--nf-accent);
+}
+
+.nf-error__text {
+    margin: 0 0 2rem;
+    color: var(--nf-text-secondary);
+    font: 400 1.25rem/1.5 $nf-font-text;
+    text-wrap: pretty;
+}
+
+.nf-error__search {
+    margin-bottom: 1rem;
+}
+
+.nf-error__actions {
+    margin: 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.nf-error__status {
+    margin: 3rem 0 0;
+    color: var(--nf-text-muted);
+    font: 400 0.8125rem/1.4 $nf-font-mono;
 }
 
 .nf-search__count {
