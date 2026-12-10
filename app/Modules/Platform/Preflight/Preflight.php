@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Platform\Preflight;
 
+use App\Modules\Platform\Contracts\Editions;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Redis\Factory as Redis;
@@ -28,6 +29,7 @@ final readonly class Preflight
         private ConnectionInterface $db,
         private Redis $redis,
         private Migrator $migrator,
+        private Editions $editions,
     ) {}
 
     /**
@@ -50,10 +52,22 @@ final readonly class Preflight
             Check::fail('APP_URL is https', str_starts_with($this->string('app.url'), 'https://'), 'the newsroom is served over TLS only'),
             Check::fail('Two-factor authentication is required for staff', (bool) $this->config->get('newsforge.admin.two_factor_required'), 'ADMIN_TWO_FACTOR_REQUIRED=true'),
             Check::fail('Session cookies are secure', (bool) $this->config->get('session.secure'), 'SESSION_SECURE_COOKIE=true'),
-            Check::warn('Romanian is the default and fallback locale', $this->string('app.locale') === 'ro' && $this->string('app.fallback_locale') === 'ro', 'APP_LOCALE=ro and APP_FALLBACK_LOCALE=ro'),
+            $this->locale(),
             Check::warn('Log level is not debug', $this->logLevelQuiet(), 'LOG_LEVEL=warning (debug logs may hold personal data)'),
             Check::warn('Mail goes out', ! in_array($this->string('mail.default'), ['log', 'array'], true), 'MAIL_MAILER=smtp (or ses, postmark, …): sign-in, invitation and reader emails need it'),
         ];
+    }
+
+    /** The app's locale is the main edition's language (Romanian until the editions are set), so mail and the admin speak it. */
+    private function locale(): Check
+    {
+        $main = rescue(fn (): string => $this->editions->default(), 'ro', report: false);
+
+        return Check::warn(
+            sprintf('The default and fallback locale are the main edition’s language (%s)', $main),
+            $this->string('app.locale') === $main && $this->string('app.fallback_locale') === $main,
+            sprintf('APP_LOCALE=%1$s and APP_FALLBACK_LOCALE=%1$s', $main),
+        );
     }
 
     /**

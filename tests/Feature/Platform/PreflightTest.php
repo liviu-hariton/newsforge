@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Preflight\Check;
 use App\Modules\Platform\Preflight\CheckLevel;
 use App\Modules\Platform\Preflight\Preflight;
+use App\Modules\Platform\Settings\EditionSettings;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Support\Facades\File;
 
@@ -80,4 +82,22 @@ it('notices migrations that have not run', function (): void {
         File::delete($directory.'/2099_01_01_000000_pending_example.php');
         rmdir($directory);
     }
+});
+
+it('expects the app locale to be the main edition’s language', function (): void {
+    $check = static fn (): ?Check => collect(resolve(Preflight::class)->run())->first(static fn (Check $check): bool => str_contains($check->label, 'main edition'));
+
+    config(['app.locale' => 'ro', 'app.fallback_locale' => 'ro']);
+    expect($check()?->ok)->toBeTrue();
+
+    $editions = resolve(EditionSettings::class);
+    $editions->default_locale = 'en';
+    $editions->locales = ['en', 'ro'];
+    $editions->save();
+    app()->forgetInstance(Editions::class);
+
+    expect($check()?->ok)->toBeFalse()->and($check()?->hint)->toBe('APP_LOCALE=en and APP_FALLBACK_LOCALE=en');
+
+    config(['app.locale' => 'en', 'app.fallback_locale' => 'en']);
+    expect($check()?->ok)->toBeTrue();
 });
