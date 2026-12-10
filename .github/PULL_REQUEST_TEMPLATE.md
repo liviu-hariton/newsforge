@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] `composer check` passes
-- [ ] The title is a Conventional Commit (`feat(catalog): …`, `fix(checkout): …`)
+- [ ] The title says what changed in a plain sentence, without a `feat:`/`fix:` prefix
 - [ ] Romanian and English strings are added for any new text
 - [ ] `docs/` is updated if newsroom staff or readers will notice the change
 - [ ] I wrote this code or have the right to license it under MIT

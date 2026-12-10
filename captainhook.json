@@ -24,8 +24,8 @@
             {
                 "action": "\\CaptainHook\\App\\Hook\\Message\\Action\\Regex",
                 "options": {
-                    "regex": "#^(Merge |Revert )|^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([a-z0-9-]+\\))?!?: .+#",
-                    "error": "Use a Conventional Commit subject, e.g. 'feat(catalog): add product variants'."
+                    "regex": "#^(?!(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([^)]*\\))?!?:)\\S.+#",
+                    "error": "Write the subject as a plain sentence without a type prefix, e.g. 'Add product variants', not 'feat(catalog): add product variants'."
                 }
             }
         ]

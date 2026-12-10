@@ -60,4 +60,4 @@ PHP 8.5, Laravel 13, PostgreSQL 18 (citext, unaccent, pg_trgm, ltree), Blade + L
 - Every user-facing change updates docs/ (Markdown) in the same pull request; newsforge.eu publishes them per release.
 
 ## Git
-- Conventional Commits. Commits are in Liviu's name only: no Co-Authored-By or "Generated with" lines in commits or PRs.
+- Commit subjects are plain sentences without type prefixes (no `feat:`, `fix(scope):`, `chore:`, `docs:`…). Commits are in Liviu's name only: no Co-Authored-By or "Generated with" lines in commits or PRs.

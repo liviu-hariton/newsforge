@@ -414,7 +414,7 @@ Copied from SyncSHOP. No code reaches `main` or production unless `composer chec
 - Migrations forward-only in production; `Model::preventLazyLoading()` in dev and tests.
 - Coverage ≥ 90% on Membership (access, meter, renewals), Editorial (transitions, embargo) and Comments (DSA flow); ≥ 75% overall.
 - Repository hygiene: MIT licence, `CONTRIBUTING.md`, `SECURITY.md`, code of conduct, issue and PR templates, Dependabot (no Actions), `roave/security-advisories`; seeders build a realistic demo newsroom with fictional names only.
-- Conventional Commits, a short changelog, commits in Liviu's name only with no tool attribution lines.
+- Plain commit subjects without type prefixes, a short changelog, commits in Liviu's name only with no tool attribution lines.
 
 ## Roadmap
 

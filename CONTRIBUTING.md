@@ -13,7 +13,7 @@ Thank you for helping. This guide covers how to set up, how the code is organise
 Follow [docs/installation.md](docs/installation.md). `composer setup` also installs the git hooks:
 
 - **pre-commit:** Laravel Pint checks the staged PHP files.
-- **commit-msg:** the subject must follow [Conventional Commits](https://www.conventionalcommits.org), for example `feat(content): add article genres` or `fix(editorial): release embargoed media on time`.
+- **commit-msg:** the subject is a plain sentence that says what changed, without a type prefix: `Add article genres` or `Release embargoed media on time`, not `feat(content): …`.
 - **pre-push:** `composer check` runs every quality gate.
 
 ## How the code is organised
@@ -50,7 +50,7 @@ Write tests with the change: a feature test for each Action and screen, unit tes
 
 ## Pull requests
 
-- Keep each pull request to one change, with a Conventional Commit title.
+- Keep each pull request to one change, with a plain title that says what changed (no `feat:`/`fix:` prefix).
 - Update `docs/` in the same pull request when the change is visible to newsroom staff or readers.
 - Add the Romanian and English strings.
 - Describe what changed and how you tested it.
