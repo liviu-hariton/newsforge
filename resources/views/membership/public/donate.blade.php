@@ -50,9 +50,26 @@
                     <label class="nf-check"><input type="checkbox" name="is_public" value="1" @checked(old('is_public'))> <span>{{ __('membership.donate.public') }}</span></label>
                 @endif
                 <button type="submit" class="nf-button nf-button--primary nf-button--block">{{ __('membership.donate.give') }}</button>
-                <p class="nf-join__cancel">{{ __('membership.donate.note') }}@if ($monthly) {{ __('membership.donate.monthly_note') }}@endif</p>
+                <p class="nf-join__cancel">{{ __('membership.donate.note') }}@if ($monthly) {{ $accounts ? __('membership.donate.monthly_note') : __('membership.donate.monthly_note_link') }}@endif</p>
             </form>
             @if ($supporters)<p class="nf-auth__links"><a href="{{ $supporters }}">{{ __('membership.donate.see_supporters') }}</a></p>@endif
+            @unless ($accounts)
+                {{-- No accounts: a monthly donor who lost the e-mail gets a new link to their gift. --}}
+                <details class="nf-donate__link" @if (session('donation_status') || $errors->donation_link->any()) open @endif>
+                    <summary>{{ __('membership.donate.lost_link') }}<x-icon name="chevron-down" :size="18" /></summary>
+                    @if (session('donation_status'))<p class="nf-notice nf-notice--ok" role="status">{{ session('donation_status') }}</p>@endif
+                    <form method="POST" action="{{ route('membership.donation.link') }}" class="nf-field" novalidate>
+                        @csrf
+                        <label for="donation-link-email">{{ __('audience.fields.email') }}</label>
+                        <div class="nf-donate__link-row">
+                            <input id="donation-link-email" name="link_email" type="email" autocomplete="email" required maxlength="190" @error('link_email', 'donation_link') aria-invalid="true" aria-describedby="donation-link-error" @enderror>
+                            <button type="submit" class="nf-button nf-button--outline">{{ __('membership.donate.send_link') }}</button>
+                        </div>
+                        @error('link_email', 'donation_link')<p class="nf-field__error" id="donation-link-error" role="alert">{{ $message }}</p>@enderror
+                        <p class="nf-field__help">{{ __('membership.donate.lost_link_help') }}</p>
+                    </form>
+                </details>
+            @endunless
         @endif
     </div>
 </x-layouts.public>

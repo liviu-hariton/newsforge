@@ -47,6 +47,11 @@ final readonly class DatabaseMemberships implements Memberships
         return $this->pages->url('plans', $locale);
     }
 
+    public function running(): int
+    {
+        return Membership::query()->whereIn('status', [MembershipStatus::Active, MembershipStatus::PastDue, MembershipStatus::Paused])->count();
+    }
+
     public static function view(Membership $membership): MembershipView
     {
         return new MembershipView(

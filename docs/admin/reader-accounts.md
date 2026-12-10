@@ -12,6 +12,23 @@ Readers can open a free account on the site. It is separate from staff accounts:
 
 The account pages are at `/cont` (`/account`, and `/en/account` in the English edition). Search engines never index them.
 
+## A site without reader accounts
+
+Some newsrooms want no reader accounts at all. **Settings → Readers** has one switch, *Readers can open accounts and sign in*, for whoever manages the settings. While it is off:
+
+- Nobody can sign in or open an account. The sign-in link leaves the header, and the account pages answer "not found".
+- Comments already published stay visible, but nobody can write new ones. A story without comments shows no comment section.
+- Polls show their choices without voting.
+- The *Save* and *Follow* buttons disappear.
+- No memberships are sold, and the plans page answers "not found". The meter and the registration wall do not apply. Members-only stories stay locked for everyone: mark them free if they should be read.
+- Donations still work, once or monthly. A monthly donor stops their gift from the link in its e-mail (see [Memberships](memberships.md#donations)).
+- Only the newsroom posts events, classifieds and jobs.
+- Newsletter sign-up, tips and reporting a comment work as before.
+
+Nothing is deleted. Accounts, saved stories and follows come back when the switch is turned on again, and **Readers** in the admin still lists the accounts.
+
+Accounts cannot be switched off while a membership is still running (active, past due or paused). Members pay for access they reach by signing in, so end those memberships first.
+
 ## How readers sign in
 
 1. **An e-mail link** (the first choice on the page): the reader types their address and gets a link that works once, for 20 minutes. A new address gets an account when the link is opened. The page answers the same whether or not an account exists, so nobody can use it to find out who reads you.

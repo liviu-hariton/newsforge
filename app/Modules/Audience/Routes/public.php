@@ -6,6 +6,7 @@ use App\Modules\Audience\Http\Controllers\AccountController;
 use App\Modules\Audience\Http\Controllers\AuthController;
 use App\Modules\Audience\Http\Controllers\ListsController;
 use App\Modules\Audience\Http\Controllers\SocialController;
+use App\Modules\Audience\Http\Middleware\ReaderAccountsOn;
 use App\Modules\Audience\Http\Middleware\SignedInReader;
 use App\Modules\Audience\Support\EditionReaderPages as Words;
 use App\Modules\Audience\Support\ReaderRoutes;
@@ -14,11 +15,12 @@ use Illuminate\Support\Facades\Route;
 /*
 | The reader's pages: "/cont/intrare" and "/account/sign-in" in the default
 | edition, "/en/account/sign-in" in the others (both words answer). Every
-| route is registered twice, bare and under its edition.
+| route is registered twice, bare and under its edition. None of them exists
+| while the newsroom has reader accounts off (Settings → Readers).
 */
 $route = ReaderRoutes::add(...);
 
-Route::middleware('web')->group(static function () use ($route): void {
+Route::middleware(['web', ReaderAccountsOn::class])->group(static function () use ($route): void {
     $route('get', 'login', '', [AuthController::class, 'showLogin'], 'login');
     $route('post', 'login', '', [AuthController::class, 'login'], 'login.store');
     $route('post', 'link', '', [AuthController::class, 'sendLink'], 'link.send', middleware: ['throttle:10,1']);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Membership\Http\Controllers\AccountController;
 use App\Modules\Membership\Http\Controllers\DonateController;
+use App\Modules\Membership\Http\Controllers\DonationController;
 use App\Modules\Membership\Http\Controllers\JoinController;
 use App\Modules\Membership\Support\MembershipPages;
 use Illuminate\Support\Facades\Route;
@@ -14,20 +15,31 @@ Route::middleware('web')->group(static function () use ($editions): void {
     foreach (MembershipPages::WORDS as $language => $words) {
         foreach (['' => '', '{edition}/' => '.edition'] as $prefix => $suffix) {
             $where = $prefix === '' ? [] : ['edition' => $editions];
-            Route::get($prefix.$words['plans'], [JoinController::class, 'plans'])->where($where)->name('membership.plans.'.$language.$suffix);
-            Route::post($prefix.$words['plans'], [JoinController::class, 'join'])->where($where)->middleware('throttle:10,1')->name('membership.join.'.$language.$suffix);
-            Route::get($prefix.$words['thanks'], [JoinController::class, 'thanks'])->where($where)->name('membership.thanks.'.$language.$suffix);
-            Route::get($prefix.$words['account'], [AccountController::class, 'show'])->where($where)->name('membership.account.'.$language.$suffix);
-            Route::post($prefix.$words['account'].'/cancel', [AccountController::class, 'cancel'])->where($where)->name('membership.cancel.'.$language.$suffix);
-            Route::post($prefix.$words['account'].'/resume', [AccountController::class, 'resume'])->where($where)->name('membership.resume.'.$language.$suffix);
-            Route::post($prefix.$words['account'].'/pay', [AccountController::class, 'pay'])->where($where)->middleware('throttle:10,1')->name('membership.pay.'.$language.$suffix);
-            Route::post($prefix.$words['account'].'/card', [AccountController::class, 'forgetCard'])->where($where)->name('membership.card.'.$language.$suffix);
+            // Memberships live in reader accounts: none of these exists while accounts are off.
+            Route::middleware('reader.accounts')->group(static function () use ($prefix, $suffix, $where, $words, $language): void {
+                Route::get($prefix.$words['plans'], [JoinController::class, 'plans'])->where($where)->name('membership.plans.'.$language.$suffix);
+                Route::post($prefix.$words['plans'], [JoinController::class, 'join'])->where($where)->middleware('throttle:10,1')->name('membership.join.'.$language.$suffix);
+                Route::get($prefix.$words['thanks'], [JoinController::class, 'thanks'])->where($where)->name('membership.thanks.'.$language.$suffix);
+                Route::get($prefix.$words['account'], [AccountController::class, 'show'])->where($where)->name('membership.account.'.$language.$suffix);
+                Route::post($prefix.$words['account'].'/cancel', [AccountController::class, 'cancel'])->where($where)->name('membership.cancel.'.$language.$suffix);
+                Route::post($prefix.$words['account'].'/resume', [AccountController::class, 'resume'])->where($where)->name('membership.resume.'.$language.$suffix);
+                Route::post($prefix.$words['account'].'/pay', [AccountController::class, 'pay'])->where($where)->middleware('throttle:10,1')->name('membership.pay.'.$language.$suffix);
+                Route::post($prefix.$words['account'].'/card', [AccountController::class, 'forgetCard'])->where($where)->name('membership.card.'.$language.$suffix);
+                Route::post($prefix.$words['account'].'/donation/{donation}/cancel', [DonateController::class, 'cancel'])->where([...$where, 'donation' => '[0-9]+'])->name('membership.donation.cancel.'.$language.$suffix);
+                Route::get($prefix.$words['account'].'/invoice/{invoice}', [AccountController::class, 'invoice'])->where([...$where, 'invoice' => '[0-9]+'])->middleware('throttle:30,1')->name('membership.invoice.'.$language.$suffix);
+            });
             Route::get($prefix.$words['donate'], [DonateController::class, 'show'])->where($where)->name('membership.donate.'.$language.$suffix);
             Route::post($prefix.$words['donate'], [DonateController::class, 'give'])->where($where)->middleware('throttle:10,1')->name('membership.give.'.$language.$suffix);
             Route::get($prefix.$words['donated'], [DonateController::class, 'thanks'])->where($where)->name('membership.donated.'.$language.$suffix);
             Route::get($prefix.$words['supporters'], [DonateController::class, 'supporters'])->where($where)->name('membership.supporters.'.$language.$suffix);
-            Route::post($prefix.$words['account'].'/donation/{donation}/cancel', [DonateController::class, 'cancel'])->where([...$where, 'donation' => '[0-9]+'])->name('membership.donation.cancel.'.$language.$suffix);
-            Route::get($prefix.$words['account'].'/invoice/{invoice}', [AccountController::class, 'invoice'])->where([...$where, 'invoice' => '[0-9]+'])->middleware('throttle:30,1')->name('membership.invoice.'.$language.$suffix);
         }
     }
+});
+
+// A monthly gift given without an account: its own page from the link in its e-mails, and a new link on request.
+// Their own throttle counters (the prefix), so the rest of the site does not use them up.
+Route::middleware('web')->group(static function (): void {
+    Route::get('donations/{donation}/{hash}', [DonationController::class, 'show'])->where(['donation' => '[0-9]+', 'hash' => '[a-f0-9]{64}'])->middleware('throttle:30,1,donation')->name('membership.donation.manage');
+    Route::post('donations/{donation}/{hash}', [DonationController::class, 'stop'])->where(['donation' => '[0-9]+', 'hash' => '[a-f0-9]{64}'])->middleware('throttle:30,1,donation')->name('membership.donation.stop');
+    Route::post('donations/link', [DonationController::class, 'link'])->middleware('throttle:5,10,donation-link')->name('membership.donation.link');
 });

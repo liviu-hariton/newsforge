@@ -34,7 +34,7 @@
         <h2 class="nf-wall__title" id="wall-title">{{ $reason === AccessDecision::METER ? __('membership.paywall.meter_title') : __('membership.paywall.premium_title') }}</h2>
         <p class="nf-wall__text">{{ __('membership.paywall.text') }}</p>
         @if ($offers === [])
-            <p class="nf-wall__links"><a href="{{ $signIn }}">{{ __('membership.paywall.already') }}</a></p>
+            @if ($signIn)<p class="nf-wall__links"><a href="{{ $signIn }}">{{ __('membership.paywall.already') }}</a></p>@endif
         @else
             @php($chosen = collect($offers)->firstWhere('featured', true) ?? $offers[0])
             <form method="GET" action="{{ $join }}" class="nf-wall__form">

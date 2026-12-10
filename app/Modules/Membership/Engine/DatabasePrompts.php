@@ -41,6 +41,8 @@ final readonly class DatabasePrompts implements Prompts
             ->where(static fn (Builder $q): Builder => $q->whereNull('ends_at')->orWhere('ends_at', '>', $now))
             ->unless($this->donations->enabled, static fn (Builder $q): Builder => $q->where('kind', '!=', 'donate'))
             ->when($reader instanceof ReaderView, static fn (Builder $q): Builder => $q->where('kind', '!=', 'register'))
+            // Accounts off: no free account to make and no membership to join.
+            ->unless($this->readers->enabled(), static fn (Builder $q): Builder => $q->whereNotIn('kind', ['register', 'membership']))
             ->orderByDesc('priority')->orderBy('id')->get();
 
         $prompt = $prompts->first(static fn (Prompt $p): bool => ($p->category_ids === null || $p->category_ids === [] || in_array($categoryId, $p->category_ids, true))

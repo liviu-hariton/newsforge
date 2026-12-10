@@ -19,6 +19,7 @@ final readonly class VoteController
     public function __invoke(Request $request, Poll $poll, ReaderAccounts $readers, ReaderPages $pages, Editions $editions, CastVote $vote): RedirectResponse
     {
         $back = $this->back($request->string('return')->value()).'#poll-'.$poll->id;
+        abort_unless($readers->enabled(), 404); // votes need a reader account
         $reader = $readers->current();
 
         if (! $reader instanceof ReaderView) {

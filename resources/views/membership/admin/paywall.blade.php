@@ -2,6 +2,9 @@
     <x-slot:breadcrumbs><x-breadcrumbs :items="[__('membership.admin.members') => route('admin.membership.members.index'), __('membership.admin.paywall')]" /></x-slot:breadcrumbs>
     <x-slot:subtitle>{{ __('membership.admin.paywall_intro') }}</x-slot:subtitle>
     <x-flash />
+    @unless ($accounts)
+        <div class="alert alert-warning" role="note">{{ __('membership.admin.accounts_off') }} <a href="{{ route('admin.settings.readers.edit') }}">{{ __('audience.settings.title') }}</a></div>
+    @endunless
     <form method="POST" action="{{ route('admin.membership.paywall.update') }}" novalidate>
         @csrf @method('PUT')
         <div class="row row-cards">

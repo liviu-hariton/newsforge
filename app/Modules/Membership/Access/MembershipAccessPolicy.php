@@ -91,9 +91,11 @@ final readonly class MembershipAccessPolicy implements AccessPolicy
         return $article->isPremium || $this->metered($article);
     }
 
+    /** With reader accounts off there is nothing to join or register for: no meter, no registration wall. */
     private function metered(ArticleAccess $article): bool
     {
-        return ($this->settings->meter_limit > 0 || $this->settings->registration_after > 0)
+        return $this->readers->enabled()
+            && ($this->settings->meter_limit > 0 || $this->settings->registration_after > 0)
             && ! in_array($article->categoryId, $this->settings->free_category_ids, true);
     }
 

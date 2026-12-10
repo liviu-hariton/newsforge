@@ -41,7 +41,7 @@ final readonly class BrowseController
 {
     public const int PER_PAGE = 20;
 
-    public function __construct(private ListingPages $pages, private ListingSettings $settings, private Editions $editions) {}
+    public function __construct(private ListingPages $pages, private ListingSettings $settings, private Editions $editions, private ReaderAccounts $readers) {}
 
     public function index(Request $request): Response
     {
@@ -110,7 +110,7 @@ final readonly class BrowseController
             'canonical' => $filters === [] ? $canonical : null,
             'robots' => $filters === [] ? null : 'noindex, follow',
             'alternates' => $filters === [] && $page === 1 ? $alternates : [],
-            'submit' => $this->settings->readersMay($type) ? $this->pages->url('account', $locale, 'new/'.$type) : null,
+            'submit' => $this->settings->readersMay($type) && $this->readers->enabled() ? $this->pages->url('account', $locale, 'new/'.$type) : null,
             'jsonLd' => resolve(StructuredData::class)->collection($title, $base, (string) __('listings.public.intros.'.$type)),
         ]);
     }

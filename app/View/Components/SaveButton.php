@@ -27,6 +27,13 @@ final class SaveButton extends Component
         private readonly Editions $editions,
     ) {}
 
+    /** Saving and following live in reader accounts: no button while they are off. */
+    #[Override]
+    public function shouldRender(): bool
+    {
+        return $this->accounts->enabled();
+    }
+
     #[Override]
     public function render(): View
     {

@@ -42,7 +42,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Memberships](admin/memberships.md): plans, joining, renewals, failed payments, cancelling
 - [Card payments](admin/payments.md): processors, currencies, renewals, the demo processor
 - [Newsletters](admin/newsletters.md): lists, double opt-in, subscribers, unsubscribing
-- [Reader accounts](admin/reader-accounts.md): signing in, the reading list, follows, history, and switching on Google, Facebook or X
+- [Reader accounts](admin/reader-accounts.md): signing in, the reading list, follows, history, switching on Google, Facebook or X, and a site without reader accounts
 - [Front page, menus and the banner](admin/fronts.md)
 - [Categories, tags and topics](admin/categories-and-tags.md)
 - [Media library](admin/media.md)

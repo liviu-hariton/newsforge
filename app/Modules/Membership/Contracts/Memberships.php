@@ -22,4 +22,7 @@ interface Memberships
 
     /** The membership page in an edition (it also takes the plan choice, by POST). */
     public function joinUrl(string $locale): string;
+
+    /** Memberships still running or able to run again (active, past due, paused): readers who need to sign in. */
+    public function running(): int;
 }

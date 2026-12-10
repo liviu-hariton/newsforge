@@ -21,7 +21,10 @@ use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use RuntimeException;
 
-/** Giving: once, by anyone; monthly, with an account. And the page of supporters who agreed to be named. */
+/**
+ * Giving: once, by anyone; monthly, with an account (or by anyone, when the
+ * newsroom has reader accounts off). And the page of supporters who agreed to be named.
+ */
 final readonly class DonateController
 {
     public function __construct(private DonationSettings $settings, private MembershipPages $pages, private Editions $editions, private ReaderAccounts $readers, private Payments $payments) {}
@@ -39,6 +42,8 @@ final readonly class DonateController
             'reader' => $this->readers->current(),
             'action' => $this->pages->url('donate', $locale),
             'supporters' => $this->settings->supporters_page ? $this->pages->url('supporters', $locale) : null,
+            // Without accounts, a monthly donor gets a new link to their gift here (the account does it otherwise).
+            'accounts' => $this->readers->enabled(),
         ]);
     }
 
@@ -50,7 +55,8 @@ final readonly class DonateController
         $monthly = $request->string('frequency')->value() === 'monthly';
 
         // A monthly gift lives in an account (to see it and stop it): sign in first, then back here.
-        if ($monthly && ! $reader instanceof ReaderView) {
+        // Without accounts on the site, it is managed from the link in its e-mails instead.
+        if ($monthly && ! $reader instanceof ReaderView && $this->readers->enabled()) {
             return redirect()->to($readerPages->url('login', $locale).'?next='.rawurlencode((string) parse_url($this->pages->url('donate', $locale), PHP_URL_PATH)));
         }
 

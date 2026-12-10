@@ -69,10 +69,13 @@ final readonly class RecordPaymentResult
         return $payment->refresh();
     }
 
-    /** The reader said yes to renewals: the card the processor kept is saved, encrypted. */
+    /**
+     * The payer said yes to renewals: the card the processor kept is saved,
+     * encrypted; without a reader for a monthly gift given without an account.
+     */
     private function keepCard(Payment $payment, PaymentResult $result): void
     {
-        if (! $result->card instanceof CardToken || ! $payment->save_card || $payment->reader_id === null) {
+        if (! $result->card instanceof CardToken || ! $payment->save_card) {
             return;
         }
 

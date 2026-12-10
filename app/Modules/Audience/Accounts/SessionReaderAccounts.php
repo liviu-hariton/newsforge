@@ -11,6 +11,7 @@ use App\Modules\Audience\Data\ReaderRegistered;
 use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Audience\Models\Reader;
 use App\Modules\Audience\Models\ReaderIdentity;
+use App\Modules\Audience\Settings\ReaderSettings;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Support\Facades\Auth;
@@ -32,8 +33,19 @@ final readonly class SessionReaderAccounts implements ReaderAccounts
     /** The session remembers which password it was opened with: a reset or change elsewhere ends it. */
     private const string FINGERPRINT = 'reader_password_fingerprint';
 
+    public function __construct(private ReaderSettings $settings) {}
+
+    public function enabled(): bool
+    {
+        return $this->settings->accounts;
+    }
+
     public function current(): ?ReaderView
     {
+        if (! $this->settings->accounts) {
+            return null;
+        }
+
         $reader = $this->guard()->user();
 
         if (! $reader instanceof Reader) {

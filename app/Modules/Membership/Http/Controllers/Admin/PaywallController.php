@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Membership\Http\Controllers\Admin;
 
 use App\Models\User;
+use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderGroups;
 use App\Modules\Membership\Settings\PaywallSettings;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -15,9 +16,9 @@ use Illuminate\Http\Request;
 /** Members → Paywall: the meter, the registration wall, free sections and groups that read everything. */
 final class PaywallController
 {
-    public function edit(PaywallSettings $settings, Terms $terms, ReaderGroups $groups): View
+    public function edit(PaywallSettings $settings, Terms $terms, ReaderGroups $groups, ReaderAccounts $accounts): View
     {
-        return view('membership.admin.paywall', ['settings' => $settings, 'categories' => $terms->categoryTree(), 'groups' => $groups->all()]);
+        return view('membership.admin.paywall', ['settings' => $settings, 'categories' => $terms->categoryTree(), 'groups' => $groups->all(), 'accounts' => $accounts->enabled()]);
     }
 
     public function update(Request $request, PaywallSettings $settings): RedirectResponse

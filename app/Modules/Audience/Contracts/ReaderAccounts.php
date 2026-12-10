@@ -15,7 +15,14 @@ use App\Modules\Audience\Data\ReaderView;
  */
 interface ReaderAccounts
 {
-    /** The reader signed in on this request, if any. */
+    /**
+     * Whether readers can have accounts (Settings → Readers). Off: nobody signs
+     * in or opens one, current() is always null, and features that need an
+     * account step aside. Existing accounts are kept for when it is on again.
+     */
+    public function enabled(): bool;
+
+    /** The reader signed in on this request, if any; never anyone while accounts are off. */
     public function current(): ?ReaderView;
 
     public function find(int $id): ?ReaderView;

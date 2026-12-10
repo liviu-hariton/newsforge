@@ -94,6 +94,11 @@ it('shows no ads to ad-free members', function (): void {
         {
             return '/abonare';
         }
+
+        public function running(): int
+        {
+            return 1;
+        }
     });
     withAdsConsent();
 

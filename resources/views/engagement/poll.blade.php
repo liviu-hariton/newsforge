@@ -43,6 +43,10 @@
         <ul class="nf-poll__preview">
             @foreach ($poll->options as $option)<li>{{ $option['label'] }}</li>@endforeach
         </ul>
-        <p class="nf-poll__meta"><a href="{{ $signIn }}">{{ __('engagement.poll.sign_in') }}</a>@if ($closes) · {{ __('engagement.poll.closes', ['date' => $closes]) }}@endif</p>
+        @if ($signIn)
+            <p class="nf-poll__meta"><a href="{{ $signIn }}">{{ __('engagement.poll.sign_in') }}</a>@if ($closes) · {{ __('engagement.poll.closes', ['date' => $closes]) }}@endif</p>
+        @elseif ($closes)
+            <p class="nf-poll__meta">{{ __('engagement.poll.closes', ['date' => $closes]) }}</p>
+        @endif
     @endif
 </section>

@@ -14,7 +14,7 @@ final class MembershipMail extends Notification
     use Queueable;
 
     /**
-     * @param  'started'|'renewal_failed'|'donated'|'donation_stopped'  $kind
+     * @param  'started'|'renewal_failed'|'donated'|'donated_monthly'|'donation_link'|'donation_stopped'  $kind
      * @param  array<string, string>  $replace
      */
     public function __construct(

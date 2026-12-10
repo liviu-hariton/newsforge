@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Ai\Settings\AiSettings;
+use App\Modules\Audience\Settings\ReaderSettings;
 use App\Modules\Comments\Settings\CommentSettings;
 use App\Modules\Distribution\Settings\DistributionSettings;
 use App\Modules\Listings\Settings\ListingSettings;
@@ -46,6 +47,7 @@ return [
         StorageSettings::class,
         ListingSettings::class,
         AiSettings::class,
+        ReaderSettings::class,
     ],
 
     /*
@@ -69,6 +71,7 @@ return [
         app_path('Modules/Comments/Database/Settings'),
         app_path('Modules/Listings/Database/Settings'),
         app_path('Modules/Ai/Database/Settings'),
+        app_path('Modules/Audience/Database/Settings'),
     ],
 
     /*

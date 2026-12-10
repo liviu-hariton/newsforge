@@ -12,15 +12,19 @@ use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderGroups;
 use App\Modules\Audience\Contracts\ReaderLists;
 use App\Modules\Audience\Contracts\ReaderPages;
+use App\Modules\Audience\Http\Middleware\ReaderAccountsOn;
 use App\Modules\Audience\SignIn\SocialSignIn;
 use App\Modules\Audience\Support\EditionReaderPages;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Drivers;
+use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Platform\Data\SettingsSection;
+use Illuminate\Routing\Router;
 use Override;
 
 /**
@@ -44,9 +48,12 @@ final class AudienceServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
 
+        $this->app->make(Router::class)->aliasMiddleware(ReaderAccountsOn::ALIAS, ReaderAccountsOn::class);
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'audience.admin.menu', route: 'admin.readers.index', icon: 'user-circle', active: 'admin.readers.*', order: 70, permissions: [Permission::ReadersView->value]));
+
+        $this->app->make(SettingsSections::class)->add(new SettingsSection('audience.settings.title', 'audience.settings.section_text', 'admin.settings.readers.edit', 'user-circle', Permission::SettingsManage->value, 6));
 
         $drivers = $this->app->make(Drivers::class);
 

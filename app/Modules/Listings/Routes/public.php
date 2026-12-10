@@ -26,14 +26,14 @@ Route::middleware('web')->group(static function () use ($editions): void {
             Route::get($prefix.$words['event'].'/{key}.ics', [BrowseController::class, 'calendar'])->where([...$where, 'key' => '[0-9]+(-[a-z0-9-]*)?'])->defaults('type', 'event')->name('listings.event.ics.'.$language.$suffix);
 
             $account = $prefix.$words['account'];
-            Route::get($account, [AccountController::class, 'index'])->where($where)->name('listings.account.'.$language.$suffix);
-            Route::get($account.'/new/{type}', [AccountController::class, 'create'])->where([...$where, 'type' => 'event|classified|job'])->name('listings.create.'.$language.$suffix);
-            Route::post($account.'/new/{type}', [AccountController::class, 'store'])->where([...$where, 'type' => 'event|classified|job'])->middleware('throttle:10,60')->name('listings.store.'.$language.$suffix);
-            Route::get($account.'/{listing}/edit', [AccountController::class, 'edit'])->where([...$where, 'listing' => '[0-9]+'])->name('listings.edit.'.$language.$suffix);
-            Route::put($account.'/{listing}', [AccountController::class, 'update'])->where([...$where, 'listing' => '[0-9]+'])->middleware('throttle:20,60')->name('listings.update.'.$language.$suffix);
-            Route::post($account.'/{listing}/pay', [AccountController::class, 'pay'])->where([...$where, 'listing' => '[0-9]+'])->middleware('throttle:10,1')->name('listings.pay.'.$language.$suffix);
-            Route::post($account.'/{listing}/renew', [AccountController::class, 'renew'])->where([...$where, 'listing' => '[0-9]+'])->name('listings.renew.'.$language.$suffix);
-            Route::post($account.'/{listing}/withdraw', [AccountController::class, 'withdraw'])->where([...$where, 'listing' => '[0-9]+'])->name('listings.withdraw.'.$language.$suffix);
+            Route::get($account, [AccountController::class, 'index'])->where($where)->middleware('reader.accounts')->name('listings.account.'.$language.$suffix);
+            Route::get($account.'/new/{type}', [AccountController::class, 'create'])->where([...$where, 'type' => 'event|classified|job'])->middleware('reader.accounts')->name('listings.create.'.$language.$suffix);
+            Route::post($account.'/new/{type}', [AccountController::class, 'store'])->where([...$where, 'type' => 'event|classified|job'])->middleware('throttle:10,60')->middleware('reader.accounts')->name('listings.store.'.$language.$suffix);
+            Route::get($account.'/{listing}/edit', [AccountController::class, 'edit'])->where([...$where, 'listing' => '[0-9]+'])->middleware('reader.accounts')->name('listings.edit.'.$language.$suffix);
+            Route::put($account.'/{listing}', [AccountController::class, 'update'])->where([...$where, 'listing' => '[0-9]+'])->middleware('throttle:20,60')->middleware('reader.accounts')->name('listings.update.'.$language.$suffix);
+            Route::post($account.'/{listing}/pay', [AccountController::class, 'pay'])->where([...$where, 'listing' => '[0-9]+'])->middleware('throttle:10,1')->middleware('reader.accounts')->name('listings.pay.'.$language.$suffix);
+            Route::post($account.'/{listing}/renew', [AccountController::class, 'renew'])->where([...$where, 'listing' => '[0-9]+'])->middleware('reader.accounts')->name('listings.renew.'.$language.$suffix);
+            Route::post($account.'/{listing}/withdraw', [AccountController::class, 'withdraw'])->where([...$where, 'listing' => '[0-9]+'])->middleware('reader.accounts')->name('listings.withdraw.'.$language.$suffix);
         }
     }
 

@@ -2,7 +2,8 @@
     $tz = config('app.timezone');
     $locale = app()->getLocale();
 @endphp
-@if ($thread->enabled)
+{{-- With reader accounts off nobody can write: a story without comments shows no thread at all. --}}
+@if ($thread->enabled && ($thread->count > 0 || $reader || $signIn !== null))
     <section class="nf-comments" id="comments" aria-labelledby="comments-title">
         <div class="nf-comments__head">
             <h2 class="nf-comments__title" id="comments-title">{{ trans_choice('comments.title', $thread->count, ['count' => $thread->count]) }}</h2>
@@ -24,7 +25,7 @@
             @include('comments.comment', ['item' => $item, 'reply' => false])
         @endforeach
 
-        @if (! $thread->open)
+        @if (! $thread->open || (! $reader && $signIn === null))
             <p class="nf-comments__closed">{{ __('comments.closed') }}</p>
         @elseif ($reader)
             <form method="POST" action="{{ route('comments.store', $articleId) }}" class="nf-comments__form" id="comment-form" novalidate>

@@ -83,9 +83,10 @@ final class PublicChrome
             'corrections' => $this->pages->correctionsUrl($locale),
             'tips' => $this->tips->url($locale),
             'listings' => $this->listings->sections($locale),
-            'account' => $this->readerPages->url('account', $locale),
+            // No sign-in link (and no account pages) while the newsroom has reader accounts off.
+            'account' => $this->readers->enabled() ? $this->readerPages->url('account', $locale) : null,
             'newsletters' => $this->newsletters->available($locale) ? $this->newsletters->url($locale) : null,
-            'signIn' => $this->readerPages->url('login', $locale),
+            'signIn' => $this->readers->enabled() ? $this->readerPages->url('login', $locale) : null,
             'cookies' => ConsentBanner::settingsUrl($locale),
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),

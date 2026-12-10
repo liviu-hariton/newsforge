@@ -37,7 +37,8 @@ final class Comments extends Component
             'thread' => $this->threads->thread($this->articleId, $reader?->id, $sort),
             'sort' => $sort,
             'reader' => $reader instanceof ReaderView ? $reader : null,
-            'signIn' => $this->readerPages->url('login', $locale).'?next='.rawurlencode(request()->getRequestUri()),
+            // Accounts off: nobody can write, so the thread reads as closed.
+            'signIn' => $this->readers->enabled() ? $this->readerPages->url('login', $locale).'?next='.rawurlencode(request()->getRequestUri()) : null,
             'rules' => $this->pages->trustLinks($locale)['community_rules']['url'] ?? null,
             'articleId' => $this->articleId,
         ]);

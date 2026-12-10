@@ -1580,7 +1580,8 @@ fieldset.nf-field {
     font-size: 0.8125rem;
 }
 
-.nf-comments__error {
+.nf-comments__error,
+.nf-field__error {
     margin: 0;
     color: var(--nf-danger);
     font-size: 0.875rem;
@@ -1709,4 +1710,61 @@ fieldset.nf-field {
 
 .nf-consent__purposes .nf-check {
     margin: 0;
+}
+
+// --- A monthly donor without an account asks for a new link to their gift ---
+.nf-donate__link {
+    max-width: 40rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--nf-border);
+
+    > summary {
+        display: inline-flex;
+        gap: 0.375rem;
+        align-items: center;
+        min-height: 2.75rem;
+        color: var(--nf-text-secondary);
+        font-weight: 600;
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            color: var(--nf-text);
+        }
+
+        svg {
+            transition: transform 160ms ease-out;
+        }
+    }
+
+    &[open] > summary svg {
+        transform: rotate(180deg);
+    }
+
+    .nf-field {
+        display: grid;
+        gap: 0.375rem;
+        margin-top: 0.75rem;
+    }
+}
+
+.nf-donate__link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+
+    input {
+        flex: 1 1 16rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nf-donate__link > summary svg {
+        transition: none;
+    }
 }

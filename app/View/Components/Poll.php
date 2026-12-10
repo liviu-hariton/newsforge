@@ -45,7 +45,8 @@ final class Poll extends Component
             'poll' => $poll,
             'reader' => $reader instanceof ReaderView ? $reader : null,
             'return' => request()->getRequestUri(),
-            'signIn' => $this->readerPages->url('login', $this->editions->current()).'?next='.rawurlencode(request()->getRequestUri()),
+            // Votes need a reader account: with accounts off the poll shows its choices and nothing to sign in to.
+            'signIn' => $this->readers->enabled() ? $this->readerPages->url('login', $this->editions->current()).'?next='.rawurlencode(request()->getRequestUri()) : null,
             'status' => session('poll_status.'.$this->id),
         ]);
     }

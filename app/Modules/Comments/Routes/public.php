@@ -18,7 +18,7 @@ Route::middleware('web')->group(static function () use ($editions): void {
     Route::post('comments/react/{comment}', [CommentController::class, 'react'])->whereNumber('comment')->middleware('throttle:60,1')->name('comments.react');
 
     foreach (['cont/comentarii' => 'ro', 'account/comments' => 'en'] as $path => $language) {
-        Route::get($path, [AccountController::class, 'show'])->name('comments.account.'.$language);
-        Route::get('{edition}/'.$path, [AccountController::class, 'show'])->where('edition', $editions)->name('comments.account.'.$language.'.edition');
+        Route::get($path, [AccountController::class, 'show'])->middleware('reader.accounts')->name('comments.account.'.$language);
+        Route::get('{edition}/'.$path, [AccountController::class, 'show'])->where('edition', $editions)->middleware('reader.accounts')->name('comments.account.'.$language.'.edition');
     }
 });

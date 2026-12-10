@@ -59,7 +59,8 @@ Outside Romania, or without an invoicing service, choose **Newsforge PDF**: News
 **Members → Donations** lists the gifts and the monthly donors; its settings (for those who manage memberships) turn the donation page on (`/donatii`, `/en/donate`), set the suggested amounts and the smallest gift, monthly gifts, and the supporters page.
 
 - **Once**: anyone can give, with a name and an e-mail address; no account needed.
-- **Monthly**: the donor signs in (or makes a free account), and the card is kept for the following months, with their yes; a processor that cannot keep cards offers only one-off gifts. Every month the *Monthly donations* task charges it; a refused card stops the gift, and the donor is told how to start again. Donors stop it themselves from *My account → Membership*.
+- **Monthly**: the donor signs in (or makes a free account), and the card is kept for the following months, with their yes; a processor that cannot keep cards offers only one-off gifts. Every month the *Monthly donations* task charges it; a refused card stops the gift, and the donor is told how to start again. Donors stop it themselves from *My account → Membership*, or from the link in the e-mail that thanked them: it opens the gift's own page, with a button to stop it.
+- **Without reader accounts** (Settings → Readers): anyone can give monthly, with a name and an e-mail address. The card is kept only for that gift and deleted when it stops. The donation page offers a donor who lost the e-mail a new link to their gift; the answer is the same whether or not a gift runs from the address.
 - A donation is not a membership: it opens no members-only story and is not invoiced. Each donor gets a thank-you e-mail.
 - **Supporters page** (`/sustinatori`): only the names of donors who ticked *You may name me*, never amounts.
 

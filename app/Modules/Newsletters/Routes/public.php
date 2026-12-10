@@ -15,8 +15,8 @@ Route::middleware('web')->group(static function () use ($editions): void {
             $where = $prefix === '' ? [] : ['edition' => $editions];
             Route::get($prefix.$words['page'], [PublicController::class, 'show'])->where($where)->name('newsletters.page.'.$language.$suffix);
             Route::post($prefix.$words['page'], [PublicController::class, 'subscribe'])->where($where)->middleware('throttle:10,1')->name('newsletters.subscribe.'.$language.$suffix);
-            Route::get($prefix.$words['account'].'/'.$words['page'], [AccountController::class, 'show'])->where($where)->name('newsletters.account.'.$language.$suffix);
-            Route::put($prefix.$words['account'].'/'.$words['page'], [AccountController::class, 'update'])->where($where)->name('newsletters.account.update.'.$language.$suffix);
+            Route::get($prefix.$words['account'].'/'.$words['page'], [AccountController::class, 'show'])->where($where)->middleware('reader.accounts')->name('newsletters.account.'.$language.$suffix);
+            Route::put($prefix.$words['account'].'/'.$words['page'], [AccountController::class, 'update'])->where($where)->middleware('reader.accounts')->name('newsletters.account.update.'.$language.$suffix);
         }
 
         Route::get($words['page'].'/'.$words['confirm'], [PublicController::class, 'confirm'])->middleware('throttle:30,1')->name('newsletters.confirm.'.$language);

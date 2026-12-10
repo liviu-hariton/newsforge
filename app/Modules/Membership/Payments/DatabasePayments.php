@@ -129,7 +129,11 @@ final readonly class DatabasePayments implements Payments
 
     public function chargeCard(PaymentOrder $order, int $cardId): PaymentView
     {
-        $card = $order->readerId !== null ? PaymentCard::query()->whereKey($cardId)->where('reader_id', $order->readerId)->first() : null;
+        // A reader's own card; or, for a gift without an account, the card a payment for that same gift kept.
+        $card = $order->readerId !== null
+            ? PaymentCard::query()->whereKey($cardId)->where('reader_id', $order->readerId)->first()
+            : PaymentCard::query()->whereKey($cardId)->whereNull('reader_id')
+                ->whereIn('payment_id', Payment::query()->select('id')->where('payable_type', $order->payableType)->where('payable_id', $order->payableId))->first();
         $payment = $this->create($order, $card->driver ?? 'none');
         $driver = $card instanceof PaymentCard && $this->drivers->isEnabled(DriverFamily::Payment, $card->driver)
             ? $this->drivers->make(DriverFamily::Payment, $card->driver, PaymentDriver::class)

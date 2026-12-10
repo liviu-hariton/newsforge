@@ -41,11 +41,14 @@ final class Paywall extends Component
         $locale = $this->editions->current();
         $back = request()->getRequestUri();
 
+        // Accounts off: no memberships to offer and nobody to sign in; a members-only story stays locked.
+        $accounts = $this->readers->enabled();
+
         return view('components.paywall', [
             'reason' => $this->decision->reason,
-            'offers' => $this->memberships->offers($locale),
+            'offers' => $accounts ? $this->memberships->offers($locale) : [],
             'join' => $this->memberships->joinUrl($locale),
-            'signIn' => $this->readerPages->url('login', $locale).'?next='.rawurlencode($back),
+            'signIn' => $accounts ? $this->readerPages->url('login', $locale).'?next='.rawurlencode($back) : null,
             'link' => $this->readerPages->url('link', $locale),
             'back' => $back,
             'signedIn' => request()->hasSession() && $this->readers->current() instanceof ReaderView,
