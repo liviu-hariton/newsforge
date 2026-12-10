@@ -6,6 +6,7 @@ use App\Enums\Permission;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Http\Controllers\DashboardController;
 use App\Modules\Platform\Http\Controllers\IntegrationController;
+use App\Modules\Platform\Http\Controllers\NewsroomController;
 use App\Modules\Platform\Http\Controllers\NotificationController;
 use App\Modules\Platform\Http\Controllers\RoleController;
 use App\Modules\Platform\Http\Controllers\SchedulerController;
@@ -46,6 +47,12 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::middleware('can:'.Permission::RolesManage->value)->group(static function (): void {
                 Route::resource('roles', RoleController::class)->except('show');
             });
+
+            Route::middleware('can:'.Permission::SettingsManage->value)->prefix('newsroom')->name('newsroom.')->controller(NewsroomController::class)
+                ->group(static function (): void {
+                    Route::get('/', 'edit')->name('edit');
+                    Route::put('/', 'update')->name('update');
+                });
 
             // The bucket's access keys are behind a fresh password check.
             Route::middleware(['can:'.Permission::SettingsManage->value, 'password.confirm'])->prefix('storage')->name('storage.')->controller(StorageController::class)

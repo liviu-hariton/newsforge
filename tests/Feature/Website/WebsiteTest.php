@@ -34,8 +34,11 @@ it('builds newsforge.eu into an empty install, in English and Romanian', functio
         ->assertSee('newsroom/logo-dark.svg')
         ->assertSee('href="/docs"', false)
         ->assertSee('newsforge.eu now runs on Newsforge')
+        ->assertSee('Open-source news publishing for one newsroom per install.')
         ->assertSee('<link rel="alternate" hreflang="ro" href="'.url('/ro').'">', false);
-    $this->get('/ro')->assertOk()->assertSee('newsforge.eu rulează acum pe Newsforge')->assertSee('href="/ro/functionalitati"', false);
+    $this->get('/ro')->assertOk()->assertSee('newsforge.eu rulează acum pe Newsforge')->assertSee('href="/ro/functionalitati"', false)
+        ->assertSee('Software open-source de publicare știri, o redacție la fiecare instalare.')
+        ->assertDontSee('Open-source news publishing for one newsroom per install.');
     $this->get('/features')->assertOk()->assertSee('Planning');
     $this->get('/ro/functionalitati')->assertOk()->assertSee('Planificarea');
     $this->get('/security')->assertOk()->assertSee('security@newsforge.eu');

@@ -165,7 +165,10 @@ final readonly class WebsiteBuilder
 
         $newsroom = resolve(NewsroomSettings::class);
         $newsroom->name = 'Newsforge';
-        $newsroom->tagline = 'Open-source news publishing for one newsroom per install.';
+        $newsroom->tagline = [
+            'en' => 'Open-source news publishing for one newsroom per install.',
+            'ro' => 'Software open-source de publicare știri, o redacție la fiecare instalare.',
+        ];
         $newsroom->legal_name = null;
         $newsroom->email = null;
         $newsroom->phone = null;

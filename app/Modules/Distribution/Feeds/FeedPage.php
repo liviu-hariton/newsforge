@@ -56,7 +56,7 @@ final readonly class FeedPage implements SlugHandler
             .'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">'."\n"
             .'<channel><title>'.e($title === $name ? $name : $title.' · '.$name).'</title><link>'.e((string) $link).'</link>'
             .'<atom:link href="'.e($self).'" rel="self" type="application/rss+xml"/>'
-            .'<description>'.e($this->newsroom->identity()->tagline ?? $name).'</description><language>'.e($locale).'</language>';
+            .'<description>'.e($this->newsroom->identity($locale)->tagline ?? $name).'</description><language>'.e($locale).'</language>';
 
         if ($stories !== []) {
             $xml .= '<lastBuildDate>'.$stories[0]->publishedAt->toRssString().'</lastBuildDate>';

@@ -114,6 +114,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
             help: 'platform.scheduler.tasks.prune_runs.help',
         ));
         $settings = $this->app->make(SettingsSections::class);
+        $settings->add(new SettingsSection('platform.settings.newsroom', 'platform.settings.newsroom_text', 'admin.settings.newsroom.edit', 'news', Permission::SettingsManage->value, 5));
         $settings->add(new SettingsSection('platform.settings.users', 'platform.settings.users_text', 'admin.settings.users.index', 'users', Permission::UsersManage->value, 10));
         $settings->add(new SettingsSection('platform.settings.roles', 'platform.settings.roles_text', 'admin.settings.roles.index', 'settings', Permission::RolesManage->value, 20));
         $settings->add(new SettingsSection('platform.settings.integrations', 'platform.settings.integrations_text', 'admin.settings.integrations.index', 'plug-connected', Permission::SettingsManage->value, 70));

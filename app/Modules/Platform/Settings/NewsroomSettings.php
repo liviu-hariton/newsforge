@@ -15,7 +15,8 @@ final class NewsroomSettings extends Settings
 {
     public string $name = 'Newsforge';
 
-    public ?string $tagline = null;
+    /** @var array<string, string> one line under the name, per edition (locale => text) */
+    public array $tagline = [];
 
     public ?string $legal_name = null;
 

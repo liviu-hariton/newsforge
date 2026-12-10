@@ -33,7 +33,7 @@ final readonly class HomePage implements SlugHandler
     public function render(Request $request, SlugMatch $match): Response
     {
         $locale = $match->locale;
-        $identity = $this->newsroom->identity();
+        $identity = $this->newsroom->identity($locale);
 
         if ($this->articles->count(new ArticleQuery(locale: $locale, limit: 1)) === 0) {
             return response()->view('fronts.holding', ['newsroom' => $identity->name]);

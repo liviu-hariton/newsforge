@@ -24,6 +24,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 ## For newsroom staff
 
 - [Signing in and two-factor authentication](admin/account-security.md)
+- [The newsroom's name, tagline and logos](admin/newsroom.md)
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
 - [Writing and publishing stories](admin/stories.md)

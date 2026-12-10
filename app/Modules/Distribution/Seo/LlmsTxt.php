@@ -20,8 +20,8 @@ final readonly class LlmsTxt
 
     public function text(): string
     {
-        $identity = $this->newsroom->identity();
         $locale = $this->editions->default();
+        $identity = $this->newsroom->identity($locale);
         $lines = ['# '.$identity->name, ''];
 
         if ($identity->tagline) {

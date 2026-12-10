@@ -9,5 +9,6 @@ use App\Modules\Platform\Data\NewsroomIdentity;
 /** Who publishes the site, for the public pages, e-mails and structured data. */
 interface Newsroom
 {
-    public function identity(): NewsroomIdentity;
+    /** The tagline is the edition's ($locale, else the one being served), falling back to the main edition's. */
+    public function identity(?string $locale = null): NewsroomIdentity;
 }

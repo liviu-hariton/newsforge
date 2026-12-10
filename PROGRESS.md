@@ -40,7 +40,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Distribution: StructuredData builder (NewsArticle, Person, Organization trust properties), Google News sitemap, sitemaps, IndexNow, RSS, Preferred Sources button, AI crawler policy, llms.txt, Markdown pages, TDMRep — done 2026-11-17 (Settings → SEO and AI; the wizard step comes with the wizard's newsroom steps)
 - [x] Trust: ownership and funding page (EMFA), policies, masthead, accessibility statement, corrections page — done 2026-11-17 (policies and the accessibility statement are standing pages with a trust role; starter texts come with the demo newsroom)
 - [x] Demo newsroom (Gazeta Deltei) and the wizard's "empty or demo" step — done 2026-11-17 (`newsforge:demo`, `--reset` nightly on the demo install)
-- [ ] Follow-up: translatable newsroom identity (the tagline shows in the default language in every edition)
+- [x] Follow-up: translatable newsroom identity (the tagline shows in the default language in every edition) — 2026-12-11: tagline per edition, and Settings → Newsroom edits the whole identity (name, logos, publisher)
 - [x] **Gate:** demo site browsable; Lighthouse and axe budgets pass — passed 2026-11-17 on the demo newsroom: axe clean on every public page type (light, dark, phone); Lighthouse mobile LCP 1.6–1.9 s, CLS ≤ 0.002, TBT ≤ 19 ms, performance 100, SEO 100
 
 ## Phase 2 — Newsroom

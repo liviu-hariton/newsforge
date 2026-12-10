@@ -93,7 +93,7 @@ final readonly class SchemaBuilder implements StructuredData
 
     public function home(string $locale): array
     {
-        $identity = $this->newsroom->identity();
+        $identity = $this->newsroom->identity($locale);
         $home = rtrim(url($this->editions->prefix($locale) ?: '/'), '/').'/';
 
         return [

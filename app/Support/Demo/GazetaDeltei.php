@@ -225,7 +225,10 @@ final readonly class GazetaDeltei
     {
         $newsroom = resolve(NewsroomSettings::class);
         $newsroom->name = 'Gazeta Deltei';
-        $newsroom->tagline = 'Știri din Delta Dunării. Publicație demonstrativă: oamenii și întâmplările sunt inventate.';
+        $newsroom->tagline = [
+            'ro' => 'Știri din Delta Dunării. Publicație demonstrativă: oamenii și întâmplările sunt inventate.',
+            'en' => 'News from the Danube Delta. A demonstration publication: its people and events are invented.',
+        ];
         $newsroom->legal_name = 'Gazeta Deltei Media SRL (demo)';
         $newsroom->email = 'redactia@gazeta-deltei.test';
         $newsroom->phone = '+40 240 000 000';
