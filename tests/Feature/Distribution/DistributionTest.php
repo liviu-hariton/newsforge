@@ -117,3 +117,11 @@ it('lets the newsroom allow training crawlers from Settings → SEO and AI', fun
     expect(resolve(DistributionSettings::class)->training_bots)->toBeTrue()->and(resolve(DistributionSettings::class)->preferred_sources)->toBeFalse();
     expect((string) $this->get('/robots.txt')->getContent())->toContain('ai-train=yes');
 });
+
+it('keeps the demo install out of every search index', function (): void {
+    config(['newsforge.demo.install' => true]);
+
+    $this->get('/robots.txt')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+        ->assertSee("User-agent: *\nDisallow: /", false)
+        ->assertDontSee('Allow: /', false);
+});

@@ -21,6 +21,10 @@ final readonly class Robots
 
     public function text(): string
     {
+        if (config('newsforge.demo.install') === true) {
+            return '# '.$this->newsroom->identity()->name.": the Newsforge demo, rebuilt every night from invented stories\n\nUser-agent: *\nDisallow: /\n";
+        }
+
         $closed = $this->closed();
         $bots = (array) config('newsforge.seo.bots', []);
         $signal = sprintf('Content-Signal: search=yes, ai-input=%s, ai-train=%s', $this->settings->search_bots ? 'yes' : 'no', $this->settings->training_bots ? 'yes' : 'no');

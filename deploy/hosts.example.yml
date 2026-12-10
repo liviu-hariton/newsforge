@@ -14,3 +14,16 @@ hosts:
     http_user: newsforge
     php_fpm_service: php8.5-fpm
     bin/php: /usr/bin/php8.5
+
+  # A second install on the same server, such as a public demo (NEWSFORGE_DEMO=true
+  # in its .env, reset every night). env_name: demo skips the pg_dump.
+  # demo:
+  #   hostname: news.example.eu
+  #   remote_user: newsforge
+  #   deploy_path: /home/newsforge/demo
+  #   repository: git@github.com:liviu-hariton/newsforge.git
+  #   branch: main
+  #   env_name: demo
+  #   http_user: newsforge
+  #   php_fpm_service: php8.5-fpm
+  #   bin/php: /usr/bin/php8.5

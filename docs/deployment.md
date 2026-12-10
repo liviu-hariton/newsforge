@@ -122,3 +122,12 @@ Newsforge sets its own security headers on every response, so a server that adds
 If your web server adds the same headers (a hosting panel's security include, for instance), browsers receive them twice. Keep one source: remove them from the server, or leave them identical. Never add `includeSubDomains` or `preload` unless every subdomain of the domain is served over https for good.
 
 Session cookies are marked secure whenever `APP_URL` starts with `https://`; `php artisan newsforge:check` fails if they are not.
+
+## A public demo install
+
+A demo is an ordinary install with `NEWSFORGE_DEMO=true` in its `.env`, deployed as its own host in `deploy/hosts.yml` with `env_name: demo` (no `pg_dump` before migrations: the demo holds nothing worth keeping).
+
+- Every night at 03:00 the scheduler runs `php artisan newsforge:demo --reset`: it wipes the database and builds the demo newsroom again, dated from today. The command refuses to run anywhere `NEWSFORGE_DEMO` is not `true`.
+- Every response carries `X-Robots-Tag: noindex, nofollow`, and `robots.txt` disallows everything: invented stories never reach a search index.
+- Set `MAIL_MAILER=log` so the demo sends no e-mail; `app:preflight` warns about it, which is expected here.
+- Two installs on one server need their own database, their own Redis databases and prefixes (`REDIS_DB`, `REDIS_CACHE_DB`, `REDIS_PREFIX`, `CACHE_PREFIX`, `HORIZON_PREFIX`), their own `REVERB_SERVER_PORT`, and their own Horizon and Reverb services.

@@ -41,6 +41,11 @@ final readonly class SecurityHeaders
             }
         }
 
+        // The public demo is rebuilt every night from invented stories: never in a search index.
+        if (config('newsforge.demo.install') === true) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
+
         if ($request->isSecure() && app()->environment('production') && ! $response->headers->has('Strict-Transport-Security')) {
             $response->headers->set('Strict-Transport-Security', self::HSTS);
         }
