@@ -12,6 +12,7 @@ use App\Modules\Distribution\Data\JobMarkup;
 use App\Modules\Distribution\Data\PostalAddress;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Search\Contracts\SearchPages;
 use Brick\Money\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Route;
@@ -35,7 +36,7 @@ final readonly class SchemaBuilder implements StructuredData
         'about' => 'publishingPrinciples',
     ];
 
-    public function __construct(private Newsroom $newsroom, private Pages $pages, private Editions $editions) {}
+    public function __construct(private Newsroom $newsroom, private Pages $pages, private Editions $editions, private SearchPages $search) {}
 
     public function article(ArticleMarkup $article): array
     {
@@ -106,9 +107,10 @@ final readonly class SchemaBuilder implements StructuredData
                 'description' => $identity->tagline,
                 'inLanguage' => $locale,
                 'publisher' => ['@id' => $this->organizationId()],
+                // The edition's own search page: /search on an English home, /cautare on a Romanian one.
                 'potentialAction' => Route::has('search') ? [
                     '@type' => 'SearchAction',
-                    'target' => ['@type' => 'EntryPoint', 'urlTemplate' => route('search').'?q={search_term_string}'],
+                    'target' => ['@type' => 'EntryPoint', 'urlTemplate' => $this->search->url($locale).'?q={search_term_string}'],
                     'query-input' => 'required name=search_term_string',
                 ] : null,
             ]),

@@ -40,6 +40,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - An author without a photo no longer has their name and biography squeezed into the photo's narrow column, and their links no longer start with a stray dot.
 - Lists in stories and pages sit closer together: an item's paragraph no longer adds a paragraph's space below it.
 - The cookie settings page spaces its buttons apart; the search page's *Filters* toggle shows a chevron that turns when it opens.
+- The site search markup (`SearchAction`) on an edition's home page points at that edition's own search page; the English home of a Romanian-first install (or the reverse) sent search engines to the other language's.
 - The section menu on wide screens lines up with the page instead of the window's left edge.
 - An install whose database was emptied under its "installed" marker can run `migrate` again (the storage settings no longer stop the boot).
 

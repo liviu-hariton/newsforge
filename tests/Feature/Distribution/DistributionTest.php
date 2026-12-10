@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Modules\Distribution\Actions\SendIndexNow;
+use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Settings\DistributionSettings;
+use App\Modules\Platform\Settings\EditionSettings;
 use App\Modules\Taxonomy\Actions\SaveCategory;
 use App\Modules\Taxonomy\Models\Category;
 use Illuminate\Support\Facades\DB;
@@ -124,4 +126,17 @@ it('keeps the demo install out of every search index', function (): void {
     $this->get('/robots.txt')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertSee("User-agent: *\nDisallow: /", false)
         ->assertDontSee('Allow: /', false);
+});
+
+it('points each edition’s site search markup at that edition’s search page', function (): void {
+    $editions = resolve(EditionSettings::class);
+    $editions->default_locale = 'en';
+    $editions->locales = ['en', 'ro'];
+    $editions->save();
+
+    $schema = resolve(StructuredData::class);
+    $template = static fn (string $locale): ?string => collect($schema->home($locale))->firstWhere('@type', 'WebSite')['potentialAction']['target']['urlTemplate'] ?? null;
+
+    expect($template('en'))->toBe(url('/search').'?q={search_term_string}')
+        ->and($template('ro'))->toBe(url('/ro/cautare').'?q={search_term_string}');
 });
