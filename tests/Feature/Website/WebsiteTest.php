@@ -6,13 +6,17 @@ use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Page;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Settings\NewsroomSettings;
+use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Website\Content\SiteCopy;
 use App\Website\Content\WebsiteBuilder;
+use App\Website\Http\WebsiteHome;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function (): void {
     config(['newsforge.website.enabled' => true]);
     Storage::fake('public');
+    // The provider swaps the home front at boot when the website is on; the flag is set after boot here.
+    resolve(SlugHandlers::class)->register(SlugHandlers::HOME, WebsiteHome::class);
 });
 
 it('builds newsforge.eu into an empty install, in English and Romanian', function (): void {
@@ -27,10 +31,11 @@ it('builds newsforge.eu into an empty install, in English and Romanian', functio
         ->and(resolve(NewsroomSettings::class)->logo_dark_path)->toBe('newsroom/logo-dark.svg');
 
     $this->get('/')->assertOk()
-        ->assertSee('Newsforge, explained: a newsroom system you run yourself')
         ->assertSee('newsroom/logo-dark.svg')
-        ->assertSee('href="/docs"', false);
-    $this->get('/ro')->assertOk()->assertSee('Newsforge, pe scurt');
+        ->assertSee('href="/docs"', false)
+        ->assertSee('newsforge.eu now runs on Newsforge')
+        ->assertSee('<link rel="alternate" hreflang="ro" href="'.url('/ro').'">', false);
+    $this->get('/ro')->assertOk()->assertSee('newsforge.eu rulează acum pe Newsforge')->assertSee('href="/ro/functionalitati"', false);
     $this->get('/features')->assertOk()->assertSee('Planning');
     $this->get('/ro/functionalitati')->assertOk()->assertSee('Planificarea');
     $this->get('/security')->assertOk()->assertSee('security@newsforge.eu');
@@ -55,4 +60,21 @@ it('turns the copy shorthand into an editor document with links', function (): v
         ->and($document['content'][1]['content'][1]['content'][0]['content'][0])->toBe(['type' => 'text', 'text' => 'Two', 'marks' => [['type' => 'link', 'attrs' => ['href' => '/docs/admin/stories']]]])
         ->and($document['content'][2]['content'][1]['marks'][0]['attrs']['href'])->toBe(config('newsforge.website.repository'))
         ->and($document['content'][2]['content'][2]['text'])->toBe(': yes');
+});
+
+it('opens the site with its own front page, in each edition', function (): void {
+    $this->artisan('website:build')->assertSuccessful();
+    app()->forgetScopedInstances();
+    app()->forgetInstance(Editions::class);
+
+    $this->get('/')->assertOk()
+        ->assertSee('<h1 class="nf-home-hero__title" id="home-title">', false)
+        ->assertSeeInOrder(['Plan', 'Edit', 'Publish', 'Fund'])
+        ->assertSee('href="/docs/installation"', false)
+        ->assertSee(config('newsforge.website.repository'))
+        ->assertSee('The planning board of Gazeta Deltei, the demo newsroom. Its stories and people are invented.')
+        ->assertSee('href="/features"', false);
+    $this->get('/ro')->assertOk()
+        ->assertSeeInOrder(['Planifici', 'Editezi', 'Publici', 'Câștigi'])
+        ->assertSee('href="/ro/instalare"', false);
 });

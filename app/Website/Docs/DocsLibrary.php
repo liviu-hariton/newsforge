@@ -30,7 +30,9 @@ final readonly class DocsLibrary
         $markdown = (string) file_get_contents($file);
         $title = preg_match('/^#\s+(.+)$/m', $markdown, $match) === 1 ? trim($match[1]) : Str::headline(basename($path));
 
-        return new DocPage($path, $title, $this->summary($markdown), $markdown, $this->html($markdown, $path));
+        $html = $this->html($markdown, $path);
+
+        return new DocPage($path, $title, $this->summary($markdown), $markdown, $html, $this->headings($html));
     }
 
     /**
@@ -110,12 +112,28 @@ final readonly class DocsLibrary
         // Section headings get the ids GitHub gives them, so links such as deployment.md#what-the-server-needs land.
         $html = (string) preg_replace_callback('~<h([2-4])>(.*?)</h\1>~s', static fn (array $m): string => '<h'.$m[1].' id="'.Str::slug(html_entity_decode(strip_tags($m[2]))).'">'.$m[2].'</h'.$m[1].'>', $html);
 
+        // Code blocks get a bar with the language and a copy button (switched on by the page's script).
+        $html = (string) preg_replace_callback('~<pre><code(?: class="language-([a-z0-9+-]+)")?>~', static fn (array $m): string => '<div class="nf-code" data-bs-theme="dark"><div class="nf-code__bar"><span class="nf-code__lang">'.($m[1] ?? '').'</span><button type="button" class="nf-code__copy" hidden>'.e(__('website.docs.copy')).'</button></div><pre tabindex="0"><code'.(isset($m[1]) ? ' class="language-'.$m[1].'"' : '').'>', $html);
+        $html = str_replace('</code></pre>', '</code></pre></div>', $html);
+
         // Relative links to other pages (installation.md, ../deployment.md#what-the-server-needs) become site paths.
         return (string) preg_replace_callback('/href="([^":#?]+)\.md(#[^"]*)?"/', function (array $match) use ($path): string {
             $target = $this->resolve(str_contains($path, '/') ? dirname($path) : '', $match[1].'.md');
 
             return 'href="'.e($this->url($target)).($match[2] ?? '').'"';
         }, $html);
+    }
+
+    /**
+     * The page's sections ("##" headings, with the ids given above), for the "On this page" list.
+     *
+     * @return list<array{id: string, title: string}>
+     */
+    private function headings(string $html): array
+    {
+        preg_match_all('~<h2 id="([^"]+)">(.*?)</h2>~s', $html, $matches, PREG_SET_ORDER);
+
+        return array_map(static fn (array $m): array => ['id' => $m[1], 'title' => trim(html_entity_decode(strip_tags($m[2])))], $matches);
     }
 
     /** A link's target path, from the folder of the page it is on ("admin" + "../deployment.md" → "deployment"). */

@@ -1,0 +1,829 @@
+// =============================================================================
+// newsforge.eu's front page (App\Website; mockups/ScreenSite). Loaded only there,
+// after the public theme, whose custom properties carry every colour, so light and
+// dark both follow. Drawings of the admin sit in data-bs-theme="dark" frames, as
+// the admin looks in the mockups; the reader-side drawings use the page's own theme.
+// The one moment of motion: the four full stops of the headline set, one by one.
+// =============================================================================
+@import '../newsforge-tokens';
+
+$nf-sm: 576px;
+$nf-md: 768px;
+$nf-lg: 992px;
+$nf-xl: 1200px;
+
+// --- Shared --------------------------------------------------------------------
+
+// The brand's square full stop (_docs/design › Logo): stem-wide, on the baseline, always the accent.
+.nf-dot {
+    display: inline-block;
+    width: 0.15em;
+    height: 0.15em;
+    margin-inline-start: 0.04em;
+    background: var(--nf-accent);
+}
+
+.nf-home-h2 {
+    margin: 0 0 1rem;
+    font: 600 clamp(1.75rem, 1.35rem + 1.3vw, 2.375rem)/1.12 $nf-font-ui;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.nf-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    .nf-button {
+        min-height: 3.25rem;
+        padding-inline: 1.5rem;
+    }
+}
+
+.nf-home-points {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding-inline-start: 1.375rem;
+        line-height: 1.5;
+
+        // A small square full stop as the bullet (_docs/design › Logo: "used for bullets").
+        &::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 0.125rem;
+            top: 0.6em;
+            width: 0.375rem;
+            height: 0.375rem;
+            background: var(--nf-accent);
+        }
+    }
+}
+
+.nf-home-more {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    .nf-icon,
+    svg {
+        transition: transform var(--nf-dur-base) var(--nf-ease);
+    }
+
+    &:hover {
+        text-decoration: underline;
+
+        svg {
+            transform: translateX(0.1875rem);
+        }
+    }
+}
+
+// A drawing of a screen: a frame with a title bar. Decorative (aria-hidden); a caption says what it shows.
+.nf-home-figure {
+    margin: 0;
+
+    figcaption {
+        margin-top: 0.75rem;
+        color: var(--nf-text-muted);
+        font-size: 0.8125rem;
+        line-height: 1.45;
+    }
+}
+
+.nf-shot {
+    overflow: hidden;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-card;
+    background: var(--nf-surface);
+    color: var(--nf-text);
+    font-family: $nf-font-ui;
+    box-shadow: var(--nf-shadow-3);
+
+    [data-bs-theme='dark'] & {
+        box-shadow: none;
+    }
+}
+
+.nf-shot__bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border-bottom: 1px solid var(--nf-border);
+    background: var(--nf-surface-sunken);
+    color: var(--nf-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.nf-shot time {
+    font-variant-numeric: tabular-nums;
+}
+
+// --- First viewport ------------------------------------------------------------
+
+.nf-home-hero {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    padding-block: 2.5rem 3.5rem;
+
+    @media (min-width: $nf-lg) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 4rem;
+        padding-block: 5.5rem 6rem;
+    }
+}
+
+.nf-home-hero__title {
+    margin: 0 0 1.5rem;
+    font: 600 clamp(2.75rem, 1.4rem + 4.6vw, 4.5rem)/1.02 $nf-font-ui;
+    letter-spacing: -0.035em;
+}
+
+// Each verb keeps its full stop on its line.
+.nf-home-hero__word {
+    display: inline-block;
+    margin-inline-end: 0.04em;
+    white-space: nowrap;
+}
+
+.nf-home-hero__lede {
+    max-width: 32em;
+    margin: 0 0 2rem;
+    color: var(--nf-text-secondary);
+    font: 400 clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem)/1.5 $nf-font-text;
+    text-wrap: pretty;
+}
+
+.nf-home-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    color: var(--nf-text-muted);
+    font-size: 0.875rem;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+
+        &::before {
+            content: '';
+            width: 0.3125rem;
+            height: 0.3125rem;
+            background: var(--nf-border-strong);
+        }
+    }
+}
+
+// The planning board.
+.nf-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    padding: 0.875rem;
+    background: var(--nf-bg);
+
+    @media (min-width: $nf-sm) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 20rem;
+        padding: 1.125rem;
+    }
+}
+
+.nf-board__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.625rem;
+    border: 1px solid var(--nf-border);
+    border-radius: 0.375rem;
+    background: var(--nf-surface-sunken);
+}
+
+.nf-board__heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--nf-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.nf-board__count {
+    color: var(--nf-text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.nf-board__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--nf-border);
+    border-radius: 0.25rem;
+    background: var(--nf-surface);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+}
+
+.nf-board__card--filed {
+    border-color: var(--nf-accent);
+}
+
+.nf-board__meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--nf-text-muted);
+    font: 500 0.75rem/1 $nf-font-mono;
+}
+
+.nf-board__who {
+    display: inline-grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background: var(--nf-accent-subtle);
+    color: var(--nf-accent);
+    font: 600 0.625rem/1 $nf-font-ui;
+}
+
+// --- The four verbs ------------------------------------------------------------
+
+.nf-home-pillars {
+    padding-block: 3.5rem;
+    border-block: 1px solid var(--nf-border);
+    background: var(--nf-surface);
+
+    @media (min-width: $nf-lg) {
+        padding-block: 4.5rem;
+    }
+}
+
+.nf-home-pillars__list {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $nf-md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: $nf-xl) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.nf-home-pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--nf-text);
+
+    p {
+        flex: 1;
+        margin: 0;
+        color: var(--nf-text-secondary);
+        line-height: 1.55;
+    }
+
+    a {
+        align-self: flex-start;
+        font-weight: 600;
+    }
+}
+
+.nf-home-pillar__title {
+    margin: 0;
+    font: 600 1.5rem/1.2 $nf-font-ui;
+    letter-spacing: -0.02em;
+}
+
+// --- A newsroom's day -----------------------------------------------------------
+
+.nf-home-tour {
+    display: grid;
+    gap: 4.5rem;
+    padding-block: 4.5rem;
+
+    @media (min-width: $nf-lg) {
+        gap: 7rem;
+        padding-block: 6.5rem;
+    }
+}
+
+.nf-home-feature {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+
+    @media (min-width: $nf-lg) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 5rem;
+    }
+}
+
+.nf-home-feature--flip {
+    @media (min-width: $nf-lg) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+
+        .nf-home-feature__text {
+            order: 2;
+        }
+    }
+}
+
+.nf-home-feature__text {
+    max-width: 34rem;
+
+    > p {
+        margin: 0 0 1.5rem;
+        color: var(--nf-text-secondary);
+        font: 400 1.1875rem/1.55 $nf-font-text;
+    }
+}
+
+// The story editor.
+.nf-presence {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.nf-presence__avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--nf-accent);
+    color: var(--nf-on-accent);
+    font-size: 0.625rem;
+    box-shadow: 0 0 0 2px var(--nf-surface-sunken), 0 0 0 3px var(--nf-accent);
+}
+
+.nf-editor__body {
+    display: grid;
+
+    @media (min-width: $nf-sm) {
+        grid-template-columns: minmax(0, 1fr) 13rem;
+    }
+}
+
+.nf-editor__page {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+}
+
+.nf-editor__headline {
+    margin: 0;
+    font: 600 1.25rem/1.2 $nf-font-ui;
+    letter-spacing: -0.01em;
+}
+
+.nf-editor__standfirst {
+    margin: 0 0 0.5rem;
+    color: var(--nf-text-secondary);
+    font: 400 0.9375rem/1.45 $nf-font-text;
+}
+
+// Body text, drawn as lines: the words are not the point here.
+.nf-editor__line {
+    height: 0.4375rem;
+    border-radius: 1px;
+    background: var(--nf-border);
+}
+
+.nf-editor__line--short {
+    width: 62%;
+}
+
+.nf-editor__image {
+    aspect-ratio: 16 / 9;
+    max-height: 6.5rem;
+    margin-block: 0.25rem;
+    border-radius: 0.25rem;
+    background: var(--nf-surface-sunken);
+}
+
+.nf-editor__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    border-top: 1px solid var(--nf-border);
+    background: var(--nf-surface-sunken);
+    font-size: 0.8125rem;
+
+    @media (min-width: $nf-sm) {
+        border-top: 0;
+        border-inline-start: 1px solid var(--nf-border);
+    }
+}
+
+.nf-editor__field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    align-items: center;
+}
+
+.nf-editor__label {
+    flex-basis: 100%;
+    color: var(--nf-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.nf-steps {
+    display: inline-flex;
+    gap: 0.1875rem;
+
+    span {
+        width: 1.5rem;
+        height: 0.25rem;
+        background: var(--nf-border-strong);
+    }
+
+    .is-done {
+        background: var(--nf-success);
+    }
+}
+
+.nf-editor__field--embargo {
+    color: var(--nf-warning);
+    font-weight: 600;
+
+    time {
+        font-family: $nf-font-mono;
+    }
+}
+
+.nf-editor__ai {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border: 1px solid var(--nf-ai);
+    border-radius: 0.25rem;
+    color: var(--nf-ai);
+}
+
+.nf-editor__ai-title {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    font-weight: 600;
+}
+
+.nf-editor__ai-actions {
+    display: flex;
+    gap: 0.375rem;
+
+    span {
+        padding: 0.125rem 0.5rem;
+        border: 1px solid var(--nf-border-strong);
+        border-radius: 0.25rem;
+        color: var(--nf-text);
+    }
+}
+
+// A live page, as readers see it.
+.nf-liveblog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.25rem 0.5rem;
+}
+
+.nf-liveblog__head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.nf-liveblog__count {
+    color: var(--nf-text-muted);
+    font-size: 0.8125rem;
+}
+
+.nf-liveblog__headline {
+    margin: 0;
+    font: 700 1.5rem/1.15 $nf-font-ui;
+    letter-spacing: -0.015em;
+}
+
+.nf-liveblog__pill {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    align-self: center;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    background: var(--nf-text);
+    color: var(--nf-bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    box-shadow: var(--nf-shadow-2);
+}
+
+.nf-liveblog__posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: 3.25rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding-block: 0.75rem;
+        border-top: 1px solid var(--nf-border);
+        font: 400 0.9375rem/1.45 $nf-font-text;
+    }
+
+    time {
+        color: var(--nf-live);
+        font: 600 0.8125rem/1.6 $nf-font-mono;
+    }
+}
+
+// The membership prompt, as readers see it.
+.nf-join {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-top: 3px solid var(--nf-premium);
+}
+
+.nf-join__pitch {
+    margin: 0;
+    font: 600 1.375rem/1.25 $nf-font-text;
+}
+
+.nf-join__plans {
+    display: inline-flex;
+    padding: 0.1875rem;
+    border: 1px solid var(--nf-border-strong);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    span {
+        padding: 0.25rem 0.875rem;
+        border-radius: 999px;
+        color: var(--nf-text-secondary);
+    }
+
+    .is-on {
+        background: var(--nf-text);
+        color: var(--nf-bg);
+    }
+}
+
+.nf-join__button {
+    padding: 0.75rem 1.5rem;
+    border-radius: $nf-radius-public;
+    background: var(--nf-accent);
+    color: var(--nf-on-accent);
+    font-weight: 600;
+}
+
+.nf-join__meter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    align-items: center;
+    color: var(--nf-text-secondary);
+    font-size: 0.8125rem;
+}
+
+// The meter as full stops: one square per free story, filled when read.
+.nf-join__squares {
+    display: inline-flex;
+    gap: 0.25rem;
+
+    span {
+        width: 0.625rem;
+        height: 0.625rem;
+        border: 1px solid var(--nf-border-strong);
+    }
+
+    .is-read {
+        border-color: var(--nf-accent);
+        background: var(--nf-accent);
+    }
+}
+
+// --- Who it is for ---------------------------------------------------------------
+
+.nf-home-audiences {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); // a long command scrolls in its block, never the page
+    border-block: 1px solid var(--nf-border);
+
+    @media (min-width: $nf-lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.nf-home-audience {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.5rem 1rem;
+    background: var(--nf-surface);
+    color: var(--nf-text);
+
+    // Each half keeps the container's outer edge on wide screens.
+    @media (min-width: $nf-lg) {
+        padding: 4.5rem 4rem 4.5rem max(1rem, calc((100vw - #{$nf-container-public}) / 2));
+    }
+
+    > p {
+        max-width: 34rem;
+        margin: 0 0 1.5rem;
+        color: var(--nf-text-secondary);
+        font: 400 1.1875rem/1.55 $nf-font-text;
+    }
+
+    a {
+        color: var(--nf-accent);
+    }
+}
+
+.nf-home-audience--dev {
+    background: var(--nf-bg);
+
+    @media (min-width: $nf-lg) {
+        padding: 4.5rem max(1rem, calc((100vw - #{$nf-container-public}) / 2)) 4.5rem 4rem;
+    }
+}
+
+.nf-home-code {
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-card;
+    background: var(--nf-surface-sunken);
+
+    figcaption {
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--nf-border);
+        color: var(--nf-text-muted);
+        font-size: 0.8125rem;
+    }
+
+    pre {
+        margin: 0;
+        padding: 1rem;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        color: var(--nf-text);
+        font: 400 0.84375rem/1.75 $nf-font-mono;
+    }
+}
+
+.nf-home-code__prompt {
+    color: var(--nf-accent);
+    user-select: none;
+}
+
+// --- Europe's rules --------------------------------------------------------------
+
+.nf-home-eu {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 4.5rem 3.5rem;
+
+    @media (min-width: $nf-lg) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 4rem;
+        padding-block: 6rem 4.5rem;
+    }
+}
+
+.nf-home-eu__intro > p {
+    margin: 0 0 1rem;
+    color: var(--nf-text-secondary);
+    font: 400 1.1875rem/1.55 $nf-font-text;
+}
+
+.nf-home-eu__list {
+    display: grid;
+    gap: 0 2.5rem;
+    margin: 0;
+
+    @media (min-width: $nf-md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > div {
+        padding-block: 1.125rem;
+        border-top: 1px solid var(--nf-border);
+    }
+
+    dt {
+        margin-bottom: 0.25rem;
+        font-weight: 700;
+    }
+
+    dd {
+        margin: 0;
+        color: var(--nf-text-secondary);
+        line-height: 1.5;
+    }
+}
+
+// --- The site's latest stories ---------------------------------------------------
+
+.nf-home-news {
+    padding-bottom: 4rem;
+}
+
+.nf-home-news__list {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $nf-md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+}
+
+// --- The close -------------------------------------------------------------------
+
+.nf-home-close {
+    padding-block: 4rem 1rem;
+    // A 2 px ink rule over the text column, not the container's gutters.
+    background: linear-gradient(var(--nf-text), var(--nf-text)) center top / calc(100% - 2rem) 2px no-repeat;
+
+    @media (min-width: $nf-lg) {
+        padding-block: 5rem 1rem;
+    }
+
+    > p {
+        max-width: 40rem;
+        margin: 0 0 2rem;
+        color: var(--nf-text-secondary);
+        font: 400 1.1875rem/1.55 $nf-font-text;
+    }
+}
+
+.nf-home-close__title {
+    margin: 0 0 1rem;
+    font: 600 clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem)/1.05 $nf-font-ui;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+// --- Motion: the full stops set, one after another, like type being locked up ------
+
+@media (prefers-reduced-motion: no-preference) {
+    .nf-home-hero__word .nf-dot {
+        animation: nf-home-stop var(--nf-dur-slow) var(--nf-ease) both;
+        animation-delay: calc(240ms + var(--nf-i, 0) * 140ms);
+    }
+
+    @keyframes nf-home-stop {
+        from {
+            transform: scale(0);
+        }
+
+        60% {
+            transform: scale(1.35);
+        }
+    }
+}

@@ -22,6 +22,41 @@ final class SiteCopy
     ];
 
     /**
+     * What the front page's drawings of the admin show: Gazeta Deltei, the invented demo newsroom
+     * (docs/installation.md › The demo newsroom). Romanian in both editions, as the newsroom writes.
+     *
+     * @var array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}}
+     */
+    public const array DEMO = [
+        'board' => [
+            [['slug' => 'Pescuitul la Sfiștofca după prohibiție', 'who' => '', 'time' => ''], ['slug' => 'Școala din Crișan, la un an după renovare', 'who' => '', 'time' => '']],
+            [['slug' => 'Ședința Consiliului Județean', 'who' => 'AP', 'time' => '13:00'], ['slug' => 'Galerie: pelicanii s-au întors', 'who' => 'RV', 'time' => '16:00']],
+            [['slug' => 'Apele Dunării au crescut cu 40 cm', 'who' => 'IM', 'time' => '11:30'], ['slug' => 'Prețul pâinii în Sulina', 'who' => 'DS', 'time' => '15:00']],
+            [['slug' => 'Bacul Tulcea–Galați, program nou', 'who' => 'AP', 'time' => '09:40']],
+        ],
+        'story' => [
+            'headline' => 'Apele Dunării au crescut cu 40 cm într-o noapte',
+            'standfirst' => 'Pompierii au început evacuarea preventivă la Mila 23 și Crișan.',
+            'embargo' => '06:00',
+        ],
+        'live' => [
+            'headline' => 'Inundații în Delta Dunării',
+            'posts' => [
+                ['time' => '14:32', 'text' => 'Drumul spre Mila 23 este închis; bacul pleacă la ora 16.'],
+                ['time' => '14:18', 'text' => 'Primarul a anunțat deschiderea a două centre de cazare.'],
+                ['time' => '13:51', 'text' => 'Cota apei la Tulcea: 4,12 m, cu 18 cm peste pragul de atenție.'],
+            ],
+        ],
+        'paywall' => [
+            'pitch' => 'Această anchetă există datorită membrilor noștri.',
+            'join' => 'Devino membru',
+            'meter' => 'Ai citit 3 din 5 articole gratuite luna aceasta.',
+            'read' => 3,
+            'free' => 5,
+        ],
+    ];
+
+    /**
      * The stories, newest last; the first is the front page's lead.
      *
      * @return list<array{key: string, section: string, genre: string, hours: int, en: array{headline: string, standfirst: string, body: list<string>}, ro: array{headline: string, standfirst: string, body: list<string>}}>

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Website;
 
+use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Website\Console\BuildWebsiteCommand;
 use App\Website\Docs\DocsLibrary;
 use App\Website\Http\DocsController;
+use App\Website\Http\WebsiteHome;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Override;
@@ -14,7 +16,8 @@ use Override;
 /**
  * newsforge.eu, the project website, runs on Newsforge from this repository (PLAN › Project website
  * and demo). Everything it adds lives here and stays off unless NEWSFORGE_WEBSITE=true: the
- * documentation under /docs and the `website:build` command that writes the site's content.
+ * documentation under /docs, the site's own front page and the `website:build` command that
+ * writes the site's content.
  */
 final class WebsiteServiceProvider extends ServiceProvider
 {
@@ -28,6 +31,11 @@ final class WebsiteServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([BuildWebsiteCommand::class]);
+        }
+
+        // The site's own front page in place of the newsroom front (registered after every module).
+        if (config()->boolean('newsforge.website.enabled')) {
+            $this->app->make(SlugHandlers::class)->register(SlugHandlers::HOME, WebsiteHome::class);
         }
 
         // Before the public catch-all, which Taxonomy registers once every provider has booted.

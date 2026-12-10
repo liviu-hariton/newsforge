@@ -7,6 +7,7 @@
 @import '../newsforge-tokens';
 
 $nf-docs-lg: 992px;
+$nf-docs-xl: 1200px;
 
 .nf-docs {
     display: grid;
@@ -17,15 +18,23 @@ $nf-docs-lg: 992px;
     @media (min-width: $nf-docs-lg) {
         grid-template-columns: 15rem minmax(0, 46rem);
         justify-content: center;
-        gap: 4rem;
+        gap: 3.5rem;
         padding-top: 2.5rem;
+    }
+
+    // Wide screens: the page's own sections on the other side.
+    @media (min-width: $nf-docs-xl) {
+        &.nf-docs--toc {
+            grid-template-columns: 15rem minmax(0, 44rem) 12.5rem;
+            gap: 3rem;
+        }
     }
 }
 
 // --- The guide list ----------------------------------------------------------
 
 .nf-docs__nav {
-    font: 400 0.9375rem/1.4 $nf-font-ui;
+    font: 400 0.9375rem/1.35 $nf-font-ui;
 
     @media (min-width: $nf-docs-lg) {
         position: sticky;
@@ -37,6 +46,9 @@ $nf-docs-lg: 992px;
         scrollbar-width: thin;
         scrollbar-color: var(--nf-border-strong) transparent;
         padding-inline-end: 0.5rem;
+        // Fade the last line out where the list scrolls on.
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+        padding-bottom: 2rem;
     }
 
     ul {
@@ -47,21 +59,20 @@ $nf-docs-lg: 992px;
 
     a {
         display: block;
-        padding: 0.3125rem 0 0.3125rem 0.75rem;
-        border-inline-start: 1px solid var(--nf-border);
+        padding: 0.375rem 0.625rem;
+        border-radius: $nf-radius-admin;
         color: var(--nf-text-secondary);
         text-decoration: none;
 
         &:hover {
+            background: var(--nf-surface-sunken);
             color: var(--nf-text);
-            border-inline-start-color: var(--nf-border-strong);
         }
 
         &[aria-current='page'] {
+            background: var(--nf-accent-subtle);
             color: var(--nf-text);
             font-weight: 600;
-            border-inline-start: 2px solid var(--nf-accent);
-            padding-inline-start: calc(0.75rem - 1px);
         }
     }
 }
@@ -82,25 +93,19 @@ $nf-docs-lg: 992px;
     margin-bottom: 1rem;
 }
 
-.nf-docs__home {
-    margin-bottom: 1.25rem;
-}
-
 .nf-docs__group {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.25rem;
+    padding-inline: 0.625rem;
     font: 600 0.8125rem/1.3 $nf-font-ui;
     color: var(--nf-text-muted);
 }
 
 // --- One page ----------------------------------------------------------------
 
+// Guides are read with a terminal open beside them: the UI face, like the mockup (mockups/Site › Docs layout).
 .nf-doc {
-    font: 400 1.0625rem/1.65 $nf-font-text;
+    font: 400 1.0625rem/1.7 $nf-font-ui;
     overflow-wrap: break-word;
-
-    @media (min-width: $nf-docs-lg) {
-        font-size: 1.125rem;
-    }
 
     > :first-child {
         margin-top: 0;
@@ -119,14 +124,24 @@ $nf-docs-lg: 992px;
     }
 
     h1 {
-        margin: 0 0 1.25rem;
+        margin: 0 0 1rem;
         font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
         letter-spacing: -0.02em;
     }
 
     h2 {
-        margin: 2.75rem 0 0.75rem;
+        margin: 3rem 0 0.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--nf-border);
         font-size: 1.5rem;
+    }
+
+    // The first paragraph introduces the page.
+    > h1 + p {
+        margin-bottom: 1.5rem;
+        color: var(--nf-text-secondary);
+        font-size: 1.1875rem;
+        line-height: 1.55;
     }
 
     h3 {
@@ -159,34 +174,72 @@ $nf-docs-lg: 992px;
 
     code {
         padding: 0.0625rem 0.3125rem;
-        border-radius: $nf-radius-public;
+        border: 1px solid var(--nf-border);
+        border-radius: 0.1875rem;
         background: var(--nf-surface-sunken);
         color: var(--nf-text);
         font: 400 0.875em/1.4 $nf-font-mono;
     }
 
-    pre {
-        padding: 1rem 1.125rem;
+    // Code blocks are dark in both themes (data-bs-theme="dark" on .nf-code, set by DocsLibrary).
+    .nf-code {
+        margin: 0 0 1.25rem;
+        overflow: hidden;
         border: 1px solid var(--nf-border);
-        border-radius: $nf-radius-public;
+        border-radius: $nf-radius-card;
         background: var(--nf-surface-sunken);
+        color: var(--nf-text);
+    }
+
+    .nf-code__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 2.25rem;
+        padding-inline: 1rem 0.25rem;
+        border-bottom: 1px solid var(--nf-border);
+        background: var(--nf-surface);
+        color: var(--nf-text-muted);
+        font: 500 0.75rem/1 $nf-font-mono;
+    }
+
+    .nf-code__copy {
+        min-height: 2.25rem;
+        padding-inline: 0.75rem;
+        border: 0;
+        border-radius: $nf-radius-admin;
+        background: transparent;
+        color: var(--nf-text-secondary);
+        font: 600 0.8125rem/1 $nf-font-ui;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--nf-text);
+        }
+    }
+
+    pre {
+        margin: 0;
+        padding: 1rem 1.125rem;
         overflow-x: auto;
         scrollbar-width: thin;
+        scrollbar-color: var(--nf-border-strong) transparent;
         tab-size: 4;
 
         code {
             padding: 0;
+            border: 0;
             background: none;
-            font-size: 0.8125rem;
-            line-height: 1.6;
+            font-size: 0.84375rem;
+            line-height: 1.7;
         }
     }
 
     blockquote {
-        padding: 0.75rem 1rem;
+        padding: 0.875rem 1.125rem;
         border: 1px solid var(--nf-border);
-        border-radius: $nf-radius-public;
-        background: var(--nf-surface-sunken);
+        border-radius: $nf-radius-card;
+        background: var(--nf-surface);
         font-size: 0.9375em;
 
         > :last-child {
@@ -196,6 +249,7 @@ $nf-docs-lg: 992px;
 
     table {
         display: block;
+        max-width: 100%;
         width: 100%;
         overflow-x: auto;
         border-collapse: collapse;
@@ -232,4 +286,56 @@ $nf-docs-lg: 992px;
     a {
         color: var(--nf-text-secondary);
     }
+}
+
+// --- On this page ------------------------------------------------------------
+
+.nf-docs__sections {
+    display: none;
+
+    @media (min-width: $nf-docs-xl) {
+        position: sticky;
+        top: 1.5rem;
+        display: block;
+        align-self: start;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding-inline-start: 1rem;
+        border-inline-start: 1px solid var(--nf-border);
+        font: 400 0.8125rem/1.4 $nf-font-ui;
+    }
+
+    ul {
+        margin: 0 0 1.25rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    li a {
+        display: block;
+        padding-block: 0.3125rem;
+        color: var(--nf-text-secondary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--nf-text);
+            text-decoration: underline;
+        }
+
+        &[aria-current] {
+            color: var(--nf-accent);
+            font-weight: 600;
+        }
+    }
+}
+
+.nf-docs__sections-title {
+    margin: 0 0 0.5rem;
+    color: var(--nf-text);
+    font: 600 0.8125rem/1.3 $nf-font-ui;
+}
+
+.nf-docs__sections-source {
+    color: var(--nf-text-secondary);
 }

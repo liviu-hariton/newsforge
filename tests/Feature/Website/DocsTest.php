@@ -54,3 +54,15 @@ it('keeps raw HTML in the Markdown out of the page', function (): void {
     expect($page?->html)->not->toContain('<script')->not->toContain('javascript:')
         ->toContain('href="'.url('/docs').'#top"');
 });
+
+it('lists the sections of a guide and gives its code blocks a copy button', function (): void {
+    $page = resolve(DocsLibrary::class)->find('installation');
+
+    expect($page?->headings)->toContain(['id' => 'from-the-command-line', 'title' => 'From the command line'])
+        ->and($page?->html)->toContain('<div class="nf-code" data-bs-theme="dark">')
+        ->toContain('<pre tabindex="0"><code class="language-bash">');
+
+    $this->get('/docs/installation')->assertOk()
+        ->assertSee('data-nf-docs-sections', false)
+        ->assertSee('<a href="#from-the-command-line">From the command line</a>', false);
+});
