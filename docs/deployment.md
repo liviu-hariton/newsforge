@@ -51,7 +51,7 @@ Newsforge is released with [Deployer](https://deployer.org) from a developer mac
    | `horizon.service` | `/etc/systemd/system/newsforge-horizon.service` (queues) |
    | `reverb.service` | `/etc/systemd/system/newsforge-reverb.service` (WebSockets) |
    | `sudoers` | `/etc/sudoers.d/newsforge` (lets the deploy reload PHP-FPM) |
-   | `nginx-reverb.conf` | included in the site's nginx `server` block |
+   | `nginx-reverb.conf` | included in the site's nginx `server` block (set the port to `REVERB_SERVER_PORT`) |
 
    Add the scheduler to the deploy user's crontab; it runs every task registered in Newsforge's scheduler:
 
@@ -82,18 +82,38 @@ Migrations only move forward in production: a rollback switches the code back, n
 
 ## Tips and the access log
 
-The tip page promises sources that no trace of their connection is kept. Newsforge keeps none, but the web server's access log would record their IP address. Turn it off for the tip addresses in the site's nginx configuration (with Hestia, in the site's custom `nginx.ssl.conf_*` include):
+The tip page promises sources that no trace of their connection is kept. Newsforge keeps none, but the web server's access log would record their IP address. Turn it off for the tip addresses in the site's nginx configuration (with Hestia, in the site's custom `nginx.ssl.conf_*` include).
+
+nginx writes the log line in the location where a request **ends**. A tips location that hands over with `try_files … /index.php` redirects internally to the PHP location, and the request is logged there after all. Pass the tip addresses to PHP-FPM from the tips location itself, using the same socket as the site's PHP location:
 
 ```nginx
-# Confidential tips: no access log, no IP address (PLAN › Tips and contacts).
-location ~ ^/(?:[a-z]{2}/)?(?:ponturi|tips)$ {
+# Confidential tips: no access log, no IP address. Handed to PHP-FPM here, not via try_files:
+# nginx logs where a request ends. No FastCGI cache for tips.
+location ~ "^/(?:[a-z]{2}/)?(?:ponturi|tips)$" {
+    access_log off;
+    include /etc/nginx/fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+    fastcgi_param SCRIPT_NAME /index.php;
+    fastcgi_pass unix:/run/php/php8.5-fpm-news.example.eu.sock;   # the site's PHP-FPM socket
+}
+```
+
+Check it with `nginx -t` and reload. Then request `/tips` and an address that does not exist: the access log must have a line for the second and none for the first. The tip page answers 404 while tips are turned off in the admin; the check works either way.
+
+## robots.txt
+
+Newsforge serves `robots.txt` from a route (Settings → SEO: crawler choices, content signals and the TDM reservation); there is no static file. Some server configurations answer it with an exact `location = /robots.txt` that only looks for a file, and the address then returns 404. Hestia's stock templates do this. Give that location a fallback to the application:
+
+```nginx
+location = /robots.txt {
+    allow all;
+    log_not_found off;
     access_log off;
     try_files $uri /index.php?$query_string;
 }
 ```
 
-Check it with `nginx -t`, reload, send a test tip and confirm the access log has no line for it.
-
+With Hestia, copy the `laravel` templates (`.tpl` and `.stpl` in `/usr/local/hestia/data/templates/web/nginx/php-fpm/`) under a new name, add the `try_files` line there, and switch the site to it with `v-change-web-domain-tpl`. The stock templates are overwritten on updates; a copy under its own name is not.
 
 ## Security headers
 
