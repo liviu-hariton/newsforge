@@ -139,7 +139,7 @@ final readonly class EnvironmentCheck
         return [
             Check::warn($this->t('redis'), $redis, $this->t('redis_hint')),
             Check::warn($this->t('redis_policy'), ! $evicts, $this->t('redis_policy_hint')),
-            Check::warn($this->t('scheduler'), $this->heartbeat->isAlive(), $this->t('scheduler_hint', ['path' => $this->app->basePath()])),
+            Check::warn($this->t('scheduler'), $this->heartbeat->isAlive(), $this->t('scheduler_hint', ['path' => Heartbeat::appPath()])),
         ];
     }
 

@@ -16,6 +16,7 @@ use App\Modules\Platform\Settings\SchedulerSettings;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
 
 /**
@@ -232,3 +233,12 @@ it('shows the tasks to staff who manage the scheduler only', function (): void {
 it('refuses two modules declaring the same task', function (): void {
     resolve(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('scheduled-runs:prune', 'x', '* * * * *', 'g', 'l', 'h'));
 })->throws(LogicException::class);
+
+it('reads the heartbeat as Redis returns it, a number in a string', function (): void {
+    Cache::forever(Heartbeat::KEY, (string) now()->subMinute()->getTimestamp());
+
+    expect(resolve(Heartbeat::class)->isAlive())->toBeTrue();
+
+    Cache::forever(Heartbeat::KEY, 'not a time');
+    expect(resolve(Heartbeat::class)->last())->toBeNull();
+});

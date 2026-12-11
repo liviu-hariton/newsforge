@@ -29,7 +29,22 @@ final readonly class Heartbeat
     {
         $timestamp = $this->cache->get(self::KEY);
 
-        return is_int($timestamp) ? CarbonImmutable::createFromTimestamp($timestamp, config()->string('app.timezone')) : null;
+        // Redis keeps a number unserialized and hands it back as a string ("1765412345"): accept both.
+        return is_int($timestamp) || (is_string($timestamp) && ctype_digit($timestamp))
+            ? CarbonImmutable::createFromTimestamp((int) $timestamp, config()->string('app.timezone'))
+            : null;
+    }
+
+    /**
+     * The folder the crontab line should name: a release folder ("…/releases/6")
+     * is replaced by the next deploy, so a deployed install names "…/current".
+     */
+    public static function appPath(): string
+    {
+        $base = base_path();
+        $current = dirname($base, 2).'/current';
+
+        return preg_match('#/releases/[^/]+$#', $base) === 1 && is_dir($current) ? $current : $base;
     }
 
     public function isAlive(): bool

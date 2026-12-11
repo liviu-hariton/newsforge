@@ -22,7 +22,7 @@
     @unless ($alive)
         <x-alert tone="warning">
             {{ $heartbeat ? __('platform.scheduler.heartbeat_stale', ['ago' => $heartbeat->diffForHumans()]) : __('platform.scheduler.heartbeat_never') }}
-            <code class="d-block mt-1">* * * * * cd {{ base_path() }} &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1</code>
+            <code class="d-block mt-1">* * * * * cd {{ \App\Modules\Platform\Scheduler\Heartbeat::appPath() }} &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1</code>
         </x-alert>
     @endunless
     @if ($late > 0)
