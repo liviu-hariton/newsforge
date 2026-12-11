@@ -1,54 +1,83 @@
 # Newsforge
 
-Open-source news publishing for one news agency or online newsroom per install: a newsroom workflow (planning, desks, sign-off, live coverage, corrections), a fast server-rendered public site, and reader revenue (accounts, memberships, paywall, donations, ads), with comments, polls and listings. Multilingual, built to be found by search engines and AI assistants, and with EU rules built in: EMFA ownership transparency, DSA notice-and-action, AI Act Article 50 labels, TDM rights reservation, accessibility and GDPR.
+**An open-source newsroom on Laravel: plan, write, sign off and publish the news, run a fast server-rendered news site, and earn from readers, with EU rules built in.**
 
-Self-hosted, not SaaS. MIT licence. Website and documentation: [newsforge.eu](https://newsforge.eu) ([/docs](https://newsforge.eu/docs)).
+[Website](https://newsforge.eu) · [Live demo](https://demo.newsforge.eu) · [Documentation](https://newsforge.eu/docs) · [Changelog](CHANGELOG.md)
 
-> **Status:** approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built. [newsforge.eu](https://newsforge.eu) runs on Newsforge itself, and so does the public demo at [demo.newsforge.eu](https://demo.newsforge.eu). Next is the 1.0 release. The plan is in [_docs/PLAN.md](_docs/PLAN.md) and progress in [PROGRESS.md](PROGRESS.md).
+[![MIT licence](https://img.shields.io/badge/licence-MIT-0f766e)](LICENSE)
+![PHP 8.5](https://img.shields.io/badge/PHP-8.5-4f5b93)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-ff2d20)
+![PostgreSQL 16+](https://img.shields.io/badge/PostgreSQL-16%2B-336791)
 
-## Try it
+One install runs one news agency or online newsroom. It is self-hosted, not SaaS and not multi-tenant. [newsforge.eu](https://newsforge.eu) runs on Newsforge itself, and so does the public demo.
 
-[demo.newsforge.eu](https://demo.newsforge.eu) runs Gazeta Deltei, an invented newspaper from the Danube Delta, on the latest Newsforge with its features switched on, in Romanian and English. Read it as a reader, or open its newsroom as the owner and change whatever you like: the demo is built again every night at 03:00 (Bucharest time).
+![The planning board: ideas, assigned stories, stories in progress and filed copy for the day](docs/screenshots/planning-board.png)
+
+## Tech stack
+
+- **Backend:** PHP 8.5, Laravel 13, PostgreSQL 16+ (18 recommended; `citext`, `unaccent`, `pg_trgm`, `ltree`), Redis with Horizon, Reverb for presence and live updates; search on PostgreSQL full-text or Typesense, with failover to PostgreSQL
+- **Frontend:** Blade, Livewire 4 and Alpine, a Tabler admin and a Bootstrap 5.3 public theme, built with Vite; Tiptap for the story editor
+- **Packages:** Fortify (two-factor authentication), Socialite, Sanctum, `laravel/ai`, Spatie permission, medialibrary, activitylog, settings and translatable, `brick/money`
+- **Quality:** Pest 4 with architecture tests and 100% type coverage, Larastan at max level, Pint, Rector, axe accessibility checks. A single `composer check` runs everything, before every push and every release.
+- **Architecture:** a modular monolith (`app/Modules/*`, boundaries enforced by tests), one Action class per use case, and external services behind driver contracts. Every driver ships with a fake and a demo driver.
+
+## Features
+
+- **Newsroom workflow:** a planning board and daily budget; desks with their own workflow stages and sign-off checks; editing locks and presence over Reverb; embargoes and scheduled publishing; typed corrections, clarifications and updates; revisions; live coverage; confidential tips and a contacts directory; notifications in the app, by e-mail and in the browser.
+- **Publishing:** server-rendered pages, fronts and menus the editors arrange, multilingual editions, archive search, structured data from real values only, sitemaps, RSS, Markdown versions of every story and a policy for AI crawlers.
+- **Reader revenue:** optional reader accounts, memberships with a metered paywall and registration wall, one-off and monthly donations, invoices, newsletters, end-of-story prompts, and ads that load only after consent.
+- **Community:** moderated comments, polls, and listings for events, classifieds and jobs.
+- **API and integrations:** a REST API with signed webhooks (OpenAPI and Postman generated), a WordPress importer, and AI features that run on the newsroom's own provider keys. Each AI feature is off until switched on, has a budget, and a person confirms every write.
+- **EU compliance:** EMFA ownership transparency, DSA notice-and-action with statements of reasons, AI Act Article 50 labels, a TDM rights reservation, accessibility (EAA) and GDPR (consent before tracking, opt-in reading history, tips that never reach a log or an AI provider).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![The front page of the demo newspaper, with a breaking banner, a lead story and the latest stories](docs/screenshots/front-page.png) | ![A story page with its headline, standfirst, bylines and lead image](docs/screenshots/article.png) |
+| **Public front page.** Fronts are built from slots the editors arrange. | **Story page.** Server-rendered, with bylines, corrections and structured data. |
+| ![The newsroom's list of stories, with drafts in progress and published stories in two languages](docs/screenshots/newsroom-stories.png) | ![The story editor with the workflow panel at the sign-off stage](docs/screenshots/editor-signoff.png) |
+| **Newsroom.** Every story in every edition, filtered by state, genre, category and edition. | **Editor with sign-off.** The desk's workflow, its sign-off checks and internal notes beside the text. |
+
+## Try the demo
+
+[demo.newsforge.eu](https://demo.newsforge.eu) runs *Gazeta Deltei*, an invented newspaper from the Danube Delta, on the latest Newsforge, in Romanian and English. Read it as a reader, or open its newsroom as the owner and change whatever you like: it is rebuilt every night at 03:00 (Bucharest time).
 
 | Account | E-mail | Password | Where |
 |---|---|---|---|
 | Owner | `proprietar@gazeta-deltei.test` | `gazeta-deltei-demo` | [the admin](https://demo.newsforge.eu/admin/login) |
 | Reader | `cititor@gazeta-deltei.test` | `gazeta-deltei-demo` | [the newspaper](https://demo.newsforge.eu) |
 
-A banner at the top of every page of the demo signs you in with one click. So that every visitor finds the demo working, it refuses changes to passwords, e-mail addresses, two-factor authentication, staff accounts, integrations and keys, and the settings every visitor shares.
+A banner on every page signs you in with one click. So that every visitor finds the demo working, it refuses changes to passwords, e-mail addresses, two-factor authentication, staff accounts, integrations, keys and shared settings.
 
-## What it does
+## Install
 
-- **The newsroom:** a planning board and the daily budget; desks with their own workflow stages and sign-off; a block editor with embargoes, scheduled publishing and typed corrections; revisions and editing locks; live coverage; confidential tips and a contacts directory; notifications in the app, by e-mail and in the browser.
-- **The public site:** server-rendered pages, fronts and menus the editors arrange, editions in more than one language, archive search (PostgreSQL, or Typesense with PostgreSQL as the fallback), structured data, sitemaps, RSS, Markdown versions and an AI crawler policy.
-- **Readers and revenue:** reader accounts (optional: a newsroom can switch them off), memberships with a metered paywall and a registration wall, donations once or monthly, invoices, newsletters, prompts at the end of stories, and ads that load only after consent.
-- **Community:** comments with moderation, DSA reports and statements of reasons, polls, and listings for events, classifieds and jobs.
-- **Connections:** a REST API with signed webhooks (OpenAPI and Postman generated), a WordPress importer, and AI features on the newsroom's own provider keys, each off until switched on, with budgets and Article 50 records.
-
-The guides for newsroom staff and developers are in [docs/](docs/README.md).
-
-## Stack
-
-PHP 8.5, Laravel 13, PostgreSQL 16+ (18 recommended) with `citext`, `unaccent`, `pg_trgm` and `ltree`, Redis with Horizon, Reverb, Blade with Livewire 4 and Alpine, a Tabler admin and a Bootstrap 5.3 public theme built with Vite, Pest.
-
-## Running it locally
+You need PHP 8.5, PostgreSQL 16+, Redis and Node for the front-end build.
 
 ```bash
-composer setup        # dependencies, .env, key, migrations, permissions, git hooks, front-end build
-php artisan db:seed   # a development owner account and an installed site
-composer dev          # queue workers, Reverb, scheduler, logs, Vite and a web server
+git clone https://github.com/liviu-hariton/newsforge.git && cd newsforge
+composer install && npm ci && npm run build
+cp .env.example .env && php artisan key:generate   # then set the database and Redis in .env
+php artisan newsforge:check      # what the server still needs
+php artisan newsforge:install    # add --demo to start with the demo newsroom
 ```
 
-Details, including `https://newsforge.test` on macOS: [docs/development/local-setup.md](docs/development/local-setup.md).
+Or open `/install` in the browser for the install wizard. The full guide, including the server, the scheduler, Horizon and Reverb, is at **[newsforge.eu/docs/installation](https://newsforge.eu/docs/installation)**.
 
-## Installing on a server
+For development, `composer setup` then `composer dev` starts everything locally ([docs/development/local-setup.md](docs/development/local-setup.md)).
 
-Open `/install` for the install wizard, or run `php artisan newsforge:install` (add `--demo` to start with the demo newsroom). `php artisan newsforge:check` reports what the server still needs. See [docs/installation.md](docs/installation.md) and, for the server and releases, [docs/deployment.md](docs/deployment.md), which also covers running a public demo of your own (`NEWSFORGE_DEMO=true`) beside a live site.
+## Status
 
-## Contributing
+Approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built. Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md). Changes per release are in the [changelog](CHANGELOG.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `composer check` runs every quality gate and must pass before a push. Security reports go to security@newsforge.eu, never to public issues: [SECURITY.md](SECURITY.md).
+## Contributing and security
 
-## Support
+- [CONTRIBUTING.md](CONTRIBUTING.md): how the code is organised and what a pull request needs (`composer check` must pass).
+- [SECURITY.md](SECURITY.md): report vulnerabilities to security@newsforge.eu or through GitHub's private reporting, never in a public issue.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-Newsforge is free. If it saves your newsroom some work, you can [buy me a beer](https://www.buymeacoffee.com/liviuhariton).
+## Licence
+
+Newsforge is open-source software under the [MIT licence](LICENSE).
+
+If it saves your newsroom some work, you can [buy me a beer](https://www.buymeacoffee.com/liviuhariton).
