@@ -117,6 +117,7 @@ return [
         'recovery-codes-generated' => 'You have new recovery codes. The old ones no longer work.',
         'profile-information-updated' => 'Your account details were saved.',
         'password-updated' => 'Your password was changed.',
+        'demo-locked' => 'Not in the demo: this would change what the next visitor finds (sign-ins, two-factor, credentials or shared settings).',
     ],
     'dashboard' => [
         'title' => 'Dashboard',

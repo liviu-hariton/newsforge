@@ -8,6 +8,7 @@ use App\Enums\SystemRole;
 use App\Models\User;
 use App\Modules\Content\Models\Article;
 use App\Modules\Taxonomy\Models\Category;
+use App\Support\Demo\DemoAccounts;
 use App\Support\Demo\GazetaDeltei;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -23,7 +24,7 @@ use Illuminate\Console\Command;
 #[Signature('newsforge:demo {--reset : Wipe the database and build it again (demo install only)}')]
 final class DemoNewsroomCommand extends Command
 {
-    public function handle(GazetaDeltei $demo): int
+    public function handle(GazetaDeltei $demo, DemoAccounts $accounts): int
     {
         if ($this->option('reset')) {
             if (config('newsforge.demo.install') !== true) {
@@ -37,6 +38,11 @@ final class DemoNewsroomCommand extends Command
             $this->components->error('This newsroom already has stories or sections. The demo is built only into an empty install.');
 
             return self::FAILURE;
+        }
+
+        // The demo install's shared owner and reader, printed on every page (no roles before permissions sync).
+        if ($accounts->enabled()) {
+            $accounts->ensure();
         }
 
         // The owner signs the stories' revisions when there is one (no roles yet on a bare database).

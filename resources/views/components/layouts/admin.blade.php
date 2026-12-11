@@ -31,6 +31,7 @@
         @include('partials.admin.sidebar')
 
         <div class="page-wrapper">
+            @include('demo.banner')
             @include('partials.admin.header')
 
             <main id="content" tabindex="-1">

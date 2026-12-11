@@ -117,6 +117,7 @@ return [
         'recovery-codes-generated' => 'Ai coduri de recuperare noi. Cele vechi nu mai funcționează.',
         'profile-information-updated' => 'Datele contului au fost salvate.',
         'password-updated' => 'Parola a fost schimbată.',
+        'demo-locked' => 'Nu în demo: asta ar schimba ce găsește următorul vizitator (conectări, autentificarea în doi pași, credențiale sau setări comune).',
     ],
     'dashboard' => [
         'title' => 'Panou',

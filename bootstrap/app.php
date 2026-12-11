@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\DemoGuard;
 use App\Modules\Platform\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // nosniff, framing, referrer and permissions on every response; HSTS on the live site.
         $middleware->append(SecurityHeaders::class);
+
+        // The demo install refuses writes to its shared sign-ins and shared settings.
+        $middleware->web(append: [DemoGuard::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

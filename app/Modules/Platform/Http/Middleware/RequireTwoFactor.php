@@ -30,6 +30,11 @@ final readonly class RequireTwoFactor
             return $next($request);
         }
 
+        // The demo's shared owner (demo install only): its sign-in is printed on every page.
+        if ($this->config->get('newsforge.demo.install') === true && $user->email === $this->config->get('newsforge.demo.accounts.owner.email')) {
+            return $next($request);
+        }
+
         if ($request->routeIs('admin.security')) {
             return $next($request);
         }

@@ -54,6 +54,28 @@ return [
     // This install is the public demo (demo.newsforge.eu): `newsforge:demo --reset` may wipe it, nightly.
     'demo' => [
         'install' => (bool) env('NEWSFORGE_DEMO', false),
+
+        // The demo's shared sign-ins (demo install only): built with the demo newsroom,
+        // printed on every page of the demo and one click away. Public on purpose.
+        'accounts' => [
+            'owner' => ['email' => 'proprietar@gazeta-deltei.test', 'password' => 'gazeta-deltei-demo'],
+            'reader' => ['email' => 'cititor@gazeta-deltei.test', 'password' => 'gazeta-deltei-demo'],
+        ],
+
+        // Writes the demo refuses (route names, * allowed): sign-ins, two-factor,
+        // staff accounts, credentials and the settings every next visitor would
+        // inherit (including the scheduler, which runs the nightly reset).
+        'locked_routes' => [
+            'user-password.update', 'user-profile-information.update',
+            'two-factor.enable', 'two-factor.confirm', 'two-factor.disable', 'two-factor.regenerate-recovery-codes',
+            'admin.settings.users.update', 'admin.settings.users.destroy', 'admin.settings.users.two-factor-reset',
+            'admin.settings.roles.update', 'admin.settings.roles.destroy',
+            'admin.settings.integrations.*', 'admin.settings.storage.*', 'admin.settings.search.update',
+            'admin.settings.scheduler.*', 'admin.settings.readers.update', 'admin.settings.newsroom.update',
+            'admin.settings.seo.update', 'admin.api.keys.*',
+            'readers.email.save.*', 'readers.password.save.*', 'readers.profile.save.*', 'readers.data.delete.*',
+            'readers.social.disconnect.*', 'readers.reset.store.*',
+        ],
     ],
 
     // The currency money is kept in (ISO 4217), unless an amount names its own.

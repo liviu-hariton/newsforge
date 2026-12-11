@@ -1,0 +1,170 @@
+// The demo install's notice (resources/views/demo/banner.blade.php), shared by
+// the public theme and the admin. Warning tones: this newsroom is not real.
+.nf-demo {
+  font-family: $nf-font-ui;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: $nf-text;
+  background: $nf-warning-subtle;
+  border-bottom: 1px solid rgba($nf-warning, .35);
+}
+
+.nf-demo__inner {
+  max-width: calc(#{$nf-container-public} + 2rem);
+  margin-inline: auto;
+  padding: .625rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+}
+
+.nf-demo__text {
+  flex: 1 1 28rem;
+  margin: 0;
+}
+
+.nf-demo__label {
+  display: inline-block;
+  margin-right: .375rem;
+  padding: .0625rem .4375rem;
+  border-radius: $nf-radius-public;
+  background: $nf-warning;
+  color: $nf-surface;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: .0625rem;
+}
+
+.nf-demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+
+  form {
+    margin: 0;
+  }
+}
+
+.nf-demo__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: .25rem .875rem;
+  border: 1px solid $nf-warning;
+  border-radius: $nf-radius-admin;
+  background: $nf-surface;
+  color: $nf-text;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $nf-dur-fast $nf-ease, color $nf-dur-fast $nf-ease;
+
+  &:hover {
+    background: $nf-warning;
+    color: $nf-surface;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $nf-warning;
+    outline-offset: 2px;
+  }
+}
+
+.nf-demo__credentials {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  color: $nf-text-secondary;
+  font-size: .8125rem;
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0;
+  }
+
+  div {
+    display: flex;
+    gap: .375rem;
+    align-items: baseline;
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  code {
+    padding: .0625rem .3125rem;
+    border-radius: $nf-radius-public;
+    background: rgba($nf-surface, .7);
+    color: $nf-text;
+    font-family: $nf-font-mono;
+    font-size: .8125rem;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+}
+
+.nf-demo__lead {
+  font-style: italic;
+}
+
+// In the admin it sits above the header, beside the sidebar, at the page's width.
+.page-wrapper > .nf-demo .nf-demo__inner {
+  max-width: none;
+  padding-inline: calc(var(--tblr-gutter-x, 1.5rem) * .5);
+}
+
+[data-bs-theme='dark'] .nf-demo {
+  color: $nf-text-dark;
+  background: $nf-warning-subtle-dark;
+  border-bottom-color: rgba($nf-warning-dark, .35);
+
+  .nf-demo__label {
+    background: $nf-warning-dark;
+    color: $nf-bg-dark;
+  }
+
+  .nf-demo__button {
+    border-color: $nf-warning-dark;
+    background: $nf-surface-dark;
+    color: $nf-text-dark;
+
+    &:hover {
+      background: $nf-warning-dark;
+      color: $nf-bg-dark;
+    }
+  }
+
+  .nf-demo__credentials {
+    color: $nf-text-secondary-dark;
+
+    code {
+      background: rgba($nf-bg-dark, .6);
+      color: $nf-text-dark;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-demo__button {
+    transition: none;
+  }
+}
+
+@media print {
+  .nf-demo {
+    display: none;
+  }
+}

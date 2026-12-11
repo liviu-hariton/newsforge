@@ -9,6 +9,7 @@
         'recovery-codes-generated' => 'success',
         'profile-information-updated' => 'success',
         'password-updated' => 'success',
+        'demo-locked' => 'warning',
     ];
 @endphp
 @if (is_string($status) && $status !== '')

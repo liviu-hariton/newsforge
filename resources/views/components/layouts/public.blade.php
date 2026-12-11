@@ -62,6 +62,7 @@
 </head>
 <body @class(['nf-public', 'nf-large-text' => $reader?->largeText])>
     <a class="nf-skip" href="#content">{{ __('public.skip') }}</a>
+    @include('demo.banner')
 
     @if ($chrome && $newsroom)
         <header class="nf-site-header">

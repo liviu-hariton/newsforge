@@ -17,6 +17,7 @@
     @livewireStyles
 </head>
 <body class="nf-auth d-flex flex-column">
+    @include('demo.banner')
     <div class="page page-center">
         <main @class(['container py-4', 'container-tight' => ! $wide, 'container-narrow' => $wide]) id="content">
             <div class="text-center mb-4">
