@@ -24,9 +24,11 @@
             </ul>
             <p class="text-secondary" x-show="!$store.nfPicker.loading && $store.nfPicker.items.length === 0">{{ __('media.empty_heading') }} · <a href="{{ route('admin.media.index') }}" target="_blank" rel="noopener">{{ __('media.upload') }}</a></p>
         </div>
-        <div class="card-footer d-flex justify-content-between align-items-center" x-show="$store.nfPicker.multiple">
-            <a href="{{ route('admin.media.index') }}" target="_blank" rel="noopener">{{ __('media.upload') }}</a>
-            <button type="button" class="btn btn-primary" x-on:click="$store.nfPicker.finish()" x-text="`{{ __('media.pick') }} (${$store.nfPicker.selected.length})`"></button>
+        <div class="card-footer" x-show="$store.nfPicker.multiple">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{{ route('admin.media.index') }}" target="_blank" rel="noopener">{{ __('media.upload') }}</a>
+                <button type="button" class="btn btn-primary" x-on:click="$store.nfPicker.finish()" x-text="`{{ __('media.pick') }} (${$store.nfPicker.selected.length})`"></button>
+            </div>
         </div>
     </div>
 </div>

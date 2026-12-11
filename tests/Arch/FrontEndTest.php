@@ -38,3 +38,23 @@ it('loads nothing from third-party servers', function (string $directory): void 
 arch('CSV exports go through App\Support\Csv, which neutralises formulas')
     ->expect('App\Modules')
     ->not->toUse('fputcsv');
+
+it('never puts x-show on an element with a Bootstrap display utility', function (): void {
+    // d-flex, d-block and the rest are !important, so they beat the display: none
+    // that Alpine's x-show sets inline: the element would never hide.
+    $root = dirname(__DIR__, 2).'/resources/views';
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+    $offenders = [];
+
+    foreach ($files as $file) {
+        preg_match_all('~<[a-z][^<>]*?>~s', (string) file_get_contents((string) $file), $tags);
+
+        foreach ($tags[0] as $tag) {
+            if (str_contains($tag, 'x-show=') && preg_match('~\bclass="[^"]*\bd-(?:none|inline|inline-block|block|grid|inline-grid|table|table-row|table-cell|flex|inline-flex)\b~', $tag) === 1) {
+                $offenders[] = str_replace($root.'/', '', (string) $file).': '.preg_replace('~\s+~', ' ', $tag);
+            }
+        }
+    }
+
+    expect($offenders)->toBe([]);
+});

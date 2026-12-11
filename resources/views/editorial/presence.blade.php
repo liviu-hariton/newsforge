@@ -18,14 +18,17 @@
         </ul>
     </div>
 
-    <div class="alert alert-warning d-flex align-items-center gap-3 flex-wrap" role="status" x-show="holder && holder.id !== {{ $me }}" x-cloak>
-        <x-icon name="pencil" :size="20" />
-        <div class="flex-fill">
-            <strong x-text="holder?.name"></strong> {{ __('editorial.presence.editing') }}
-            <span x-show="takenBy">{{ __('editorial.presence.taken_note') }}</span>
+    {{-- x-show sits on a wrapper: Bootstrap's d-flex is !important and would beat Alpine's display: none. --}}
+    <div x-show="holder && holder.id !== {{ $me }}" x-cloak>
+        <div class="alert alert-warning d-flex align-items-center gap-3 flex-wrap" role="status">
+            <x-icon name="pencil" :size="20" />
+            <div class="flex-fill">
+                <strong x-text="holder?.name"></strong> {{ __('editorial.presence.editing') }}
+                <span x-show="takenBy">{{ __('editorial.presence.taken_note') }}</span>
+            </div>
+            @if ($canEdit)
+                <button type="button" class="btn btn-sm" x-on:click="takeOver()" :disabled="busy">{{ __('editorial.presence.take_over') }}</button>
+            @endif
         </div>
-        @if ($canEdit)
-            <button type="button" class="btn btn-sm" x-on:click="takeOver()" :disabled="busy">{{ __('editorial.presence.take_over') }}</button>
-        @endif
     </div>
 </div>
