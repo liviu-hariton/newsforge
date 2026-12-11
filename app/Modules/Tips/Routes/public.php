@@ -15,7 +15,12 @@ Route::controller(TipFormController::class)->group(static function (): void {
         Route::post($word, 'store')->name($word === 'ponturi' ? 'tips.store' : 'tips.alias.store');
     }
 
+    // Each word is its own URI, so no other module's "{edition}/…" route can replace these.
     $locales = implode('|', array_filter(config()->array('newsforge.editions.locales'), is_string(...))) ?: 'none';
-    Route::get('{edition}/{word}', 'show')->where(['edition' => $locales, 'word' => 'ponturi|tips'])->name('tips.edition');
-    Route::post('{edition}/{word}', 'store')->where(['edition' => $locales, 'word' => 'ponturi|tips'])->name('tips.edition.store');
+
+    foreach (['ponturi', 'tips'] as $word) {
+        $name = $word === 'ponturi' ? 'tips.edition' : 'tips.edition.alias';
+        Route::get('{edition}/'.$word, 'show')->where('edition', $locales)->name($name);
+        Route::post('{edition}/'.$word, 'store')->where('edition', $locales)->name($name.'.store');
+    }
 });

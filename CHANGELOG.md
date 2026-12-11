@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Fixed
+
+- The search, corrections and tip pages of every edition but the main one (`/en/search`, `/en/corrections`, `/ro/corecturi` on an English-first site) answered "not found": the three modules registered the same `{edition}/{word}` address and only the last one counted. Each page now has its own address, and a test fails when two routes share a method and URI.
+
 ## [0.9.0] - 2026-12-11
 
 The first public release. Everything planned for 1.0 is built and runs in production on [newsforge.eu](https://newsforge.eu) and on the [demo](https://demo.newsforge.eu). 0.9 is for trying it out and for early feedback; 1.0 follows once the remaining launch checks are done.

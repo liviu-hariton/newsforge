@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Routing\Route as RouteDefinition;
+use Illuminate\Routing\RouteCollection;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,4 +27,54 @@ it('keeps public/ from shadowing a route', function (): void {
     foreach ($segments as $segment) {
         expect(file_exists(public_path($segment)))->toBeFalse(sprintf('public/%s shadows the /%s routes', $segment, $segment));
     }
+});
+
+/*
+| Laravel keeps one route per method and URI: a second "{edition}/{word}" from
+| another module silently replaced the first, and /en/corrections and
+| /en/search answered 404 while each module's own tests passed.
+*/
+it('gives every route its own method and URI', function (): void {
+    $collection = new class extends RouteCollection
+    {
+        /** @var list<string> */
+        public array $clashes = [];
+
+        public function add(RouteDefinition $route): RouteDefinition
+        {
+            $domainAndUri = $route->getDomain().$route->uri();
+
+            foreach ($route->methods() as $method) {
+                if (isset($this->routes[$method][$domainAndUri]) || isset($this->domainRoutes[$method][$domainAndUri])) {
+                    $this->clashes[] = $method.' '.$domainAndUri;
+                }
+            }
+
+            return parent::add($route);
+        }
+    };
+
+    $router = new Router(resolve('events'), app());
+    $router->setRoutes($collection);
+    $original = Route::getFacadeRoot();
+    Route::swap($router);
+
+    try {
+        foreach ([...(array) glob(base_path('app/Modules/*/Routes/*.php')), base_path('routes/web.php')] as $file) {
+            require (string) $file;
+        }
+    } finally {
+        Route::swap($original);
+    }
+
+    expect($collection->clashes)->toBe([]);
+});
+
+it('serves the corrections and search pages in every edition', function (): void {
+    enableEditions('ro', 'en');
+
+    $this->get('/corecturi')->assertOk();
+    $this->get('/en/corrections')->assertOk()->assertSee('<html lang="en"', false);
+    $this->get('/cautare')->assertOk();
+    $this->get('/en/search')->assertOk()->assertSee('<html lang="en"', false);
 });
