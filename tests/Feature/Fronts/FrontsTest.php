@@ -96,6 +96,10 @@ it('replaces the sections menu with the menu the newsroom built', function (): v
     $this->actingAs(adminUser())->post(route('admin.fronts.menus.store', ['location' => 'main', 'locale' => 'ro']), ['label' => 'Despre noi', 'target' => 'url', 'url' => '/despre'])->assertSessionHasNoErrors();
 
     $this->get('/')->assertSee('>Despre noi</a>', false)->assertDontSee('href="'.url('/economie').'"', false);
+
+    // The menu's own screen opens, with the item in it.
+    $this->get(route('admin.fronts.menus.edit', ['location' => 'main', 'locale' => 'ro']))->assertOk()
+        ->assertSee('Despre noi')->assertSee('value="/despre"', false);
 });
 
 it('keeps fronts to staff who arrange them', function (): void {

@@ -39,6 +39,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Fixed
 
+- Editing a menu (Fronts → Menus) failed with a server error: the screen's title was never set.
 - The dashboard and Settings → Scheduled tasks no longer say the scheduler has never run when the cache is Redis: Redis hands the heartbeat back as a string, which was not read. The suggested crontab line names the install's `current` folder instead of one release's folder.
 - On phones, the header's search and account links stay side by side as icons instead of stacking under each other beside a wide logo.
 - The footer's bottom rule lines up with the text column instead of running into the page margins.

@@ -1,5 +1,6 @@
-@php($heading = __('fronts.menus.title', ['menu' => __('fronts.admin.menu_locations.'.$menu->location), 'edition' => strtoupper($menu->locale)]))
+{{-- Everything in one PHP block: a one-line PHP directive before a block is swallowed by the block and never runs. --}}
 @php
+    $heading = __('fronts.menus.title', ['menu' => __('fronts.admin.menu_locations.'.$menu->location), 'edition' => strtoupper($menu->locale)]);
     $targetOptions = function (?string $selected) use ($categories, $topics): string {
         $html = '<optgroup label="'.e(__('fronts.menus.categories')).'">';
         foreach ($categories as ['term' => $term, 'depth' => $depth]) { $v = 'category:'.$term->id; $html .= '<option value="'.$v.'"'.($selected === $v ? ' selected' : '').'>'.e(str_repeat('— ', $depth).$term->name).'</option>'; }
