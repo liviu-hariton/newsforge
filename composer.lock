@@ -7922,16 +7922,16 @@
         },
         {
             "name": "spatie/laravel-settings",
-            "version": "3.10.2",
+            "version": "3.10.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-settings.git",
-                "reference": "d59240a2d4391a869ecc554e725f489d2b491787"
+                "reference": "2de942674bd34271a951a73dafbc281e56be9fc9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/d59240a2d4391a869ecc554e725f489d2b491787",
-                "reference": "d59240a2d4391a869ecc554e725f489d2b491787",
+                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/2de942674bd34271a951a73dafbc281e56be9fc9",
+                "reference": "2de942674bd34271a951a73dafbc281e56be9fc9",
                 "shasum": ""
             },
             "require": {
@@ -7991,7 +7991,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-settings/issues",
-                "source": "https://github.com/spatie/laravel-settings/tree/3.10.2"
+                "source": "https://github.com/spatie/laravel-settings/tree/3.10.3"
             },
             "funding": [
                 {
@@ -8003,7 +8003,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-13T09:33:22+00:00"
+            "time": "2026-11-30T13:53:43+00:00"
         },
         {
             "name": "spatie/laravel-sluggable",
