@@ -24,6 +24,7 @@ use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Search\Actions\RebuildSearchIndex;
 use App\Modules\Taxonomy\Actions\SaveCategory;
 use App\Modules\Taxonomy\Actions\SaveTerm;
+use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Topic;
 use App\Modules\Trust\Actions\SaveOwnership;
@@ -31,6 +32,7 @@ use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * The demo newsroom, "Gazeta Deltei" (PLAN › Project website and demo): an
@@ -89,6 +91,7 @@ final readonly class GazetaDeltei
         private SaveOwnership $ownership,
         private RebuildSearchIndex $search,
         private GazetaDelteiListings $listings,
+        private SlugRegistry $slugs,
     ) {}
 
     /** @return array{articles: int, pages: int, authors: int, listings: int} what was built */
@@ -131,10 +134,11 @@ final readonly class GazetaDeltei
         }
 
         $stories = [];
+        $english = [];
 
         foreach (GazetaDelteiStories::all() as $story) {
-            $english = GazetaDelteiStories::english()[$story['key']] ?? null;
-            $media = $this->image(SampleImages::scene($story['scene'], $story['seed']), $story['key'].'.jpg', $story['alt'], ['ro' => $story['caption'], 'en' => $english['caption'] ?? null]);
+            $translation = GazetaDelteiStories::english()[$story['key']] ?? null;
+            $media = $this->image(SampleImages::scene($story['scene'], $story['seed']), $story['key'].'.jpg', $story['alt'], ['ro' => $story['caption'], 'en' => $translation['caption'] ?? null]);
             $article = $this->save->handle(new Article, [
                 'headline' => $story['headline'],
                 'standfirst' => $story['standfirst'],
@@ -153,12 +157,14 @@ final readonly class GazetaDeltei
             $this->at(CarbonImmutable::now()->subHours($story['hours']), fn (): Article => $this->publish->handle($article, null, $userId));
             $stories[$story['key']] = $article->refresh();
 
-            if ($english !== null) {
+            if ($translation !== null) {
                 $copy = $this->translate->handle($article, 'en', $userId);
                 $this->save->handle($copy, [
-                    'headline' => $english['headline'],
-                    'standfirst' => $english['standfirst'],
-                    'body' => self::document($english['body']),
+                    'headline' => $translation['headline'],
+                    'standfirst' => $translation['standfirst'],
+                    'body' => self::document($translation['body']),
+                    // The copy starts with the Romanian headline's slug: give the English edition English addresses.
+                    'slug' => Str::slug($translation['headline']),
                     'genre' => $story['genre'],
                     'genre_data' => $story['genre_data'] ?? [],
                     'category_id' => $sections[$story['section']],
@@ -170,21 +176,28 @@ final readonly class GazetaDeltei
                     'locale' => 'en',
                 ], $userId);
                 $this->at(CarbonImmutable::now()->subHours(max(1, $story['hours'] - 1)), fn (): Article => $this->publish->handle($copy->refresh(), null, $userId));
+                $english[$story['key']] = $copy->refresh();
             }
         }
 
         $this->at(CarbonImmutable::now()->subHours(3), fn (): mixed => $this->updates->handle($stories['mila-23'], UpdateKind::Clarification, 'Gheorghe Ivanov are 71 de ani, nu 73, cum am scris inițial.', $userId));
         $this->at(CarbonImmutable::now()->subHours(30), fn (): mixed => $this->updates->handle($stories['buget-rectificat'], UpdateKind::Correction, 'Graficul inversa sumele pentru iluminatul public și pentru burse. Graficul a fost înlocuit.', $userId));
+        $this->at(CarbonImmutable::now()->subHours(2), fn (): mixed => $this->updates->handle($english['mila-23'], UpdateKind::Clarification, 'Gheorghe Ivanov is 71, not 73 as we first wrote.', $userId));
+        $this->at(CarbonImmutable::now()->subHours(29), fn (): mixed => $this->updates->handle($english['buget-rectificat'], UpdateKind::Correction, 'The chart swapped the amounts for street lighting and for pupils’ grants. It has been replaced.', $userId));
 
-        BreakingBanner::query()->create([
-            'locale' => 'ro',
-            'kind' => 'developing',
-            'text' => 'Cod galben de inundații pe brațul Sulina până duminică',
-            'url' => $stories['ape-sulina']->exists ? url('/'.$stories['ape-sulina']->slug) : null,
-            'starts_at' => CarbonImmutable::now()->subHour(),
-            'ends_at' => CarbonImmutable::now()->addDays(2),
-            'created_by' => $userId,
-        ]);
+        $banners = ['ro' => [$stories['ape-sulina'], 'Cod galben de inundații pe brațul Sulina până duminică'], 'en' => [$english['ape-sulina'], 'Yellow flood warning on the Sulina branch until Sunday']];
+
+        foreach ($banners as $locale => [$story, $text]) {
+            BreakingBanner::query()->create([
+                'locale' => $locale,
+                'kind' => 'developing',
+                'text' => $text,
+                'url' => $story->exists ? $this->slugs->url(Article::TYPE, $story->id, $locale) : null,
+                'starts_at' => CarbonImmutable::now()->subHour(),
+                'ends_at' => CarbonImmutable::now()->addDays(2),
+                'created_by' => $userId,
+            ]);
+        }
 
         $pages = $this->trustPages($userId);
         $this->disclosure();

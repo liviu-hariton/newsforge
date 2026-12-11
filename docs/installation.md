@@ -38,7 +38,7 @@ On a site that is already installed, `php artisan newsforge:install --force` run
 
 ## The demo newsroom
 
-*Gazeta Deltei* is an invented local newsroom in the Danube Delta: sixteen stories in Romanian and three in English, six authors with portraits, sections, a series, a breaking banner, two corrections, every trust page and an ownership disclosure. Its people, quotes and events are made up, its pictures are drawn by the app, and its tagline and *About us* page say so. Use it to try Newsforge out or to see how a feature looks with real-looking content, never as a public site.
+*Gazeta Deltei* is an invented local newsroom in the Danube Delta: sixteen stories in Romanian and the same sixteen in English, six authors with portraits, sections, a series, a breaking banner, corrections and clarifications in both languages, every trust page and an ownership disclosure. Its people, quotes and events are made up, its pictures are drawn by the app, and its tagline and *About us* page say so. Use it to try Newsforge out or to see how a feature looks with real-looking content, never as a public site.
 
 - In the wizard, choose **The demo newsroom** at the last step.
 - From the command line: `php artisan newsforge:install --demo`, or `php artisan newsforge:demo` on an installed newsroom that has no stories or sections yet (it refuses otherwise, so it can never mix with real content).

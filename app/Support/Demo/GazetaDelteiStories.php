@@ -237,7 +237,7 @@ final class GazetaDelteiStories
     }
 
     /**
-     * English versions of a few stories, for the second edition.
+     * English versions of every story, for the second edition.
      *
      * @return array<string, array{headline: string, standfirst: string, caption: string, body: list<string>}>
      */
@@ -254,6 +254,7 @@ final class GazetaDelteiStories
                     'q:We are not afraid of the water. We are afraid of being left here alone.|Elena Ivanov, 68',
                     'h:A village that moves upwards',
                     'p:The town hall has no money for new dykes. People pay for the stilts themselves, from their fishing savings and from money sent by children working abroad.',
+                    'f:Mila 23 in figures|480 residents|40 centimetres: how far the water rose in a single night last Friday|3 times the Ivanov family has raised its house since 1985',
                     'p:In the evening, when the lights come on along the pontoons, the village looks bigger than it is. Gheorghe locks the door and, out of habit, checks the water level from the last step.',
                 ],
             ],
@@ -264,7 +265,154 @@ final class GazetaDelteiStories
                 'body' => [
                     'p:The Danube at Sulina rose by 40 centimetres between Wednesday night and Thursday morning, according to the gauge in the port. It is the fastest rise this spring.',
                     'p:Hydrologists say the flow will keep increasing until Sunday after heavy rain upstream. The alert level could be passed at the weekend.',
+                    'h:What happens next',
+                    'p:The emergency committee met on Thursday and asked the fire service to check the dykes in low-lying areas. People are asked to move valuables upstairs and to follow official announcements.',
                     'p:We will update this story as the situation develops.',
+                ],
+            ],
+            'evacuare-crisan' => [
+                'headline' => 'Firefighters move 60 families out of Crișan as a precaution',
+                'standfirst' => 'People were taken to the village school and to relatives. Nobody was hurt.',
+                'caption' => 'Fire service boats on the main canal in Crișan.',
+                'body' => [
+                    'p:Sixty families in Crișan left their homes on Thursday afternoon on the advice of the fire service, after the water covered the road between the village and the landing stage.',
+                    'p:Most are staying with relatives in neighbouring villages. For the rest, the town hall has set up the school sports hall with beds, water and hot meals.',
+                    'q:We took our papers, our medicines and the cat. Everything else went up into the attic.|Maria Cozma, 54',
+                    'p:The fire service says the evacuation is a precaution and that people can return once the water falls below the alert level.',
+                ],
+            ],
+            'cota-inundatie' => [
+                'headline' => 'Alert level, flood level, danger level: what each one means',
+                'standfirst' => 'Three thresholds, three warning colours. What hydrologists watch, and what you should do at each.',
+                'caption' => 'The water gauge in Tulcea harbour.',
+                'body' => [
+                    'p:Hydrologists measure the water level at fixed gauges along the river. Each gauge has three thresholds, set from the history of floods in the area.',
+                    'h:Alert level',
+                    'p:The water has reached a level where it can cause local trouble: riverside roads under water, flooded cellars. This is the time to follow the announcements and pack a bag with your papers and medicines.',
+                    'h:Flood level',
+                    'p:The river can leave its bed and reach houses. The authorities may advise people in low-lying areas to leave.',
+                    'h:Danger level',
+                    'p:Whole villages are at risk. Evacuation becomes compulsory wherever the authorities order it.',
+                    'f:What to do now|Save the emergency numbers in your phone|Pack a bag with papers, medicines and a charger|Find out where your nearest shelter is',
+                ],
+            ],
+            'buget-2027' => [
+                'headline' => 'The council approves the 2027 budget: roads take a third of the money',
+                'standfirst' => 'The plan passed by 15 votes to 6 after a four-hour meeting.',
+                'caption' => 'Tuesday evening’s council meeting.',
+                'body' => [
+                    'p:Local councillors approved the town’s 2027 budget on Tuesday evening, after a four-hour meeting in which the opposition asked, without success, for more money for the hospital.',
+                    'p:Of the 410 million lei, almost a third goes to road repairs and two new bridges over the canal. Education gets 18% and health 7%.',
+                    'q:A town where you cannot reach the hospital does not need a bigger hospital. It needs roads.|a councillor from the majority',
+                    'p:The opposition says it will challenge the money for the bridges in court, because the feasibility studies have not yet been published.',
+                ],
+            ],
+            'buget-rectificat' => [
+                'headline' => 'The revised budget: where the money goes, and who loses',
+                'standfirst' => 'We compared January’s budget with the revised one, line by line. Three programmes lost almost everything.',
+                'caption' => 'The budget papers at the town hall’s registry.',
+                'body' => [
+                    'p:Last month’s budget revision moved 38 million lei between headings. At first sight the total hardly changed. The difference is in the detail.',
+                    'p:Under the freedom of information law, we asked the town hall for its spending in the first nine months and compared it with both versions of the budget.',
+                    'h:Who gains',
+                    'p:The biggest increases go to street lighting, which gets three times as much as in January, and to a riverside promenade contract signed in August.',
+                    'h:Who loses',
+                    'p:The grants programme for pupils lost 80% of its money. The day centre for older people and repairs at two nurseries have been put off until next year.',
+                    'p:The town hall says the delays are temporary and that the money will come back in December’s revision, if tax income is as forecast.',
+                ],
+            ],
+            'pescari-prohibitie' => [
+                'headline' => 'Delta fishermen ask for a shorter fishing ban',
+                'standfirst' => 'Their associations say 60 days without fishing leaves them without income. Biologists warn that fish stocks are falling.',
+                'caption' => 'Fishing boats pulled up on the shore in Jurilovca.',
+                'body' => [
+                    'p:Three fishermen’s associations have asked the ministry to cut the spring fishing ban from 60 to 45 days, citing their losses over the past two years.',
+                    'p:In the same week, a report by the biologists who monitor the Delta found that pike and carp populations have fallen by almost a fifth in ten years.',
+                    'q:If we shorten the ban today, in five years there will be nothing left to catch.|a researcher who has worked in the Delta for 20 years',
+                    'p:The ministry says it will decide by the end of the month, after hearing both sides.',
+                ],
+            ],
+            'croaziera' => [
+                'headline' => 'The port welcomes the season’s first cruise ship',
+                'standfirst' => 'More than 180 tourists came ashore on the promenade. The town hall hopes for 40 calls by October.',
+                'caption' => 'The cruise ship moored at the promenade on Monday morning.',
+                'body' => [
+                    'p:The season’s first cruise ship moored at the Tulcea promenade on Monday morning, with 186 tourists from Germany, Austria and the Netherlands.',
+                    'p:Most chose day trips into the Delta by boat; the rest visited the town and the ethnography museum.',
+                    'p:Port operators say this year’s schedule has a quarter more calls than last year, thanks to the new pontoon for long ships.',
+                ],
+            ],
+            'interviu-apa' => [
+                'headline' => '“I learned to read the water from my grandfather”',
+                'standfirst' => 'Vasile Popa is 82 and has fished all his life. He says the Delta has changed more in the past ten years than in the sixty before.',
+                'caption' => 'Vasile Popa on the bench in front of his house.',
+                'body' => [
+                    'h:How did you become a fisherman?',
+                    'p:I did not become one, I was born one. My grandfather took me out in the boat when I was five. He would not let me touch the oars; he made me watch the water. He said the water tells you everything, if you know how to listen.',
+                    'h:What does the water tell you now?',
+                    'p:That it is warmer. The fish I used to catch in June I now catch in May. Some do not come at all any more. And when the high water comes, it comes faster than before.',
+                    'q:The Delta is not a place. It is a way of living. If the people leave, only the place is left.|Vasile Popa',
+                    'h:What would you tell young people?',
+                    'p:Not to all leave. For a few to stay who know how to read the water. You cannot learn that from books.',
+                ],
+            ],
+            'derbi' => [
+                'headline' => 'Delta Tulcea win the derby 2-1 with a goal in stoppage time',
+                'standfirst' => 'The winner came in the 93rd minute. The team move up to third in the table.',
+                'caption' => 'The players celebrate the stoppage-time goal.',
+                'body' => [
+                    'p:More than four thousand spectators watched one of the best games of the season on Saturday evening, which ended in a 2-1 win for the home side.',
+                    'p:The visitors went ahead from a penalty in the 31st minute. The home side equalised with a header after the break, and the winner came from a set piece in the 93rd minute.',
+                    'p:The win takes the team up to third, two points behind the leaders, before next week’s away game.',
+                ],
+            ],
+            'festival-film' => [
+                'headline' => 'Sulina film festival announces its programme: 42 films in five days',
+                'standfirst' => 'Open-air screenings on the promenade stay free. Tickets for the cinema go on sale on Monday.',
+                'caption' => 'The Sulina promenade, where the screen is being put up.',
+                'body' => [
+                    'p:The sixth Sulina film festival runs from 20 to 24 August, with 42 films, 15 of them documentaries about communities that live on the water.',
+                    'p:The evening screenings on the promenade screen are free. Tickets for the cinema screenings cost 20 lei.',
+                    'p:The organisers have also announced a documentary workshop for teenagers from the Delta, with board and lodging included.',
+                ],
+            ],
+            'seceta-grau' => [
+                'headline' => 'A poor wheat harvest in the north of the county after the summer drought',
+                'standfirst' => 'Farmers report yields 30% below average. Some are asking for compensation.',
+                'caption' => 'A harvested wheat field near Babadag.',
+                'body' => [
+                    'p:The wheat harvest in the north of the county has ended with an average of 3.2 tonnes a hectare, almost a third below the average of the past five years.',
+                    'p:Farmers blame the drought in June and July, when it hardly rained for six weeks.',
+                    'p:The agriculture office has started surveying the affected land. Farmers who lost more than 30% of their crop can claim compensation until the end of the month.',
+                ],
+            ],
+            'recenzie-carte' => [
+                'headline' => '“The House on the Water”, a novel about villages slowly going under',
+                'standfirst' => 'A short novel, written with a fisherman’s patience. The best book about the Delta in years.',
+                'caption' => 'The Delta in October, the season in which the novel is set.',
+                'body' => [
+                    'p:The novel follows a family in an imaginary Delta village through a single year, from the January ice to the high water of the following spring.',
+                    'p:Not much happens, and that is the book’s strength. The author takes the time to describe how a net is mended, how fish are smoked, how a house is raised by another half metre.',
+                    'p:The ending is no surprise, but it is not sad. It is a book about staying, written without nostalgia and without moral lessons.',
+                ],
+            ],
+            'subventii' => [
+                'headline' => 'Farmers get their subsidies sooner this year',
+                'standfirst' => 'Advance payments start on 16 October, a month earlier than last year.',
+                'caption' => 'Autumn field work in the north of the county.',
+                'body' => [
+                    'p:Farmers will receive the advance on their area subsidies from 16 October, a month earlier than last year, the payments agency has announced.',
+                    'p:The advance is 70% of the total. The rest will be paid by the end of June, after checks in the field.',
+                ],
+            ],
+            'autobuz' => [
+                'headline' => 'A new bus line links the estates to the hospital every 15 minutes',
+                'standfirst' => 'Line 7 runs from 1 November, between 5:30 and 23:00. The fare stays the same.',
+                'caption' => 'The stop by the county hospital.',
+                'body' => [
+                    'p:From 1 November, a new bus line links the town’s three large housing estates to the county hospital, with a bus every 15 minutes.',
+                    'p:Until now, people in the northern estates had to change buses twice to reach the hospital. The journey took almost an hour.',
+                    'p:The line uses four new electric buses, bought with European funds.',
                 ],
             ],
             'opinie-beton' => [
@@ -275,6 +423,7 @@ final class GazetaDelteiStories
                     'p:Every time the water rises, we talk about dykes: how many kilometres, how much money, how high. It is a necessary conversation, but an incomplete one.',
                     'p:Villages in the Delta are not emptying because of the water. They are emptying because the last school closed, because the doctor comes once a month, and because a young person cannot make a living without fishing.',
                     'p:A dyke protects houses. Empty houses need no protection. Money for concrete should come with money for people: school transport, surgeries, internet good enough to work from home.',
+                    'p:Otherwise, in twenty years we will have perfect dykes around villages where nobody lives any more.',
                 ],
             ],
         ];
