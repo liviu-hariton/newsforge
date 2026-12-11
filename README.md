@@ -4,7 +4,18 @@ Open-source news publishing for one news agency or online newsroom per install: 
 
 Self-hosted, not SaaS. MIT licence. Website and documentation: [newsforge.eu](https://newsforge.eu) ([/docs](https://newsforge.eu/docs)).
 
-> **Status:** approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built, and [newsforge.eu](https://newsforge.eu) runs on Newsforge itself. Still to come before 1.0: the public demo at demo.newsforge.eu. The plan is in [_docs/PLAN.md](_docs/PLAN.md) and progress in [PROGRESS.md](PROGRESS.md).
+> **Status:** approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built. [newsforge.eu](https://newsforge.eu) runs on Newsforge itself, and so does the public demo at [demo.newsforge.eu](https://demo.newsforge.eu). Next is the 1.0 release. The plan is in [_docs/PLAN.md](_docs/PLAN.md) and progress in [PROGRESS.md](PROGRESS.md).
+
+## Try it
+
+[demo.newsforge.eu](https://demo.newsforge.eu) runs Gazeta Deltei, an invented newspaper from the Danube Delta, on the latest Newsforge with its features switched on, in Romanian and English. Read it as a reader, or open its newsroom as the owner and change whatever you like: the demo is built again every night at 03:00 (Bucharest time).
+
+| Account | E-mail | Password | Where |
+|---|---|---|---|
+| Owner | `proprietar@gazeta-deltei.test` | `gazeta-deltei-demo` | [the admin](https://demo.newsforge.eu/admin/login) |
+| Reader | `cititor@gazeta-deltei.test` | `gazeta-deltei-demo` | [the newspaper](https://demo.newsforge.eu) |
+
+A banner at the top of every page of the demo signs you in with one click. So that every visitor finds the demo working, it refuses changes to passwords, e-mail addresses, two-factor authentication, staff accounts, integrations and keys, and the settings every visitor shares.
 
 ## What it does
 
@@ -32,7 +43,7 @@ Details, including `https://newsforge.test` on macOS: [docs/development/local-se
 
 ## Installing on a server
 
-Open `/install` for the install wizard, or run `php artisan newsforge:install` (add `--demo` to start with the demo newsroom). `php artisan newsforge:check` reports what the server still needs. See [docs/installation.md](docs/installation.md) and, for the server and releases, [docs/deployment.md](docs/deployment.md).
+Open `/install` for the install wizard, or run `php artisan newsforge:install` (add `--demo` to start with the demo newsroom). `php artisan newsforge:check` reports what the server still needs. See [docs/installation.md](docs/installation.md) and, for the server and releases, [docs/deployment.md](docs/deployment.md), which also covers running a public demo of your own (`NEWSFORGE_DEMO=true`) beside a live site.
 
 ## Contributing
 
