@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Changed
 
+- The standard workflow's first stage is called *Writing* (*Redactare*) instead of *Filed* (*Depus*), which read as handed in while the story was still being written. Existing installs are renamed on update, unless the newsroom had already renamed that stage.
 - The *Published with Newsforge* credit in the footer (and on the holding page) links to newsforge.eu.
 - The demo newsroom fills the day's planning board: its reporters as staff, ideas, assignments, stories being written and edited, two waiting for sign-off, one already published, and ideas for tomorrow. It needs an owner account, as on the demo install.
 - The demo newsroom's English edition carries all sixteen stories, at English addresses, with English corrections and clarifications on the corrections page and its own breaking banner.

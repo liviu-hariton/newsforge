@@ -109,7 +109,7 @@ return new class extends Migration
         $now = now();
         $workflow = DB::table('workflows')->insertGetId(['name' => json_encode(['ro' => 'Flux standard', 'en' => 'Standard workflow']), 'created_at' => $now, 'updated_at' => $now]);
         $stages = [
-            ['ro' => 'Depus', 'en' => 'Filed', 'kind' => 'writing'],
+            ['ro' => 'Redactare', 'en' => 'Writing', 'kind' => 'writing'],
             ['ro' => 'Editare', 'en' => 'Editing', 'kind' => 'editing'],
             ['ro' => 'Aprobare', 'en' => 'Sign-off', 'kind' => 'signoff'],
             ['ro' => 'Gata', 'en' => 'Ready', 'kind' => 'ready'],

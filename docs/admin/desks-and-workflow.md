@@ -14,7 +14,7 @@ The **Publish** tab of every story shows its workflow:
 - **Internal notes**: for the newsroom only. They never appear on the site. Mark a note *Resolved* when it is dealt with.
 - **Workflow history**: every move, sign-off, desk change and override, with who and when.
 
-A new story starts on the first stage of your desk (or the first desk, if you belong to none).
+A new story starts on the first stage of your desk (or the first desk, if you belong to none). A new install has one desk, *Newsroom*, with the standard workflow: *Writing*, *Editing*, *Sign-off*, *Ready*. Rename or reorder them in the settings below.
 
 ## Who else is editing
 

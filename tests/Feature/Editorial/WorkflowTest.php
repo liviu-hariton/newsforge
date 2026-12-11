@@ -45,7 +45,7 @@ it('puts a new story on the first stage of the writer\'s desk and shows the work
     $article = draftBy($reporter);
 
     $this->actingAs($reporter)->get(route('admin.content.articles.edit', $article))->assertOk()
-        ->assertSee('Flux')->assertSee('Depus')->assertSee('Mută la Editare');
+        ->assertSee('Flux')->assertSee('Redactare')->assertSee('Mută la Editare');
     expect(StoryWorkflow::query()->find($article->id)?->stage_id)->toBe(stage('writing')->id);
 });
 
@@ -195,4 +195,16 @@ it('keeps the sign-offs when a save changes nothing a reader sees', function ():
     resolve(SaveArticle::class)->handle($article->refresh(), ['headline' => $article->headline, 'body' => $article->body, 'author_ids' => $article->authorIds()], $reporter->id);
 
     expect(Signoff::query()->where('article_id', $article->id)->count())->toBe(1);
+});
+
+it('renames the standard workflow’s Filed stage to Writing, and leaves a stage the newsroom renamed alone', function (): void {
+    $default = Stage::query()->where('kind', 'writing')->firstOrFail();
+    $default->forceFill(['name' => ['ro' => 'Depus', 'en' => 'Filed']])->save();
+    $custom = Stage::query()->create(['workflow_id' => $default->workflow_id, 'name' => ['ro' => 'Depus la secție', 'en' => 'Filed'], 'kind' => 'writing', 'position' => 9]);
+
+    $migration = require base_path('app/Modules/Editorial/Database/Migrations/2026_12_11_120000_rename_default_writing_stage.php');
+    $migration->up();
+
+    expect($default->refresh()->getTranslations('name'))->toEqual(['ro' => 'Redactare', 'en' => 'Writing'])
+        ->and($custom->refresh()->getTranslation('name', 'ro'))->toBe('Depus la secție');
 });
