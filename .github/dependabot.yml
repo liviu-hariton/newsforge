@@ -12,3 +12,8 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # Tiptap extensions pin @tiptap/core and @tiptap/pm exactly: one PR for all of them.
+      tiptap:
+        patterns:
+          - "@tiptap/*"
