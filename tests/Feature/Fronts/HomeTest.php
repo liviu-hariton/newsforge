@@ -13,7 +13,7 @@ it('shows a holding page that names the newsroom and stays out of search indexes
         ->assertSee('<meta name="robots" content="noindex, follow">', false)
         ->assertSee('Site-ul se pregătește')
         ->assertSee('class="nf-holding__text nf-end-mark"', false)
-        ->assertSee('Publicat cu Newsforge');
+        ->assertSee('<a href="https://newsforge.eu/">Publicat cu Newsforge</a>', false);
 });
 
 it('shows the English edition under /en once it is switched on', function (): void {

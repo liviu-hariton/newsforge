@@ -95,3 +95,12 @@ it('takes raster logos only, replaces and removes them', function (): void {
 it('keeps the screen to people who manage settings', function (): void {
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.settings.newsroom.edit'))->assertForbidden();
 });
+
+it('links the Published with Newsforge credit to newsforge.eu, and drops it when switched off', function (): void {
+    $this->get('/corecturi')->assertOk()
+        ->assertSee('<p class="nf-site-footer__powered"><a href="https://newsforge.eu/">Publicat cu Newsforge</a></p>', false);
+
+    resolve(NewsroomSettings::class)->fill(['show_powered_by' => false])->save();
+
+    $this->get('/corecturi')->assertOk()->assertDontSee('Publicat cu Newsforge');
+});

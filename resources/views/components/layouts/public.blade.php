@@ -175,7 +175,7 @@
             <div class="nf-container nf-site-footer__legal">
                 <p>{{ __('public.rights', ['year' => now()->year, 'name' => $newsroom->legalName ?? $newsroom->name]) }}@if ($newsroom->address) · {{ $newsroom->address }}@endif</p>
                 @if ($c['cookies'] ?? null)<p><a href="{{ $c['cookies'] }}">{{ __('consent.footer') }}</a></p>@endif
-                @if ($newsroom->showPoweredBy)<p class="nf-site-footer__powered">{{ __('public.published_with') }}</p>@endif
+                @if ($newsroom->showPoweredBy)<p class="nf-site-footer__powered"><a href="https://newsforge.eu/">{{ __('public.published_with') }}</a></p>@endif
             </div>
         </footer>
     @endif

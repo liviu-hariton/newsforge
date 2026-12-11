@@ -10,7 +10,7 @@
         </main>
 
         <footer class="nf-holding__footer">
-            <p>{{ __('fronts.holding.published_with') }}</p>
+            <p><a href="https://newsforge.eu/">{{ __('fronts.holding.published_with') }}</a></p>
         </footer>
     </div>
 </x-layouts.public>
