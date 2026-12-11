@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Demo;
 
+use App\Models\User;
 use App\Modules\Content\Actions\AddArticleUpdate;
 use App\Modules\Content\Actions\CreateTranslation;
 use App\Modules\Content\Actions\PublishArticle;
@@ -91,10 +92,11 @@ final readonly class GazetaDeltei
         private SaveOwnership $ownership,
         private RebuildSearchIndex $search,
         private GazetaDelteiListings $listings,
+        private GazetaDelteiPlanning $planning,
         private SlugRegistry $slugs,
     ) {}
 
-    /** @return array{articles: int, pages: int, authors: int, listings: int} what was built */
+    /** @return array{articles: int, pages: int, authors: int, listings: int, planning: int} what was built */
     public function build(?int $userId = null): array
     {
         $this->identity();
@@ -202,9 +204,12 @@ final readonly class GazetaDeltei
         $pages = $this->trustPages($userId);
         $this->disclosure();
         $listings = $this->listings->build($userId);
+        // The planning board needs someone to pitch and move stories: only with an owner account.
+        $owner = $userId !== null ? User::query()->find($userId) : null;
+        $planning = $owner instanceof User ? $this->planning->build($owner, $sections, $people, $stories['ape-sulina']) : 0;
         $this->search->handle();
 
-        return ['articles' => Article::query()->count(), 'pages' => $pages, 'authors' => count($people), 'listings' => $listings];
+        return ['articles' => Article::query()->count(), 'pages' => $pages, 'authors' => count($people), 'listings' => $listings, 'planning' => $planning];
     }
 
     /**
