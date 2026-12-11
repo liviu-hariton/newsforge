@@ -4,7 +4,7 @@ newsforge.eu runs on Newsforge, from this repository. What only the project webs
 
 ## The front page
 
-With the website switched on, `/` and `/ro` show the site's own front page (`App\Website\Http\WebsiteHome`) instead of the newsroom's home front: what Newsforge is, drawings of the admin and the public pages, who it is for, Europe's rules and the three latest stories. Its words are in `lang/en/website.php` and `lang/ro/website.php` under `home`; the drawings show the invented demo newsroom (`SiteCopy::DEMO`) and their caption says so. The stories come from the newsroom, so publishing a story in the admin puts it on the front page. Change the words in the language files and release; the front page has no admin screen.
+With the website switched on, `/` and `/ro` show the site's own front page (`App\Website\Http\WebsiteHome`) instead of the newsroom's home front: what Newsforge is, drawings of the admin and the public pages, the demo newsroom with its shared sign-ins, who it is for, Europe's rules and the three latest stories. The demo's address is `newsforge.website.demo_url` and its sign-ins come from `newsforge.demo.accounts`, the same ones the demo install prints, so they cannot drift apart. Its words are in `lang/en/website.php` and `lang/ro/website.php` under `home`; the drawings show the invented demo newsroom (`SiteCopy::DEMO`) and their caption says so. The stories come from the newsroom, so publishing a story in the admin puts it on the front page. Change the words in the language files and release; the front page has no admin screen.
 
 ## The documentation at /docs
 

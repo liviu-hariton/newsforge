@@ -23,8 +23,8 @@
             </h1>
             <p class="nf-home-hero__lede">{{ $h('hero.lede') }}</p>
             <div class="nf-home-actions">
-                <a class="nf-button nf-button--primary" href="{{ $h('hero.install_href') }}">{{ $h('hero.install') }}<x-icon name="arrow-right" :size="20" /></a>
-                <a class="nf-button nf-button--outline" href="{{ $repository }}">{{ $h('hero.source') }}</a>
+                <a class="nf-button nf-button--primary" href="{{ $demoUrl }}">{{ $h('hero.demo') }}<x-icon name="arrow-right" :size="20" /></a>
+                <a class="nf-button nf-button--outline" href="{{ $h('hero.install_href') }}">{{ $h('hero.install') }}</a>
             </div>
             <ul class="nf-home-facts">
                 @foreach ($h('hero.facts') as $fact)<li>{{ $fact }}</li>@endforeach
@@ -151,6 +151,50 @@
             </div>
         </section>
     </div>
+
+    {{-- The demo: Gazeta Deltei's newspaper and its newsroom, with the shared sign-ins (config newsforge.demo.accounts). --}}
+    <section class="nf-home-demo" aria-labelledby="demo-title">
+        <div class="nf-container nf-home-demo__inner">
+            <figure class="nf-home-figure nf-home-demo__figure">
+                <div class="nf-shot nf-paper" aria-hidden="true" lang="ro">
+                    <div class="nf-paper__banner"><span class="nf-paper__label">Demo</span>{{ $demo['front']['banner'] }}</div>
+                    <div class="nf-paper__masthead">Gazeta Deltei</div>
+                    <div class="nf-paper__nav">@foreach ($demo['front']['sections'] as $section)<span>{{ $section }}</span>@endforeach</div>
+                    <div class="nf-paper__body">
+                        <div class="nf-paper__lead">
+                            <span class="nf-paper__image"></span>
+                            <p class="nf-paper__headline">{{ $demo['front']['lead'] }}</p>
+                        </div>
+                        <div class="nf-paper__more">
+                            @foreach ($demo['front']['more'] as $headline)
+                                <p>{{ $headline }}</p>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+                <figcaption>{{ $h('demo.caption') }}</figcaption>
+            </figure>
+
+            <div class="nf-home-demo__text">
+                <h2 class="nf-home-h2" id="demo-title">{{ $h('demo.title') }}</h2>
+                <p class="nf-home-demo__lede">{{ $h('demo.text') }}</p>
+                <ul class="nf-home-doors">
+                    @foreach (['paper' => ['reader', $demoUrl], 'newsroom' => ['owner', rtrim($demoUrl, '/').'/admin/login']] as $door => [$account, $href])
+                        <li class="nf-home-door">
+                            <h3 class="nf-home-door__title">{{ $h('demo.'.$door.'.title') }}</h3>
+                            <p>{{ $h('demo.'.$door.'.text') }}</p>
+                            <dl class="nf-home-door__account">
+                                <div><dt>{{ $h('demo.'.$account) }}</dt><dd><code>{{ $demoAccounts[$account] }}</code></dd></div>
+                                <div><dt>{{ $h('demo.password') }}</dt><dd><code>{{ $demoAccounts['password'] }}</code></dd></div>
+                            </dl>
+                            <a @class(['nf-button', 'nf-button--primary' => $loop->first, 'nf-button--outline' => ! $loop->first]) href="{{ $href }}">{{ $h('demo.'.$door.'.link') }}<x-icon name="arrow-right" :size="20" /></a>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="nf-home-demo__note">{{ $h('demo.one_click') }}</p>
+            </div>
+        </div>
+    </section>
 
     {{-- Who it is for: the newsroom on paper, the developer on the dark side. --}}
     <section class="nf-home-audiences" aria-label="{{ $h('newsrooms.title') }} · {{ $h('developers.title') }}">

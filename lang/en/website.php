@@ -28,6 +28,7 @@ return [
             'lede' => 'Newsforge is open-source software that runs a whole newsroom on your own server, from the morning’s planning board to the reader who becomes a member.',
             'install' => 'Read the install guide',
             'install_href' => '/docs/installation',
+            'demo' => 'Try the demo',
             'source' => 'Source code on GitHub',
             'facts' => ['MIT licence', 'Self-hosted, one newsroom per install', 'Laravel and PostgreSQL'],
         ],
@@ -89,6 +90,26 @@ return [
             'ui' => ['monthly' => 'Monthly', 'yearly' => 'Yearly'],
         ],
 
+        'demo' => [
+            'title' => 'Try it on Gazeta Deltei',
+            'text' => 'Gazeta Deltei is an invented newspaper from the Danube Delta, running the latest Newsforge with its features switched on. Read it, or open its newsroom as the owner and change whatever you like: it is all built again every night at 03:00.',
+            'paper' => [
+                'title' => 'The newspaper',
+                'text' => 'Fronts, stories, live coverage, the paywall, listings and comments, in Romanian and English. Sign in as the reader to save, follow and comment.',
+                'link' => 'Open Gazeta Deltei',
+            ],
+            'newsroom' => [
+                'title' => 'The newsroom',
+                'text' => 'The admin, as the owner: the planning board, the story editor, desks, memberships and the settings.',
+                'link' => 'Open the admin',
+            ],
+            'owner' => 'Owner',
+            'reader' => 'Reader',
+            'password' => 'Password',
+            'one_click' => 'On the demo, a banner at the top signs you in with one click.',
+            'caption' => 'The front page of Gazeta Deltei, the demo newsroom. Its stories and people are invented.',
+        ],
+
         'newsrooms' => [
             'title' => 'For newsrooms',
             'text' => 'No licence fees, and nobody between you and your readers. Your name and logo lead on every page; Newsforge appears once, in the footer, and you can switch that off.',
@@ -134,7 +155,7 @@ return [
 
         'close' => [
             'title' => 'Run your newsroom on it',
-            'text' => 'Newsforge installs on a Linux server with PHP, PostgreSQL and Redis, in the browser or from the command line. A demo newsroom with invented stories will follow at demo.newsforge.eu.',
+            'text' => 'Newsforge installs on a Linux server with PHP, PostgreSQL and Redis, in the browser or from the command line. Try it first on Gazeta Deltei, the demo newsroom.',
         ],
     ],
 ];

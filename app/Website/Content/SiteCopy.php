@@ -25,7 +25,7 @@ final class SiteCopy
      * What the front page's drawings of the admin show: Gazeta Deltei, the invented demo newsroom
      * (docs/installation.md › The demo newsroom). Romanian in both editions, as the newsroom writes.
      *
-     * @var array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}}
+     * @var array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}, front: array{banner: string, sections: list<string>, lead: string, more: list<string>}}
      */
     public const array DEMO = [
         'board' => [
@@ -53,6 +53,13 @@ final class SiteCopy
             'meter' => 'Ai citit 3 din 5 articole gratuite luna aceasta.',
             'read' => 3,
             'free' => 5,
+        ],
+        // The demo's own front page, as demo.newsforge.eu shows it (App\Support\Demo\GazetaDeltei).
+        'front' => [
+            'banner' => 'Gazeta Deltei este o redacție inventată.',
+            'sections' => ['Delta', 'Local', 'Mediu', 'Economie', 'Politică', 'Sport'],
+            'lead' => 'Apele Dunării au crescut cu 40 de centimetri într‑o noapte pe brațul Sulina', // a non-breaking hyphen keeps „într‑o” whole
+            'more' => ['La Mila 23, oamenii își mută casele cu un metru mai sus în fiecare deceniu', 'Pompierii au evacuat preventiv 60 de familii din Crișan'],
         ],
     ];
 
@@ -217,7 +224,7 @@ final class SiteCopy
                     'body' => [
                         'The site you are reading is a Newsforge newsroom. Its stories, pages, menus and editions are edited in the Newsforge admin, and it runs the latest release of the software.',
                         'The documentation is under [/docs](/docs). It is the Markdown kept in the repository next to the code, published with each release, so the guides match the version running here.',
-                        'A demo newsroom, with invented stories and the features switched on to try, will follow at demo.newsforge.eu.',
+                        'A demo newsroom, Gazeta Deltei, has invented stories and the features switched on to try: [demo.newsforge.eu](https://demo.newsforge.eu), rebuilt every night.',
                         'Newsforge is maintained by Liviu Hariton. The code, the issues and the release notes are on [GitHub]({repo}).',
                     ],
                 ],
@@ -227,7 +234,7 @@ final class SiteCopy
                     'body' => [
                         'Site-ul pe care îl citești este o redacție Newsforge. Articolele, paginile, meniurile și edițiile lui se editează în administrarea Newsforge, iar site-ul rulează cea mai nouă versiune a software-ului.',
                         'Documentația este la [/docs](/docs), în engleză. Sunt fișierele Markdown păstrate în depozit lângă cod, publicate cu fiecare versiune, așa că ghidurile se potrivesc cu versiunea care rulează aici.',
-                        'O redacție demonstrativă, cu articole inventate și funcțiile pornite ca să le poți încerca, va urma la demo.newsforge.eu.',
+                        'O redacție demonstrativă, Gazeta Deltei, are articole inventate și funcțiile pornite ca să le poți încerca: [demo.newsforge.eu](https://demo.newsforge.eu), reconstruită în fiecare noapte.',
                         'Newsforge este întreținut de Liviu Hariton. Codul, problemele raportate și notele de versiune sunt pe [GitHub]({repo}).',
                     ],
                 ],

@@ -642,6 +642,217 @@ $nf-xl: 1200px;
     }
 }
 
+// --- The demo ----------------------------------------------------------------------
+
+.nf-home-demo {
+    padding-block: 4rem;
+    border-top: 1px solid var(--nf-border);
+    background: var(--nf-surface);
+
+    @media (min-width: $nf-lg) {
+        padding-block: 6rem;
+    }
+}
+
+.nf-home-demo__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: $nf-lg) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 4.5rem;
+    }
+}
+
+// On narrow screens the words come first; the drawing follows.
+.nf-home-demo__figure {
+    order: 2;
+
+    @media (min-width: $nf-lg) {
+        order: 0;
+    }
+}
+
+.nf-home-demo__lede {
+    max-width: 36rem;
+    margin: 0 0 2rem;
+    color: var(--nf-text-secondary);
+    font: 400 1.1875rem/1.55 $nf-font-text;
+}
+
+.nf-home-doors {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $nf-md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.nf-home-door {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-card;
+    background: var(--nf-bg);
+
+    > p {
+        flex-grow: 1;
+        margin: 0 0 1rem;
+        color: var(--nf-text-secondary);
+        line-height: 1.5;
+    }
+
+    .nf-button {
+        min-height: 2.75rem;
+    }
+}
+
+.nf-home-door__title {
+    margin: 0 0 0.5rem;
+    font: 600 1.25rem/1.25 $nf-font-ui;
+}
+
+// The shared sign-in, printed as on the demo's own banner: click a value to select it.
+.nf-home-door__account {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    font-size: 0.8125rem;
+
+    // Label over value: an address is too long to share its line in a card.
+    div {
+        display: grid;
+        gap: 0.125rem;
+    }
+
+    dt {
+        color: var(--nf-text-muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    dd {
+        margin: 0;
+    }
+
+    code {
+        padding: 0.0625rem 0.3125rem;
+        border-radius: $nf-radius-public;
+        background: var(--nf-surface-sunken);
+        color: var(--nf-text);
+        font-family: $nf-font-mono;
+        font-size: 0.8125rem;
+        user-select: all;
+        overflow-wrap: anywhere;
+    }
+}
+
+.nf-home-demo__note {
+    margin: 0;
+    color: var(--nf-text-muted);
+    font-size: 0.875rem;
+}
+
+// The demo's front page, as readers see it, under the demo's own amber banner.
+.nf-paper {
+    background: var(--nf-surface);
+}
+
+.nf-paper__banner {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--nf-border);
+    background: var(--nf-warning-subtle);
+    font-size: 0.75rem;
+}
+
+.nf-paper__label {
+    padding: 0 0.375rem;
+    border-radius: $nf-radius-public;
+    background: var(--nf-warning);
+    color: var(--nf-surface);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.nf-paper__masthead {
+    padding: 1.25rem 1rem 0.75rem;
+    font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2rem)/1 $nf-font-text;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+.nf-paper__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-block: 1px solid var(--nf-border);
+    color: var(--nf-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.nf-paper__body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.125rem;
+
+    @media (min-width: $nf-sm) {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+}
+
+.nf-paper__image {
+    display: block;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.75rem;
+    border-radius: 0.25rem;
+    // The river at dawn: a pale sky, the far bank as a line, then the water, in the theme's own colours.
+    background:
+        linear-gradient(180deg, transparent 0 54%, var(--nf-border-strong) 54% 56%, transparent 56%),
+        linear-gradient(180deg, var(--nf-border) 0%, var(--nf-surface-sunken) 55%, var(--nf-accent-subtle) 56%, var(--nf-accent) 160%);
+}
+
+.nf-paper__headline {
+    margin: 0;
+    font: 700 1.125rem/1.25 $nf-font-text;
+    text-wrap: balance;
+}
+
+.nf-paper__more {
+    display: flex;
+    flex-direction: column;
+
+    p {
+        margin: 0;
+        padding-block: 0.625rem;
+        border-bottom: 1px solid var(--nf-border);
+        font: 600 0.875rem/1.3 $nf-font-text;
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+}
+
 // --- Who it is for ---------------------------------------------------------------
 
 .nf-home-audiences {

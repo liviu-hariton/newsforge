@@ -206,8 +206,8 @@ final readonly class WebsiteBuilder
     private function menus(array $sections, array $pages): void
     {
         $labels = [
-            'en' => ['features' => 'Features', 'how' => 'How it works', 'news' => 'News', 'install' => 'Install', 'docs' => 'Documentation', 'github' => 'GitHub', 'security' => 'Security'],
-            'ro' => ['features' => 'Funcționalități', 'how' => 'Cum funcționează', 'news' => 'Noutăți', 'install' => 'Instalare', 'docs' => 'Documentație', 'github' => 'GitHub', 'security' => 'Securitate'],
+            'en' => ['features' => 'Features', 'how' => 'How it works', 'news' => 'News', 'install' => 'Install', 'demo' => 'Demo', 'docs' => 'Documentation', 'github' => 'GitHub', 'security' => 'Security'],
+            'ro' => ['features' => 'Funcționalități', 'how' => 'Cum funcționează', 'news' => 'Noutăți', 'install' => 'Instalare', 'demo' => 'Demo', 'docs' => 'Documentație', 'github' => 'GitHub', 'security' => 'Securitate'],
         ];
 
         foreach (self::LOCALES as $locale) {
@@ -216,6 +216,7 @@ final readonly class WebsiteBuilder
                 ['label' => $labels[$locale]['how'], 'target_type' => Category::TYPE, 'target_id' => $sections['how']],
                 ['label' => $labels[$locale]['news'], 'target_type' => Category::TYPE, 'target_id' => $sections['news']],
                 ['label' => $labels[$locale]['install'], 'target_type' => Page::TYPE, 'target_id' => $pages['install']],
+                ['label' => $labels[$locale]['demo'], 'url' => config()->string('newsforge.website.demo_url')],
                 ['label' => $labels[$locale]['docs'], 'url' => '/docs'],
                 ['label' => $labels[$locale]['github'], 'url' => $this->repository()],
             ];

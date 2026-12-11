@@ -35,8 +35,14 @@ it('builds newsforge.eu into an empty install, in English and Romanian', functio
         ->assertSee('href="/docs"', false)
         ->assertSee('newsforge.eu now runs on Newsforge')
         ->assertSee('Open-source news publishing for one newsroom per install.')
-        ->assertSee('<link rel="alternate" hreflang="ro" href="'.url('/ro').'">', false);
-    $this->get('/ro')->assertOk()->assertSee('newsforge.eu rulează acum pe Newsforge')->assertSee('href="/ro/functionalitati"', false)
+        ->assertSee('<link rel="alternate" hreflang="ro" href="'.url('/ro').'">', false)
+        ->assertSee('Try it on Gazeta Deltei')
+        ->assertSee('href="https://demo.newsforge.eu"', false)
+        ->assertSee('href="https://demo.newsforge.eu/admin/login"', false)
+        ->assertSee(config('newsforge.demo.accounts.owner.email'))
+        ->assertSee(config('newsforge.demo.accounts.reader.email'))
+        ->assertSee(config('newsforge.demo.accounts.owner.password'));
+    $this->get('/ro')->assertOk()->assertSee('Încearcă-l pe Gazeta Deltei')->assertSee('newsforge.eu rulează acum pe Newsforge')->assertSee('href="/ro/functionalitati"', false)
         ->assertSee('Software open-source de publicare știri, o redacție la fiecare instalare.')
         ->assertDontSee('Open-source news publishing for one newsroom per install.');
     $this->get('/features')->assertOk()->assertSee('Planning');

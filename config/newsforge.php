@@ -120,6 +120,8 @@ return [
     'website' => [
         // Where the footer's "Buy me a beer" leads: a plain link, nothing is loaded from there.
         'beer_url' => 'https://www.buymeacoffee.com/liviuhariton',
+        // The public demo install, showcased on the front page and in the main menu.
+        'demo_url' => 'https://demo.newsforge.eu',
         'enabled' => (bool) env('NEWSFORGE_WEBSITE', false),
         'repository' => 'https://github.com/liviu-hariton/newsforge',
     ],

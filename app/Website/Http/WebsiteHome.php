@@ -46,6 +46,12 @@ final readonly class WebsiteHome implements SlugHandler
             'stories' => $this->articles->query(new ArticleQuery(locale: $locale, limit: 3)),
             'prefix' => $this->editions->prefix($locale),
             'repository' => config()->string('newsforge.website.repository'),
+            'demoUrl' => config()->string('newsforge.website.demo_url'),
+            'demoAccounts' => [
+                'owner' => config()->string('newsforge.demo.accounts.owner.email'),
+                'reader' => config()->string('newsforge.demo.accounts.reader.email'),
+                'password' => config()->string('newsforge.demo.accounts.owner.password'),
+            ],
             'jsonLd' => $this->schema->home($locale),
         ]);
     }

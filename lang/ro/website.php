@@ -28,6 +28,7 @@ return [
             'lede' => 'Newsforge este un software open-source care ține o redacție întreagă pe serverul tău, de la planificarea de dimineață până la cititorul care devine membru.',
             'install' => 'Ghidul de instalare',
             'install_href' => '/ro/instalare',
+            'demo' => 'Încearcă demo-ul',
             'source' => 'Codul sursă pe GitHub',
             'facts' => ['Licența MIT', 'Găzduit de tine, o redacție pe instalare', 'Laravel și PostgreSQL'],
         ],
@@ -88,6 +89,26 @@ return [
             'ui' => ['monthly' => 'Lunar', 'yearly' => 'Anual'],
         ],
 
+        'demo' => [
+            'title' => 'Încearcă-l pe Gazeta Deltei',
+            'text' => 'Gazeta Deltei este un ziar inventat din Delta Dunării, care rulează cea mai nouă versiune Newsforge cu funcțiile pornite. Citește-l sau intră în redacția lui ca proprietar și schimbă ce vrei: totul se construiește din nou în fiecare noapte la 03:00.',
+            'paper' => [
+                'title' => 'Ziarul',
+                'text' => 'Prima pagină, articole, relatări live, paywall-ul, anunțuri și comentarii, în română și engleză. Intră cu contul de cititor ca să salvezi, să urmărești și să comentezi.',
+                'link' => 'Deschide Gazeta Deltei',
+            ],
+            'newsroom' => [
+                'title' => 'Redacția',
+                'text' => 'Administrarea, ca proprietar: planificarea, editorul de articole, departamentele, abonamentele și setările.',
+                'link' => 'Deschide administrarea',
+            ],
+            'owner' => 'Proprietar',
+            'reader' => 'Cititor',
+            'password' => 'Parolă',
+            'one_click' => 'Pe demo, o bandă în partea de sus te conectează cu un clic.',
+            'caption' => 'Prima pagină a Gazetei Deltei, redacția demonstrativă. Articolele și oamenii ei sunt inventați.',
+        ],
+
         'newsrooms' => [
             'title' => 'Pentru redacții',
             'text' => 'Fără taxe de licență și fără nimeni între tine și cititori. Numele și sigla ta sunt pe fiecare pagină; Newsforge apare o singură dată, în subsol, și îl poți ascunde.',
@@ -133,7 +154,7 @@ return [
 
         'close' => [
             'title' => 'Pornește-ți redacția pe el',
-            'text' => 'Newsforge se instalează pe un server Linux cu PHP, PostgreSQL și Redis, din browser sau din linia de comandă. O redacție demonstrativă, cu articole inventate, va urma la demo.newsforge.eu.',
+            'text' => 'Newsforge se instalează pe un server Linux cu PHP, PostgreSQL și Redis, din browser sau din linia de comandă. Încearcă-l întâi pe Gazeta Deltei, redacția demonstrativă.',
         ],
     ],
 ];
