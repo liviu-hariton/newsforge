@@ -70,6 +70,10 @@ For development, `composer setup` then `composer dev` starts everything locally 
 
 Approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built. Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md). Changes per release are in the [changelog](CHANGELOG.md).
 
+## How it's built
+
+Newsforge is written with AI coding assistance (Claude Code), under my direction: I set the architecture, review every change, and nothing lands on main without passing `composer check` (Pest, Larastan, Rector, Pint, type coverage, accessibility and dependency audits). The working notes the assistant follows are in [CLAUDE.md](CLAUDE.md), in the open like the rest of the repo.
+
 ## Contributing and security
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): how the code is organised and what a pull request needs (`composer check` must pass).
