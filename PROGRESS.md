@@ -2,7 +2,7 @@
 
 Plan: `_docs/PLAN.md` (Roadmap and Claude Code handoff sections). Tick items as they land; a phase is done only when its gate runs on a fresh install from `main`.
 
-**Current phase: 4 — Listings and launch (Release 1.0 open).** Phases 0–3 done; v0.9.0 released 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Open for 1.0: the install wizard's remaining steps, the admin dashboard, the launch checks (see Release 1.0 below).
+**Current phase: 4 — Listings and launch (Release 1.0 open).** Phases 0–3 done; v0.9.0 released 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Open for 1.0: the admin dashboard, the launch checks (see Release 1.0 below).
 
 ## Before the first session
 
@@ -74,7 +74,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Security review (10 December 2026; findings and accepted risks in `docs/development/security.md`)
 - [x] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset — site code done 2026-12-10 (`app/Website`: /docs from `docs/*.md`, `website:build` with English and Romanian content, dark-theme logo, tip page switch, outlined lockup); **newsforge.eu live since 2026-12-10** (first release `238e836`, mail with SPF/DKIM/DMARC, deployment notes in `docs/deployment.md`); **demo.newsforge.eu live since 2026-12-11** (`51b1f94`: shared owner and reader, one-click sign-in, a banner on every page, locked credentials and shared settings, nightly rebuild at 03:00), showcased on newsforge.eu's front page (`7322296`)
 - [ ] **Release 1.0:** the first newsroom runs on Newsforge — newsforge.eu and the demo run on it; still open:
-  - [ ] Install wizard: newsroom identity, languages and editions, email, services (Redis, search, storage, each tested), AI crawlers and TDM, background work (crontab, queue worker, first heartbeat); `newsforge:install` takes the same choices
+  - [x] Install wizard: newsroom identity, languages and editions, email, services (Redis, search, storage, each tested), AI crawlers and TDM, background work (crontab, queue worker, first heartbeat); `newsforge:install` takes the same choices — done 2026-12-13, plus Settings → Languages and the time zone and e-mail sender on Settings → Newsroom
   - [ ] Admin dashboard (a placeholder in 0.9.0)
   - [ ] Launch checks: `/admin` sign-in with 2FA on newsforge.eu, no scheduler warning, web font subsetting (needs `fonttools`, see the pending performance options)
   - [ ] Decide on the unused packages: scout, meilisearch-php, model-states, sluggable, laravel-data

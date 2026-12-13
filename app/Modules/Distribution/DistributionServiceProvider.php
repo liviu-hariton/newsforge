@@ -10,6 +10,7 @@ use App\Modules\Content\Data\ArticleEdited;
 use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Data\ArticleUnpublished;
 use App\Modules\Distribution\Console\SendIndexNowCommand;
+use App\Modules\Distribution\Contracts\CrawlerPolicy;
 use App\Modules\Distribution\Contracts\PreferredSources;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Contracts\TdmPolicy;
@@ -18,6 +19,7 @@ use App\Modules\Distribution\Http\TdmReservation;
 use App\Modules\Distribution\Listeners\QueueChangedArticle;
 use App\Modules\Distribution\Seo\GooglePreferredSources;
 use App\Modules\Distribution\Seo\SchemaBuilder;
+use App\Modules\Distribution\Seo\SettingsCrawlerPolicy;
 use App\Modules\Distribution\Seo\SettingsTdmPolicy;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
@@ -41,6 +43,7 @@ final class DistributionServiceProvider extends ModuleServiceProvider
         $this->app->bind(StructuredData::class, SchemaBuilder::class);
         $this->app->bind(PreferredSources::class, GooglePreferredSources::class);
         $this->app->bind(TdmPolicy::class, SettingsTdmPolicy::class);
+        $this->app->bind(CrawlerPolicy::class, SettingsCrawlerPolicy::class);
     }
 
     #[Override]

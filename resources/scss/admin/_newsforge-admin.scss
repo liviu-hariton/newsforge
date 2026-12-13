@@ -100,6 +100,32 @@ body.nf-auth {
     --body-bg: light-dark(#{nf.$nf-bg}, #{nf.$nf-bg-dark});
 }
 
+// Install wizard progress: one segment per step, filled up to the current one.
+// Eleven steps do not fit as labelled counters; the step name sits above.
+.nf-install-progress {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        flex: 1 1 0;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--border-color);
+    }
+
+    > .is-done,
+    > .is-current {
+        background: var(--primary);
+    }
+
+    > .is-current {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+}
+
 // Workflow badges by stage kind (stage names come from each desk's
 // configuration). Each badge is icon + word; colour is the second signal.
 $stage-kinds: (

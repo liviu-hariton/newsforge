@@ -11,6 +11,15 @@
                     <div class="card-body">
                         <x-form.field name="name" :label="__('platform.newsroom.name')" :value="$settings->name" :help="__('platform.newsroom.name_help')" required maxlength="120" />
                         <x-form.translated name="tagline" :label="__('platform.newsroom.tagline')" :values="$settings->tagline" :help="__('platform.newsroom.tagline_help')" maxlength="200" />
+                        <x-form.field name="timezone" type="select" :label="__('platform.newsroom.timezone')" :help="__('platform.newsroom.timezone_help')" required>
+                            @foreach (collect($timezones)->groupBy(static fn (string $zone): string => str_contains($zone, '/') ? strstr($zone, '/', true) : 'UTC') as $region => $zones)
+                                <optgroup label="{{ $region }}">
+                                    @foreach ($zones as $zone)
+                                        <option value="{{ $zone }}" @selected(old('timezone', $timezone) === $zone)>{{ str_replace('_', ' ', $zone) }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endforeach
+                        </x-form.field>
                         <x-form.switch name="show_powered_by" :label="__('platform.newsroom.powered_by')" :checked="$settings->show_powered_by" :help="__('platform.newsroom.powered_by_help')" />
                     </div>
                 </section>
@@ -27,6 +36,17 @@
                         <x-form.field name="address" type="textarea" rows="2" :label="__('platform.newsroom.address')" :value="$settings->address" maxlength="500" />
                         <x-form.field name="founding_year" type="number" :label="__('platform.newsroom.founding_year')" :value="$settings->founding_year" min="1500" :max="now()->year" class="w-auto" inputmode="numeric" />
                         <x-form.field name="profiles" type="textarea" rows="3" :label="__('platform.newsroom.profiles')" :value="implode(PHP_EOL, $settings->profiles)" :help="__('platform.newsroom.profiles_help')" class="font-monospace" />
+                    </div>
+                </section>
+
+                <section class="card mt-3">
+                    <div class="card-header"><h2 class="card-title">{{ __('platform.newsroom.sender') }}</h2></div>
+                    <div class="card-body">
+                        <p class="text-secondary">{{ __('platform.newsroom.sender_intro') }}</p>
+                        <div class="row">
+                            <div class="col-md-7"><x-form.field name="mail_from_address" type="email" :label="__('platform.newsroom.mail_from_address')" :value="$settings->mail_from_address" :help="__('platform.newsroom.mail_from_address_help')" :placeholder="config('mail.from.address')" maxlength="200" /></div>
+                            <div class="col-md-5"><x-form.field name="mail_from_name" :label="__('platform.newsroom.mail_from_name')" :value="$settings->mail_from_name" :placeholder="config('mail.from.name')" maxlength="120" /></div>
+                        </div>
                     </div>
                 </section>
             </div>

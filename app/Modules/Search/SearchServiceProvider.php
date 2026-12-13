@@ -11,6 +11,7 @@ use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Data\ArticleUnpublished;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Contracts\ServiceChecks;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -22,6 +23,7 @@ use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Search\Engines\SearchEngines;
 use App\Modules\Search\Listeners\QueueChangedArticle;
 use App\Modules\Search\Support\EditionSearchPages;
+use App\Modules\Search\Support\SearchServiceCheck;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
@@ -56,6 +58,7 @@ final class SearchServiceProvider extends ModuleServiceProvider
 
         Event::listen([ArticlePublished::class, ArticleEdited::class, ArticleCorrected::class, ArticleUnpublished::class], QueueChangedArticle::class);
 
+        $this->app->make(ServiceChecks::class)->add('search', 'search.settings.title', fn () => $this->app->make(SearchServiceCheck::class)->handle(), 20);
         $this->app->make(SettingsSections::class)->add(new SettingsSection('search.settings.title', 'search.settings.section_text', 'admin.settings.search.index', 'search', Permission::SettingsManage->value, 35));
 
         $tasks = $this->app->make(ScheduledTaskRegistry::class);

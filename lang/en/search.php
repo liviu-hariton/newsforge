@@ -61,6 +61,7 @@ return [
             'search' => 'Find what it wrote',
             'alias' => 'Create and delete an alias',
             'cleanup' => 'Delete the test index',
+            'postgres' => 'PostgreSQL full-text search works',
         ],
         'errors' => [
             'unreachable' => 'No answer. Check the address, the port and the firewall.',

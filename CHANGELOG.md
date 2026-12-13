@@ -4,6 +4,12 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- The install wizard has every step of the plan: the newsroom (name, legal name, logo, main language, time zone), the owner, languages and editions, e-mail (sender and a test message), services (Redis, search and storage, each tested), AI crawlers and the TDM reservation, and background work (the scheduler's heartbeat and a test job for the queue worker), then an empty or demo start. `newsforge:install` takes the same choices as options.
+- **Settings → Languages** switches language editions on and off.
+- **Settings → Newsroom** sets the time zone and the e-mail sender over `.env`.
+
 ### Changed
 
 - The standard workflow's first stage is called *Writing* (*Redactare*) instead of *Filed* (*Depus*), which read as handed in while the story was still being written. Existing installs are renamed on update, unless the newsroom had already renamed that stage.

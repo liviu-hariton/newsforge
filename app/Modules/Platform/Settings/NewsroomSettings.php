@@ -40,6 +40,15 @@ final class NewsroomSettings extends Settings
     /** "Publicat cu Newsforge" in the public footer; the newsroom may switch it off. */
     public bool $show_powered_by = true;
 
+    /** The newsroom's time zone (e.g. "Europe/Bucharest"); null keeps the server's APP_TIMEZONE. */
+    public ?string $timezone = null;
+
+    /** The address e-mails are sent from; null keeps the server's MAIL_FROM_ADDRESS. */
+    public ?string $mail_from_address = null;
+
+    /** The name e-mails are sent as; null keeps the server's MAIL_FROM_NAME. */
+    public ?string $mail_from_name = null;
+
     public static function group(): string
     {
         return 'newsroom';

@@ -104,3 +104,50 @@ it('links the Published with Newsforge credit to newsforge.eu, and drops it when
 
     $this->get('/corecturi')->assertOk()->assertDontSee('Publicat cu Newsforge');
 });
+
+it('sets the time zone and the e-mail sender, and empty sender fields keep the server’s', function (): void {
+    $this->actingAs(adminUser())->get(route('admin.settings.newsroom.edit'))->assertOk()
+        ->assertSee('name="timezone"', false)->assertSee('name="mail_from_address"', false);
+
+    $this->actingAs(adminUser())->put(route('admin.settings.newsroom.update'), [
+        'name' => 'Gazeta Deltei',
+        'timezone' => 'Mars/Olympus',
+        'mail_from_address' => 'not an address',
+    ])->assertSessionHasErrors(['timezone', 'mail_from_address']);
+
+    $this->actingAs(adminUser())->put(route('admin.settings.newsroom.update'), [
+        'name' => 'Gazeta Deltei',
+        'timezone' => 'Europe/Chisinau',
+        'mail_from_address' => 'redactia@gazeta.test',
+        'mail_from_name' => 'Gazeta Deltei',
+    ])->assertSessionHasNoErrors();
+
+    $settings = resolve(NewsroomSettings::class)->refresh();
+    expect($settings->timezone)->toBe('Europe/Chisinau')
+        ->and($settings->mail_from_address)->toBe('redactia@gazeta.test')
+        ->and(config('app.timezone'))->toBe('Europe/Chisinau')
+        ->and(config('mail.from.address'))->toBe('redactia@gazeta.test');
+
+    $this->actingAs(adminUser())->put(route('admin.settings.newsroom.update'), ['name' => 'Gazeta Deltei', 'mail_from_address' => '', 'mail_from_name' => ''])->assertSessionHasNoErrors();
+
+    expect(resolve(NewsroomSettings::class)->refresh()->mail_from_address)->toBeNull()
+        ->and(resolve(NewsroomSettings::class)->timezone)->toBe('Europe/Chisinau');
+});
+
+it('switches language editions on and off, never the main one', function (): void {
+    $this->actingAs(adminUser())->get(route('admin.settings'))->assertOk()->assertSee(route('admin.settings.languages.edit'));
+    $this->actingAs(adminUser())->get(route('admin.settings.languages.edit'))->assertOk()
+        ->assertSee('Ediția principală, la adresa simplă')->assertSee('name="locales[]"', false);
+
+    $this->actingAs(adminUser())->put(route('admin.settings.languages.update'), ['locales' => ['en']])
+        ->assertRedirect(route('admin.settings.languages.edit'))->assertSessionHasNoErrors();
+    expect(resolve(EditionSettings::class)->refresh()->locales)->toBe(['ro', 'en']);
+
+    $this->actingAs(adminUser())->put(route('admin.settings.languages.update'), ['locales' => ['fr']])->assertSessionHasErrors('locales.0');
+
+    $this->actingAs(adminUser())->put(route('admin.settings.languages.update'), [])->assertSessionHasNoErrors();
+    expect(resolve(EditionSettings::class)->refresh()->locales)->toBe(['ro'])
+        ->and(resolve(EditionSettings::class)->default_locale)->toBe('ro');
+
+    $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.settings.languages.edit'))->assertForbidden();
+});

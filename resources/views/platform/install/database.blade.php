@@ -4,7 +4,7 @@
 
     @if ($pending === 0)
         <x-alert tone="success">{{ __('platform.install.database_ready') }}</x-alert>
-        <a href="{{ route('install.owner') }}" class="btn btn-primary w-100">{{ __('platform.install.continue') }}</a>
+        <a href="{{ route($next) }}" class="btn btn-primary w-100">{{ __('platform.install.continue') }}</a>
     @else
         <p>{{ $pending > 0 ? trans_choice('platform.install.pending', $pending, ['count' => $pending]) : __('platform.install.database_new') }}</p>
         <p class="text-secondary small">{{ __('platform.install.database_text') }}</p>

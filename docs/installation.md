@@ -17,7 +17,16 @@ Until the site is installed, every page goes to `/install`.
    It's also in `storage/app/install-token`, readable by the server user only. `composer install` reminds you of the command but never prints the token, so it can't end up in deploy or CI logs.
 2. **Server check.** Every requirement with a fix-it hint. Red items stop the install; yellow ones can wait.
 3. **Database.** *Prepare the database* creates the tables and the permission catalog.
-4. **Owner account and a start.** Your name, email address and password (at least 12 characters), and what to start with: an empty newsroom, or the demo newsroom (see below).
+4. **Your newsroom.** Its name, the company or association that publishes it, a logo (optional), the main language and the time zone. The main language is the edition at the site's bare address and is the one choice you cannot change later.
+5. **Owner account.** Your name, email address and password (at least 12 characters). The wizard creates one owner; you invite the rest of the newsroom from the admin.
+6. **Languages.** The other editions to publish, each under its own path (`/en`, `/ro`). Change them later in **Settings → Languages**.
+7. **E-mail.** The wizard shows the mail server set in `.env` (`MAIL_MAILER`, `MAIL_HOST` and the rest) and warns if it is `log` or `array`, which deliver nothing. Set the sender address and name, and send yourself a test message.
+8. **Services.** Redis, search and storage, each tested on the spot. PostgreSQL search and the server's own disk work with no setup; Typesense and S3-compatible storage are set up later in **Settings → Search** and **Settings → Storage**. A failed test doesn't stop the install.
+9. **AI crawlers.** Whether AI assistants that cite and link the site may read it (on by default), and whether crawlers that train AI models may (off by default, which reserves text and data mining rights through TDMRep). See [SEO and AI](admin/seo-and-ai.md).
+10. **Background work.** Checks that the scheduler runs (the crontab line, shown with this site's path) and that a queue worker takes a test job (Horizon as a service). You can finish without them, but nothing is published on schedule and no newsletter goes out until both run.
+11. **Start.** An empty newsroom, or the demo newsroom (see below).
+
+Each step after the first can be opened again with *Back* and saved again; a step opened too early sends you to the first one still missing.
 
 When it finishes, the token file is deleted, `storage/app/installed` is written, `/install` stops existing, and you sign in at `/admin`. Keep `storage/` across releases (Deployer shares it): the marker keeps the wizard closed even if the database is briefly unreachable. The first sign-in asks you to set up two-factor authentication.
 
@@ -32,7 +41,23 @@ NEWSFORGE_OWNER_PASSWORD='…' php artisan newsforge:install --name="Ioana Mure�
 
 Without `NEWSFORGE_OWNER_PASSWORD`, the command asks for the password at a hidden prompt. It never takes it as an argument, which would leave it in the shell history.
 
-Add `--demo` to start with the demo newsroom.
+The wizard's other choices are options; anything left out keeps its default:
+
+| Option | Default |
+|---|---|
+| `--newsroom="Gazeta Deltei"` | Newsforge |
+| `--legal-name="Gazeta Deltei Media SRL"` | none |
+| `--locale=ro` | `APP_LOCALE` |
+| `--editions=en` (comma separated) | the main edition only |
+| `--timezone=Europe/Bucharest` | `APP_TIMEZONE` |
+| `--mail-from=redactia@example.eu` | `MAIL_FROM_ADDRESS` |
+| `--mail-from-name="Gazeta Deltei"` | the newsroom's name |
+| `--ai-training` | training crawlers refused, TDM reserved |
+| `--no-ai-search` | AI assistants that cite the site allowed |
+| `--tdm-policy=https://…` | none |
+| `--demo` | an empty newsroom |
+
+Every option is checked before the database is touched. At the end the command prints the service tests and the crontab and Horizon lines the background work needs.
 
 On a site that is already installed, `php artisan newsforge:install --force` runs the migrations and the permission sync again, and nothing else.
 

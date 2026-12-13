@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Permission;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Http\Controllers\DashboardController;
+use App\Modules\Platform\Http\Controllers\EditionsController;
 use App\Modules\Platform\Http\Controllers\IntegrationController;
 use App\Modules\Platform\Http\Controllers\NewsroomController;
 use App\Modules\Platform\Http\Controllers\NotificationController;
@@ -49,6 +50,12 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             });
 
             Route::middleware('can:'.Permission::SettingsManage->value)->prefix('newsroom')->name('newsroom.')->controller(NewsroomController::class)
+                ->group(static function (): void {
+                    Route::get('/', 'edit')->name('edit');
+                    Route::put('/', 'update')->name('update');
+                });
+
+            Route::middleware('can:'.Permission::SettingsManage->value)->prefix('languages')->name('languages.')->controller(EditionsController::class)
                 ->group(static function (): void {
                     Route::get('/', 'edit')->name('edit');
                     Route::put('/', 'update')->name('update');

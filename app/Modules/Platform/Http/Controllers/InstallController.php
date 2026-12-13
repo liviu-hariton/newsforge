@@ -6,30 +6,42 @@ namespace App\Modules\Platform\Http\Controllers;
 
 use App\Modules\Platform\Actions\Access\SyncPermissions;
 use App\Modules\Platform\Actions\Install\CreateOwner;
+use App\Modules\Platform\Actions\Install\SaveIdentity;
+use App\Modules\Platform\Actions\SaveEditions;
 use App\Modules\Platform\Http\Middleware\InstallerOpen;
 use App\Modules\Platform\Install\EnvironmentCheck;
 use App\Modules\Platform\Install\InstallState;
+use App\Modules\Platform\Install\Wizard;
+use App\Modules\Platform\Settings\EditionSettings;
+use App\Modules\Platform\Settings\NewsroomSettings;
+use DateTimeZone;
+use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Console\Kernel as Artisan;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Throwable;
 
 /**
- * The install wizard (PLAN › Install wizard): setup token, environment,
- * database, owner account. Later phases add newsroom identity, languages, email,
- * services and background work between database and owner.
+ * The install wizard's first half (PLAN › Install wizard): setup token,
+ * environment, database, the newsroom's identity and the owner account.
+ * InstallSetupController has the rest.
  */
-final class InstallController
+final readonly class InstallController
 {
+    /** Raster only, as on Settings → Newsroom: an SVG could carry script. */
+    private const string LOGO_RULES = 'nullable|file|mimes:png,jpg,jpeg,webp|max:1024';
+
+    public function __construct(private Wizard $wizard) {}
+
     public function welcome(InstallState $install): View
     {
         // Created now if composer did not create it already.
         $install->token();
 
-        return view('platform.install.welcome', ['step' => 1, 'tokenPath' => 'storage/app/install-token']);
+        return $this->page('token', 'platform.install.welcome', ['tokenPath' => 'storage/app/install-token']);
     }
 
     public function token(Request $request, InstallState $install): RedirectResponse
@@ -48,7 +60,7 @@ final class InstallController
 
     public function environment(EnvironmentCheck $environment): View
     {
-        return view('platform.install.environment', ['step' => 2, 'areas' => $environment->run(), 'blocked' => $environment->blocks()]);
+        return $this->page('environment', 'platform.install.environment', ['areas' => $environment->run(), 'blocked' => $environment->blocks()]);
     }
 
     public function database(EnvironmentCheck $environment): View|RedirectResponse
@@ -57,7 +69,7 @@ final class InstallController
             return to_route('install.environment');
         }
 
-        return view('platform.install.database', ['step' => 3, 'pending' => $this->pendingMigrations()]);
+        return $this->page('database', 'platform.install.database', ['pending' => $this->wizard->pendingMigrations()]);
     }
 
     public function migrate(Artisan $artisan, SyncPermissions $permissions, EnvironmentCheck $environment): RedirectResponse
@@ -73,54 +85,77 @@ final class InstallController
             return to_route('install.database')->withErrors(['database' => $throwable->getMessage()]);
         }
 
-        return to_route('install.owner')->with('status', __('platform.install.migrated'));
+        return to_route('install.newsroom')->with('status', __('platform.install.migrated'));
     }
 
-    public function owner(): View|RedirectResponse
+    public function newsroom(NewsroomSettings $settings, EditionSettings $editions, Config $config): View
     {
-        if ($this->pendingMigrations() !== 0) {
-            return to_route('install.database');
-        }
-
-        return view('platform.install.owner', ['step' => 4]);
+        return $this->page('newsroom', 'platform.install.newsroom', [
+            'settings' => $settings,
+            'defaultLocale' => $editions->default_locale,
+            'locales' => SaveEditions::supported($config),
+            'timezone' => $settings->timezone ?? $config->string('app.timezone'),
+            'timezones' => DateTimeZone::listIdentifiers(),
+        ]);
     }
 
-    public function finish(Request $request, CreateOwner $createOwner, InstallState $install, Artisan $artisan): RedirectResponse
+    public function saveNewsroom(Request $request, SaveIdentity $save, Config $config): RedirectResponse
     {
-        if ($this->pendingMigrations() !== 0) {
-            return to_route('install.database');
-        }
-
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'confirmed', Password::defaults()],
-            'start' => ['nullable', 'in:empty,demo'],
+            'name' => ['required', 'string', 'max:120'],
+            'legal_name' => ['nullable', 'string', 'max:200'],
+            'default_locale' => ['required', Rule::in(SaveEditions::supported($config))],
+            'timezone' => ['required', 'timezone:all'],
+            'logo' => self::LOGO_RULES,
         ]);
 
-        $createOwner->handle($request->string('name')->value(), $request->string('email')->value(), $request->string('password')->value());
-        $install->markInstalled();
-        $request->session()->forget(InstallerOpen::SESSION_KEY);
+        $legalName = trim($request->string('legal_name')->value());
 
-        // "Start with the demo newsroom": Gazeta Deltei, built through the app's own actions.
-        if ($request->input('start') === 'demo') {
-            $artisan->call('newsforge:demo');
-        }
+        $save->handle(
+            trim($request->string('name')->value()),
+            $legalName === '' ? null : $legalName,
+            $request->string('default_locale')->value(),
+            $request->string('timezone')->value(),
+            $request->file('logo'),
+        );
 
-        return to_route('login')->with('status', __('platform.install.done'));
+        return to_route($this->wizard->next('newsroom'));
     }
 
-    /** Migrations not yet run; -1 when the database cannot be read. */
-    private function pendingMigrations(): int
+    public function owner(): View
     {
-        try {
-            $migrator = resolve(Migrator::class);
-            $ran = $migrator->getRepository()->repositoryExists() ? $migrator->getRepository()->getRan() : [];
-            $files = $migrator->getMigrationFiles([database_path('migrations'), ...$migrator->paths()]);
+        return $this->page('owner', 'platform.install.owner', ['owner' => $this->wizard->owner()]);
+    }
 
-            return count(array_diff(array_keys($files), $ran));
-        } catch (Throwable) {
-            return -1;
+    public function saveOwner(Request $request, CreateOwner $createOwner): RedirectResponse
+    {
+        // One owner from the wizard; more people are invited from the admin.
+        if (! $this->wizard->ownerExists()) {
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+                'password' => ['required', 'string', 'confirmed', Password::defaults()],
+            ]);
+
+            $createOwner->handle($request->string('name')->value(), $request->string('email')->value(), $request->string('password')->value());
         }
+
+        return to_route($this->wizard->next('owner'));
+    }
+
+    /**
+     * @param  view-string  $view
+     * @param  array<string, mixed>  $data
+     */
+    private function page(string $step, string $view, array $data = []): View
+    {
+        return view($view, [
+            'step' => $step,
+            'number' => $this->wizard->number($step),
+            'total' => count(Wizard::STEPS),
+            'next' => $this->wizard->next($step),
+            'back' => $this->wizard->previous($step),
+            ...$data,
+        ]);
     }
 }

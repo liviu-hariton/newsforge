@@ -61,6 +61,7 @@ return [
             'search' => 'Găsește ce a scris',
             'alias' => 'Creează și șterge un alias',
             'cleanup' => 'Șterge indexul de test',
+            'postgres' => 'Căutarea în text a PostgreSQL funcționează',
         ],
         'errors' => [
             'unreachable' => 'Nu răspunde. Verifică adresa, portul și firewallul.',

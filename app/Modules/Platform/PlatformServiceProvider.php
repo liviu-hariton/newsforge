@@ -25,6 +25,7 @@ use App\Modules\Platform\Contracts\MediaDisks;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Platform\Contracts\PublicWeb;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Contracts\ServiceChecks;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Contracts\StaffNotifier;
 use App\Modules\Platform\Contracts\WebhookHandlers;
@@ -37,10 +38,14 @@ use App\Modules\Platform\Drivers\DatabaseIntegrationLog;
 use App\Modules\Platform\Editions\SettingsEditions;
 use App\Modules\Platform\Editions\SettingsNewsroom;
 use App\Modules\Platform\Http\Middleware\RedirectToInstaller;
+use App\Modules\Platform\Install\PlatformServices;
+use App\Modules\Platform\Install\ServiceRegistry;
 use App\Modules\Platform\Navigation\Menu;
 use App\Modules\Platform\Navigation\Settings;
 use App\Modules\Platform\Notifications\DatabaseStaffNotifier;
+use App\Modules\Platform\Runtime\NewsroomRuntime;
 use App\Modules\Platform\Scheduler\Registry;
+use App\Modules\Platform\Settings\StorageSettings;
 use App\Modules\Platform\Storage\ConfiguredMediaDisks;
 use App\Modules\Platform\Storage\S3Disks;
 use App\Modules\Platform\Web\PinnedWeb;
@@ -60,6 +65,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(Consent::class, CookieConsent::class);
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);
+        $this->app->singleton(ServiceChecks::class, ServiceRegistry::class);
         $this->app->singleton(Drivers::class, DatabaseDrivers::class);
         $this->app->scoped(Editions::class, SettingsEditions::class);
         $this->app->scoped(Newsroom::class, SettingsNewsroom::class);
@@ -89,6 +95,12 @@ final class PlatformServiceProvider extends ModuleServiceProvider
 
         // Settings → Storage decides the disks; read once the app is up.
         $this->app->booted(static fn (Application $app) => $app->make(S3Disks::class)->apply());
+        // Settings → Newsroom's time zone and e-mail sender, over the .env.
+        $this->app->booted(static fn (Application $app) => $app->make(NewsroomRuntime::class)->apply());
+
+        $services = $this->app->make(ServiceChecks::class);
+        $services->add('redis', 'platform.install.services.redis', fn () => $this->app->make(PlatformServices::class)->redis(), 10);
+        $services->add('storage', 'platform.settings.storage', fn () => $this->app->make(PlatformServices::class)->storage($this->app->make(StorageSettings::class)), 30);
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->loadRoutesFrom($this->path('Routes/webhooks.php'));
@@ -115,6 +127,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         ));
         $settings = $this->app->make(SettingsSections::class);
         $settings->add(new SettingsSection('platform.settings.newsroom', 'platform.settings.newsroom_text', 'admin.settings.newsroom.edit', 'news', Permission::SettingsManage->value, 5));
+        $settings->add(new SettingsSection('platform.settings.languages', 'platform.settings.languages_text', 'admin.settings.languages.edit', 'world', Permission::SettingsManage->value, 7));
         $settings->add(new SettingsSection('platform.settings.users', 'platform.settings.users_text', 'admin.settings.users.index', 'users', Permission::UsersManage->value, 10));
         $settings->add(new SettingsSection('platform.settings.roles', 'platform.settings.roles_text', 'admin.settings.roles.index', 'settings', Permission::RolesManage->value, 20));
         $settings->add(new SettingsSection('platform.settings.integrations', 'platform.settings.integrations_text', 'admin.settings.integrations.index', 'plug-connected', Permission::SettingsManage->value, 70));

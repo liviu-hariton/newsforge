@@ -71,7 +71,7 @@ return [
             'admin.settings.users.update', 'admin.settings.users.destroy', 'admin.settings.users.two-factor-reset',
             'admin.settings.roles.update', 'admin.settings.roles.destroy',
             'admin.settings.integrations.*', 'admin.settings.storage.*', 'admin.settings.search.update',
-            'admin.settings.scheduler.*', 'admin.settings.readers.update', 'admin.settings.newsroom.update',
+            'admin.settings.scheduler.*', 'admin.settings.readers.update', 'admin.settings.newsroom.update', 'admin.settings.languages.update',
             'admin.settings.seo.update', 'admin.api.keys.*',
             'readers.email.save.*', 'readers.password.save.*', 'readers.profile.save.*', 'readers.data.delete.*',
             'readers.social.disconnect.*', 'readers.reset.store.*',

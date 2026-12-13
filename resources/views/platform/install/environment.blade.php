@@ -28,7 +28,7 @@
             <x-alert tone="danger">{{ __('platform.install.blocked') }}</x-alert>
             <a href="{{ route('install.environment') }}" class="btn w-100">{{ __('platform.install.check_again') }}</a>
         @else
-            <a href="{{ route('install.database') }}" class="btn btn-primary w-100">{{ __('platform.install.continue') }}</a>
+            <a href="{{ route($next) }}" class="btn btn-primary w-100">{{ __('platform.install.continue') }}</a>
         @endif
     </div>
 </x-layouts.auth>
