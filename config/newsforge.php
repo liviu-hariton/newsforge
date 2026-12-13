@@ -73,7 +73,7 @@ return [
         // inherit (including the scheduler, which runs the nightly reset).
         'locked_routes' => [
             'user-password.update', 'user-profile-information.update',
-            'two-factor.enable', 'two-factor.confirm', 'two-factor.disable', 'two-factor.regenerate-recovery-codes',
+            'two-factor.enable', 'two-factor.confirm', 'two-factor.disable', 'two-factor.regenerate-recovery-codes', 'admin.security.two-factor.move.*',
             'admin.settings.users.update', 'admin.settings.users.destroy', 'admin.settings.users.two-factor-reset',
             'admin.settings.roles.update', 'admin.settings.roles.destroy',
             'admin.settings.integrations.*', 'admin.settings.storage.*', 'admin.settings.search.update',

@@ -23,6 +23,10 @@ From then on, every sign-in asks for a code from the app. On the code screen, *U
 
 You can see your recovery codes, or create new ones (the old ones stop working), in **Account and security**. The same page changes your name, email address and password. It asks for your password again if you haven't entered it recently.
 
+## A new phone or app
+
+To move your codes to another phone or authenticator app, open **Account and security** and choose *Set up a new phone or app*. Scan the new QR code with the new app and enter the code it shows. Until you do, your current app and recovery codes keep working, so an unfinished move changes nothing. Once the new app is confirmed, the old app stops working and you get **new recovery codes**: save them, because the old ones no longer work either.
+
 ## Lost your phone?
 
-Sign in with a recovery code, then set up two-factor authentication again on your new phone. If you have no recovery codes left, ask the newsroom's owner or an administrator to reset your access.
+Sign in with a recovery code, then set up the new phone as above. If you have no recovery codes left, ask the newsroom's owner or an administrator to reset your access.

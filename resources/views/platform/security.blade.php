@@ -18,7 +18,7 @@
                 <div class="card-body">
                     @if ($twoFactorEnabled)
                         <p class="text-secondary">{{ __('platform.security.two_factor_on_text') }}</p>
-                        <details @if (session('status') === 'two-factor-authentication-confirmed' || session('status') === 'recovery-codes-generated') open @endif>
+                        <details @if (in_array(session('status'), ['two-factor-authentication-confirmed', 'recovery-codes-generated', 'two-factor-moved'], true)) open @endif>
                             <summary class="mb-2">{{ __('platform.security.recovery_codes') }}</summary>
                             <p class="text-secondary small">{{ __('platform.security.recovery_codes_text') }}</p>
                             <ul class="list-unstyled font-monospace row row-cols-2 g-1 mb-3">
@@ -31,6 +31,39 @@
                                 <button type="submit" class="btn">{{ __('platform.security.regenerate_codes') }}</button>
                             </form>
                         </details>
+
+                        {{-- Moving to another app or phone: the current one keeps working until the new one gives a correct code. --}}
+                        <div class="border-top pt-3 mt-3">
+                            <h3 class="h4 mb-1">{{ __('platform.security.move_title') }}</h3>
+                            @if ($moveQrCode)
+                                <p>{{ __('platform.security.move_scan_text') }}</p>
+                                <div class="d-flex flex-wrap gap-4 align-items-start mb-3">
+                                    <div class="bg-white p-2 rounded border" role="img" aria-label="{{ __('platform.security.qr_label') }}">{!! $moveQrCode !!}</div>
+                                    <div>
+                                        <div class="text-secondary small">{{ __('platform.security.setup_key') }}</div>
+                                        <div class="font-monospace">{{ $moveKey }}</div>
+                                    </div>
+                                </div>
+                                <form method="POST" action="{{ route('admin.security.two-factor.move.confirm') }}" novalidate>
+                                    @csrf
+                                    <x-form.field name="code" id="f-2fa-move-code" bag="moveTwoFactor" :label="__('platform.security.move_code')" inputmode="numeric" autocomplete="one-time-code" class="nf-num" required />
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="submit" class="btn btn-primary">{{ __('platform.security.move_confirm') }}</button>
+                                        <button type="submit" form="f-2fa-move-cancel" class="btn btn-ghost-secondary">{{ __('platform.security.move_cancel') }}</button>
+                                    </div>
+                                </form>
+                                <form method="POST" action="{{ route('admin.security.two-factor.move.cancel') }}" id="f-2fa-move-cancel">
+                                    @csrf
+                                    @method('DELETE')
+                                </form>
+                            @else
+                                <p class="text-secondary">{{ __('platform.security.move_text') }}</p>
+                                <form method="POST" action="{{ route('admin.security.two-factor.move.start') }}">
+                                    @csrf
+                                    <button type="submit" class="btn">{{ __('platform.security.move_start') }}</button>
+                                </form>
+                            @endif
+                        </div>
                     @elseif ($twoFactorPending)
                         <p>{{ __('platform.security.scan_text') }}</p>
                         <div class="d-flex flex-wrap gap-4 align-items-start mb-3">

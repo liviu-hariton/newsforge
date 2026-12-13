@@ -15,6 +15,7 @@ use App\Modules\Platform\Http\Controllers\SecurityController;
 use App\Modules\Platform\Http\Controllers\SettingsController;
 use App\Modules\Platform\Http\Controllers\StaffUserController;
 use App\Modules\Platform\Http\Controllers\StorageController;
+use App\Modules\Platform\Http\Controllers\TwoFactorMoveController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,11 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
     ->group(static function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/security', SecurityController::class)->middleware('password.confirm')->name('security');
+        Route::middleware('password.confirm')->prefix('security/two-factor/move')->name('security.two-factor.move.')->controller(TwoFactorMoveController::class)->group(static function (): void {
+            Route::post('/', 'start')->name('start');
+            Route::post('confirm', 'confirm')->middleware('throttle:6,1')->name('confirm');
+            Route::delete('/', 'cancel')->name('cancel');
+        });
 
         Route::prefix('notifications')->name('notifications.')->controller(NotificationController::class)->group(static function (): void {
             Route::get('/', 'index')->name('index');
