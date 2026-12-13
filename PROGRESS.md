@@ -2,7 +2,7 @@
 
 Plan: `_docs/PLAN.md` (Roadmap and Claude Code handoff sections). Tick items as they land; a phase is done only when its gate runs on a fresh install from `main`.
 
-**Current phase: 0 — Foundation (in progress).** Bootstrap done 2026-11-17; the gate waits for the demo newsroom (content modules, Phase 1).
+**Current phase: 4 — Listings and launch (Release 1.0 open).** Phases 0–3 done; v0.9.0 released 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Open for 1.0: the install wizard's remaining steps, the admin dashboard, the launch checks (see Release 1.0 below).
 
 ## Before the first session
 
@@ -25,8 +25,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Platform: install wizard skeleton (setup token, environment check, database steps; `newsforge:check`) — done 2026-11-17 with the owner step and `newsforge:install`; newsroom identity, languages, email, services, AI crawler/TDM and background-work steps come later
 - [x] Platform: settings, roles and permissions (`Permission` enum, `permissions:sync`, `RoleGuard`), admin layout — done 2026-11-17: the 12 newsroom roles from the plan; Phase 0 permissions only (users, roles, settings, scheduler, system); modules add theirs with default roles
 - [x] Platform: scheduler manager ported from Harmoniq (`ScheduledTaskRegistry` + `ScheduledRuns`, run history, heartbeat) — done 2026-11-17 (via SyncSHOP)
-- [ ] **Gate:** `composer check` green; the wizard installs a demo newsroom end to end — `composer check` green 2026-11-17 and the wizard installs an empty newsroom; the demo newsroom (and the wizard's "empty or demo" step) needs the content modules
-- [ ] Not yet ported from SyncSHOP (land with the features that need them): driver registry with encrypted credentials and the integration log, webhooks in (store raw, process on queue), S3 storage settings and `media:move`, the Money cast
+- [x] **Gate:** `composer check` green; the wizard installs a demo newsroom end to end — `composer check` green 2026-11-17 and the wizard installs an empty newsroom; the demo newsroom and the wizard's "empty or demo" step landed with Phase 1 (2026-11-17, `tests/Feature/Platform/InstallWizardTest.php`)
+- [x] Ported from SyncSHOP with the features that needed them: driver registry with encrypted credentials and the integration log, webhooks in (store raw, process on queue), S3 storage settings and `media:move`. No shared Money cast: amounts are integer minor units plus a currency column, read as `Brick\Money` by each model
 
 ## Phase 1 — Publishing
 
@@ -73,7 +73,11 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] `Ai\Assistant` gate, Article 50 records and labels (first feature: search title, description and standfirst suggestions)
 - [x] Security review (10 December 2026; findings and accepted risks in `docs/development/security.md`)
 - [x] newsforge.eu live on Newsforge (theme and seed content in this repo), docs under /docs; demo.newsforge.eu nightly reset — site code done 2026-12-10 (`app/Website`: /docs from `docs/*.md`, `website:build` with English and Romanian content, dark-theme logo, tip page switch, outlined lockup); **newsforge.eu live since 2026-12-10** (first release `238e836`, mail with SPF/DKIM/DMARC, deployment notes in `docs/deployment.md`); **demo.newsforge.eu live since 2026-12-11** (`51b1f94`: shared owner and reader, one-click sign-in, a banner on every page, locked credentials and shared settings, nightly rebuild at 03:00), showcased on newsforge.eu's front page (`7322296`)
-- [ ] **Release 1.0:** the first newsroom runs on Newsforge
+- [ ] **Release 1.0:** the first newsroom runs on Newsforge — newsforge.eu and the demo run on it; still open:
+  - [ ] Install wizard: newsroom identity, languages and editions, email, services (Redis, search, storage, each tested), AI crawlers and TDM, background work (crontab, queue worker, first heartbeat); `newsforge:install` takes the same choices
+  - [ ] Admin dashboard (a placeholder in 0.9.0)
+  - [ ] Launch checks: `/admin` sign-in with 2FA on newsforge.eu, no scheduler warning, web font subsetting (needs `fonttools`, see the pending performance options)
+  - [ ] Decide on the unused packages: scout, meilisearch-php, model-states, sluggable, laravel-data
 
 ## 1.x
 
