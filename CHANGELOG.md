@@ -4,6 +4,12 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+Newsforge 1.0. The launch checks are done: [newsforge.eu](https://newsforge.eu) runs on it in production, with required two-factor authentication for staff and the scheduler running, and so does the [demo](https://demo.newsforge.eu). From 1.0, versions follow Semantic Versioning: database and settings migrations only move forward, and a breaking change waits for 2.0.
+
+**Updating from 0.9:** deploy as usual (`composer install`, `php artisan migrate --force`, `php artisan permissions:sync`). The migrations rename the standard workflow's first stage and add the newsroom time zone and e-mail sender settings. `NEWSFORGE_REPORT_TARGET_HOURS` (default 24) is new and optional.
+
 ### Added
 
 - The install wizard has every step of the plan: the newsroom (name, legal name, logo, main language, time zone), the owner, languages and editions, e-mail (sender and a test message), services (Redis, search and storage, each tested), AI crawlers and the TDM reservation, and background work (the scheduler's heartbeat and a test job for the queue worker), then an empty or demo start. `newsforge:install` takes the same choices as options.
@@ -19,6 +25,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - The *Published with Newsforge* credit in the footer (and on the holding page) links to newsforge.eu.
 - The demo newsroom fills the day's planning board: its reporters as staff, ideas, assignments, stories being written and edited, two waiting for sign-off, one already published, and ideas for tomorrow. It needs an owner account, as on the demo install.
 - The demo newsroom's English edition carries all sixteen stories, at English addresses, with English corrections and clarifications on the corrections page and its own breaking banner.
+- Dependencies updated: laravel/ai 1.6, Sanctum 4.5, Tinker 3.2, laravel-permission 8.6.1, laravel-settings 3.10.3, Tabler 1.8.2, Tabler Icons 3.57 and Vite 8.4.2.
 
 ### Fixed
 
@@ -89,5 +96,6 @@ The first public release. Everything planned for 1.0 is built and runs in produc
 - The story editor told every editor that they themselves were "editing the story now", and the media picker showed its multi-select footer in single-select mode: Bootstrap's `!important` display utilities beat Alpine's `x-show`. An architecture test now keeps them apart.
 - Editing a menu failed with a server error; the scheduler warning misread the heartbeat Redis returns.
 
-[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/liviu-hariton/newsforge/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/liviu-hariton/newsforge/releases/tag/v0.9.0
