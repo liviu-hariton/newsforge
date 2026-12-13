@@ -49,9 +49,9 @@ final readonly class NotifyWorkflow
             $roles = $state->desk->checks->flatMap(static fn (Check $check): array => $check->role_ids ?? [])->unique()->values()->all();
             $signers = $roles === [] ? [] : array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, DB::table('model_has_roles')->whereIn('role_id', $roles)->where('model_type', User::class)->pluck('model_id')->all());
             $recipients = array_values(array_diff([...$editors, ...$signers], $writers));
-            $this->notifier->notify($recipients, AlertType::SignoffRequested, $story->headline, $state->desk->label(), $story->editUrl, $event->userId);
+            $this->notifier->notify($recipients, AlertType::SignoffRequested, $story->headline, $state->desk->label(...), $story->editUrl, $event->userId);
         } elseif ($event->kind === StageKind::Ready) {
-            $this->notifier->notify(array_values($editors), AlertType::Ready, $story->headline, $state->desk->label(), $story->editUrl, $event->userId);
+            $this->notifier->notify(array_values($editors), AlertType::Ready, $story->headline, $state->desk->label(...), $story->editUrl, $event->userId);
         }
     }
 }

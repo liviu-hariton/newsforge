@@ -50,7 +50,7 @@ final class UsageCommand extends Command
             }
 
             $people = array_values(array_map(intval(...), array_filter(User::permission(Permission::AiManage->value)->pluck('id')->all(), is_numeric(...))));
-            $notifier->notify($people, AlertType::AiBudget, $feature->label(), (string) __('ai.admin.budget_alert', [
+            $notifier->notify($people, AlertType::AiBudget, $feature->label(...), static fn (): string => (string) __('ai.admin.budget_alert', [
                 'spent' => Micros::format($spent, $settings->currency), 'budget' => Micros::format($budget, $settings->currency),
             ]), route('admin.ai.features.edit', $key));
             $this->line($key.': '.$spent.' / '.$budget);

@@ -31,7 +31,12 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
                 'max:255',
                 Rule::unique('users')->ignore($user->id),
             ],
+
+            // The admin language; empty follows the newsroom's main language.
+            'locale' => ['nullable', 'string', Rule::in(config()->array('newsforge.editions.locales'))],
         ])->validateWithBag('updateProfileInformation');
+
+        $user->locale = isset($input['locale']) && $input['locale'] !== '' ? $input['locale'] : null;
 
         if ($input['email'] !== $user->email) {
             $this->updateVerifiedUser($user, $input);

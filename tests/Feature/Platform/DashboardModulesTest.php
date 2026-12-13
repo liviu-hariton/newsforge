@@ -29,6 +29,8 @@ use App\Modules\Platform\Scheduler\Heartbeat;
 use Illuminate\Support\Facades\DB;
 
 beforeEach(function (): void {
+    // Mid-morning, so "in two hours" is still today whenever the suite runs.
+    $this->travelTo(now()->setTime(10, 0));
     resolve(Heartbeat::class)->beat();
 });
 

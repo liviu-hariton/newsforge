@@ -107,6 +107,13 @@
                     <div class="card-body">
                         <x-form.field name="name" id="f-profile-name" bag="updateProfileInformation" :label="__('platform.security.name')" :value="$user->name" autocomplete="name" required />
                         <x-form.field name="email" id="f-profile-email" type="email" bag="updateProfileInformation" :label="__('platform.security.email')" :value="$user->email" autocomplete="username" required />
+                        @php($chosen = old('locale', $user->locale ?? ''))
+                        <x-form.field name="locale" id="f-profile-locale" type="select" bag="updateProfileInformation" :label="__('platform.security.language')" :help="__('platform.security.language_help')">
+                            <option value="" @selected($chosen === '')>{{ __('platform.security.language_newsroom', ['language' => __('platform.languages.'.$newsroomLanguage)]) }}</option>
+                            @foreach ($languages as $language)
+                                <option value="{{ $language }}" lang="{{ $language }}" @selected($chosen === $language)>{{ __('platform.languages.'.$language) }}</option>
+                            @endforeach
+                        </x-form.field>
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn">{{ __('platform.security.save_profile') }}</button>

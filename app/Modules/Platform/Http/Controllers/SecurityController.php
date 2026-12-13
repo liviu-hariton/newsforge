@@ -6,6 +6,7 @@ namespace App\Modules\Platform\Http\Controllers;
 
 use App\Models\User;
 use App\Modules\Platform\Actions\Access\MoveTwoFactor;
+use App\Modules\Platform\Contracts\Editions;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ use Laravel\Fortify\Fortify;
  */
 final class SecurityController
 {
-    public function __invoke(Request $request, Config $config, MoveTwoFactor $move): View
+    public function __invoke(Request $request, Config $config, MoveTwoFactor $move, Editions $editions): View
     {
         $user = $request->user();
         abort_unless($user instanceof User, 403);
@@ -36,6 +37,8 @@ final class SecurityController
             'qrCode' => $pending ? $user->twoFactorQrCodeSvg() : null,
             'moveQrCode' => $moving !== null ? $move->qrCode($user, $moving) : null,
             'moveKey' => $moving !== null ? trim(chunk_split($moving, 4, ' ')) : null,
+            'languages' => array_values(array_filter((array) $config->get('newsforge.editions.locales'), is_string(...))),
+            'newsroomLanguage' => $editions->default(),
             'recoveryCodes' => $user->hasEnabledTwoFactorAuthentication() ? $user->recoveryCodes() : [],
         ]);
     }

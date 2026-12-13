@@ -27,6 +27,12 @@ You can see your recovery codes, or create new ones (the old ones stop working),
 
 To move your codes to another phone or authenticator app, open **Account and security** and choose *Set up a new phone or app*. Scan the new QR code with the new app and enter the code it shows. Until you do, your current app and recovery codes keep working, so an unfinished move changes nothing. Once the new app is confirmed, the old app stops working and you get **new recovery codes**: save them, because the old ones no longer work either.
 
+## The admin's language
+
+The admin is in Romanian or English. Until you choose, it uses the newsroom's main language. To change it, open **Account and security**, pick an *Admin language* under *Account details* and choose *Save details*. The choice is yours alone: the rest of the newsroom keeps theirs, the public site keeps the language of each edition, and the e-mails and notifications the admin sends you follow your choice. Headlines and notes stay as they were written.
+
+On the public demo the shared owner account cannot change it.
+
 ## Lost your phone?
 
 Sign in with a recovery code, then set up the new phone as above. If you have no recovery codes left, ask the newsroom's owner or an administrator to reset your access.

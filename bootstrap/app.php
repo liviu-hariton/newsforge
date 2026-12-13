@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Middleware\DemoGuard;
 use App\Modules\Platform\Http\Middleware\SecurityHeaders;
+use App\Modules\Platform\Http\Middleware\StaffLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -27,6 +28,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The demo install refuses writes to its shared sign-ins and shared settings.
         $middleware->web(append: [DemoGuard::class]);
+
+        // The admin in each person's own language (Account and security).
+        $middleware->web(append: [StaffLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

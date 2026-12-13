@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- **Account and security → Admin language**: each person chooses Romanian or English for the admin, and their e-mails and notifications follow. Without a choice, the admin uses the newsroom's main language, as before. Alerts the system writes (planning details, AI budget warnings, desk names) are written in each reader's language.
+
 ## [1.0.0] - 2026-12-13
 
 Newsforge 1.0. The launch checks are done: [newsforge.eu](https://newsforge.eu) runs on it in production, with required two-factor authentication for staff and the scheduler running, and so does the [demo](https://demo.newsforge.eu). From 1.0, versions follow Semantic Versioning: database and settings migrations only move forward, and a breaking change waits for 2.0.

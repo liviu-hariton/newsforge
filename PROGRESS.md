@@ -81,6 +81,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 ## 1.x
 
+- [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
 - [ ] Web push, ActivityPub, reader questions, UGC submissions
 - [ ] Wire ingest, syndication, legal archive, IPTC Media Topics, podcasts
 - [ ] AI editing aids, translation, transcription, text-to-speech, headline tests

@@ -29,3 +29,5 @@ The address and name the newsroom's e-mails come from. Use an address on the new
 ## Languages
 
 **Settings → Languages** switches language editions on and off. The main edition, at the bare address, is chosen in the install wizard and cannot change. Switching an edition off hides its pages from readers; its stories, menus and sections stay and come back when you switch it on again.
+
+Editions are the languages readers see. The admin's own language is each person's choice, in [Account and security](account-security.md#the-admins-language).
