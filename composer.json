@@ -117,6 +117,7 @@
             "@php artisan test --parallel",
             "@test:types",
             "@a11y",
+            "node scripts/quality/fonts.mjs",
             "@composer audit --locked --abandoned=report",
             "node scripts/quality/npm-audit.mjs"
         ],
@@ -143,7 +144,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "scripts-descriptions": {
-        "check": "Run every quality gate: Pint, Larastan, Rector, Pest (parallel), type coverage, accessibility (axe), Composer and npm audits.",
+        "check": "Run every quality gate: Pint, Larastan, Rector, Pest (parallel), type coverage, accessibility (axe), the font subsets, Composer and npm audits.",
         "hooks": "Install the CaptainHook git hooks.",
         "a11y": "Check the public pages and the admin sign-in for WCAG 2.1 AA violations (axe, in the local Chrome). Needs the site running at APP_URL or QUALITY_URL.",
         "lighthouse": "Check the Core Web Vitals budget (LCP, CLS, TBT) and Lighthouse scores on the key public pages. Stop the Vite dev server and build first."

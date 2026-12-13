@@ -35,8 +35,15 @@ if (process.env.QUALITY_COMPRESS) {
     const origin = base;
     proxy = createServer(async (request, response) => {
         const upstream = await fetch(origin + request.url, { headers: { accept: request.headers.accept ?? '*/*' }, redirect: 'manual' });
-        const body = Buffer.from(await upstream.arrayBuffer());
         const type = upstream.headers.get('content-type') ?? '';
+        let body = Buffer.from(await upstream.arrayBuffer());
+
+        // The app writes absolute URLs for the host it was asked for (the origin):
+        // point them back at this proxy, or the CSS, JS and fonts would skip the compression.
+        if (/text|javascript|json|xml|svg/.test(type)) {
+            body = Buffer.from(body.toString('utf8').replaceAll(origin, `http://${request.headers.host}`));
+        }
+
         const headers = Object.fromEntries([...upstream.headers].filter(([name]) => !['content-encoding', 'content-length', 'transfer-encoding', 'connection'].includes(name)));
 
         if (/text|javascript|json|xml|svg/.test(type) && body.length > 1024) {

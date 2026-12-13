@@ -1,8 +1,9 @@
 // =============================================================================
 // Newsforge fonts: self-hosted, SIL OFL 1.1 (licences next to each file in
-// resources/fonts). Never loaded from a CDN (GDPR). Subset to Latin, Latin
-// Extended A/B and general punctuation (U+0000-024F, U+2000-206F), which keeps
-// Romanian comma-below ș ț (U+0218–U+021B) and „ ” « »: tests/Arch checks it.
+// resources/fonts). Never loaded from a CDN (GDPR). Subset by
+// scripts/fonts/subset.sh to Latin, Latin Extended-A, Romanian comma-below
+// ș ț (U+0218–U+021B) and general punctuation („ ” « »), with only the
+// OpenType features the pages use; scripts/quality/fonts.mjs checks it.
 // Variable files with the weight axis only; Source Serif's optical size is
 // pinned to reading size (20) and Plex Sans' width to normal.
 // =============================================================================

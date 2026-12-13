@@ -53,7 +53,7 @@ _docs/design/
    - Public site: follows `prefers-color-scheme`, with a toggle in Account → Preferences. Light is the primary theme.
 3. **Fonts:**
    - Download from the official repositories: Source Serif 4 from `adobe-fonts/source-serif`, IBM Plex from `IBM/plex`. Both are OFL; ship the licence files.
-   - Subset with `pyftsubset --unicodes="U+0000-024F,U+2000-206F" --flavor=woff2`.
+   - Subset with `scripts/fonts/subset.sh` (`pyftsubset`): Latin, Latin Extended-A, Romanian comma-below ș ț, general punctuation, € and a few symbols; only the OpenType features the pages use (kerning, marks, ligatures, `locl`, `case`, figures); hinting kept. `scripts/quality/fonts.mjs` (part of `composer check`) fails if a file loses a Romanian or EU Latin character.
    - Serve from `public/fonts/` with `font-display: swap`. Preload only the body serif roman.
    - Add metric-matched fallbacks (`size-adjust`, `ascent-override` on Georgia and Arial) to keep layout shift near zero.
 4. **Favicon:** `brand/favicon.svg` follows the colour scheme. Also export a 32 px PNG and a `favicon.ico` from `favicon-16-hinted.svg`.
@@ -107,5 +107,5 @@ They are Claude Design artboards. They open on the canvas, not standalone, becau
 - [x] Outline the wordmark and the lockup text to SVG paths (done 10 December 2026, from IBM Plex Sans SemiBold with kerning; the period square sits where the full stop would).
 - [ ] Export favicon PNG (32, 180, 512) and `favicon.ico`; build the `site.webmanifest`.
 - [ ] Build the Tabler Icons sprite from the icons actually used, plus the 4 custom glyphs.
-- [ ] Add a CI/build check: accent contrast ≥4.5:1, font subsets contain U+0218–U+021B.
+- [x] Add a build check: accent contrast ≥4.5:1 (`tests/Arch/DesignTokensTest.php`) and font subsets containing U+0218–U+021B (`scripts/quality/fonts.mjs`, 13 December 2026).
 - [ ] Revisit the screens in the browser once Phase 1 has real Blade templates.

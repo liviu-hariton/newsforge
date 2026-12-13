@@ -1,7 +1,7 @@
 # Quality checks
 
 `composer check` is the gate before any work is called done. It runs Pint, Larastan, Rector, the Pest suite in
-parallel, type coverage, the **accessibility check** and the Composer and npm audits.
+parallel, type coverage, the **accessibility check**, the **font check** and the Composer and npm audits.
 
 ## Accessibility (`composer a11y`)
 
@@ -16,6 +16,18 @@ elements involved.
 It checks the site at `APP_URL` (read from `.env`, that key only) or at `QUALITY_URL`, so the site must be running
 there. It uses the Chrome installed on the
 machine; Playwright's own Chromium is used only when Chrome is missing (`npx playwright install chromium`).
+
+## Fonts
+
+`scripts/quality/fonts.mjs` reads every WOFF2 file in `resources/fonts` (with Node's own Brotli, nothing to install)
+and fails if one is missing a character Romanian or the EU's Latin-script languages need, starting with the
+comma-below ș ț (U+0218–U+021B) and the quotes „ ” « ».
+
+The files are cut by `scripts/fonts/subset.sh`, which needs fonttools with Brotli (`brew install fonttools` or
+`pip install fonttools brotli`). Run it with no arguments to subset the files in place, or pass fresh upstream files
+(Source Serif 4 from `adobe-fonts/source-serif`, IBM Plex from `IBM/plex`, variable TTFs) to replace them. It keeps
+Latin, Latin Extended-A, ș ț, general punctuation, € and a few symbols, only the OpenType features the pages use, and
+the hinting; then it runs the check.
 
 ## Core Web Vitals (`composer lighthouse`)
 
@@ -42,7 +54,7 @@ too; against `php artisan serve`, set `QUALITY_COMPRESS=1` and the script puts a
 QUALITY_URL=http://127.0.0.1:8000 QUALITY_COMPRESS=1 composer lighthouse
 ```
 
-Measure what production serves: compressed text over HTTP/2. Homebrew Apache ships with the prefork MPM, which
+`QUALITY_COMPRESS=1` puts a gzip proxy in front of the site and points the page's absolute links (CSS, scripts, fonts) back at it, so every text file is measured compressed, as nginx serves it. Measure what production serves: compressed text over HTTP/2. Homebrew Apache ships with the prefork MPM, which
 cannot speak HTTP/2, so over `https://newsforge.test` every parallel request opens its own TLS connection and
 Lighthouse's throttled profile charges each one; the homepage, with its three fonts and several images, comes out
 a few hundred milliseconds slower than it is. Either measure `php artisan serve` with `QUALITY_COMPRESS=1`, or switch

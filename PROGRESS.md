@@ -76,7 +76,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [ ] **Release 1.0:** the first newsroom runs on Newsforge — newsforge.eu and the demo run on it; still open:
   - [x] Install wizard: newsroom identity, languages and editions, email, services (Redis, search, storage, each tested), AI crawlers and TDM, background work (crontab, queue worker, first heartbeat); `newsforge:install` takes the same choices — done 2026-12-13, plus Settings → Languages and the time zone and e-mail sender on Settings → Newsroom
   - [x] Admin dashboard: figures, alerts and lists contributed by the modules through `Platform\Contracts\Dashboard`, each filtered by permission
-  - [ ] Launch checks: `/admin` sign-in with 2FA on newsforge.eu, no scheduler warning, web font subsetting (needs `fonttools`, see the pending performance options)
+  - [ ] Launch checks: `/admin` sign-in with 2FA on newsforge.eu, no scheduler warning; web font subsetting done 2026-12-13 (262 → 192 KB, `scripts/fonts/subset.sh`, checked by `composer check`)
   - [ ] Decide on the unused packages: scout, meilisearch-php, model-states, sluggable, laravel-data
 
 ## 1.x
