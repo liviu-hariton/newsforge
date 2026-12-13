@@ -71,4 +71,8 @@ return [
     'posted' => 'The post is on the site.',
     'updated' => 'The post was changed.',
     'deleted' => 'The post was deleted.',
+    'dashboard' => [
+        'running' => 'Live now, started :since:',
+        'console' => 'Open the console',
+    ],
 ];

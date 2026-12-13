@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Modules\Comments;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Comments\Contracts\CommentImport;
 use App\Modules\Comments\Contracts\CommentThreads;
+use App\Modules\Comments\Dashboard\CommentsDashboard;
 use App\Modules\Comments\Models\Comment;
 use App\Modules\Comments\Panels\CommentsPanel;
 use App\Modules\Comments\Support\ImportedComments;
@@ -15,6 +17,8 @@ use App\Modules\Comments\Support\Threads;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Dashboard;
+use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\MenuItem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -38,6 +42,11 @@ final class CommentsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addTile('comments.moderation', fn (User $user): ?DashboardTile => $this->app->make(CommentsDashboard::class)->moderation($user), 40);
+        $dashboard->addAlerts('comments.reports', fn (User $user): array => $this->app->make(CommentsDashboard::class)->alerts($user));
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));

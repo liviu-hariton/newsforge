@@ -417,4 +417,11 @@ return [
             'help' => 'Retrage anunțurile și locurile de muncă expirate, încheie evenimentele trecute și le amintește autorilor înainte de expirare. În fiecare oră.',
         ],
     ],
+    'dashboard' => [
+        'overdue' => '{1} O sesizare despre un anunț a depășit ținta de :hours ore.|[2,19] :count sesizări despre anunțuri au depășit ținta de :hours ore.|[20,*] :count de sesizări despre anunțuri au depășit ținta de :hours ore.',
+        'oldest' => 'Cea mai veche a sosit :ago.',
+        'review' => 'Verifică acum',
+        'pending' => '{1} Un anunț așteaptă verificarea.|[2,19] :count anunțuri așteaptă verificarea.|[20,*] :count de anunțuri așteaptă verificarea.',
+        'since' => 'Primul a fost trimis :ago.',
+    ],
 ];

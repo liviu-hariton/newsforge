@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Content;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Ai\Contracts\AiFeatures;
 use App\Modules\Ai\Data\AiFeatureDefinition;
 use App\Modules\Api\Contracts\ApiResources;
@@ -22,6 +23,7 @@ use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Contracts\Stories;
+use App\Modules\Content\Dashboard\ContentDashboard;
 use App\Modules\Content\Editor\NoLocks;
 use App\Modules\Content\Editor\OpenGate;
 use App\Modules\Content\Editor\PanelRegistry;
@@ -42,8 +44,11 @@ use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Consent;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\ConsentPurpose;
+use App\Modules\Platform\Data\DashboardPanel;
+use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
@@ -73,6 +78,13 @@ final class ContentServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addTile('content.published', fn (User $user): ?DashboardTile => $this->app->make(ContentDashboard::class)->published($user), 10);
+        $dashboard->addAlerts('content.embargoes', fn (User $user): array => $this->app->make(ContentDashboard::class)->alerts($user));
+        $dashboard->addPanel('content.mine', fn (User $user): ?DashboardPanel => $this->app->make(ContentDashboard::class)->mine($user), 5);
+        $dashboard->addPanel('content.scheduled', fn (User $user): ?DashboardPanel => $this->app->make(ContentDashboard::class)->scheduled($user), 30);
 
         // Its records in the REST API.
         $this->app->make(ApiResources::class)->add(ArticlesResource::class);

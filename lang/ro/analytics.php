@@ -32,4 +32,11 @@ return [
         'group' => 'Audiență',
         'most_read' => ['label' => 'Cele mai citite', 'help' => 'La 5 minute: calculează cele mai citite articole (azi și ieri, 7 zile, 30 de zile) pentru blocurile de pe prima pagină.'],
     ],
+    'dashboard' => [
+        'views' => 'Afișări azi',
+        'yesterday' => 'Ieri: :count',
+        'last_days' => 'Afișări, ultimele :days zile',
+        'most_read' => 'Cele mai citite azi',
+        'reports' => 'Rapoarte',
+    ],
 ];

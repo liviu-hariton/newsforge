@@ -272,4 +272,15 @@ return [
         'assisted_line' => ':field: :feature (:model), kept by :name on :date',
         'nobody' => 'nobody',
     ],
+    'dashboard' => [
+        'mine' => 'Your stories in progress',
+        'updated' => 'changed :ago',
+        'published' => 'Published today',
+        'later_today' => '{1} One more scheduled for later today|[2,*] :count more scheduled for later today',
+        'yesterday' => 'Yesterday: :count',
+        'last_days' => 'Stories published, last :days days',
+        'embargo_lifts' => 'Embargo lifts at :time (:in):',
+        'scheduled' => 'Scheduled',
+        'embargoed' => 'Under embargo',
+    ],
 ];

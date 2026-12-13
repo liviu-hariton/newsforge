@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Membership;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Membership\Access\Crawlers;
 use App\Modules\Membership\Access\MembershipAccessPolicy;
 use App\Modules\Membership\Console\RenewDonationsCommand;
@@ -14,6 +15,7 @@ use App\Modules\Membership\Contracts\Invoiceables;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Contracts\Prompts;
+use App\Modules\Membership\Dashboard\MembershipDashboard;
 use App\Modules\Membership\Data\MembershipStarted;
 use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\Membership\Engine\DatabaseMemberships;
@@ -39,10 +41,12 @@ use App\Modules\Membership\Payments\PaymentWebhooks;
 use App\Modules\Membership\Support\InvoiceableRegistry;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Data\CredentialField;
+use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Data\MenuItem;
@@ -72,6 +76,10 @@ final class MembershipServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addTile('membership.members', fn (User $user): ?DashboardTile => $this->app->make(MembershipDashboard::class)->members($user), 30);
 
         $this->loadRoutesFrom($this->path('Routes/payments.php'));
         $this->loadRoutesFrom($this->path('Routes/public.php'));

@@ -125,4 +125,8 @@ return [
         'save' => 'Salvează',
         'saved' => 'Fluxul a fost salvat.',
     ],
+    'dashboard' => [
+        'waiting' => 'Te așteaptă',
+        'assigned_to_you' => 'atribuit ție',
+    ],
 ];

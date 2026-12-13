@@ -272,4 +272,15 @@ return [
         'assisted_line' => ':field: :feature (:model), păstrat de :name pe :date',
         'nobody' => 'nimeni',
     ],
+    'dashboard' => [
+        'mine' => 'Articolele tale în lucru',
+        'updated' => 'modificat :ago',
+        'published' => 'Publicate azi',
+        'later_today' => '{1} Încă unul programat pentru mai târziu azi|[2,19] Încă :count programate pentru mai târziu azi|[20,*] Încă :count de articole programate pentru mai târziu azi',
+        'yesterday' => 'Ieri: :count',
+        'last_days' => 'Articole publicate, ultimele :days zile',
+        'embargo_lifts' => 'Embargoul se ridică la :time (:in):',
+        'scheduled' => 'Programate',
+        'embargoed' => 'Sub embargo',
+    ],
 ];

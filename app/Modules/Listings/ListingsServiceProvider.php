@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Modules\Listings;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Listings\Actions\Publication;
 use App\Modules\Listings\Api\ListingsResource;
 use App\Modules\Listings\Console\SweepListingsCommand;
 use App\Modules\Listings\Contracts\Listings;
+use App\Modules\Listings\Dashboard\ListingsDashboard;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingReport;
 use App\Modules\Listings\Support\Directory;
@@ -20,6 +22,7 @@ use App\Modules\Membership\Data\InvoiceSubject;
 use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
@@ -45,6 +48,10 @@ final class ListingsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addAlerts('listings.review', fn (User $user): array => $this->app->make(ListingsDashboard::class)->alerts($user));
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));

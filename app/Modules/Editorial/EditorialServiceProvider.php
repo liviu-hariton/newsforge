@@ -12,6 +12,7 @@ use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Editorial\Console\ReleaseLocksCommand;
 use App\Modules\Editorial\Contracts\Desks;
+use App\Modules\Editorial\Dashboard\EditorialDashboard;
 use App\Modules\Editorial\Data\StoryMoved;
 use App\Modules\Editorial\Library\EloquentDesks;
 use App\Modules\Editorial\Listeners\NotifyWorkflow;
@@ -21,8 +22,10 @@ use App\Modules\Editorial\Support\Locks;
 use App\Modules\Editorial\Support\WorkflowGate;
 use App\Modules\Editorial\Support\Workflows;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
+use App\Modules\Platform\Data\DashboardPanel;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
 use Illuminate\Support\Facades\Broadcast;
@@ -47,6 +50,10 @@ final class EditorialServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addPanel('editorial.waiting', fn (User $user): ?DashboardPanel => $this->app->make(EditorialDashboard::class)->waiting($user), 10);
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(WorkflowPanel::class);

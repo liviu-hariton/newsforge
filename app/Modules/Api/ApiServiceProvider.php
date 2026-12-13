@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Api;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Api\Console\PruneDeliveriesCommand;
 use App\Modules\Api\Contracts\ApiResources;
+use App\Modules\Api\Dashboard\ApiDashboard;
 use App\Modules\Api\Data\ApiCaller;
 use App\Modules\Api\Http\Middleware\AuthenticateApiKey;
 use App\Modules\Api\Support\ResourceRegistry;
@@ -16,6 +18,7 @@ use App\Modules\Content\Data\ArticleEdited;
 use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Data\ArticleUnpublished;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
@@ -44,6 +47,10 @@ final class ApiServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addAlerts('api.webhooks', fn (User $user): array => $this->app->make(ApiDashboard::class)->alerts($user));
 
         $this->loadRoutesFrom($this->path('Routes/api.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));

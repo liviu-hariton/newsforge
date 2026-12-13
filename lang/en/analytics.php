@@ -32,4 +32,11 @@ return [
         'group' => 'Audience',
         'most_read' => ['label' => 'Most read', 'help' => 'Every 5 minutes: works out the most read stories (today and yesterday, 7 days, 30 days) for the front page blocks.'],
     ],
+    'dashboard' => [
+        'views' => 'Page views today',
+        'yesterday' => 'Yesterday: :count',
+        'last_days' => 'Page views, last :days days',
+        'most_read' => 'Most read today',
+        'reports' => 'Reports',
+    ],
 ];

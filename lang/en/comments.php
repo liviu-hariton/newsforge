@@ -195,4 +195,14 @@ return [
         'listing_statements_of_reasons' => 'Statements of reasons sent to listing authors',
     ],
     'transparency_keys' => ['open' => 'open', 'actioned' => 'removed', 'dismissed' => 'stayed', 'terms' => 'rules', 'illegal' => 'law', 'scam' => 'scam', 'prohibited' => 'prohibited goods', 'misleading' => 'misleading', 'duplicate' => 'duplicate', 'discriminatory' => 'discrimination'],
+    'dashboard' => [
+        'moderation' => 'Moderation',
+        'overdue' => '{1} One report past the :hours h target|[2,*] :count reports past the :hours h target',
+        'waiting' => ':held comments held · :reports reports',
+        'clear' => 'Nothing waits for a decision',
+        'reports_per_day' => 'Reports received, last :days days',
+        'overdue_alert' => '{1} One comment report is past the :hours-hour target.|[2,*] :count comment reports are past the :hours-hour target.',
+        'oldest' => 'The oldest came in :ago.',
+        'review' => 'Review now',
+    ],
 ];

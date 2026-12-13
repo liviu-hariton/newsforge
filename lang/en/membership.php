@@ -511,4 +511,9 @@ return [
         'donations' => ['label' => 'Monthly donations', 'help' => 'Every hour: charges the monthly donations that are due, on the saved card.'],
         'renew' => ['label' => 'Renew memberships', 'help' => 'Every hour: charges the renewals that are due, retries failed payments and ends cancelled memberships.'],
     ],
+    'dashboard' => [
+        'members' => 'Members',
+        'week' => '+:joined this week · :cancelled cancelled',
+        'last_weeks' => 'Members, last :weeks weeks',
+    ],
 ];

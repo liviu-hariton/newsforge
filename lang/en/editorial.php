@@ -125,4 +125,8 @@ return [
         'save' => 'Save',
         'saved' => 'The workflow was saved.',
     ],
+    'dashboard' => [
+        'waiting' => 'Waiting for you',
+        'assigned_to_you' => 'assigned to you',
+    ],
 ];

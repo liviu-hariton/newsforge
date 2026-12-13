@@ -60,4 +60,13 @@ return [
     'spike_confirm' => 'Spike this item? It leaves the planning board.',
     'spiked' => 'The item was spiked.',
     'panel' => ['title' => 'Planning', 'board' => 'Open the planning board'],
+    'dashboard' => [
+        'today' => 'Today’s budget',
+        'board' => 'Open the board',
+        'all_out' => 'Everything planned for today is out.',
+        'you' => 'You',
+        'nobody' => 'Nobody yet',
+        'no_deadline' => 'No deadline',
+        'more' => '{1} One more on the board.|[2,*] :count more on the board.',
+    ],
 ];

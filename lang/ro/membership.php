@@ -511,4 +511,9 @@ return [
         'donations' => ['label' => 'Donații lunare', 'help' => 'În fiecare oră: încasează donațiile lunare ajunse la termen, cu cardul păstrat.'],
         'renew' => ['label' => 'Reînnoiește abonamentele', 'help' => 'În fiecare oră: încasează reînnoirile ajunse la termen, reîncearcă plățile nereușite și încheie abonamentele anulate.'],
     ],
+    'dashboard' => [
+        'members' => 'Membri',
+        'week' => '+:joined săptămâna asta · :cancelled anulate',
+        'last_weeks' => 'Membri, ultimele :weeks săptămâni',
+    ],
 ];

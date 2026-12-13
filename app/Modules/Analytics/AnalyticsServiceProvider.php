@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Modules\Analytics;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\Analytics\Console\RollMostReadCommand;
 use App\Modules\Analytics\Contracts\MostRead;
 use App\Modules\Analytics\Contracts\PageCounts;
+use App\Modules\Analytics\Dashboard\AnalyticsDashboard;
 use App\Modules\Analytics\Support\DatabaseCounts;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\DashboardPanel;
+use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Override;
@@ -33,6 +38,11 @@ final class AnalyticsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // The dashboard: what this module shows the people allowed to see it.
+        $dashboard = $this->app->make(Dashboard::class);
+        $dashboard->addTile('analytics.views', fn (User $user): ?DashboardTile => $this->app->make(AnalyticsDashboard::class)->views($user), 20);
+        $dashboard->addPanel('analytics.most-read', fn (User $user): ?DashboardPanel => $this->app->make(AnalyticsDashboard::class)->mostRead($user), 10);
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
 

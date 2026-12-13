@@ -417,4 +417,11 @@ return [
             'help' => 'Takes down ads and jobs whose time is up, ends past events and reminds authors before expiry. Every hour.',
         ],
     ],
+    'dashboard' => [
+        'overdue' => '{1} One listing report is past the :hours-hour target.|[2,*] :count listing reports are past the :hours-hour target.',
+        'oldest' => 'The oldest came in :ago.',
+        'review' => 'Review now',
+        'pending' => '{1} One listing waits for review.|[2,*] :count listings wait for review.',
+        'since' => 'The first was sent :ago.',
+    ],
 ];

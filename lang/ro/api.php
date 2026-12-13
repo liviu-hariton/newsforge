@@ -261,4 +261,8 @@ return [
             'filters' => [],
         ],
     ],
+    'dashboard' => [
+        'switched_off' => 'Webhookul către :host a fost oprit.',
+        'switched_off_text' => 'A eșuat de :failures ori la rând; oprit :ago.',
+    ],
 ];

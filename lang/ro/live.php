@@ -71,4 +71,8 @@ return [
     'posted' => 'Postarea e pe site.',
     'updated' => 'Postarea a fost modificată.',
     'deleted' => 'Postarea a fost ștearsă.',
+    'dashboard' => [
+        'running' => 'În direct, început :since:',
+        'console' => 'Deschide consola',
+    ],
 ];

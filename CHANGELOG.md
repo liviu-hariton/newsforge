@@ -9,6 +9,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - The install wizard has every step of the plan: the newsroom (name, legal name, logo, main language, time zone), the owner, languages and editions, e-mail (sender and a test message), services (Redis, search and storage, each tested), AI crawlers and the TDM reservation, and background work (the scheduler's heartbeat and a test job for the queue worker), then an empty or demo start. `newsforge:install` takes the same choices as options.
 - **Settings → Languages** switches language editions on and off.
 - **Settings → Newsroom** sets the time zone and the e-mail sender over `.env`.
+- The dashboard shows the day: stories published, page views, members and the moderation queue, each with its last days; alerts for reports past the 24-hour target, webhooks switched off, embargoes about to lift, listings waiting for review, live coverage running and a stopped scheduler; and the lists each person works from (waiting for you, your stories in progress, today's budget, most read, scheduled). Each person sees only what their permissions reach.
 
 ### Changed
 

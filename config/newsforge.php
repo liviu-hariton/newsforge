@@ -45,6 +45,12 @@ return [
         'newsletter', 'newslettere', 'newsletters', 'donatii', 'donate', 'donations', 'sustinatori', 'supporters', 'payments', 'p', 'comments', 'comentarii', 'polls', 'sondaje', 'consent', 'cookies', 'cookie-uri', 'ads', 'sondaje', 'polls', 'tag', 'subiect', 'topic', 'docs',
     ],
 
+    // Reports on comments and listings (DSA Art. 16): the newsroom's target for a decision, in hours.
+    // The dashboard shows the open reports that are past it.
+    'moderation' => [
+        'report_target_hours' => (int) env('NEWSFORGE_REPORT_TARGET_HOURS', 24),
+    ],
+
     'editions' => [
         // Interface languages shipped at 1.0 (PLAN › Language editions). The default
         // edition is at the bare URL, the others under /{locale}.

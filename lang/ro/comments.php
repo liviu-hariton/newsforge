@@ -195,4 +195,14 @@ return [
         'listing_statements_of_reasons' => 'Expuneri de motive trimise autorilor de anunțuri',
     ],
     'transparency_keys' => ['open' => 'deschise', 'actioned' => 'eliminate', 'dismissed' => 'rămase', 'terms' => 'reguli', 'illegal' => 'lege', 'scam' => 'înșelătorie', 'prohibited' => 'bunuri interzise', 'misleading' => 'înșelător', 'duplicate' => 'dublat', 'discriminatory' => 'discriminare'],
+    'dashboard' => [
+        'moderation' => 'Moderare',
+        'overdue' => '{1} O sesizare peste ținta de :hours h|[2,19] :count sesizări peste ținta de :hours h|[20,*] :count de sesizări peste ținta de :hours h',
+        'waiting' => ':held comentarii reținute · :reports sesizări',
+        'clear' => 'Nimic nu așteaptă o decizie',
+        'reports_per_day' => 'Sesizări primite, ultimele :days zile',
+        'overdue_alert' => '{1} O sesizare despre un comentariu a depășit ținta de :hours ore.|[2,19] :count sesizări despre comentarii au depășit ținta de :hours ore.|[20,*] :count de sesizări despre comentarii au depășit ținta de :hours ore.',
+        'oldest' => 'Cea mai veche a sosit :ago.',
+        'review' => 'Verifică acum',
+    ],
 ];

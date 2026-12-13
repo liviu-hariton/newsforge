@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Platform;
 
 use App\Enums\Permission;
+use App\Models\User;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Consent\CookieConsent;
 use App\Modules\Platform\Console\CheckEnvironmentCommand;
@@ -17,6 +18,7 @@ use App\Modules\Platform\Console\PruneScheduledRunsCommand;
 use App\Modules\Platform\Console\SyncPermissionsCommand;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Consent;
+use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\ExchangeRates;
@@ -30,6 +32,8 @@ use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Contracts\StaffNotifier;
 use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Currency\DatabaseExchangeRates;
+use App\Modules\Platform\Dashboard\DashboardRegistry;
+use App\Modules\Platform\Dashboard\PlatformAlerts;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -66,6 +70,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(ScheduledTaskRegistry::class, Registry::class);
         $this->app->singleton(SettingsSections::class, Settings::class);
         $this->app->singleton(ServiceChecks::class, ServiceRegistry::class);
+        $this->app->singleton(Dashboard::class, DashboardRegistry::class);
         $this->app->singleton(Drivers::class, DatabaseDrivers::class);
         $this->app->scoped(Editions::class, SettingsEditions::class);
         $this->app->scoped(Newsroom::class, SettingsNewsroom::class);
@@ -97,6 +102,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->booted(static fn (Application $app) => $app->make(S3Disks::class)->apply());
         // Settings → Newsroom's time zone and e-mail sender, over the .env.
         $this->app->booted(static fn (Application $app) => $app->make(NewsroomRuntime::class)->apply());
+
+        $this->app->make(Dashboard::class)->addAlerts('platform', fn (User $user): array => $this->app->make(PlatformAlerts::class)->for($user));
 
         $services = $this->app->make(ServiceChecks::class);
         $services->add('redis', 'platform.install.services.redis', fn () => $this->app->make(PlatformServices::class)->redis(), 10);

@@ -261,4 +261,8 @@ return [
             'filters' => [],
         ],
     ],
+    'dashboard' => [
+        'switched_off' => 'The webhook to :host was switched off.',
+        'switched_off_text' => 'It failed :failures times in a row; switched off :ago.',
+    ],
 ];

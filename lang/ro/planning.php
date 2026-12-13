@@ -60,4 +60,13 @@ return [
     'spike_confirm' => 'Renunți la acest subiect? Dispare de pe planificare.',
     'spiked' => 'Am renunțat la subiect.',
     'panel' => ['title' => 'Planificare', 'board' => 'Vezi planificarea'],
+    'dashboard' => [
+        'today' => 'Planul zilei',
+        'board' => 'Deschide planificarea',
+        'all_out' => 'Tot ce era planificat pentru azi a apărut.',
+        'you' => 'Tu',
+        'nobody' => 'Nimeni încă',
+        'no_deadline' => 'Fără termen',
+        'more' => '{1} Încă unul în planificare.|[2,19] Încă :count în planificare.|[20,*] Încă :count de subiecte în planificare.',
+    ],
 ];
