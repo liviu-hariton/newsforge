@@ -72,5 +72,6 @@ final class DistributionServiceProvider extends ModuleServiceProvider
         ));
 
         $this->app->make(SettingsSections::class)->add(new SettingsSection('distribution.settings.title', 'distribution.settings.text', 'admin.settings.seo.edit', 'world', Permission::SettingsManage->value, 40));
+        $this->app->make(SettingsSections::class)->add(new SettingsSection('distribution.syndication.title', 'distribution.syndication.section_text', 'admin.syndication.index', 'rss', Permission::SyndicationManage->value, 97));
     }
 }

@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Modules\Distribution\Http\Controllers\CrawlerController;
+use App\Modules\Distribution\Http\Controllers\SyndicationController;
+use App\Modules\Distribution\Http\Middleware\SyndicationKey;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,4 +20,12 @@ Route::controller(CrawlerController::class)->group(static function (): void {
     Route::get('.well-known/tdmrep.json', 'tdmrep')->name('tdmrep');
     Route::get('.well-known/security.txt', 'security')->name('security-txt');
     Route::get('{key}.txt', 'indexNowKey')->where('key', '[a-f0-9]{32}')->name('indexnow.key');
+});
+
+/*
+| Partner feeds (Settings → Syndication): a partner key in the bearer token or ?key=.
+*/
+Route::middleware([SyndicationKey::class, 'throttle:120,1'])->prefix('syndication')->name('syndication.')->controller(SyndicationController::class)->group(static function (): void {
+    Route::get('ninjs', 'ninjs')->name('ninjs');
+    Route::get('rss', 'rss')->name('rss');
 });

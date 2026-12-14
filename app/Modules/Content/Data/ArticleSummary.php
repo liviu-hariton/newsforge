@@ -15,6 +15,7 @@ final readonly class ArticleSummary
     /**
      * @param  list<array{id: int, name: string, url: string|null}>  $authors
      * @param  list<int>  $tagIds
+     * @param  list<string>  $mediaTopics
      */
     public function __construct(
         public int $id,
@@ -33,6 +34,8 @@ final readonly class ArticleSummary
         public ?CarbonImmutable $modifiedAt,
         /** Live coverage running now: cards show the Live label. */
         public bool $isLive = false,
+        /** The story's own IPTC Media Topic codes (its section's are added by whoever needs them). */
+        public array $mediaTopics = [],
     ) {}
 
     /** The same story under another headline and link (a front's headline test). */

@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Syndication** (Settings → Syndication): partners take your stories from a ninjs 3.2 or full-text RSS feed with their own key, limited to the sections you choose; members-only stories stop at the paywall unless you allow the full text.
 - **IPTC Media Topics**: categories and stories carry the subject codes news agencies use (the whole IPTC list, first two levels in Romanian); they go into structured data and the API.
 - **Headline tests**: test a second headline for a published story on the front pages; the story editor shows views, opens and how sure the difference is, and keeps the headline you choose.
 - **Gift links**: members send a link that opens one story behind the paywall in full, for 30 days and up to 100 opens; 10 links a month by default (Members → Paywall).

@@ -55,6 +55,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [AI features](admin/ai.md): providers, models, budgets and prices, the test bench, search-field suggestions, Article 50 records
 - [Importing from WordPress](admin/import.md): export file or REST API, what arrives, redirects, the console command
 - [The API and webhooks](admin/api.md): keys and what they may do, the reference, signed webhooks and their deliveries
+- [Syndication](admin/syndication.md): partner feeds in ninjs and full-text RSS, each partner with its own key
 - [Storage](admin/storage.md)
 
 More guides are added as the features land.

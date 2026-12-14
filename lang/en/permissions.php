@@ -55,6 +55,7 @@ return [
         'import.run' => 'Import a WordPress site (stories, pages, authors, images, comments)',
         'api.manage' => 'Manage API keys and webhooks',
         'ai.manage' => 'Set up the AI features: providers, models, budgets',
+        'syndication.manage' => 'Manage syndication partners and their feed keys',
     ],
 
     'roles' => [

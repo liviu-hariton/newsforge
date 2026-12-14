@@ -148,6 +148,7 @@ final readonly class EloquentArticles implements Articles
                 publishedAt: $article->published_at,
                 modifiedAt: $article->content_updated_at,
                 isLive: isset($live[$article->id]),
+                mediaTopics: array_values(array_filter($article->media_topics ?? [], is_string(...))),
             );
         }
 

@@ -83,7 +83,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 
 - [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
 - [ ] Web push, ActivityPub, reader questions, UGC submissions
-- [ ] Wire ingest, syndication, legal archive, podcasts
+- [ ] Wire ingest, legal archive, podcasts
+- [x] Syndication out — done 2026-12-15 (partners with their own keys in Settings → Syndication; ninjs 3.2 JSON and full-text RSS; sections, since, limit; members-only text only when allowed)
 - [x] IPTC Media Topics — done 2026-12-15 (full vocabulary shipped with Romanian labels for levels 1–2; one per category, up to three per story; JSON-LD `about`, API `media_topics`)
 - [ ] AI editing aids, translation, transcription, text-to-speech
 - [ ] C2PA preservation, group plans

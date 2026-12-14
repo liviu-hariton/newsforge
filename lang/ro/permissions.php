@@ -55,6 +55,7 @@ return [
         'import.run' => 'Importă un site WordPress (articole, pagini, autori, imagini, comentarii)',
         'api.manage' => 'Gestionează cheile API și webhook-urile',
         'ai.manage' => 'Configurează funcțiile AI: furnizori, modele, bugete',
+        'syndication.manage' => 'Gestionează partenerii de sindicalizare și cheile fluxurilor lor',
     ],
 
     'roles' => [
