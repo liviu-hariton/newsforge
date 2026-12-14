@@ -32,6 +32,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string|null $seo_description translated
  * @property int $position
  * @property bool $is_active
+ * @property string|null $media_topic IPTC Media Topic code
  * @property-read Category|null $parent
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at

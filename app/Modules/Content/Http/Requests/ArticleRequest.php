@@ -9,6 +9,7 @@ use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Support\ArticleRules;
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use Closure;
 use Illuminate\Contracts\Validation\Validator;
@@ -44,6 +45,12 @@ final class ArticleRequest extends FormRequest
             'seo_description' => ['nullable', 'string', 'max:170'],
             'social_title' => ['nullable', 'string', 'max:120'],
             'social_description' => ['nullable', 'string', 'max:300'],
+            'media_topics' => ['nullable', 'array', 'max:3'],
+            'media_topics.*' => ['nullable', 'string', 'max:300', static function (string $attribute, mixed $value, Closure $fail): void {
+                if (is_string($value) && trim($value) !== '' && resolve(MediaTopics::class)->parse($value) === null) {
+                    $fail(__('taxonomy.media_topic_unknown'));
+                }
+            }],
             'is_premium' => ['boolean'],
             'locale' => ['nullable', Rule::in(resolve(Editions::class)->enabled())],
             'publish_at' => ['nullable', 'date'],
@@ -68,7 +75,7 @@ final class ArticleRequest extends FormRequest
     }
 
     /**
-     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, is_premium: bool, is_embargo?: bool, unpublish_at?: string|null, locale: string}
+     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, media_topics: list<string>, is_premium: bool, is_embargo?: bool, unpublish_at?: string|null, locale: string}
      */
     public function article(): array
     {
@@ -100,10 +107,24 @@ final class ArticleRequest extends FormRequest
             'seo_description' => $optional('seo_description'),
             'social_title' => $optional('social_title'),
             'social_description' => $optional('social_description'),
+            'media_topics' => $this->mediaTopics(),
             'is_premium' => $this->boolean('is_premium'),
             'locale' => $this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default(),
             ...$this->rightful(),
         ];
+    }
+
+    /**
+     * The story's own IPTC Media Topic codes, as picked (repeats and blanks dropped).
+     *
+     * @return list<string>
+     */
+    private function mediaTopics(): array
+    {
+        $topics = resolve(MediaTopics::class);
+        $input = $this->input('media_topics', []);
+
+        return array_values(array_unique(array_filter(array_map(static fn (mixed $value): ?string => is_string($value) ? $topics->parse($value) : null, is_array($input) ? $input : []))));
     }
 
     /**

@@ -25,10 +25,12 @@ use App\Modules\Live\Data\LivePostData;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Data\ArticleAccess;
+use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
+use App\Modules\Taxonomy\Data\MediaTopic;
 use App\Modules\Taxonomy\Data\SlugMatch;
 use App\Modules\Taxonomy\Data\TermData;
 use Illuminate\Http\Request;
@@ -55,6 +57,7 @@ final readonly class ArticlePage implements SlugHandler
         private LiveCoverage $live,
         private ReaderAccounts $readers,
         private ReaderLists $lists,
+        private MediaTopics $topics,
     ) {}
 
     public function render(Request $request, SlugMatch $match): Response
@@ -140,6 +143,7 @@ final readonly class ArticlePage implements SlugHandler
                     'end' => $live->endedAt,
                     'updates' => array_map(static fn (LivePostData $post): array => ['id' => $post->id, 'headline' => $post->headline, 'body' => $post->body, 'published' => $post->publishedAt], $live->posts),
                 ] : null,
+                subjects: array_map(static fn (MediaTopic $topic): array => ['name' => $topic->label, 'uri' => $topic->uri()], $this->subjects($article, $trail, $locale)),
             )),
         ]);
         $this->access->remember($request, $response, $access, $decision);
@@ -177,6 +181,28 @@ final readonly class ArticlePage implements SlugHandler
             'Vary' => 'Accept',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /**
+     * The story's IPTC Media Topics: its own, then its section's (or the
+     * nearest parent section's that has one).
+     *
+     * @param  list<TermData>  $trail
+     * @return list<MediaTopic>
+     */
+    private function subjects(Article $article, array $trail, string $locale): array
+    {
+        $section = null;
+
+        foreach (array_reverse($trail) as $category) {
+            if ($category->mediaTopic !== null) {
+                $section = $category->mediaTopic;
+
+                break;
+            }
+        }
+
+        return $this->topics->many([...$article->media_topics ?? [], ...($section === null ? [] : [$section])], $locale);
     }
 
     /** @return array<string, string> locale => URL of every published edition of the story */

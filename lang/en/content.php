@@ -85,6 +85,7 @@ return [
         'seo_title_help' => 'Up to 70 characters. Blank: the headline.',
         'seo_description' => 'Description for search',
         'seo_description_help' => 'Up to 170 characters. Blank: the standfirst.',
+        'media_topic_n' => 'Subject :n',
         'social_title' => 'Title for social networks',
         'social_description' => 'Description for social networks',
         'preview' => 'How it shows in results',

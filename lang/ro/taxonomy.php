@@ -85,4 +85,9 @@ return [
         'empty_text' => 'Un subiect adună articolele unei povești care continuă (alegeri, un proces, inundațiile); o serie le pune în ordine.',
         'search_placeholder' => 'Titlu de subiect',
     ],
+    'media_topic' => 'Subiect IPTC (Media Topic)',
+    'media_topic_help' => 'Subiectul folosit de agențiile de presă pentru această secțiune. Scrie un cuvânt (alegeri, fotbal) și alege; articolele din secțiune îl poartă în datele structurate, în API și în fluxurile pentru parteneri. Gol: niciunul.',
+    'media_topic_unknown' => 'Alege un subiect din listă (începe cu medtop: și opt cifre).',
+    'media_topics' => 'Subiecte IPTC (Media Topics)',
+    'media_topics_help' => 'Până la trei subiecte ale articolului, pe lângă cel al secțiunii. Scrie un cuvânt și alege.',
 ];

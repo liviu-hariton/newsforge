@@ -85,6 +85,7 @@ return [
         'seo_title_help' => 'Până la 70 de caractere. Gol: titlul articolului.',
         'seo_description' => 'Descriere pentru căutare',
         'seo_description_help' => 'Până la 170 de caractere. Gol: șapoul.',
+        'media_topic_n' => 'Subiectul :n',
         'social_title' => 'Titlu pentru rețele sociale',
         'social_description' => 'Descriere pentru rețele sociale',
         'preview' => 'Așa apare în rezultate',

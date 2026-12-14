@@ -253,6 +253,19 @@
                     <x-form.field name="subheadline" :label="__('content.editor.subheadline')" :value="$article->subheadline" maxlength="300" />
                     <x-form.field name="social_title" :label="__('content.editor.social_title')" :value="$article->social_title" maxlength="120" />
                     <x-form.field name="social_description" type="textarea" rows="2" :label="__('content.editor.social_description')" :value="$article->social_description" maxlength="300" />
+                    @php($mediaTopics = resolve(\App\Modules\Taxonomy\Contracts\MediaTopics::class))
+                    <fieldset class="mb-3" aria-describedby="f-media-topics-help">
+                        <legend class="form-label">{{ __('taxonomy.media_topics') }}</legend>
+                        @for ($i = 0; $i < 3; $i++)
+                            @php($invalid = $errors->has('media_topics.'.$i))
+                            <label class="visually-hidden" for="f-media-topic-{{ $i }}">{{ __('content.editor.media_topic_n', ['n' => $i + 1]) }}</label>
+                            <input id="f-media-topic-{{ $i }}" name="media_topics[{{ $i }}]" @class(['form-control', 'mb-2', 'is-invalid' => $invalid]) list="media-topics" autocomplete="off"
+                                   value="{{ old('media_topics.'.$i, $mediaTopics->display($article->media_topics[$i] ?? null)) }}" @if ($invalid) aria-invalid="true" aria-describedby="f-media-topic-{{ $i }}-error" @endif>
+                            @if ($invalid)<div class="invalid-feedback mb-2" id="f-media-topic-{{ $i }}-error">{{ $errors->first('media_topics.'.$i) }}</div>@endif
+                        @endfor
+                        <div class="form-text" id="f-media-topics-help">{{ __('taxonomy.media_topics_help') }}</div>
+                        <x-media-topic-list />
+                    </fieldset>
 
                     @if ($aiAssists !== [])
                         <section class="nf-panel__group" aria-labelledby="ai-assisted-title">

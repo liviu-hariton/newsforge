@@ -17,6 +17,7 @@ final readonly class ArticleMarkup
      * @param  list<string>  $images  absolute URLs, widest first
      * @param  list<string>  $keywords
      * @param  list<array{name: string, url: string|null}>  $trail  breadcrumbs, root first
+     * @param  list<array{name: string, uri: string}>  $subjects  IPTC Media Topics (about)
      * @param  array{start: CarbonImmutable|null, end: CarbonImmutable|null, updates: list<array{id: int, headline: string|null, body: string, published: CarbonImmutable}>}|null  $live
      */
     public function __construct(
@@ -39,5 +40,6 @@ final readonly class ArticleMarkup
         public ?string $sponsor = null,
         /** Live coverage: start, end and the latest posts (LiveBlogPosting). */
         public ?array $live = null,
+        public array $subjects = [],
     ) {}
 }

@@ -21,5 +21,7 @@ final readonly class TermData
         public ?int $parentId = null,
         /** Topics: a series runs in order. */
         public bool $isSeries = false,
+        /** Categories: the IPTC Media Topic code. */
+        public ?string $mediaTopic = null,
     ) {}
 }

@@ -12,6 +12,7 @@ use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Taxonomy\Api\CategoriesResource;
 use App\Modules\Taxonomy\Api\TagsResource;
 use App\Modules\Taxonomy\Api\TopicsResource;
+use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\TaxonomyImport;
@@ -23,6 +24,7 @@ use App\Modules\Taxonomy\Slugs\HandlerRegistry;
 use App\Modules\Taxonomy\Slugs\SlugPathCache;
 use App\Modules\Taxonomy\Slugs\UsageRegistry;
 use App\Modules\Taxonomy\Support\ImportedTerms;
+use App\Modules\Taxonomy\Support\IptcMediaTopics;
 use Illuminate\Contracts\Foundation\Application;
 use Override;
 
@@ -39,6 +41,7 @@ final class TaxonomyServiceProvider extends ModuleServiceProvider
         $this->app->singleton(SlugHandlers::class, HandlerRegistry::class);
         $this->app->singleton(TermUsages::class, UsageRegistry::class);
         $this->app->bind(Terms::class, EloquentTerms::class);
+        $this->app->singleton(MediaTopics::class, IptcMediaTopics::class);
         $this->app->bind(TaxonomyImport::class, ImportedTerms::class);
     }
 

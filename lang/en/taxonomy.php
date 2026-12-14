@@ -85,4 +85,9 @@ return [
         'empty_text' => 'A topic collects the stories of a running story (an election, a trial, the floods); a series puts them in order.',
         'search_placeholder' => 'Topic title',
     ],
+    'media_topic' => 'IPTC Media Topic',
+    'media_topic_help' => 'The subject news agencies use for this section. Type a word (elections, football) and pick one; stories in the section carry it in their structured data, the API and partner feeds. Blank: none.',
+    'media_topic_unknown' => 'Pick a topic from the list (it starts with medtop: and eight digits).',
+    'media_topics' => 'IPTC Media Topics',
+    'media_topics_help' => 'Up to three subjects of this story, besides its section’s. Type a word and pick one.',
 ];

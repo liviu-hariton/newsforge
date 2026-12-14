@@ -20,7 +20,7 @@ final readonly class SaveCategory
     ) {}
 
     /**
-     * @param  array{parent_id: int|null, name: array<string, string>, slug?: array<string, string|null>, description?: array<string, string|null>, seo_title?: array<string, string|null>, seo_description?: array<string, string|null>, position?: int, is_active?: bool}  $data
+     * @param  array{parent_id: int|null, name: array<string, string>, slug?: array<string, string|null>, description?: array<string, string|null>, seo_title?: array<string, string|null>, seo_description?: array<string, string|null>, position?: int, is_active?: bool, media_topic?: string|null}  $data
      */
     public function handle(Category $category, array $data): Category
     {
@@ -36,6 +36,7 @@ final readonly class SaveCategory
             Translations::fill($category, $data, ['name', 'description', 'seo_title', 'seo_description'], 'name');
             $category->position = $data['position'] ?? 0;
             $category->is_active = $data['is_active'] ?? true;
+            $category->media_topic = array_key_exists('media_topic', $data) ? $data['media_topic'] : $category->media_topic;
             $category->save();
 
             $this->slugs->handle($category);

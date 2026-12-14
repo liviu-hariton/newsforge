@@ -33,7 +33,7 @@ final readonly class SaveArticle
     ) {}
 
     /**
-     * @param  array{headline: string, subheadline?: string|null, standfirst?: string|null, body?: array<mixed>|null, slug?: string|null, genre?: string, genre_data?: array<string, mixed>, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, social_title?: string|null, social_description?: string|null, is_premium?: bool, locale?: string}  $data
+     * @param  array{headline: string, subheadline?: string|null, standfirst?: string|null, body?: array<mixed>|null, slug?: string|null, genre?: string, genre_data?: array<string, mixed>, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, social_title?: string|null, social_description?: string|null, media_topics?: list<string>, is_premium?: bool, locale?: string}  $data
      */
     public function handle(Article $article, array $data, ?int $userId = null): Article
     {
@@ -63,6 +63,7 @@ final readonly class SaveArticle
                 'social_title' => $data['social_title'] ?? null,
                 'social_description' => $data['social_description'] ?? null,
                 'is_premium' => $data['is_premium'] ?? false,
+                'media_topics' => array_key_exists('media_topics', $data) ? ($data['media_topics'] ?: null) : $article->media_topics,
                 'is_embargo' => $data['is_embargo'] ?? $article->is_embargo ?? false,
                 'unpublish_at' => array_key_exists('unpublish_at', $data) ? (is_string($data['unpublish_at']) && $data['unpublish_at'] !== '' ? CarbonImmutable::parse($data['unpublish_at'], config()->string('app.timezone')) : null) : $article->unpublish_at,
                 'updated_by' => $userId,

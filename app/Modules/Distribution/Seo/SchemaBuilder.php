@@ -63,6 +63,8 @@ final readonly class SchemaBuilder implements StructuredData
             'keywords' => $article->keywords === [] ? null : implode(', ', $article->keywords),
             'wordCount' => $article->wordCount > 0 ? $article->wordCount : null,
             'sponsor' => $article->sponsor === null ? null : ['@type' => 'Organization', 'name' => $article->sponsor],
+            // IPTC Media Topics, by their concept URIs.
+            'about' => $article->subjects === [] ? null : array_map(static fn (array $subject): array => ['@type' => 'Thing', 'name' => $subject['name'], 'sameAs' => $subject['uri']], $article->subjects),
         ]);
 
         if ($article->live !== null) {

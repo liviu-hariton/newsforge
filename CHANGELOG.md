@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **IPTC Media Topics**: categories and stories carry the subject codes news agencies use (the whole IPTC list, first two levels in Romanian); they go into structured data and the API.
 - **Headline tests**: test a second headline for a published story on the front pages; the story editor shows views, opens and how sure the difference is, and keeps the headline you choose.
 - **Gift links**: members send a link that opens one story behind the paywall in full, for 30 days and up to 100 opens; 10 links a month by default (Members → Paywall).
 - **Team chat** (Settings → Integrations): staff notifications also go to a Slack or Microsoft Teams channel, one message per event in the newsroom's language, for the kinds the channel is set to get.

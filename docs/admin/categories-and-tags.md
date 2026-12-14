@@ -11,8 +11,17 @@ Categories divide the site into sections and give them their addresses. A subcat
 - **Order**: lower numbers come first in menus.
 - **Active**: an inactive category is left out of menus and the site.
 - **Search engines**: a title and a description for results; blank uses the name.
+- **IPTC Media Topic**: the subject news agencies use for the section (politics and government, football, weather…). Type a word and pick from the list. See below.
 
 A category with subcategories, or with stories, cannot be deleted: move them first.
+
+## IPTC Media Topics
+
+[IPTC Media Topics](https://iptc.org/standards/media-topics/) are the subject codes news agencies and search engines share, about 1,100 of them in a tree (*politics and government › election*). Newsforge ships the whole list; the first two levels are in Romanian too, the deeper ones in English.
+
+Give each category a topic, and a story up to three of its own in the editor's **SEO** tab. A story's subjects are its own topics plus its section's (or, when the section has none, the nearest parent section's). They go into the story's structured data (`about`, by the topic's IPTC address), the [API](api.md) (`media_topics`) and the feeds for partners. Readers do not see them.
+
+The list is IPTC's, under the CC BY 4.0 licence; `scripts/iptc/media-topics.mjs` rebuilds it from IPTC's latest release.
 
 ## Tags
 

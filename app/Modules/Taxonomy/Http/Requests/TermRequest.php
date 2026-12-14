@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Taxonomy\Http\Requests;
 
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Tag;
@@ -45,6 +46,11 @@ final class TermRequest extends FormRequest
                 'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
                 'position' => ['nullable', 'integer', 'min:-9999', 'max:9999'],
                 'is_active' => ['boolean'],
+                'media_topic' => ['nullable', 'string', 'max:300', static function (string $attribute, mixed $value, Closure $fail): void {
+                    if (is_string($value) && trim($value) !== '' && resolve(MediaTopics::class)->parse($value) === null) {
+                        $fail(__('taxonomy.media_topic_unknown'));
+                    }
+                }],
             ];
         }
 
@@ -115,6 +121,7 @@ final class TermRequest extends FormRequest
             $data['parent_id'] = $this->filled('parent_id') ? $this->integer('parent_id') : null;
             $data['position'] = $this->integer('position');
             $data['is_active'] = $this->boolean('is_active');
+            $data['media_topic'] = resolve(MediaTopics::class)->parse($this->string('media_topic')->value());
         }
 
         if ($this->type() === Topic::TYPE) {

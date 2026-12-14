@@ -183,6 +183,7 @@ return [
                 'tags' => 'Tag names; new ones are made.',
                 'tag_ids' => 'Its tags.',
                 'topic_ids' => 'Its topics and series.',
+                'media_topics' => 'The story’s own IPTC Media Topics, as qcodes (medtop:20000574). Read-only; its section’s topic is not included.',
                 'author_ids' => 'Its authors, in order. On create: the key owner\'s author profile when left out.',
                 'authors' => 'Its authors: id, name, url.',
                 'lead_media_id' => 'The lead image (a media id).',

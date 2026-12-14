@@ -163,6 +163,7 @@ final readonly class EloquentTerms implements Terms
             seoDescription: $text($term, 'seo_description'),
             parentId: $term instanceof Category ? $term->parent_id : null,
             isSeries: $term instanceof Topic && $term->is_series,
+            mediaTopic: $term instanceof Category ? $term->media_topic : null,
         );
     }
 }

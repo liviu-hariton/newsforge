@@ -22,6 +22,8 @@
                             @endforeach
                         </x-form.field>
                         <x-form.translated name="slug" :label="__('taxonomy.slug')" :values="$category->getTranslations('slug')" class="font-monospace" :help="__('taxonomy.slug_help')" />
+                        <x-form.field name="media_topic" :label="__('taxonomy.media_topic')" :value="old('media_topic', resolve(\App\Modules\Taxonomy\Contracts\MediaTopics::class)->display($category->media_topic))" list="media-topics" autocomplete="off" :help="__('taxonomy.media_topic_help')" />
+                        <x-media-topic-list />
                         <x-form.translated name="description" type="textarea" rows="4" :label="__('taxonomy.description')" :values="$category->getTranslations('description')" :help="__('taxonomy.categories.description_help')" />
                         <div class="row">
                             <div class="col-sm-4">

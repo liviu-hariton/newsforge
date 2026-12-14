@@ -183,6 +183,7 @@ return [
                 'tags' => 'Numele etichetelor; cele noi se creează.',
                 'tag_ids' => 'Etichetele.',
                 'topic_ids' => 'Subiectele și seriile.',
+                'media_topics' => 'Subiectele IPTC (Media Topics) ale articolului, ca qcode (medtop:20000574). Doar citire; subiectul secțiunii nu este inclus.',
                 'author_ids' => 'Autorii, în ordine. La creare: profilul de autor al celui care a făcut cheia, dacă lipsește.',
                 'authors' => 'Autorii: id, name, url.',
                 'lead_media_id' => 'Imaginea principală (id-ul unei imagini).',
