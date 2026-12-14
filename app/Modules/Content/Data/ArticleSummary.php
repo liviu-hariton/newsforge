@@ -34,4 +34,10 @@ final readonly class ArticleSummary
         /** Live coverage running now: cards show the Live label. */
         public bool $isLive = false,
     ) {}
+
+    /** The same story under another headline and link (a front's headline test). */
+    public function withHeadline(string $headline, string $url): self
+    {
+        return clone ($this, ['headline' => $headline, 'url' => $url]);
+    }
 }

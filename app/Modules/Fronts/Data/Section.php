@@ -22,4 +22,14 @@ final readonly class Section
         public array $rail = [],
         public bool $isSeries = false,
     ) {}
+
+    /**
+     * The section with each story (and rail headline) passed through $map.
+     *
+     * @param  callable(ArticleSummary): ArticleSummary  $map
+     */
+    public function mapStories(callable $map): self
+    {
+        return clone ($this, ['stories' => array_values(array_map($map, $this->stories)), 'rail' => array_values(array_map($map, $this->rail))]);
+    }
 }

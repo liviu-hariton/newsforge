@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Headline tests**: test a second headline for a published story on the front pages; the story editor shows views, opens and how sure the difference is, and keeps the headline you choose.
 - **Gift links**: members send a link that opens one story behind the paywall in full, for 30 days and up to 100 opens; 10 links a month by default (Members → Paywall).
 - **Team chat** (Settings → Integrations): staff notifications also go to a Slack or Microsoft Teams channel, one message per event in the newsroom's language, for the kinds the channel is set to get.
 - **Account and security → Admin language**: each person chooses Romanian or English for the admin, and their e-mails and notifications follow. Without a choice, the admin uses the newsroom's main language, as before. Alerts the system writes (planning details, AI budget warnings, desk names) are written in each reader's language.

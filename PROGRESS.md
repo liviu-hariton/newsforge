@@ -84,7 +84,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
 - [ ] Web push, ActivityPub, reader questions, UGC submissions
 - [ ] Wire ingest, syndication, legal archive, IPTC Media Topics, podcasts
-- [ ] AI editing aids, translation, transcription, text-to-speech, headline tests
+- [ ] AI editing aids, translation, transcription, text-to-speech
 - [ ] C2PA preservation, group plans
 - [x] Gift links — done 2026-12-15 (members, N a month from Paywall settings, 30 days and 100 opens per link, outside the meter)
+- [x] Headline tests — done 2026-12-15 (story editor panel, A/B drawn per front view, clicks via `?ht=`, z-test confidence, keep B retitles without an update note)
 - [x] Slack/Teams notifications — done 2026-12-15 (Team chat driver family: Slack incoming webhook, Teams Workflows webhook with an Adaptive Card; each chat chooses its alert kinds)

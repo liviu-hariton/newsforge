@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Fronts;
 
 use App\Enums\Permission;
+use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\Fronts\Contracts\SiteChrome;
+use App\Modules\Fronts\Http\Middleware\CountHeadlineClick;
+use App\Modules\Fronts\Panels\HeadlineTestPanel;
 use App\Modules\Fronts\Public\HomePage;
 use App\Modules\Fronts\Public\TermPage;
 use App\Modules\Fronts\Support\EloquentSiteChrome;
@@ -14,6 +17,7 @@ use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\Terms;
+use Illuminate\Routing\Router;
 use Override;
 
 /**
@@ -33,6 +37,10 @@ final class FrontsServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
+
+        // Headline tests: the story opened from a tested headline counts the click.
+        $this->app->make(Router::class)->pushMiddlewareToGroup('web', CountHeadlineClick::class);
+        $this->app->make(EditorPanels::class)->add(HeadlineTestPanel::class);
 
         $handlers = $this->app->make(SlugHandlers::class);
         $handlers->register(SlugHandlers::HOME, HomePage::class);

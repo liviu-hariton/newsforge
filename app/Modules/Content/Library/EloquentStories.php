@@ -5,17 +5,21 @@ declare(strict_types=1);
 namespace App\Modules\Content\Library;
 
 use App\Models\User;
+use App\Modules\Content\Actions\RecordRevision;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Contracts\Stories;
+use App\Modules\Content\Data\ArticleEdited;
 use App\Modules\Content\Data\ArticleStatus;
+use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Content\Data\StoryData;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
+use App\Support\Romanian;
 
 final readonly class EloquentStories implements Stories
 {
-    public function __construct(private SaveArticle $save) {}
+    public function __construct(private SaveArticle $save, private RecordRevision $revisions) {}
 
     public function find(int $id): ?StoryData
     {
@@ -59,6 +63,29 @@ final readonly class EloquentStories implements Stories
         ], $createdBy);
 
         return $article->id;
+    }
+
+    public function retitle(int $id, string $headline, int $userId, string $reason): bool
+    {
+        $article = Article::query()->find($id);
+
+        if (! $article instanceof Article) {
+            return false;
+        }
+
+        $before = $article->headline;
+        $article->forceFill(['headline' => Romanian::commas(trim($headline)), 'updated_by' => $userId])->save();
+        $this->revisions->handle($article, $userId, $reason);
+        activity('content')->causedBy(User::query()->find($userId))->performedOn($article)
+            ->withProperties(['from' => $before, 'to' => $article->headline, 'reason' => $reason])->log('changed the headline');
+
+        if ($article->isPublished()) {
+            event(new ArticleEdited($article->id, $article->locale));
+        }
+
+        event(new StoryContentChanged($article->id, $userId));
+
+        return true;
     }
 
     public function canEdit(User $user, int $id): bool

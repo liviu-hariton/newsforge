@@ -9,6 +9,7 @@ use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleSummary;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Support\FrontBuilder;
+use App\Modules\Fronts\Support\HeadlineTests;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
@@ -32,6 +33,7 @@ final readonly class TermPage implements SlugHandler
         private Terms $terms,
         private Articles $articles,
         private FrontBuilder $fronts,
+        private HeadlineTests $headlines,
         private MediaLibrary $media,
         private SlugRegistry $slugs,
         private StructuredData $schema,
@@ -76,7 +78,7 @@ final readonly class TermPage implements SlugHandler
             'intro' => $page === 1 ? $term->description : null,
             'trail' => $trail,
             'jsonLd' => $this->schema->collection($term->name, $canonical, $term->description, array_map(static fn (TermData $t): array => ['name' => $t->name, 'url' => $t->url], array_slice($trail, 0, -1))),
-            'sections' => $front['sections'],
+            'sections' => $this->headlines->apply($front['sections'], $request),
             'media' => $front['media'] + $this->media->many(array_values(array_filter(array_map(static fn (ArticleSummary $s): ?int => $s->leadMediaId, $list))), $locale),
             'list' => $list,
             'numbered' => $term->isSeries,

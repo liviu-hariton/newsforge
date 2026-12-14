@@ -9,6 +9,7 @@ use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Models\Front;
 use App\Modules\Fronts\Support\FrontBuilder;
+use App\Modules\Fronts\Support\HeadlineTests;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
@@ -24,6 +25,7 @@ final readonly class HomePage implements SlugHandler
 {
     public function __construct(
         private FrontBuilder $fronts,
+        private HeadlineTests $headlines,
         private Articles $articles,
         private Newsroom $newsroom,
         private Editions $editions,
@@ -53,7 +55,7 @@ final readonly class HomePage implements SlugHandler
             'alternates' => $homes,
             'heading' => null,
             'intro' => null,
-            'sections' => $front['sections'],
+            'sections' => $this->headlines->apply($front['sections'], $request),
             'media' => $front['media'],
             'list' => [],
             'page' => 1,

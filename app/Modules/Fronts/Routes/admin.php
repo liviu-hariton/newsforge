@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Permission;
 use App\Modules\Fronts\Http\Controllers\BannerController;
 use App\Modules\Fronts\Http\Controllers\FrontController;
+use App\Modules\Fronts\Http\Controllers\HeadlineTestController;
 use App\Modules\Fronts\Http\Controllers\MenuController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,9 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class, 'can:'.Permission::Fr
         Route::post('slots/{slot}/move', [FrontController::class, 'moveSlot'])->name('slots.move');
         Route::delete('slots/{slot}', [FrontController::class, 'deleteSlot'])->name('slots.destroy');
         Route::delete('{front}', [FrontController::class, 'reset'])->name('reset');
+
+        Route::post('headline-tests/{article}', [HeadlineTestController::class, 'start'])->whereNumber('article')->name('headline-tests.start');
+        Route::post('headline-tests/{test}/end', [HeadlineTestController::class, 'end'])->name('headline-tests.end');
 
         Route::get('banners', [BannerController::class, 'index'])->name('banners.index');
         Route::post('banners', [BannerController::class, 'store'])->name('banners.store');
