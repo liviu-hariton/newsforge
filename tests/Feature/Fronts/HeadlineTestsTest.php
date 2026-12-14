@@ -67,6 +67,13 @@ it('is for people who arrange the fronts, and only on published stories', functi
     $this->actingAs(adminUser(SystemRole::DeskEditor))->post(route('admin.fronts.headline-tests.start', $story->id), ['headline_b' => $story->headline])
         ->assertSessionHasErrorsIn('headlineTest', 'headline_b');
     expect(HeadlineTest::query()->count())->toBe(0);
+
+    // Arranging the fronts without the right to edit the story is not enough to change its headline.
+    $arranger = adminUser(null, [Permission::FrontsManage]);
+    $this->actingAs($arranger)->post(route('admin.fronts.headline-tests.start', $story->id), ['headline_b' => 'Alt titlu'])->assertForbidden();
+    $test = HeadlineTest::query()->create(['article_id' => $story->id, 'headline_a' => $story->headline, 'headline_b' => 'Alt titlu']);
+    $this->actingAs($arranger)->post(route('admin.fronts.headline-tests.end', $test), ['keep' => 'b'])->assertForbidden();
+    expect(Article::query()->findOrFail($story->id)->headline)->toBe($story->headline);
 });
 
 it('says how sure a difference is only once both headlines have enough views', function (): void {

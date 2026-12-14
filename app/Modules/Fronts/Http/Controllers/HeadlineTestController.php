@@ -23,18 +23,20 @@ final readonly class HeadlineTestController
     {
         $story = $this->stories->find($article);
         abort_unless($story instanceof StoryData && $story->status === ArticleStatus::Published, 404);
+        // Arranging the fronts is not enough: a test may end up changing the story's headline.
+        $user = $request->user();
+        abort_unless($user instanceof User && $this->stories->canEdit($user, $story->id), 403);
 
         $request->validateWithBag('headlineTest', [
             'headline_b' => ['required', 'string', 'max:300', Rule::notIn([$story->headline])],
         ]);
 
-        $user = $request->user();
         HeadlineTest::query()->firstOrCreate(['article_id' => $story->id, 'ended_at' => null], [
             'headline_a' => $story->headline,
             'headline_b' => Romanian::commas(trim($request->string('headline_b')->toString())),
-            'started_by' => $user instanceof User ? $user->id : null,
+            'started_by' => $user->id,
         ]);
-        activity('fronts')->causedBy($user instanceof User ? $user : null)->withProperties(['article_id' => $story->id])->log('started a headline test');
+        activity('fronts')->causedBy($user)->withProperties(['article_id' => $story->id])->log('started a headline test');
 
         return to_route('admin.content.articles.edit', $story->id)->with('status', __('fronts.headline_test.started'));
     }
@@ -48,6 +50,8 @@ final readonly class HeadlineTestController
         abort_unless($user instanceof User, 403);
 
         if ($keep === 'b') {
+            $story = $this->stories->find($test->article_id);
+            abort_unless($story instanceof StoryData && $story->status === ArticleStatus::Published && $this->stories->canEdit($user, $story->id), 403);
             $this->stories->retitle($test->article_id, $test->headline_b, $user->id, (string) __('fronts.headline_test.revision'));
         }
 

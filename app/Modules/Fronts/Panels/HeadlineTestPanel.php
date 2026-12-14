@@ -54,6 +54,6 @@ final readonly class HeadlineTestPanel implements EditorPanel
     {
         $story = $this->stories->find($articleId);
 
-        return $user->can(Permission::FrontsManage->value) && $story instanceof StoryData && $story->status === ArticleStatus::Published;
+        return $user->can(Permission::FrontsManage->value) && $story instanceof StoryData && $story->status === ArticleStatus::Published && $this->stories->canEdit($user, $articleId);
     }
 }
