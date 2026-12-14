@@ -2,7 +2,7 @@
 
 **Setări → Integrări** (Settings → Integrations) is where the newsroom connects the outside services it sends email, takes payments, issues invoices and uses AI through. It needs *Change the newsroom settings*; a service's page asks for your password again before it shows or changes credentials.
 
-Each service is listed under its kind (email and newsletters, online payments, invoicing, push notifications, AI, text to speech, transcription, wire feeds, advertising, social networks) with its state: **Pornit** (on), **Oprit** (off), **Implicit** (default) and **Mod test** (test mode). A kind appears once Newsforge has a service for it.
+Each service is listed under its kind (email and newsletters, online payments, invoicing, push notifications, AI, text to speech, transcription, wire feeds, advertising, social networks, team chat) with its state: **Pornit** (on), **Oprit** (off), **Implicit** (default) and **Mod test** (test mode). A kind appears once Newsforge has a service for it.
 
 On a service's page:
 

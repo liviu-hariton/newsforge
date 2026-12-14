@@ -646,7 +646,7 @@ return [
     'integrations' => [
         'title' => 'Integrations',
         'intro' => 'The outside services the newsroom uses to send email, take payments, issue invoices and use AI. Credentials are kept encrypted and never shown again after saving. A service switched off stays available for what already used it (refunds, delivery states).',
-        'families' => ['mail' => 'Email and newsletters', 'payment' => 'Online payments', 'invoice' => 'Invoicing', 'push' => 'Push notifications', 'ai' => 'AI', 'tts' => 'Text to speech', 'transcription' => 'Transcription', 'wire' => 'Wire feeds', 'ads' => 'Advertising', 'social' => 'Social networks', 'signin' => 'Reader sign-in'],
+        'families' => ['mail' => 'Email and newsletters', 'payment' => 'Online payments', 'invoice' => 'Invoicing', 'push' => 'Push notifications', 'ai' => 'AI', 'tts' => 'Text to speech', 'transcription' => 'Transcription', 'wire' => 'Wire feeds', 'ads' => 'Advertising', 'social' => 'Social networks', 'chat' => 'Team chat', 'signin' => 'Reader sign-in'],
         'family_help' => [
             'mail' => 'Emails to readers and newsletters.',
             'payment' => 'Memberships, donations and paid listings.',
@@ -658,6 +658,7 @@ return [
             'wire' => 'Agency copy to rewrite.',
             'ads' => 'Ad servers.',
             'social' => 'Posts on the newsroom’s accounts.',
+            'chat' => 'Staff alerts in the newsroom’s Slack or Microsoft Teams channel.',
             'signin' => 'Readers sign in with Google, Facebook or X.',
         ],
         'none' => 'No services available yet.',
@@ -688,6 +689,16 @@ return [
         'report' => 'Connection test',
         'report_passed' => 'The connection works.',
         'report_failed' => 'The connection does not work. Check the credentials.',
+    ],
+    'chat' => [
+        'fields' => ['webhook_url' => 'Webhook address'],
+        'help' => ['webhook_url' => 'Slack: an incoming webhook (https://hooks.slack.com/services/…). Teams: a Workflows webhook from “Post to a channel when a webhook request is received”. Whoever has this address can post to the channel, so it is stored encrypted. Then tick the alerts the channel gets.'],
+        'steps' => ['address' => 'The address is an https webhook of this service', 'post' => 'The channel took a test message'],
+        'test_label' => 'Test',
+        'test_title' => 'Newsforge is connected to this channel',
+        'test_body' => 'The alerts ticked in Settings → Integrations arrive here.',
+        'types' => ['assigned' => 'Story assigned', 'signoff_requested' => 'Waiting for sign-off', 'sent_back' => 'Sent back to the writer', 'ready' => 'Ready to publish', 'editing_taken' => 'Editing taken over', 'ai_budget' => 'AI budget nearly used'],
+        'by' => 'by :name',
     ],
     'alerts' => [
         'title' => 'Notifications',

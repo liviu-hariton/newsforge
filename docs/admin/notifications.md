@@ -11,6 +11,7 @@ The bell at the top of the admin tells you when something needs you. The red num
 | **A story was sent back to you** | The story's writers, with the note explaining why |
 | **A story is ready to publish** | The desk editors, when the last sign-off is given |
 | **Someone took over editing** | The person who was editing, when a colleague takes over |
+| **An AI feature is close to its monthly budget** | The people who manage AI, at 80% of a feature's monthly budget |
 
 Nobody is notified about their own action.
 
@@ -23,3 +24,13 @@ Nobody is notified about their own action.
 - **Browser**: a desktop notification while the admin is open in another tab. Press **Allow notifications** once so the browser may show them. This needs Reverb running; without it the bell still updates when you open it.
 
 Notifications that go out by e-mail are sent in the background, so a slow mail server never holds up saving or publishing.
+
+## In Slack or Microsoft Teams
+
+The newsroom can also post notifications to a team chat channel: **Settings → Integrations → Team chat**.
+
+1. In Slack, add an *incoming webhook* to the channel. In Microsoft Teams, open the channel's **Workflows** and choose *Post to a channel when a webhook request is received*.
+2. Copy the webhook address into **Slack** or **Microsoft Teams** in Newsforge, switch it on and tick the notifications the channel gets (for example *Waiting for sign-off* and *Ready to publish*).
+3. **Test the connection**: a test message arrives in the channel.
+
+The channel gets one message per event, in the newsroom's main language, with the headline, the details and a button to open the story, whoever the notification is for. Ticking a kind for the channel changes nothing for the people who get it in the admin. The webhook address is stored encrypted: anyone who has it can post to the channel.

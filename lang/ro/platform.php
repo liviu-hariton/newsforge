@@ -646,7 +646,7 @@ return [
     'integrations' => [
         'title' => 'Integrări',
         'intro' => 'Serviciile externe prin care redacția trimite emailuri, încasează abonamente, emite facturi și folosește AI. Datele de acces se păstrează criptat și nu se mai afișează după salvare. Un serviciu oprit rămâne disponibil pentru ce l-a folosit deja (rambursări, stări de livrare).',
-        'families' => ['mail' => 'Email și newslettere', 'payment' => 'Plăți online', 'invoice' => 'Facturare', 'push' => 'Notificări push', 'ai' => 'AI', 'tts' => 'Text în vorbire', 'transcription' => 'Transcriere', 'wire' => 'Fluxuri de agenție', 'ads' => 'Publicitate', 'social' => 'Rețele sociale', 'signin' => 'Autentificare cititori'],
+        'families' => ['mail' => 'Email și newslettere', 'payment' => 'Plăți online', 'invoice' => 'Facturare', 'push' => 'Notificări push', 'ai' => 'AI', 'tts' => 'Text în vorbire', 'transcription' => 'Transcriere', 'wire' => 'Fluxuri de agenție', 'ads' => 'Publicitate', 'social' => 'Rețele sociale', 'chat' => 'Chat de echipă', 'signin' => 'Autentificare cititori'],
         'family_help' => [
             'mail' => 'Emailuri către cititori și newslettere.',
             'payment' => 'Abonamente, donații și anunțuri plătite.',
@@ -658,6 +658,7 @@ return [
             'wire' => 'Știri de la agenții, de rescris.',
             'ads' => 'Servere de reclame.',
             'social' => 'Postări pe conturile redacției.',
+            'chat' => 'Alertele redacției în canalul de Slack sau Microsoft Teams.',
             'signin' => 'Cititorii intră în cont cu Google, Facebook sau X.',
         ],
         'none' => 'Niciun serviciu disponibil încă.',
@@ -688,6 +689,16 @@ return [
         'report' => 'Testul conexiunii',
         'report_passed' => 'Conexiunea funcționează.',
         'report_failed' => 'Conexiunea nu funcționează. Verifică datele de acces.',
+    ],
+    'chat' => [
+        'fields' => ['webhook_url' => 'Adresa webhook'],
+        'help' => ['webhook_url' => 'Slack: un incoming webhook (https://hooks.slack.com/services/…). Teams: un webhook din Workflows, „Post to a channel when a webhook request is received”. Oricine are adresa poate scrie în canal, așa că o păstrăm criptată. Apoi bifează alertele pe care le primește canalul.'],
+        'steps' => ['address' => 'Adresa este un webhook https al acestui serviciu', 'post' => 'Canalul a primit un mesaj de test'],
+        'test_label' => 'Test',
+        'test_title' => 'Newsforge este conectat la acest canal',
+        'test_body' => 'Alertele bifate în Setări → Integrări ajung aici.',
+        'types' => ['assigned' => 'Articol repartizat', 'signoff_requested' => 'Așteaptă aprobarea', 'sent_back' => 'Trimis înapoi autorului', 'ready' => 'Gata de publicare', 'editing_taken' => 'Editare preluată', 'ai_budget' => 'Buget AI aproape consumat'],
+        'by' => 'de :name',
     ],
     'alerts' => [
         'title' => 'Notificări',

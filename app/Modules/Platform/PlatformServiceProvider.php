@@ -7,6 +7,10 @@ namespace App\Modules\Platform;
 use App\Enums\Permission;
 use App\Models\User;
 use App\Modules\ModuleServiceProvider;
+use App\Modules\Platform\Chat\ChatAlerts;
+use App\Modules\Platform\Chat\DemoChat;
+use App\Modules\Platform\Chat\SlackChat;
+use App\Modules\Platform\Chat\TeamsChat;
 use App\Modules\Platform\Consent\CookieConsent;
 use App\Modules\Platform\Console\CheckEnvironmentCommand;
 use App\Modules\Platform\Console\FetchRatesCommand;
@@ -34,6 +38,10 @@ use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Currency\DatabaseExchangeRates;
 use App\Modules\Platform\Dashboard\DashboardRegistry;
 use App\Modules\Platform\Dashboard\PlatformAlerts;
+use App\Modules\Platform\Data\AlertType;
+use App\Modules\Platform\Data\CredentialField;
+use App\Modules\Platform\Data\DriverDefinition;
+use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -132,6 +140,15 @@ final class PlatformServiceProvider extends ModuleServiceProvider
             label: 'platform.scheduler.tasks.prune_runs.label',
             help: 'platform.scheduler.tasks.prune_runs.help',
         ));
+        // Staff alerts in the newsroom's Slack or Teams channel; each chat picks the kinds it gets.
+        $alertSwitches = array_map(static fn (AlertType $type): CredentialField => CredentialField::switch(ChatAlerts::field($type), 'platform.chat.types.'.$type->value), AlertType::cases());
+        $chatFields = [CredentialField::secret('webhook_url', 'platform.chat.fields.webhook_url', help: 'platform.chat.help.webhook_url'), ...$alertSwitches];
+
+        $drivers = $this->app->make(Drivers::class);
+        $drivers->register(new DriverDefinition(DriverFamily::Chat, DemoChat::KEY, 'Demo', DemoChat::class, $alertSwitches, demo: true));
+        $drivers->register(new DriverDefinition(DriverFamily::Chat, SlackChat::KEY, 'Slack', SlackChat::class, $chatFields));
+        $drivers->register(new DriverDefinition(DriverFamily::Chat, TeamsChat::KEY, 'Microsoft Teams', TeamsChat::class, $chatFields));
+
         $settings = $this->app->make(SettingsSections::class);
         $settings->add(new SettingsSection('platform.settings.newsroom', 'platform.settings.newsroom_text', 'admin.settings.newsroom.edit', 'news', Permission::SettingsManage->value, 5));
         $settings->add(new SettingsSection('platform.settings.languages', 'platform.settings.languages_text', 'admin.settings.languages.edit', 'world', Permission::SettingsManage->value, 7));

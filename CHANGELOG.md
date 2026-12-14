@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Team chat** (Settings → Integrations): staff notifications also go to a Slack or Microsoft Teams channel, one message per event in the newsroom's language, for the kinds the channel is set to get.
 - **Account and security → Admin language**: each person chooses Romanian or English for the admin, and their e-mails and notifications follow. Without a choice, the admin uses the newsroom's main language, as before. Alerts the system writes (planning details, AI budget warnings, desk names) are written in each reader's language.
 
 ## [1.0.0] - 2026-12-13

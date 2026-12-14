@@ -21,6 +21,8 @@ enum DriverFamily: string
     case WireIngest = 'wire';
     case Ads = 'ads';
     case Social = 'social';
+    /** Staff alerts in the newsroom's Slack or Microsoft Teams channel. */
+    case Chat = 'chat';
     /** Readers signing in with Google, Facebook or X (Audience module). */
     case SignIn = 'signin';
 

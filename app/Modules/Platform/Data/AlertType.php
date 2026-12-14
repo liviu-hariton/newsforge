@@ -26,6 +26,14 @@ enum AlertType: string
         return is_string($label) ? $label : $this->value;
     }
 
+    /** The neutral name, for a channel many people read (team chat). */
+    public function channelLabel(): string
+    {
+        $label = __('platform.chat.types.'.$this->value);
+
+        return is_string($label) ? $label : $this->value;
+    }
+
     public function mailByDefault(): bool
     {
         return in_array($this, [self::Assigned, self::SignoffRequested, self::SentBack, self::AiBudget], true);
