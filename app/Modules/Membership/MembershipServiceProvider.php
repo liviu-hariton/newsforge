@@ -7,10 +7,12 @@ namespace App\Modules\Membership;
 use App\Enums\Permission;
 use App\Models\User;
 use App\Modules\Membership\Access\Crawlers;
+use App\Modules\Membership\Access\DatabaseGiftLinks;
 use App\Modules\Membership\Access\MembershipAccessPolicy;
 use App\Modules\Membership\Console\RenewDonationsCommand;
 use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\GiftLinks;
 use App\Modules\Membership\Contracts\Invoiceables;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
@@ -65,6 +67,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->scoped(AccessPolicy::class, MembershipAccessPolicy::class);
+        $this->app->scoped(GiftLinks::class, DatabaseGiftLinks::class);
         $this->app->scoped(Crawlers::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
         $this->app->singleton(Invoiceables::class, InvoiceableRegistry::class);

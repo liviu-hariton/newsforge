@@ -14,6 +14,7 @@
                         <x-form.field name="registration_after" type="number" min="0" max="100" :label="__('membership.admin.registration_after')" :value="$settings->registration_after" :help="__('membership.admin.registration_after_help')" />
                         <x-form.field name="meter_limit" type="number" min="0" max="100" :label="__('membership.admin.meter_limit')" :value="$settings->meter_limit" :help="__('membership.admin.meter_limit_help')" />
                         <x-form.field name="teaser_blocks" type="number" min="1" max="10" :label="__('membership.admin.teaser_blocks')" :value="$settings->teaser_blocks" />
+                        <x-form.field name="gift_links_per_month" type="number" min="0" max="100" :label="__('membership.admin.gift_links')" :value="$settings->gift_links_per_month" :help="__('membership.admin.gift_links_help')" />
                     </div>
                 </section>
             </div>

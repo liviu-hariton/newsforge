@@ -38,10 +38,20 @@ Permissions: *Manage membership plans and payment retries* (the audience manager
 - **Paragraphs before the paywall**: how much of a gated story everyone sees.
 - **Sections always free** are never counted (members-only stories in them stay members-only).
 - **Groups that read everything**: readers in these [reader groups](reader-accounts.md#groups), such as a school by its e-mail domain, read like members.
+- **Gift links a member may send a month** (10 unless you change it; 0 turns gift links off). See below.
 
 A story read once stays open for the rest of the month. Signed-in readers are counted on the server; readers without an account by a cookie holding only the ids of the stories they opened, signed so it cannot be changed, and kept only to the end of the month.
 
 Search engines verified by their published method (reverse DNS to googlebot.com or search.msn.com, then forward DNS back to the same address) read gated stories in full, and the page's structured data marks them as not free (`isAccessibleForFree` with the gated part), as Google asks of paywalled sites. A crawler that only claims to be one gets what any reader gets.
+
+## Gift links
+
+Under a story that is behind the paywall for someone, a signed-in member sees **Give this story**. *Create a gift link* gives them the story's address with a gift code (`?gift=…`) to send to anyone. Whoever opens it reads the whole story without an account and without using up their free stories, with a line saying a member gave it to them and a link to join.
+
+- A link opens only that story, for 30 days and at most 100 times, so a link posted publicly does not open the story for everyone.
+- Asking again for the same story gives the same link while it works; each new story uses one of the month's links. The count starts again on the first of the month.
+- Readers who are not members, and members of groups that read everything without a membership, see no gift box.
+- Links are stored with their reader; deleting a reader account deletes its links.
 
 ## Invoices
 

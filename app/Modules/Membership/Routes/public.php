@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Membership\Http\Controllers\AccountController;
 use App\Modules\Membership\Http\Controllers\DonateController;
 use App\Modules\Membership\Http\Controllers\DonationController;
+use App\Modules\Membership\Http\Controllers\GiftController;
 use App\Modules\Membership\Http\Controllers\JoinController;
 use App\Modules\Membership\Support\MembershipPages;
 use Illuminate\Support\Facades\Route;
@@ -42,4 +43,9 @@ Route::middleware('web')->group(static function (): void {
     Route::get('donations/{donation}/{hash}', [DonationController::class, 'show'])->where(['donation' => '[0-9]+', 'hash' => '[a-f0-9]{64}'])->middleware('throttle:30,1,donation')->name('membership.donation.manage');
     Route::post('donations/{donation}/{hash}', [DonationController::class, 'stop'])->where(['donation' => '[0-9]+', 'hash' => '[a-f0-9]{64}'])->middleware('throttle:30,1,donation')->name('membership.donation.stop');
     Route::post('donations/link', [DonationController::class, 'link'])->middleware('throttle:5,10,donation-link')->name('membership.donation.link');
+});
+
+// A member's gift link to the story they are reading (the link itself is the story's address with ?gift=).
+Route::middleware(['web', 'reader.accounts'])->group(static function (): void {
+    Route::post('gift-links/{article}', [GiftController::class, 'store'])->whereNumber('article')->middleware('throttle:20,1,gift')->name('membership.gift');
 });

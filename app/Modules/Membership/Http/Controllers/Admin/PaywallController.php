@@ -25,6 +25,7 @@ final class PaywallController
     {
         $request->validate([
             'meter_limit' => ['required', 'integer', 'between:0,100'],
+            'gift_links_per_month' => ['required', 'integer', 'between:0,100'],
             'registration_after' => ['required', 'integer', 'between:0,100'],
             'teaser_blocks' => ['required', 'integer', 'between:1,10'],
             'free_category_ids' => ['array'],
@@ -35,6 +36,7 @@ final class PaywallController
         $ids = static fn (string $key): array => array_values(array_unique(array_map(static fn (mixed $v): int => is_numeric($v) ? (int) $v : 0, (array) $request->input($key, []))));
 
         $settings->meter_limit = $request->integer('meter_limit');
+        $settings->gift_links_per_month = $request->integer('gift_links_per_month');
         $settings->registration_after = $request->integer('registration_after');
         $settings->teaser_blocks = $request->integer('teaser_blocks');
         $settings->free_category_ids = $ids('free_category_ids');
@@ -42,7 +44,7 @@ final class PaywallController
         $settings->save();
 
         $user = $request->user();
-        activity('membership')->causedBy($user instanceof User ? $user : null)->withProperties(['meter_limit' => $settings->meter_limit, 'registration_after' => $settings->registration_after])->log('changed the paywall');
+        activity('membership')->causedBy($user instanceof User ? $user : null)->withProperties(['meter_limit' => $settings->meter_limit, 'registration_after' => $settings->registration_after, 'gift_links_per_month' => $settings->gift_links_per_month])->log('changed the paywall');
 
         return back()->with('status', __('membership.admin.settings_saved'));
     }

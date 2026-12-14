@@ -8,6 +8,7 @@ use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderGroups;
 use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Membership\Contracts\AccessPolicy;
+use App\Modules\Membership\Contracts\GiftLinks;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Data\AccessDecision;
 use App\Modules\Membership\Data\ArticleAccess;
@@ -23,7 +24,8 @@ use Symfony\Component\HttpFoundation\Response;
  * free, unless the newsroom set a registration wall (a free account after N
  * stories a month) or a meter (N free stories a month, then the membership
  * ask); free sections are never metered. Decided on the server: what is not
- * shown never reaches the browser.
+ * shown never reaches the browser. A member's gift link opens one story in
+ * full for whoever has it.
  */
 final readonly class MembershipAccessPolicy implements AccessPolicy
 {
@@ -34,6 +36,7 @@ final readonly class MembershipAccessPolicy implements AccessPolicy
         private Memberships $memberships,
         private Meter $meter,
         private Crawlers $crawlers,
+        private GiftLinks $gifts,
     ) {}
 
     public function decide(?Request $request, ArticleAccess $article): AccessDecision
@@ -42,6 +45,13 @@ final readonly class MembershipAccessPolicy implements AccessPolicy
 
         if ($this->readsEverything($reader) || $this->crawlers->verified($request)) {
             return AccessDecision::full();
+        }
+
+        // A member's gift link opens this one story, outside the meter.
+        $gift = $request instanceof Request ? $request->query('gift') : null;
+
+        if (is_string($gift) && $this->gated($article) && $this->gifts->open($gift, $article->articleId)) {
+            return new AccessDecision(true, 0, AccessDecision::GIFT);
         }
 
         $teaser = max(1, $this->settings->teaser_blocks);

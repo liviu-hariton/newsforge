@@ -52,6 +52,26 @@ for (const figure of document.querySelectorAll('[data-nf-embed]')) {
     }
 }
 
+// Gift links: a copy button where the clipboard is available; the field stays selectable without it.
+for (const button of document.querySelectorAll('[data-nf-copy]')) {
+    const field = document.querySelector(button.dataset.nfCopy);
+    if (!field || !navigator.clipboard) {
+        continue;
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(field.value);
+        const label = button.textContent;
+        button.textContent = button.dataset.copied ?? label;
+        setTimeout(() => { button.textContent = label; }, 2000);
+    });
+}
+
+for (const field of document.querySelectorAll('[data-nf-select]')) {
+    field.addEventListener('focus', () => field.select());
+}
+
 // Live coverage: loaded only on live pages.
 const live = document.querySelector('[data-nf-live]');
 

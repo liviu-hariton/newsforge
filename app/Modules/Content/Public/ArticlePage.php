@@ -114,6 +114,7 @@ final readonly class ArticlePage implements SlugHandler
             'translations' => $this->translations($article),
             'related' => $categoryIds === [] ? [] : $this->articles->query(new ArticleQuery(locale: $locale, categoryIds: $categoryIds, excludeIds: [$article->id], limit: 3)),
             'canonical' => $canonical,
+            'gated' => $this->access->gated($access),
             'preferredSources' => $this->preferred->url(),
             'correctionsUrl' => $this->pages->correctionsUrl($locale),
             'live' => $live,

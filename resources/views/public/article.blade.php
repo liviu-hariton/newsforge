@@ -62,6 +62,8 @@
             </div>
 
             @if ($decision->full)
+                @if ($decision->reason === \App\Modules\Membership\Data\AccessDecision::GIFT)<x-gift-received />@endif
+                <x-gift-story :article-id="$article->id" :gated="$gated" :url="$canonical" />
                 <x-meter-count :decision="$decision" />
                 @if ($decision->remaining() === null || $decision->remaining() > 2)<x-prompt-box :category-id="$article->category_id" />@endif
             @else

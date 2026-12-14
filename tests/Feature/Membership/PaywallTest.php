@@ -119,7 +119,7 @@ it('gives verified search crawlers the whole story, with the markup saying it is
 it('sets the paywall rules in the admin', function (): void {
     $manager = adminUser(SystemRole::AudienceManager);
     $this->actingAs($manager)->get(route('admin.membership.paywall'))->assertOk();
-    $this->actingAs($manager)->put(route('admin.membership.paywall.update'), ['meter_limit' => 5, 'registration_after' => 2, 'teaser_blocks' => 2])->assertSessionHasNoErrors();
+    $this->actingAs($manager)->put(route('admin.membership.paywall.update'), ['meter_limit' => 5, 'registration_after' => 2, 'teaser_blocks' => 2, 'gift_links_per_month' => 4])->assertSessionHasNoErrors();
 
     expect(resolve(PaywallSettings::class)->meter_limit)->toBe(5);
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.membership.paywall'))->assertForbidden();

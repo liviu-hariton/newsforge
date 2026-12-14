@@ -28,6 +28,9 @@ final class PaywallSettings extends Settings
     /** @var list<int> reader groups whose members read everything */
     public array $access_group_ids = [];
 
+    /** Gift links each member may send a month; 0: no gift links. */
+    public int $gift_links_per_month = 10;
+
     public static function group(): string
     {
         return 'paywall';

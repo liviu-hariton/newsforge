@@ -16,6 +16,9 @@ final readonly class AccessDecision
 
     public const string REGISTRATION = 'registration';
 
+    /** Opened in full through a member's gift link. */
+    public const string GIFT = 'gift';
+
     public function __construct(
         public bool $full,
         public int $teaserBlocks = 0,
