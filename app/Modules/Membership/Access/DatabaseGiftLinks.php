@@ -11,6 +11,7 @@ use App\Modules\Membership\Data\MembershipView;
 use App\Modules\Membership\Models\GiftLink;
 use App\Modules\Membership\Settings\PaywallSettings;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 final readonly class DatabaseGiftLinks implements GiftLinks
@@ -36,6 +37,32 @@ final readonly class DatabaseGiftLinks implements GiftLinks
 
     public function give(int $readerId, int $articleId): ?string
     {
+        // One gift at a time per reader, so two requests at once cannot both pass the monthly count.
+        $token = Cache::lock('gift-links:'.$readerId, 10)->block(5, fn (): ?string => $this->giveNow($readerId, $articleId));
+
+        return is_string($token) ? $token : null;
+    }
+
+    public function sent(int $readerId, int $articleId): ?string
+    {
+        $link = GiftLink::query()->where('reader_id', $readerId)->where('article_id', $articleId)
+            ->where('expires_at', '>', now())->where('opens', '<', self::MAX_OPENS)->latest('id')->first();
+
+        return $link instanceof GiftLink ? $link->token : null;
+    }
+
+    public function open(string $token, int $articleId): bool
+    {
+        if (strlen($token) !== 32 || ! ctype_alnum($token)) {
+            return false;
+        }
+
+        return GiftLink::query()->where('token_hash', hash('sha256', $token))->where('article_id', $articleId)
+            ->where('expires_at', '>', now())->where('opens', '<', self::MAX_OPENS)->increment('opens') === 1;
+    }
+
+    private function giveNow(int $readerId, int $articleId): ?string
+    {
         $sent = $this->sent($readerId, $articleId);
 
         if ($sent !== null) {
@@ -58,23 +85,5 @@ final readonly class DatabaseGiftLinks implements GiftLinks
         ]);
 
         return $token;
-    }
-
-    public function sent(int $readerId, int $articleId): ?string
-    {
-        $link = GiftLink::query()->where('reader_id', $readerId)->where('article_id', $articleId)
-            ->where('expires_at', '>', now())->where('opens', '<', self::MAX_OPENS)->latest('id')->first();
-
-        return $link instanceof GiftLink ? $link->token : null;
-    }
-
-    public function open(string $token, int $articleId): bool
-    {
-        if (strlen($token) !== 32 || ! ctype_alnum($token)) {
-            return false;
-        }
-
-        return GiftLink::query()->where('token_hash', hash('sha256', $token))->where('article_id', $articleId)
-            ->where('expires_at', '>', now())->where('opens', '<', self::MAX_OPENS)->increment('opens') === 1;
     }
 }
