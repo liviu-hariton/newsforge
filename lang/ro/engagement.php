@@ -113,7 +113,7 @@ return [
         ],
         'mail' => [
             'subject' => 'Am răspuns la întrebarea dvs.',
-            'text' => 'Ne-ați întrebat:',
+            'text' => 'Pe :date ne-ați trimis o întrebare pe site. Acest articol îi răspunde:',
             'erased' => 'Am șters acum adresa dvs. de e-mail. Vă mulțumim că ne-ați întrebat.',
         ],
         'scheduler' => [

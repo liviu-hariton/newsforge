@@ -21,7 +21,7 @@ final readonly class AnswerQuestion
         $told = false;
 
         if ($question->email !== null) {
-            Notification::route('mail', $question->email)->notify(new QuestionAnswered($question->question, $story->headline, $story->url, $question->locale));
+            Notification::route('mail', $question->email)->notify(new QuestionAnswered($question->created_at->timezone(config()->string('app.timezone'))->settings(['locale' => $question->locale])->translatedFormat('j F Y'), $story->headline, $story->url, $question->locale));
             $told = true;
         }
 

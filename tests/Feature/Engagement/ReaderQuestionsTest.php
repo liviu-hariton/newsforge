@@ -53,7 +53,7 @@ it('lets the desk plan a question, answer it once by e-mail and then forget the 
     $story = publishedArticle(['headline' => 'Cât costă digurile din Tulcea']);
     $this->actingAs($editor)->post(route('admin.questions.answer', $question), ['article_id' => $story->id])->assertRedirect();
 
-    Notification::assertSentOnDemand(QuestionAnswered::class, fn (QuestionAnswered $n, array $channels, object $notifiable): bool => $notifiable->routes['mail'] === 'ion@example.test' && $n->headline === 'Cât costă digurile din Tulcea');
+    Notification::assertSentOnDemand(QuestionAnswered::class, fn (QuestionAnswered $n, array $channels, object $notifiable): bool => $notifiable->routes['mail'] === 'ion@example.test' && $n->headline === 'Cât costă digurile din Tulcea' && ! str_contains($n->toMail($notifiable)->render()->toHtml(), 'Cât costă digurile?'));
     expect($question->fresh()?->status)->toBe('answered')->and($question->fresh()?->email)->toBeNull()->and($question->fresh()?->answer_article_id)->toBe($story->id);
     $this->actingAs($editor)->post(route('admin.questions.answer', $question), ['article_id' => $story->id])->assertStatus(409);
 });

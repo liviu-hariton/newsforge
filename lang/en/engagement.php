@@ -113,7 +113,7 @@ return [
         ],
         'mail' => [
             'subject' => 'We answered your question',
-            'text' => 'You asked us:',
+            'text' => 'On :date you asked us a question on our site. This story answers it:',
             'erased' => 'We have now erased your e-mail address. Thank you for asking.',
         ],
         'scheduler' => [
