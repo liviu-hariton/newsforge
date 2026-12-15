@@ -6,6 +6,7 @@ namespace App\Modules\Membership;
 
 use App\Enums\Permission;
 use App\Models\User;
+use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Membership\Access\Crawlers;
 use App\Modules\Membership\Access\DatabaseGiftLinks;
 use App\Modules\Membership\Access\MembershipAccessPolicy;
@@ -31,6 +32,8 @@ use App\Modules\Membership\Invoices\Drivers\Oblio\OblioDriver;
 use App\Modules\Membership\Invoices\Drivers\Pdf\PdfInvoiceDriver;
 use App\Modules\Membership\Invoices\Drivers\SmartBill\SmartBillDriver;
 use App\Modules\Membership\Jobs\IssueInvoice;
+use App\Modules\Membership\Models\GroupInvite;
+use App\Modules\Membership\Models\GroupMember;
 use App\Modules\Membership\Payments\DatabasePayments;
 use App\Modules\Membership\Payments\Drivers\Bpc\BpcDriver;
 use App\Modules\Membership\Payments\Drivers\DemoPaymentDriver;
@@ -103,6 +106,11 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         });
         Event::listen(MembershipStarted::class, static function (MembershipStarted $started): void {
             resolve(WelcomeMember::class)->handle($started);
+        });
+        // A deleted reader frees their group seat; the invitation they accepted keeps no link to them.
+        Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {
+            GroupMember::query()->where('reader_id', $event->readerId)->delete();
+            GroupInvite::query()->where('reader_id', $event->readerId)->update(['reader_id' => null]);
         });
 
         $drivers = $this->app->make(Drivers::class);

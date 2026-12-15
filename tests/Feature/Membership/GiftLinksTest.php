@@ -74,6 +74,7 @@ it('keeps to the monthly allowance and offers nothing to readers who are not mem
     $this->actingAs($member, 'reader')->get('/'.$second->slug)->assertSee('Ai trimis toate linkurile-cadou ale lunii');
 
     $reader = Reader::query()->create(['email' => 'ion@example.ro', 'name' => 'Ion']);
+    $this->flushSession();
     $this->actingAs($reader, 'reader')->get('/'.$first->slug)->assertDontSee('Dăruiește acest articol');
     $this->actingAs($reader, 'reader')->post(route('membership.gift', $first->id))->assertRedirect();
     expect(GiftLink::query()->where('reader_id', $reader->id)->exists())->toBeFalse();

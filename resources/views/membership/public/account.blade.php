@@ -11,9 +11,14 @@
             <form method="POST" action="{{ $action }}/donation/{{ $gift->id }}/cancel">@csrf<button type="submit" class="nf-link-button">{{ __('membership.donate.stop') }}</button></form>
         </div>
     @endforeach
+    @foreach ($groups as $group)
+        <p class="nf-membership__card nf-membership__card--group">{{ __('membership.groups.account', ['group' => $group]) }}</p>
+    @endforeach
     @if (! $membership)
-        <p class="nf-account__empty">{{ __('membership.account.none') }}</p>
-        <p><a class="nf-button nf-button--primary" href="{{ $join }}">{{ __('membership.account.join') }}</a></p>
+        @if ($groups === [])
+            <p class="nf-account__empty">{{ __('membership.account.none') }}</p>
+            <p><a class="nf-button nf-button--primary" href="{{ $join }}">{{ __('membership.account.join') }}</a></p>
+        @endif
     @else
         @error('membership')<p class="nf-notice nf-notice--error" role="alert">{{ $message }}</p>@enderror
         @if ($membership->status === MembershipStatus::PastDue || $membership->status === MembershipStatus::Paused)

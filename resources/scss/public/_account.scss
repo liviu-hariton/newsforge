@@ -1301,9 +1301,17 @@ fieldset.nf-field {
     line-height: 1.8;
 }
 
-.nf-membership__card--gift {
+.nf-membership__card--gift,
+.nf-membership__card--group {
     max-width: 40rem;
     margin-bottom: 1.5rem;
+}
+
+// Group plan invitation: sign in or register, side by side, wrapping on a phone.
+.nf-join__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 // --- Prompts (mockups/PublicPaywall › newsletter inline): calm, at the end of a story --

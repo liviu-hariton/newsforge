@@ -13,6 +13,8 @@ use App\Modules\Membership\Data\MembershipStatus;
 use App\Modules\Membership\Data\SavedCard;
 use App\Modules\Membership\Engine\Lifecycle;
 use App\Modules\Membership\Models\Donation;
+use App\Modules\Membership\Models\Group;
+use App\Modules\Membership\Models\GroupMember;
 use App\Modules\Membership\Models\Invoice;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Support\MembershipPages;
@@ -60,6 +62,7 @@ final readonly class AccountController
             'invoices' => Invoice::query()->where('reader_id', $reader->id)->where('status', 'issued')->latest('issued_on')->limit(24)->get(),
             'action' => $this->pages->url('account', $locale),
             'join' => $this->pages->url('plans', $locale),
+            'groups' => $this->groups($reader->id),
         ])->header('Cache-Control', 'no-store');
     }
 
@@ -141,6 +144,21 @@ final readonly class AccountController
     public static function latest(int $readerId): ?Membership
     {
         return Membership::query()->with('plan')->where('reader_id', $readerId)->where('status', '!=', MembershipStatus::Pending)->latest('started_at')->latest('id')->first();
+    }
+
+    /** @return list<string> the group plans the reader holds a seat on, running today */
+    private function groups(int $readerId): array
+    {
+        $names = [];
+        $ids = GroupMember::query()->where('reader_id', $readerId)->pluck('group_id')->all();
+
+        foreach (Group::query()->whereIn('id', $ids)->get() as $group) {
+            if ($group->isCurrent()) {
+                $names[] = $group->name;
+            }
+        }
+
+        return $names;
     }
 
     /** The signed-in reader's own membership; nobody else's. */

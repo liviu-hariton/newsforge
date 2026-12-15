@@ -6,6 +6,7 @@ use App\Modules\Membership\Http\Controllers\AccountController;
 use App\Modules\Membership\Http\Controllers\DonateController;
 use App\Modules\Membership\Http\Controllers\DonationController;
 use App\Modules\Membership\Http\Controllers\GiftController;
+use App\Modules\Membership\Http\Controllers\GroupJoinController;
 use App\Modules\Membership\Http\Controllers\JoinController;
 use App\Modules\Membership\Support\MembershipPages;
 use Illuminate\Support\Facades\Route;
@@ -48,4 +49,12 @@ Route::middleware('web')->group(static function (): void {
 // A member's gift link to the story they are reading (the link itself is the story's address with ?gift=).
 Route::middleware(['web', 'reader.accounts'])->group(static function (): void {
     Route::post('gift-links/{article}', [GiftController::class, 'store'])->whereNumber('article')->middleware('throttle:20,1,gift')->name('membership.gift');
+});
+
+// The link in a group plan invitation (ro and en words; the token is the only secret, its hash is stored).
+Route::middleware(['web', 'reader.accounts'])->group(static function (): void {
+    foreach (['acces-grup', 'group-access'] as $word) {
+        Route::get($word.'/{token}', [GroupJoinController::class, 'show'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:30,1,group')->name('membership.group.'.$word);
+        Route::post($word.'/{token}', [GroupJoinController::class, 'store'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:10,1,group')->name('membership.group.join.'.$word);
+    }
 });

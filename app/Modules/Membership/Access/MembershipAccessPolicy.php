@@ -37,13 +37,14 @@ final readonly class MembershipAccessPolicy implements AccessPolicy
         private Meter $meter,
         private Crawlers $crawlers,
         private GiftLinks $gifts,
+        private GroupAccess $groupAccess,
     ) {}
 
     public function decide(?Request $request, ArticleAccess $article): AccessDecision
     {
         $reader = $request instanceof Request && $request->hasSession() ? $this->readers->current() : null;
 
-        if ($this->readsEverything($reader) || $this->crawlers->verified($request)) {
+        if ($this->readsEverything($reader) || $this->crawlers->verified($request) || ($this->gated($article) && $this->groupAccess->allows($request, $reader))) {
             return AccessDecision::full();
         }
 

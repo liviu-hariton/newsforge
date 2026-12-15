@@ -81,3 +81,15 @@ Outside Romania, or without an invoicing service, choose **Newsforge PDF**: News
 Each prompt has a headline, a short text and a button, and rules: the edition, who sees it (everyone, readers without an account, readers with one, readers who are not members), the sections (none: all), how often the same browser may see it (at most once every N days), dates and a priority (the highest wins when several fit).
 
 The list shows, for each prompt, how many times it was **shown**, how many **clicks** it got, and the **members and donations** that followed a click: the conversions by prompt.
+
+## Group plans
+
+**Members → Group plans** (*Manage plans and paywall*) gives an organisation (a company, a school, a library) access for its people. Billing stays outside Newsforge's checkout: agree the price, invoice it the usual way and note it on the plan.
+
+A plan has dates (*From*, and optionally *Until*: the last day of access), and can be switched off at once without deleting it. People read members-only stories through it in three ways:
+
+- **Invitations**: list e-mail addresses (up to 200 at once). Each gets a link that works once, for 30 days; whoever opens it signed in takes a seat, with any account. Open invitations can be withdrawn.
+- **E-mail domains**: a reader whose *confirmed* address is at one of the plan's domains (e.g. `bibliotecatulcea.ro`) takes a seat the first time they open a members-only story.
+- **Networks**: everyone on the listed IP addresses or ranges (e.g. `193.231.20.0/24`) reads without signing in. Ranges wider than /16 (IPv4) or /48 (IPv6) are refused. Network readers do not use seats.
+
+*Seats* limits how many people can read through invitations and domains together (empty: no limit). The plan's page lists who holds a seat and how they got it; **Free the seat** gives it back. The organisation sees nothing of what its people read.

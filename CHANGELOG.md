@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Group plans** (Members → Group plans): a company, school or library buys access for its people: seats for invited people (a one-use link, valid 30 days), anyone with a confirmed address at its e-mail domains, or everyone on its network (IP addresses or ranges, no sign-in); with dates, a seat limit and an off switch. Billing stays outside the checkout.
 - **Storylines**: gather the stories on a developing subject into a timeline page (`/cronologie/…`), newest first and grouped by day, with a “What we know” summary the desk keeps current; each story in it ends with the latest others and a link to the timeline. In the sitemap, with an old address redirecting when it changes.
 - **Reader photos**: signed-in readers send photos and video with a description, a credit of their choice and a plain-language non-exclusive licence they agree to; the photo desk sees what each file says about itself, adds a photo to the media library with the reader's credit, and leaves a note the reader reads under My photos. Files stay private; submissions not taken are deleted after 180 days. The site footer links to the question page and the photo page.
 - **Reader questions**: readers ask what they want to know on a question page and at the end of stories; the desk sends a question to the planning board as an idea, or marks it answered by a story, and a reader who asked to be told gets one e-mail with the link. Addresses are erased once used, or after 180 days.
