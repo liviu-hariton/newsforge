@@ -4,32 +4,51 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+Newsforge 1.1 brings the whole 1.x list: a wire desk, syndication, podcasts, storylines and a legal archive for the newsroom; browser alerts, a fediverse account per edition and posting to social accounts for reaching readers; reader questions, reader photos, gift links and group plans; AI editing aids, AI translation, interview transcripts and a spoken version of every story; Content Credentials for signed images; and the admin in each person's own language. Every outside service stays off until it is set up in Settings.
+
 **Updating from 1.0:** deploy as usual (`composer install`, `php artisan migrate --force`, `php artisan permissions:sync`). One new package, `minishlink/web-push`, comes with `composer install`. The migrations add the tables and settings of the new features. Services that reach outside the site (fediverse, social accounts, browser alerts, text to speech, transcription, AI translation, team chat, wire sources, syndication partners) stay off until set up in Settings. **Reader questions and reader photos start on**, with links in the site footer: switch them off on their admin pages (*Where readers can ask*, *Where readers can send photos*) if you don't want them; reader photos also need reader accounts. Eleven new permissions (legal archive, wire, podcasts, storylines, reader questions, reader photos, syndication, transcripts, social posting) go to the system roles with `permissions:sync`. Browser alerts and the fediverse accounts make their own keys the first time they are used; nothing needs to go in `.env`. New reserved paths can no longer be slugs: `audio`, `push`, `activitypub`, `syndication`, `podcast`, `podcasts`, `intrebari`, `questions`, `trimite-foto`, `send-photos`, `cronologie`, `timeline`, `acces-grup`, `group-access`.
 
-### Added
+### Newsroom
 
-- **Content Credentials (C2PA)**: images that arrive signed by a camera, an editing tool or an agency keep their original file exactly as uploaded; the image's page shows who signed it, the tool and the recorded steps, and images whose credentials say generative AI made them are marked as AI-generated.
-- **Social accounts**: connect the newsroom's Mastodon, Bluesky, Facebook Page and X accounts under Settings → Integrations; each account can post new stories by itself (once, at first publication, per edition), editors can use Post now with their own text in the story editor, and an unpublished story's posts are deleted.
-- **Fediverse**: under Settings → Fediverse, each edition gets an account (`@news@your-domain`) that people on Mastodon and other fediverse servers can follow; new stories appear there with their headline, standfirst and link (never the text), unpublished ones are deleted there, and nothing from other servers is shown on the site.
-- **Browser alerts for readers**: with Web Push switched on under Settings → Integrations (the newsroom's own keys, no outside account), the site footer offers breaking-news alerts; the breaking-news banner can also go out as an alert, and signed-in readers get new stories on the authors, topics, tags and sections they follow (once per story, at most one every 15 minutes).
-- **Listen to this story**: with a Text to speech service on (OpenAI, Gemini, Mistral, ElevenLabs or OpenRouter, under Settings → Integrations), every published story gets a spoken version of its headline, standfirst and text, remade when the text changes; the player sits under the byline, labelled *AI voice*, the MP3 carries the same note in its tags (AI Act Art. 50), and members-only stories keep their audio for members.
-- **Interview transcripts** (Transcripts): upload a recording and get searchable text with timed passages and speakers, through a Transcription service (OpenAI, Gemini, Mistral, Groq, ElevenLabs, OpenRouter) under Settings → Integrations; click a time to listen from there, name the speakers and correct the text. Private to the reporter; the recording is deleted after 30 days, the text stays.
-- **AI translation** (Settings → AI): *Translate into EN with AI* drafts a story's version for another edition in the background, with the newsroom's glossary of terms and names; formatting, links, images and embeds stay in place, and the draft waits for an editor to read it against the original, who is recorded as its reviewer (AI Act Art. 50).
-- **AI editing aids** (Settings → AI): headline variants, key points, tag suggestions and a copy-edit against the house style in a new AI tab of the story editor, and alt text proposed from the picture on the media page; each is its own feature with its own switch and budget, proposes only, and records the headlines, key points and alt text you keep (AI Act Art. 50).
-- **Key points**: an optional box of three to five short sentences at the top of a story, for readers in a hurry; also in the story's Markdown version.
-- **Group plans** (Members → Group plans): a company, school or library buys access for its people: seats for invited people (a one-use link, valid 30 days), anyone with a confirmed address at its e-mail domains, or everyone on its network (IP addresses or ranges, no sign-in); with dates, a seat limit and an off switch. Billing stays outside the checkout.
-- **Storylines**: gather the stories on a developing subject into a timeline page (`/cronologie/…`), newest first and grouped by day, with a “What we know” summary the desk keeps current; each story in it ends with the latest others and a link to the timeline. In the sitemap, with an old address redirecting when it changes.
-- **Reader photos**: signed-in readers send photos and video with a description, a credit of their choice and a plain-language non-exclusive licence they agree to; the photo desk sees what each file says about itself, adds a photo to the media library with the reader's credit, and leaves a note the reader reads under My photos. Files stay private; submissions not taken are deleted after 180 days. The site footer links to the question page and the photo page.
-- **Reader questions**: readers ask what they want to know on a question page and at the end of stories; the desk sends a question to the planning board as an idea, or marks it answered by a story, and a reader who asked to be told gets one e-mail with the link. Addresses are erased once used, or after 180 days.
-- **Podcasts**: shows with episodes (MP3 or M4A), a page per show and per episode, and an RSS feed with the Apple Podcasts and Podcasting 2.0 tags; episodes can be drafts or scheduled, and their audio is unreachable until their time.
 - **Wire**: agency and partner feeds in RSS, Atom, ninjs or NewsML-G2, read on a schedule into a wire desk; write a story from an item with the wire copy beside it in the editor, or set it aside. Sources under Settings → Wire sources, with an encrypted key per feed.
 - **Legal archive**: take a story down for a legal reason (court order, defamation, privacy, copyright) with a reference and a note; the address answers 410 with an optional notice, the original is kept in Stories → Legal archive, and the story stays locked until the takedown is lifted.
-- **Syndication** (Settings → Syndication): partners take your stories from a ninjs 3.2 or full-text RSS feed with their own key, limited to the sections you choose; members-only stories stop at the paywall unless you allow the full text.
-- **IPTC Media Topics**: categories and stories carry the subject codes news agencies use (the whole IPTC list, first two levels in Romanian); they go into structured data and the API.
-- **Headline tests**: test a second headline for a published story on the front pages; the story editor shows views, opens and how sure the difference is, and keeps the headline you choose.
-- **Gift links**: members send a link that opens one story behind the paywall in full, for 30 days and up to 100 opens; 10 links a month by default (Members → Paywall).
+- **Storylines**: gather the stories on a developing subject into a timeline page (`/cronologie/…`), newest first and grouped by day, with a “What we know” summary the desk keeps current; each story in it ends with the latest others and a link to the timeline. In the sitemap, with an old address redirecting when it changes.
+- **Interview transcripts** (Transcripts): upload a recording and get searchable text with timed passages and speakers, through a Transcription service (OpenAI, Gemini, Mistral, Groq, ElevenLabs, OpenRouter) under Settings → Integrations; click a time to listen from there, name the speakers and correct the text. Private to the reporter; the recording is deleted after 30 days, the text stays.
 - **Team chat** (Settings → Integrations): staff notifications also go to a Slack or Microsoft Teams channel, one message per event in the newsroom's language, for the kinds the channel is set to get.
 - **Account and security → Admin language**: each person chooses Romanian or English for the admin, and their e-mails and notifications follow. Without a choice, the admin uses the newsroom's main language, as before. Alerts the system writes (planning details, AI budget warnings, desk names) are written in each reader's language.
+
+### Publishing and distribution
+
+- **Key points**: an optional box of three to five short sentences at the top of a story, for readers in a hurry; also in the story's Markdown version.
+- **Headline tests**: test a second headline for a published story on the front pages; the story editor shows views, opens and how sure the difference is, and keeps the headline you choose.
+- **IPTC Media Topics**: categories and stories carry the subject codes news agencies use (the whole IPTC list, first two levels in Romanian); they go into structured data and the API.
+- **Podcasts**: shows with episodes (MP3 or M4A), a page per show and per episode, and an RSS feed with the Apple Podcasts and Podcasting 2.0 tags; episodes can be drafts or scheduled, and their audio is unreachable until their time.
+- **Listen to this story**: with a Text to speech service on (OpenAI, Gemini, Mistral, ElevenLabs or OpenRouter, under Settings → Integrations), every published story gets a spoken version of its headline, standfirst and text, remade when the text changes; the player sits under the byline, labelled *AI voice*, the MP3 carries the same note in its tags (AI Act Art. 50), and members-only stories keep their audio for members.
+- **Syndication** (Settings → Syndication): partners take your stories from a ninjs 3.2 or full-text RSS feed with their own key, limited to the sections you choose; members-only stories stop at the paywall unless you allow the full text.
+- **Browser alerts for readers**: with Web Push switched on under Settings → Integrations (the newsroom's own keys, no outside account), the site footer offers breaking-news alerts; the breaking-news banner can also go out as an alert, and signed-in readers get new stories on the authors, topics, tags and sections they follow (once per story, at most one every 15 minutes).
+- **Fediverse**: under Settings → Fediverse, each edition gets an account (`@news@your-domain`) that people on Mastodon and other fediverse servers can follow; new stories appear there with their headline, standfirst and link (never the text), unpublished ones are deleted there, and nothing from other servers is shown on the site.
+- **Social accounts**: connect the newsroom's Mastodon, Bluesky, Facebook Page and X accounts under Settings → Integrations; each account can post new stories by itself (once, at first publication, per edition), editors can use Post now with their own text in the story editor, and an unpublished story's posts are deleted.
+
+### AI
+
+- **AI editing aids** (Settings → AI): headline variants, key points, tag suggestions and a copy-edit against the house style in a new AI tab of the story editor, and alt text proposed from the picture on the media page; each is its own feature with its own switch and budget, proposes only, and records the headlines, key points and alt text you keep (AI Act Art. 50).
+- **AI translation** (Settings → AI): *Translate into EN with AI* drafts a story's version for another edition in the background, with the newsroom's glossary of terms and names; formatting, links, images and embeds stay in place, and the draft waits for an editor to read it against the original, who is recorded as its reviewer (AI Act Art. 50).
+
+### Images
+
+- **Content Credentials (C2PA)**: images that arrive signed by a camera, an editing tool or an agency keep their original file exactly as uploaded; the image's page shows who signed it, the tool and the recorded steps, and images whose credentials say generative AI made them are marked as AI-generated.
+
+### Readers and revenue
+
+- **Reader questions**: readers ask what they want to know on a question page and at the end of stories; the desk sends a question to the planning board as an idea, or marks it answered by a story, and a reader who asked to be told gets one e-mail with the link. Addresses are erased once used, or after 180 days.
+- **Reader photos**: signed-in readers send photos and video with a description, a credit of their choice and a plain-language non-exclusive licence they agree to; the photo desk sees what each file says about itself, adds a photo to the media library with the reader's credit, and leaves a note the reader reads under My photos. Files stay private; submissions not taken are deleted after 180 days. The site footer links to the question page and the photo page.
+- **Gift links**: members send a link that opens one story behind the paywall in full, for 30 days and up to 100 opens; 10 links a month by default (Members → Paywall).
+- **Group plans** (Members → Group plans): a company, school or library buys access for its people: seats for invited people (a one-use link, valid 30 days), anyone with a confirmed address at its e-mail domains, or everyone on its network (IP addresses or ranges, no sign-in); with dates, a seat limit and an off switch. Billing stays outside the checkout.
+### Security
+
+- Predis 3.8.1, for the RESP3 set-parsing advisory.
 
 ## [1.0.0] - 2026-12-13
 
@@ -123,6 +142,7 @@ The first public release. Everything planned for 1.0 is built and runs in produc
 - The story editor told every editor that they themselves were "editing the story now", and the media picker showed its multi-select footer in single-select mode: Bootstrap's `!important` display utilities beat Alpine's `x-show`. An architecture test now keeps them apart.
 - Editing a menu failed with a server error; the scheduler warning misread the heartbeat Redis returns.
 
-[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/liviu-hariton/newsforge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/liviu-hariton/newsforge/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/liviu-hariton/newsforge/releases/tag/v0.9.0

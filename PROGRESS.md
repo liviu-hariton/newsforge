@@ -2,7 +2,7 @@
 
 Plan: `_docs/PLAN.md` (Roadmap and Claude Code handoff sections). Tick items as they land; a phase is done only when its gate runs on a fresh install from `main`.
 
-**Release 1.0 done — v1.0.0 released 2026-12-13.** Phases 0–4 done; v0.9.0 released 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Next: the 1.x items below.
+**Release 1.1 done — v1.1.0 released 2026-12-15** with every 1.x item below, deployed to newsforge.eu and the demo. v1.0.0 released 2026-12-13, v0.9.0 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Next: the Later list in `_docs/PLAN.md`, when chosen.
 
 ## Before the first session
 
@@ -79,7 +79,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
   - [x] Launch checks — done 2026-12-13: `/admin` sign-in with 2FA on newsforge.eu, no scheduler warning, web font subsetting (262 → 192 KB, `scripts/fonts/subset.sh`, checked by `composer check`)
   - [x] Unused packages (scout, meilisearch-php, model-states, sluggable, laravel-data): kept for now (decided 2026-12-13)
 
-## 1.x
+## 1.x — released as v1.1.0 (2026-12-15)
 
 - [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
 - [x] Web push — browser alerts for readers (new Push module: VAPID Web Push driver, footer button, breaking news from the banner, new stories on what readers follow)
