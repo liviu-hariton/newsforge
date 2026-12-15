@@ -22,6 +22,9 @@
                             @endif
                         </div>
                     </div>
+                    @if ($push)
+                        <x-form.checkbox name="push" :label="__('push.banner.send')" :help="trans_choice('push.banner.send_help', $pushAudience, ['count' => $pushAudience])" />
+                    @endif
                 </div>
                 <div class="card-footer text-end"><button type="submit" class="btn btn-primary">{{ __('fronts.banners.show') }}</button></div>
             </form>

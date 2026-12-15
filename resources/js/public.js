@@ -72,6 +72,13 @@ for (const field of document.querySelectorAll('[data-nf-select]')) {
     field.addEventListener('focus', () => field.select());
 }
 
+// Browser alerts: only where the footer offers them.
+const push = document.querySelector('[data-nf-push]');
+
+if (push) {
+    import('./push').then(({ initPush }) => initPush(push));
+}
+
 // Live coverage: loaded only on live pages.
 const live = document.querySelector('[data-nf-live]');
 

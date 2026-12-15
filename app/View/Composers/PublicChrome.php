@@ -17,6 +17,7 @@ use App\Modules\Newsletters\Contracts\NewsletterPages;
 use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Push\Contracts\PushPage;
 use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Submissions\Contracts\SubmissionPage;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -64,6 +65,8 @@ final class PublicChrome
             ...$this->data,
             'reader' => $this->data !== [] && request()->hasSession() ? rescue(fn (): ?ReaderView => $this->readers->current()) : null,
             'consent' => rescue(static fn (): array => resolve(Consent::class)->grantedPurposes(), [], report: false),
+            // Read on every render too: switching the Push service on shows the button at once.
+            'push' => $this->data !== [] ? rescue(static fn (): ?array => resolve(PushPage::class)->forPage(), null, report: true) : null,
         ]);
     }
 

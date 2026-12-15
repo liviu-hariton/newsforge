@@ -38,6 +38,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Planning](admin/planning.md): ideas, the daily budget and assignments
 - [Live coverage](admin/live.md): the live console and what readers see
 - [Notifications](admin/notifications.md): the bell, e-mail and browser alerts
+- [Browser alerts for readers](admin/browser-alerts.md): breaking news and new stories on what readers follow
 - [Confidential tips](admin/tips.md): the tip page and the inbox
 - [Contacts](admin/contacts.md): sources and experts, linked to stories
 - [Interview transcripts](admin/transcripts.md): recordings turned into searchable text, private to the reporter

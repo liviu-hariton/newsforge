@@ -25,6 +25,7 @@ use App\Modules\Newsletters\NewslettersServiceProvider;
 use App\Modules\Planning\PlanningServiceProvider;
 use App\Modules\Platform\PlatformServiceProvider;
 use App\Modules\Podcasts\PodcastsServiceProvider;
+use App\Modules\Push\PushServiceProvider;
 use App\Modules\Search\SearchServiceProvider;
 use App\Modules\Storylines\StorylinesServiceProvider;
 use App\Modules\Submissions\SubmissionsServiceProvider;
@@ -66,6 +67,7 @@ final class Modules
         PodcastsServiceProvider::class,
         SubmissionsServiceProvider::class,
         StorylinesServiceProvider::class,
+        PushServiceProvider::class,
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,

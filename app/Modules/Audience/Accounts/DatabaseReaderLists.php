@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Audience\Accounts;
 
 use App\Modules\Audience\Contracts\ReaderLists;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -63,6 +64,37 @@ final readonly class DatabaseReaderLists implements ReaderLists
         }
 
         return $follows;
+    }
+
+    public function followers(array $followed): array
+    {
+        $query = DB::table('follows')->select('reader_id')->distinct();
+        $any = false;
+
+        foreach ($followed as $type => $ids) {
+            if ($ids === []) {
+                continue;
+            }
+
+            $any = true;
+            $query->orWhere(static function (Builder $where) use ($type, $ids): void {
+                $where->where('followable_type', $type)->whereIn('followable_id', $ids);
+            });
+        }
+
+        if (! $any) {
+            return [];
+        }
+
+        $readers = [];
+
+        foreach ($query->pluck('reader_id') as $id) {
+            if (is_numeric($id)) {
+                $readers[] = (int) $id;
+            }
+        }
+
+        return $readers;
     }
 
     public function recordRead(int $readerId, int $articleId): void

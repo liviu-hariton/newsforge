@@ -78,6 +78,7 @@ return [
         app_path('Modules/Audience/Database/Settings'),
         app_path('Modules/Engagement/Database/Settings'),
         app_path('Modules/Submissions/Database/Settings'),
+        app_path('Modules/Push/Database/Settings'),
     ],
 
     /*

@@ -2328,3 +2328,38 @@ a[href^="https://github.com/"]::before {
     max-width: 32rem;
     height: 2.5rem;
 }
+
+// Browser alerts in the footer: a plain text button, like the links beside it.
+.nf-push {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .75rem;
+}
+
+.nf-push__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bs-link-color);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--bs-link-hover-color);
+    }
+
+    &:disabled {
+        opacity: .6;
+        cursor: progress;
+    }
+}
+
+.nf-push__status {
+    margin: 0;
+
+    &:empty {
+        display: none;
+    }
+}

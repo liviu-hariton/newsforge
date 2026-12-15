@@ -82,7 +82,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 ## 1.x
 
 - [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
-- [ ] Web push, ActivityPub
+- [x] Web push — browser alerts for readers (new Push module: VAPID Web Push driver, footer button, breaking news from the banner, new stories on what readers follow)
+- [ ] ActivityPub
 - [x] UGC submissions — done 2026-12-15 (new Submissions module: /trimite-foto for signed-in readers, up to 5 files / 60 MB, licence version + time recorded, people-consent answer, credit choice; private disk; EXIF facts (camera, time, software, has-location) for verification; add to media library with credit; reader note under My photos; switch; prune 180 days; deleted with the reader account; `submissions.manage`)
 - [x] Developing-story timeline — done 2026-12-15 (new Storylines module: storyline with summary and active/closed state, stories added by number or headline search (published only), public /cronologie/{slug} grouped by day with CollectionPage, box on each story with the latest others, /cronologie index, sitemap file, old slugs 301; `storylines.manage`)
 - [x] Reader questions — done 2026-12-15 (question page /intrebari and a form at the end of stories; inbox under Reader questions with send-to-planning (Planning `Pitches` contract), answered-by-story with one e-mail then the address erased, set aside; addresses erased after 180 days; `questions.manage`)

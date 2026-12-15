@@ -32,6 +32,14 @@ interface ReaderLists
     /** @return array{author: list<int>, topic: list<int>, tag: list<int>, category: list<int>} */
     public function follows(int $readerId): array;
 
+    /**
+     * The readers who follow any of these, for alerts about a new story.
+     *
+     * @param  array<string, list<int>>  $followed  type (author, topic, tag, category) => ids
+     * @return list<int> reader ids
+     */
+    public function followers(array $followed): array;
+
     /** Keeps the story in the reader's history, only when they turned history on. */
     public function recordRead(int $readerId, int $articleId): void;
 
