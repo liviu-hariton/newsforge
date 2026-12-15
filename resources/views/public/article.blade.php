@@ -50,6 +50,7 @@
                     </p>
                 </div>
                 <div class="nf-article__actions"><x-save-button :article-id="$article->id" /></div>
+                @include('public.listen', ['audio' => $audio ?? null])
             </header>
 
             @if ($lead)

@@ -18,6 +18,8 @@ use App\Modules\Content\Ai\Translation;
 use App\Modules\Content\Api\ArticlesResource;
 use App\Modules\Content\Api\AuthorsResource;
 use App\Modules\Content\Api\PagesResource;
+use App\Modules\Content\Audio\DemoSpeaker;
+use App\Modules\Content\Audio\LaravelAiSpeaker;
 use App\Modules\Content\Console\PublishDueCommand;
 use App\Modules\Content\Contracts\ArticleDocuments;
 use App\Modules\Content\Contracts\Articles;
@@ -30,9 +32,13 @@ use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Contracts\Stories;
 use App\Modules\Content\Dashboard\ContentDashboard;
+use App\Modules\Content\Data\ArticleCorrected;
+use App\Modules\Content\Data\ArticleEdited;
+use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Editor\NoLocks;
 use App\Modules\Content\Editor\OpenGate;
 use App\Modules\Content\Editor\PanelRegistry;
+use App\Modules\Content\Jobs\NarrateStory;
 use App\Modules\Content\Library\ContentUsage;
 use App\Modules\Content\Library\EloquentArticleDocuments;
 use App\Modules\Content\Library\EloquentArticles;
@@ -52,14 +58,19 @@ use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Dashboard;
+use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\ConsentPurpose;
+use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DashboardPanel;
 use App\Modules\Platform\Data\DashboardTile;
+use App\Modules\Platform\Data\DriverDefinition;
+use App\Modules\Platform\Data\DriverFamily;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\TermUsages;
+use Illuminate\Support\Facades\Event;
 use Override;
 
 /**
@@ -141,5 +152,23 @@ final class ContentServiceProvider extends ModuleServiceProvider
         $menu->add(new MenuItem(label: 'content.menu.legal', route: 'admin.content.legal.index', icon: 'archive', active: 'admin.content.legal.*', order: 55, permissions: [Permission::LegalManage->value]));
         $menu->add(new MenuItem(label: 'content.menu.authors', route: 'admin.content.authors.index', icon: 'user-edit', active: 'admin.content.authors.*', order: 50, permissions: [Permission::AuthorsManage->value]));
         $menu->add(new MenuItem(label: 'content.menu.pages', route: 'admin.content.pages.index', icon: 'file-text', active: 'admin.content.pages.*', order: 60, permissions: [Permission::PagesManage->value]));
+
+        // "Listen to this story": the TextToSpeech integration being on is the switch.
+        $drivers = $this->app->make(Drivers::class);
+        $drivers->register(new DriverDefinition(DriverFamily::TextToSpeech, DemoSpeaker::KEY, 'Demo', DemoSpeaker::class, demo: true));
+
+        foreach (LaravelAiSpeaker::PROVIDERS as $key => $name) {
+            $drivers->register(new DriverDefinition(DriverFamily::TextToSpeech, $key, $name, LaravelAiSpeaker::class, [
+                CredentialField::secret('api_key', 'content.listen.integration.api_key'),
+                CredentialField::text('model', 'content.listen.integration.model', required: false, help: 'content.listen.integration.model_help'),
+                CredentialField::text('voice', 'content.listen.integration.voice', required: false, help: 'content.listen.integration.voice_help'),
+            ]));
+        }
+
+        Event::listen([ArticlePublished::class, ArticleEdited::class, ArticleCorrected::class], static function (ArticlePublished|ArticleEdited|ArticleCorrected $event): void {
+            if (resolve(Drivers::class)->default(DriverFamily::TextToSpeech) !== null) {
+                dispatch(new NarrateStory($event->articleId));
+            }
+        });
     }
 }

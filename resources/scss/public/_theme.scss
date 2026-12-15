@@ -2305,3 +2305,26 @@ a[href^="https://github.com/"]::before {
         display: none;
     }
 }
+
+// "Listen to this story": a quiet strip under the byline, the AI-voice label beside its title.
+.nf-listen {
+    display: grid;
+    gap: .375rem;
+    margin-block: 1rem 0;
+}
+
+.nf-listen__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem;
+    margin: 0;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.nf-listen__player {
+    width: 100%;
+    max-width: 32rem;
+    height: 2.5rem;
+}

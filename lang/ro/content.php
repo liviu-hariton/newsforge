@@ -381,4 +381,24 @@ return [
         'glossary' => 'Glosar',
         'glossary_help' => 'Pentru traduceri. Un termen pe rând, cu cele două limbi despărțite de „=” (Consiliul Județean Tulcea = Tulcea County Council); un termen singur pe rând nu se traduce niciodată (un nume, o marcă). Rândurile care încep cu # sunt note.',
     ],
+    'listen' => [
+        'title' => 'Ascultă articolul',
+        'ai_voice' => 'Voce AI',
+        'admin' => 'Audio',
+        'ready' => 'Articolul poate fi ascultat (:model, :size).',
+        'stale' => 'Varianta audio se reface pentru textul actual.',
+        'failed' => 'Fără audio: :reason',
+        'reasons' => [
+            'too_long' => 'articolul e prea lung pentru citire (cel mult circa 5.000 de cuvinte).',
+            'format' => 'serviciul de voce nu răspunde în MP3.',
+            'provider' => 'serviciul de voce a refuzat textul sau n-a răspuns.',
+        ],
+        'integration' => [
+            'api_key' => 'Cheie API',
+            'model' => 'Model',
+            'model_help' => 'Lăsați gol pentru modelul de voce actual al furnizorului.',
+            'voice' => 'Voce',
+            'voice_help' => 'Numele sau ID-ul vocii la furnizor (alloy, nova…); gol pentru vocea implicită.',
+        ],
+    ],
 ];

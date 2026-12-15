@@ -381,4 +381,24 @@ return [
         'glossary' => 'Glossary',
         'glossary_help' => 'For translations. One term a line, its two languages separated by “=” (Consiliul Județean Tulcea = Tulcea County Council); a term alone on its line is never translated (a name, a brand). Lines starting with # are notes.',
     ],
+    'listen' => [
+        'title' => 'Listen to this story',
+        'ai_voice' => 'AI voice',
+        'admin' => 'Audio',
+        'ready' => 'The story can be listened to (:model, :size).',
+        'stale' => 'The audio is being made again for the current text.',
+        'failed' => 'No audio: :reason',
+        'reasons' => [
+            'too_long' => 'the story is too long to narrate (about 5,000 words at most).',
+            'format' => 'the voice service does not answer in MP3.',
+            'provider' => 'the voice service refused the text or did not answer.',
+        ],
+        'integration' => [
+            'api_key' => 'API key',
+            'model' => 'Model',
+            'model_help' => 'Leave empty for the provider’s current voice model.',
+            'voice' => 'Voice',
+            'voice_help' => 'The provider’s voice name or ID (alloy, nova…); empty for its default.',
+        ],
+    ],
 ];

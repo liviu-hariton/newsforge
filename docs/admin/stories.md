@@ -54,3 +54,14 @@ For a court order, a defamation or copyright claim, or a privacy request you mus
 - The story is locked: nobody can edit, correct, publish or delete it, until someone with the same right **lifts the takedown** in the archive, with a note on why. The story then stays off the site but can be edited and published again; the takedown and its copy stay in the archive.
 
 For an ordinary mistake, add a correction instead: a takedown is for when the law, not the newsroom, decides. Images are not removed with the story; if a request covers a photo too, remove it from the media library.
+
+## Listen to this story
+
+With a **Text to speech** service on (**Settings → Integrations › Text to speech**: OpenAI, Google Gemini, Mistral, ElevenLabs or OpenRouter, with the newsroom's own key, and an optional model and voice), every story gets a spoken version once it is published: the headline, the standfirst and the text, read by an AI voice. Readers find a **Listen to this story** player under the byline, labelled *AI voice*; the MP3 file also says so in its tags (AI Act, Article 50).
+
+- The audio is made in the background a minute or two after publishing, and made again after every change to the text, a correction or an update. Until the new audio is ready, the player is hidden: it never reads an older text.
+- Members-only stories keep their audio for members: the player and the file follow the same access rules as the text.
+- Running live coverage is not narrated, and stories over about 5,000 words are refused (the cost grows with every character; providers charge by the character).
+- The **Publish** tab of the editor shows whether the story has audio, or why not.
+
+The **Demo** service makes a second of silence per passage, for trying the player out. Switching the service off stops new audio; audio already made keeps playing.

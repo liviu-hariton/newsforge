@@ -15,8 +15,10 @@ use App\Modules\Content\Contracts\Pages;
 use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Models\Article;
+use App\Modules\Content\Models\ArticleAudio;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Models\LegalTakedown;
+use App\Modules\Content\Support\Narration;
 use App\Modules\Distribution\Contracts\PreferredSources;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Data\ArticleMarkup;
@@ -110,6 +112,7 @@ final readonly class ArticlePage implements ExplainsGone, SlugHandler
             'article' => $article,
             'locale' => $locale,
             'decision' => $decision,
+            'audio' => $decision->full && ArticleAudio::query()->where('article_id', $article->id)->first()?->matches(Narration::hash($article)) === true ? route('content.audio', $article->id) : null,
             'body' => $this->renderer->html($article->body, $locale, $decision->full ? null : $decision->teaserBlocks),
             'lead' => $lead,
             'trail' => $trail,

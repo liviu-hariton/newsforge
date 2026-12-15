@@ -27,11 +27,13 @@ use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Data\UpdateKind;
 use App\Modules\Content\Http\Requests\ArticleRequest;
 use App\Modules\Content\Models\Article;
+use App\Modules\Content\Models\ArticleAudio;
 use App\Modules\Content\Models\ArticleRevision;
 use App\Modules\Content\Models\ArticleTranslation;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
 use App\Modules\Content\Support\EditingAids;
+use App\Modules\Content\Support\Narration;
 use App\Modules\Content\Support\TextDiff;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Editions;
@@ -44,6 +46,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Number;
 use Illuminate\Validation\Rule;
 
 final class ArticleController
@@ -299,6 +302,7 @@ final class ArticleController
             'aiSuggest' => $exists && resolve(Assistant::class)->available(SeoFields::KEY),
             'aiAssists' => $exists ? resolve(AiDisclosures::class)->for(Article::TYPE, $article->id) : [],
             'aids' => $exists ? resolve(EditingAids::class)->available() : [],
+            'narration' => $exists ? $this->narration($article) : null,
             'canAiTranslate' => $exists && auth()->user() instanceof User && ArticleRules::canEdit(auth()->user(), $article) && resolve(Assistant::class)->available(Translation::KEY),
             'aiTranslation' => $aiTranslation = $exists ? ArticleTranslation::query()->where('article_id', $article->id)->latest('id')->first() : null,
             'aiSource' => $aiTranslation instanceof ArticleTranslation && $aiTranslation->source_id !== null ? Article::query()->find($aiTranslation->source_id) : null,
@@ -345,6 +349,24 @@ final class ArticleController
             ArticleTranslation::query()->where('article_id', $article->id)->where('status', ArticleTranslation::DONE)->whereNull('reviewed_at')
                 ->update(['reviewed_by' => $this->user($request)->id, 'reviewed_at' => now()]);
         }
+    }
+
+    /**
+     * The story's "Listen to this story" audio, for the Publish tab: null when it has none and none is coming.
+     *
+     * @return array{state: string, model: string, size: string, url: string, reason: string}|null
+     */
+    private function narration(Article $article): ?array
+    {
+        $audio = ArticleAudio::query()->where('article_id', $article->id)->first();
+
+        if (! $audio instanceof ArticleAudio || ! $article->isPublished()) {
+            return null;
+        }
+
+        $state = $audio->matches(Narration::hash($article)) ? 'ready' : ($audio->status === ArticleAudio::FAILED && $audio->text_hash === Narration::hash($article) ? 'failed' : 'stale');
+
+        return ['state' => $state, 'model' => (string) $audio->model, 'size' => Number::fileSize($audio->bytes), 'url' => route('content.audio', $article->id), 'reason' => (string) $audio->reason];
     }
 
     private function user(Request $request): User

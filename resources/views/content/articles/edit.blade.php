@@ -205,6 +205,8 @@
 
                     <x-form.switch name="is_premium" :label="__('content.editor.premium')" :checked="old('is_premium', $article->is_premium)" :help="__('content.editor.premium_help')" />
 
+                    @include('content.articles.listen-status')
+
                     @if ($exists && ($translations->isNotEmpty() || $missingEditions !== []))
                         <div class="nf-panel__group">
                             <h3 class="h5">{{ __('content.editor.translations') }}</h3>
