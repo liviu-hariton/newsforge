@@ -32,19 +32,19 @@
                                         {{ $source->last_success_at ? __('wire.sources.last_read', ['when' => $source->last_success_at->diffForHumans()]) : __('wire.sources.never_read') }}
                                         @if ($source->last_error) · <span class="text-danger">{{ $source->errorText() }}</span>@endif
                                     </p>
-                                    <form method="POST" action="{{ route('admin.wire.sources.update', $source) }}" novalidate>
+                                    <form method="POST" action="{{ route('admin.wire.sources.update', $source) }}" id="source-{{ $source->id }}" novalidate>
                                         @csrf
                                         @method('PUT')
                                         <input type="hidden" name="source_id" value="{{ $source->id }}">
                                         @include('wire.source-fields', ['source' => $source, 'prefix' => 's'.$source->id])
                                         <x-form.switch name="is_active" id="s{{ $source->id }}-active" :label="__('wire.sources.active')" :checked="$source->is_active" />
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <button type="submit" class="btn btn-primary">{{ __('wire.sources.save') }}</button>
-                                            <button type="submit" class="btn" form="poll-{{ $source->id }}">{{ __('wire.sources.poll') }}</button>
-                                            <x-delete-button :action="route('admin.wire.sources.destroy', $source)" :name="$source->name"
-                                                :question="__('wire.sources.remove_confirm', ['name' => $source->name])" :confirm="__('wire.sources.remove')" />
-                                        </div>
                                     </form>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="submit" class="btn btn-primary" form="source-{{ $source->id }}">{{ __('wire.sources.save') }}</button>
+                                        <button type="submit" class="btn" form="poll-{{ $source->id }}">{{ __('wire.sources.poll') }}</button>
+                                        <x-delete-button :action="route('admin.wire.sources.destroy', $source)" :name="$source->name"
+                                            :question="__('wire.sources.remove_confirm', ['name' => $source->name])" :confirm="__('wire.sources.remove')" />
+                                    </div>
                                     <form method="POST" action="{{ route('admin.wire.sources.poll', $source) }}" id="poll-{{ $source->id }}" hidden>@csrf</form>
                                 </div>
                             </details>

@@ -47,19 +47,19 @@
                                         <span class="font-monospace">{{ $partner->key_hint }}…</span> ·
                                         {{ $partner->category_ids ? collect($partner->category_ids)->map(fn (int $id) => $names[$id] ?? '#'.$id)->join(', ') : __('distribution.syndication.all_sections') }}
                                     </p>
-                                    <form method="POST" action="{{ route('admin.syndication.update', $partner) }}" novalidate>
+                                    <form method="POST" action="{{ route('admin.syndication.update', $partner) }}" id="partner-{{ $partner->id }}" novalidate>
                                         @csrf
                                         @method('PUT')
                                         <input type="hidden" name="partner" value="{{ $partner->id }}">
                                         @include('distribution.syndication.fields', ['partner' => $partner, 'prefix' => 'p'.$partner->id])
                                         <x-form.switch name="is_active" id="p{{ $partner->id }}-active" :label="__('distribution.syndication.active')" :checked="$partner->is_active" />
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <button type="submit" class="btn btn-primary">{{ __('distribution.syndication.save') }}</button>
-                                            <button type="submit" class="btn" form="key-{{ $partner->id }}">{{ __('distribution.syndication.new_key') }}</button>
-                                            <x-delete-button :action="route('admin.syndication.destroy', $partner)" :name="$partner->name"
-                                                :question="__('distribution.syndication.remove_confirm', ['name' => $partner->name])" :confirm="__('distribution.syndication.remove')" />
-                                        </div>
                                     </form>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="submit" class="btn btn-primary" form="partner-{{ $partner->id }}">{{ __('distribution.syndication.save') }}</button>
+                                        <button type="submit" class="btn" form="key-{{ $partner->id }}">{{ __('distribution.syndication.new_key') }}</button>
+                                        <x-delete-button :action="route('admin.syndication.destroy', $partner)" :name="$partner->name"
+                                            :question="__('distribution.syndication.remove_confirm', ['name' => $partner->name])" :confirm="__('distribution.syndication.remove')" />
+                                    </div>
                                     <form method="POST" action="{{ route('admin.syndication.key', $partner) }}" id="key-{{ $partner->id }}" hidden>@csrf</form>
                                 </div>
                             </details>
