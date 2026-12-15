@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Content Credentials (C2PA)**: images that arrive signed by a camera, an editing tool or an agency keep their original file exactly as uploaded; the image's page shows who signed it, the tool and the recorded steps, and images whose credentials say generative AI made them are marked as AI-generated.
 - **Social accounts**: connect the newsroom's Mastodon, Bluesky, Facebook Page and X accounts under Settings → Integrations; each account can post new stories by itself (once, at first publication, per edition), editors can use Post now with their own text in the story editor, and an unpublished story's posts are deleted.
 - **Fediverse**: under Settings → Fediverse, each edition gets an account (`@news@your-domain`) that people on Mastodon and other fediverse servers can follow; new stories appear there with their headline, standfirst and link (never the text), unpublished ones are deleted there, and nothing from other servers is shown on the site.
 - **Browser alerts for readers**: with Web Push switched on under Settings → Integrations (the newsroom's own keys, no outside account), the site footer offers breaking-news alerts; the breaking-news banner can also go out as an alert, and signed-in readers get new stories on the authors, topics, tags and sections they follow (once per story, at most one every 15 minutes).

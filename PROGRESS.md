@@ -98,7 +98,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Listen to this story (TextToSpeech driver family, narrated on publish and text changes, AI voice label and ID3 marking, behind the access policy)
 - [x] Group plans: seats by invitation, e-mail domains and IP ranges, checked in the access policy (Members → Group plans)
 - [x] Social posting (new Social module: Mastodon, Bluesky, Facebook Page and X drivers; automatic per account and edition, or Post now in the story editor; posts deleted on unpublish)
-- [ ] C2PA preservation
+- [x] C2PA preservation (originals kept byte for byte; manifest facts read natively and shown on the image's page; AI credentials mark the image as AI-generated)
 - [x] Gift links — done 2026-12-15 (members, N a month from Paywall settings, 30 days and 100 opens per link, outside the meter)
 - [x] Headline tests — done 2026-12-15 (story editor panel, A/B drawn per front view, clicks via `?ht=`, z-test confidence, keep B retitles without an update note)
 - [x] Slack/Teams notifications — done 2026-12-15 (Team chat driver family: Slack incoming webhook, Teams Workflows webhook with an Adaptive Card; each chat chooses its alert kinds)

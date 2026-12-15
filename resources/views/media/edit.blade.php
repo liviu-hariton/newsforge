@@ -93,6 +93,35 @@
                         </div>
                     </section>
                 @endif
+                @if ($item->credentials)
+                    @php($credentials = $item->credentials)
+                    <section class="card mt-3" aria-labelledby="media-credentials">
+                        <div class="card-header"><h2 class="card-title" id="media-credentials">{{ __('media.credentials.title') }}</h2></div>
+                        <div class="card-body">
+                            <p class="small text-secondary">{{ __('media.credentials.intro') }}</p>
+                            <dl class="row mb-0 small">
+                                @if ($credentials['signer'] ?? null)
+                                    <dt class="col-4 fw-normal text-secondary">{{ __('media.credentials.signer') }}</dt>
+                                    <dd class="col-8">{{ $credentials['signer'] }}</dd>
+                                @endif
+                                @if ($credentials['generator'] ?? null)
+                                    <dt class="col-4 fw-normal text-secondary">{{ __('media.credentials.generator') }}</dt>
+                                    <dd class="col-8">{{ $credentials['generator'] }}</dd>
+                                @endif
+                                @if (($credentials['actions'] ?? []) !== [])
+                                    <dt class="col-4 fw-normal text-secondary">{{ __('media.credentials.actions') }}</dt>
+                                    <dd class="col-8">{{ implode(', ', array_map(static fn (string $action): string => \Illuminate\Support\Facades\Lang::has($key = 'media.credentials.action_names.'.str_replace('.', '_', substr($action, 5))) ? __($key) : $action, $credentials['actions'])) }}</dd>
+                                @endif
+                                @if ($credentials['ai'] ?? false)
+                                    <dt class="col-4 fw-normal text-secondary">{{ __('media.credentials.ai') }}</dt>
+                                    <dd class="col-8">{{ __('media.credentials.ai_yes') }}</dd>
+                                @endif
+                            </dl>
+                            <p class="small text-secondary mt-3 mb-1">{{ __('media.credentials.check') }}</p>
+                            <p class="small mb-0"><a href="{{ $original }}" download>{{ __('media.credentials.download') }}</a> · <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener">{{ __('media.credentials.verify') }}</a></p>
+                        </div>
+                    </section>
+                @endif
             </div>
         </div>
 

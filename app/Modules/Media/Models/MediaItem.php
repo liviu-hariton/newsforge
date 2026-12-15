@@ -32,6 +32,7 @@ use Spatie\Translatable\HasTranslations;
  * @property CarbonImmutable|null $licence_expires_on
  * @property list<string>|null $keywords
  * @property array<string, mixed>|null $iptc
+ * @property array{generator: string|null, signer: string|null, actions: list<string>, ai: bool, bytes: int}|null $credentials what its Content Credentials (C2PA) say
  * @property float $focal_x 0…1 from the left
  * @property float $focal_y 0…1 from the top
  * @property int|null $width
@@ -43,7 +44,7 @@ use Spatie\Translatable\HasTranslations;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['folder_id', 'uploaded_by', 'title', 'alt', 'caption', 'credit', 'copyright', 'source', 'licence_expires_on', 'keywords', 'iptc', 'focal_x', 'focal_y', 'width', 'height', 'mime_type', 'is_private', 'is_ai_generated'])]
+#[Fillable(['folder_id', 'uploaded_by', 'title', 'alt', 'caption', 'credit', 'copyright', 'source', 'licence_expires_on', 'keywords', 'iptc', 'credentials', 'focal_x', 'focal_y', 'width', 'height', 'mime_type', 'is_private', 'is_ai_generated'])]
 final class MediaItem extends Model implements HasMedia
 {
     use HasTranslations;
@@ -107,6 +108,7 @@ final class MediaItem extends Model implements HasMedia
             'licence_expires_on' => 'immutable_date',
             'keywords' => 'array',
             'iptc' => 'array',
+            'credentials' => 'array',
             'focal_x' => 'float',
             'focal_y' => 'float',
             'width' => 'integer',

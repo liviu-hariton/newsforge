@@ -24,3 +24,17 @@ The file you upload is never published. It stays in private storage because it c
 
 
 Each crop is made in a few widths (for example 640, 1024 and 1600 px for 16:9) as AVIF and WebP, never wider than the original. Pages pick the right size for the reader's screen, so a phone downloads a small file.
+
+## Content Credentials (C2PA)
+
+Some cameras (Leica, Sony, Nikon and others), editing tools (Photoshop, Lightroom) and agencies sign their images with **Content Credentials**: a C2PA manifest inside the file that records where the image came from and what was done to it.
+
+When you upload such an image, Newsforge:
+
+- keeps the original exactly as it was uploaded, manifest included, on the private disk;
+- shows what the manifest says on the image's page, under **Content Credentials**: who signed it, the tool that made it and the recorded steps (created, cropped, colours adjusted…);
+- marks the image as **AI-generated** when the manifest says generative AI made or changed it. You can switch the mark off if you know better.
+
+Newsforge does not check the signature itself. To check it, use **Download the original** on the image's page and open the file at [contentcredentials.org/verify](https://contentcredentials.org/verify).
+
+The sizes on the site are new files cut from the original, without the manifest: a manifest describes one exact file, so it would no longer match a resized copy. Signing the published sizes with the newsroom's own certificate is planned for a later release.
