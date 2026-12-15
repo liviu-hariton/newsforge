@@ -40,6 +40,8 @@ final readonly class SendToNetwork
             return;
         }
 
-        $post->update(['status' => SocialPost::POSTED, 'remote_id' => $receipt->id, 'remote_url' => $receipt->url, 'posted_at' => now(), 'error' => null]);
+        // The address comes from the network's answer: only an https link is kept, for the editor to open.
+        $url = $receipt->url !== null && parse_url($receipt->url, PHP_URL_SCHEME) === 'https' ? mb_substr($receipt->url, 0, 500) : null;
+        $post->update(['status' => SocialPost::POSTED, 'remote_id' => mb_substr($receipt->id, 0, 191), 'remote_url' => $url, 'posted_at' => now(), 'error' => null]);
     }
 }

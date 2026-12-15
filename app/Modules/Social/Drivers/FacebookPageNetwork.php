@@ -11,6 +11,7 @@ use App\Modules\Platform\Data\DriverConfig;
 use App\Modules\Social\Contracts\SocialNetwork;
 use App\Modules\Social\Data\SocialMessage;
 use App\Modules\Social\Data\SocialReceipt;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -29,10 +30,9 @@ final readonly class FacebookPageNetwork implements ChecksConnection, SocialNetw
 
     public function post(SocialMessage $message): SocialReceipt
     {
-        $response = Http::acceptJson()->timeout(20)->asForm()->post(self::GRAPH.'/'.$this->page().'/feed', [
+        $response = $this->client()->asForm()->post(self::GRAPH.'/'.$this->page().'/feed', [
             'message' => $message->text,
             'link' => $message->url,
-            'access_token' => $this->config->string('page_token'),
         ]);
         $id = $response->json('id');
 
@@ -45,7 +45,7 @@ final readonly class FacebookPageNetwork implements ChecksConnection, SocialNetw
 
     public function delete(string $remoteId): void
     {
-        $response = Http::acceptJson()->timeout(20)->delete(self::GRAPH.'/'.rawurlencode($remoteId).'?'.http_build_query(['access_token' => $this->config->string('page_token')]));
+        $response = $this->client()->delete(self::GRAPH.'/'.rawurlencode($remoteId));
 
         if (! $response->successful()) {
             throw new RuntimeException($this->reason($response));
@@ -57,11 +57,17 @@ final readonly class FacebookPageNetwork implements ChecksConnection, SocialNetw
         $ok = false;
 
         try {
-            $ok = Http::acceptJson()->timeout(20)->get(self::GRAPH.'/'.$this->page(), ['fields' => 'name', 'access_token' => $this->config->string('page_token')])->successful();
+            $ok = $this->client()->get(self::GRAPH.'/'.$this->page(), ['fields' => 'name'])->successful();
         } catch (RuntimeException) {
         }
 
         return new CheckReport([new CheckStep('account', $ok ? CheckStep::PASSED : CheckStep::FAILED)], 'social.steps');
+    }
+
+    /** The token goes in a header, never the address: addresses end up in logs and error messages. */
+    private function client(): PendingRequest
+    {
+        return Http::withToken($this->config->string('page_token'))->acceptJson()->timeout(20)->withoutRedirecting();
     }
 
     private function page(): string

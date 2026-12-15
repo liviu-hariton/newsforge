@@ -36,6 +36,13 @@ interface PublicWeb
      */
     public function post(string $url, string $body, array $headers = [], int $timeout = 10, int $maxBytes = 65_536): ?WebResponse;
 
+    /**
+     * Sends a DELETE and returns the answer, whatever its status. Redirects are not followed.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function delete(string $url, array $headers = [], int $timeout = 10): ?WebResponse;
+
     /** Whether an address may be reached at all (http or https, every address of its host public), without reaching it. */
     public function allows(string $url): bool;
 }

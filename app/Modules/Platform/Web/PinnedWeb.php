@@ -66,6 +66,26 @@ final readonly class PinnedWeb implements PublicWeb
         return new WebResponse($url, $response->status(), $this->headers($response), $response->body());
     }
 
+    public function delete(string $url, array $headers = [], int $timeout = 10): ?WebResponse
+    {
+        $pin = $this->addresses->pin($url);
+
+        if ($pin === null) {
+            return null;
+        }
+
+        try {
+            $response = $this->http->withoutRedirecting()->timeout($timeout)->connectTimeout(min(8, $timeout))
+                ->withHeaders(['User-Agent' => 'Newsforge', ...$headers])
+                ->withOptions($this->options($pin, 65_536))
+                ->delete($url);
+        } catch (Throwable) {
+            return null;
+        }
+
+        return new WebResponse($url, $response->status(), $this->headers($response), $response->body());
+    }
+
     public function allows(string $url): bool
     {
         return $this->addresses->pin($url) !== null;

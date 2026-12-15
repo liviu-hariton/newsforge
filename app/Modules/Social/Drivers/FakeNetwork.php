@@ -22,6 +22,9 @@ final class FakeNetwork implements SocialNetwork
 
     public static ?string $refuse = null;
 
+    /** The address the network answers with (null: its usual one). */
+    public static ?string $url = null;
+
     public function post(SocialMessage $message): SocialReceipt
     {
         if (self::$refuse !== null) {
@@ -33,7 +36,7 @@ final class FakeNetwork implements SocialNetwork
 
         self::$posted[] = $message;
 
-        return new SocialReceipt('fake-'.count(self::$posted), 'https://social.example/fake-'.count(self::$posted));
+        return new SocialReceipt('fake-'.count(self::$posted), self::$url ?? 'https://social.example/fake-'.count(self::$posted));
     }
 
     public function delete(string $remoteId): void

@@ -44,6 +44,11 @@ function wireWeb(string $body, int $status = 200): PublicWeb
             return null;
         }
 
+        public function delete(string $url, array $headers = [], int $timeout = 10): ?WebResponse
+        {
+            return null;
+        }
+
         public function allows(string $url): bool
         {
             return ! str_contains($url, '10.0.0.');

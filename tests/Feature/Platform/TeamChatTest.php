@@ -41,6 +41,11 @@ function chatWeb(): PublicWeb
             return new WebResponse($url, 200, [], 'ok');
         }
 
+        public function delete(string $url, array $headers = [], int $timeout = 10): ?WebResponse
+        {
+            return null;
+        }
+
         public function allows(string $url): bool
         {
             return true;

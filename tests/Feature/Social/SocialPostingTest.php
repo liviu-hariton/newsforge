@@ -25,6 +25,7 @@ beforeEach(function (): void {
     FakeNetwork::$posted = [];
     FakeNetwork::$deleted = [];
     FakeNetwork::$refuse = null;
+    FakeNetwork::$url = null;
     resolve(Drivers::class)->register(new DriverDefinition(DriverFamily::Social, FakeNetwork::KEY, 'Fake network', FakeNetwork::class, Fields::with([])));
 });
 
@@ -71,6 +72,14 @@ it('leaves other editions and manual accounts to Post now, which keeps the reaso
     $this->actingAs(adminUser(SystemRole::Reporter))->post(route('admin.social.post', $story->id), ['network' => FakeNetwork::KEY])->assertForbidden();
 });
 
+it('keeps only an https link from the network’s answer', function (): void {
+    socialAccount(auto: true);
+    FakeNetwork::$url = 'javascript:alert(1)';
+    publishedArticle();
+
+    expect(SocialPost::query()->sole())->status->toBe(SocialPost::POSTED)->remote_url->toBeNull();
+});
+
 it('only posts automatically for the account’s editions', function (): void {
     enableEditions('ro', 'en');
     socialAccount(auto: true, editions: 'en');
@@ -79,14 +88,16 @@ it('only posts automatically for the account’s editions', function (): void {
     expect(FakeNetwork::$posted)->toBe([]);
 });
 
-/** A PublicWeb that lets every address through (the test servers do not resolve). */
+/** A PublicWeb that lets every address through (the test servers do not resolve) and sends with the HTTP client. */
 function openWeb(): PublicWeb
 {
     return new class implements PublicWeb
     {
-        public function get(string $url, int $maxBytes = 5_000_000, array $headers = []): ?WebResponse
+        public function get(string $url, int $maxBytes = 5_000_000, array $headers = []): WebResponse
         {
-            return null;
+            $response = Http::withHeaders($headers)->get($url);
+
+            return new WebResponse($url, $response->status(), [], $response->body());
         }
 
         public function download(string $url, int $maxBytes): ?WebResponse
@@ -94,9 +105,18 @@ function openWeb(): PublicWeb
             return null;
         }
 
-        public function post(string $url, string $body, array $headers = [], int $timeout = 10, int $maxBytes = 65_536): ?WebResponse
+        public function post(string $url, string $body, array $headers = [], int $timeout = 10, int $maxBytes = 65_536): WebResponse
         {
-            return null;
+            $response = Http::withHeaders($headers)->withBody($body, $headers['Content-Type'] ?? 'application/json')->post($url);
+
+            return new WebResponse($url, $response->status(), [], $response->body());
+        }
+
+        public function delete(string $url, array $headers = [], int $timeout = 10): WebResponse
+        {
+            $response = Http::withHeaders($headers)->delete($url);
+
+            return new WebResponse($url, $response->status(), [], $response->body());
         }
 
         public function allows(string $url): bool
@@ -144,7 +164,9 @@ it('speaks each network’s API', function (): void {
         ->and($record['record']['text'])->toEndWith('…')
         ->and($record['record']['embed']['external'])->toBe(['uri' => 'https://newsforge.test/apele', 'title' => 'Apele Dunării au crescut', 'description' => 'Evacuare la Mila 23.']);
 
-    expect($requests['/123/feed']['link'])->toBe('https://newsforge.test/apele');
+    expect($requests['/123/feed']['link'])->toBe('https://newsforge.test/apele')
+        ->and($requests['/123/feed']->header('Authorization')[0])->toBe('Bearer pt')
+        ->and($requests['/123/feed']->url())->not->toContain('pt');
 
     $tweet = $requests['/2/tweets'];
     expect($tweet->header('Authorization')[0])->toStartWith('OAuth oauth_consumer_key="k"')->toContain('oauth_signature="')

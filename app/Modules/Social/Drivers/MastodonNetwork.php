@@ -9,17 +9,16 @@ use App\Modules\Platform\Contracts\PublicWeb;
 use App\Modules\Platform\Data\CheckReport;
 use App\Modules\Platform\Data\CheckStep;
 use App\Modules\Platform\Data\DriverConfig;
+use App\Modules\Platform\Data\WebResponse;
 use App\Modules\Social\Contracts\SocialNetwork;
 use App\Modules\Social\Data\SocialMessage;
 use App\Modules\Social\Data\SocialReceipt;
-use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Http\Client\Response;
-use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
  * A Mastodon account on any server (or any server with Mastodon's API): an access token from Preferences →
- * Development → New application, with the write:statuses scope. Only https servers on public addresses.
+ * Development → New application, with the write:statuses scope. The server is the newsroom's choice, so every call
+ * goes through PublicWeb: https, public addresses only, the checked address pinned, no redirects.
  */
 final readonly class MastodonNetwork implements ChecksConnection, SocialNetwork
 {
@@ -32,38 +31,38 @@ final readonly class MastodonNetwork implements ChecksConnection, SocialNetwork
 
     public function post(SocialMessage $message): SocialReceipt
     {
-        $response = $this->client()->withHeaders(['Idempotency-Key' => hash('sha256', $message->url)])->asForm()->post($this->server().'/api/v1/statuses', [
+        $response = $this->web->post($this->server().'/api/v1/statuses', http_build_query([
             'status' => $message->textWithin(self::LIMIT - 25)."\n\n".$message->url,
             'visibility' => 'public',
             'language' => $message->locale,
-        ]);
-        $id = $response->json('id');
+        ]), [...$this->headers(), 'Content-Type' => 'application/x-www-form-urlencoded', 'Idempotency-Key' => hash('sha256', $message->url)], 20);
+        $json = $response?->json() ?? [];
+        $id = $json['id'] ?? null;
 
-        if (! $response->successful() || ! is_string($id)) {
+        if (! $response instanceof WebResponse || ! $response->ok() || ! is_string($id)) {
             throw new RuntimeException($this->reason($response));
         }
 
-        $url = $response->json('url');
+        $url = $json['url'] ?? null;
 
         return new SocialReceipt($id, is_string($url) ? $url : null);
     }
 
     public function delete(string $remoteId): void
     {
-        $response = $this->client()->delete($this->server().'/api/v1/statuses/'.rawurlencode($remoteId));
+        $response = $this->web->delete($this->server().'/api/v1/statuses/'.rawurlencode($remoteId), $this->headers(), 20);
 
-        if (! $response->successful() && $response->status() !== 404) {
+        if (! $response instanceof WebResponse || (! $response->ok() && $response->status !== 404)) {
             throw new RuntimeException($this->reason($response));
         }
     }
 
     public function checkConnection(): CheckReport
     {
-        $ok = false;
-
         try {
-            $ok = $this->client()->get($this->server().'/api/v1/accounts/verify_credentials')->successful();
+            $ok = $this->web->get($this->server().'/api/v1/accounts/verify_credentials', 1_000_000, $this->headers())?->ok() === true;
         } catch (RuntimeException) {
+            $ok = false;
         }
 
         return new CheckReport([new CheckStep('account', $ok ? CheckStep::PASSED : CheckStep::FAILED)], 'social.steps');
@@ -80,15 +79,16 @@ final readonly class MastodonNetwork implements ChecksConnection, SocialNetwork
         return $server;
     }
 
-    private function client(): PendingRequest
+    /** @return array<string, string> */
+    private function headers(): array
     {
-        return Http::withToken($this->config->string('access_token'))->acceptJson()->timeout(20)->withoutRedirecting();
+        return ['Authorization' => 'Bearer '.$this->config->string('access_token'), 'Accept' => 'application/json'];
     }
 
-    private function reason(Response $response): string
+    private function reason(?WebResponse $response): string
     {
-        $error = $response->json('error');
+        $error = $response?->json()['error'] ?? null;
 
-        return 'Mastodon '.$response->status().(is_string($error) ? ': '.$error : '');
+        return 'Mastodon '.($response->status ?? 'unreachable').(is_string($error) ? ': '.$error : '');
     }
 }
