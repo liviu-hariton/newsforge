@@ -10,10 +10,12 @@ use App\Modules\Ai\Console\UsageCommand;
 use App\Modules\Ai\Contracts\AiDisclosures;
 use App\Modules\Ai\Contracts\AiFeatures;
 use App\Modules\Ai\Contracts\Assistant;
+use App\Modules\Ai\Contracts\Glossary;
 use App\Modules\Ai\Providers\DemoAiProvider;
 use App\Modules\Ai\Providers\LaravelAiProvider;
 use App\Modules\Ai\Support\DatabaseDisclosures;
 use App\Modules\Ai\Support\FeatureRegistry;
+use App\Modules\Ai\Support\SettingsGlossary;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\Drivers;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
@@ -50,6 +52,7 @@ final class AiServiceProvider extends ModuleServiceProvider
         $this->app->singleton(AiFeatures::class, FeatureRegistry::class);
         $this->app->bind(Assistant::class, GatedAssistant::class);
         $this->app->bind(AiDisclosures::class, DatabaseDisclosures::class);
+        $this->app->bind(Glossary::class, SettingsGlossary::class);
     }
 
     #[Override]

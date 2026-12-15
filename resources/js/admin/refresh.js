@@ -15,6 +15,13 @@ export const initRefresh = () => {
             const response = await fetch(window.location.href, { headers: { Accept: 'text/html' }, credentials: 'same-origin' });
             if (response.ok) {
                 const fresh = new DOMParser().parseFromString(await response.text(), 'text/html').getElementById(region.id);
+                // The work is done and the whole page has changed (an AI translation filled the editor): load it again.
+                if (fresh !== null && fresh.hasAttribute('data-nf-reload')) {
+                    window.location.reload();
+
+                    return;
+                }
+
                 if (fresh !== null) {
                     region.replaceWith(document.importNode(fresh, true));
                 }

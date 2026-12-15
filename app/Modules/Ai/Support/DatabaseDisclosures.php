@@ -19,16 +19,17 @@ use Illuminate\Support\Facades\Crypt;
  */
 final readonly class DatabaseDisclosures implements AiDisclosures
 {
-    /** How long a suggestion can be kept before it is saved. */
+    /** How long a suggestion can be kept before it is saved, unless its token says otherwise. */
     public const int VALID_SECONDS = 86_400;
 
     public function __construct(private AiFeatures $features) {}
 
-    public function token(string $feature, string $subjectType, int $subjectId, array $fields, AiAnswer $answer, int $userId): string
+    public function token(string $feature, string $subjectType, int $subjectId, array $fields, AiAnswer $answer, int $userId, ?int $validSeconds = null): string
     {
         return Crypt::encryptString((string) json_encode([
             'feature' => $feature, 'subject' => $subjectType.':'.$subjectId, 'fields' => array_values($fields),
             'provider' => $answer->provider, 'model' => $answer->model, 'user' => $userId, 'at' => now()->getTimestamp(),
+            'until' => now()->getTimestamp() + ($validSeconds ?? self::VALID_SECONDS),
         ]));
     }
 
@@ -40,7 +41,7 @@ final readonly class DatabaseDisclosures implements AiDisclosures
             $claims = $this->claims($token);
 
             if ($claims === null || $claims['subject'] !== $subjectType.':'.$subjectId || ! in_array($field, $claims['fields'], true)
-                || now()->getTimestamp() - $claims['at'] > self::VALID_SECONDS || ! $this->features->find($claims['feature']) instanceof AiFeatureDefinition) {
+                || now()->getTimestamp() > $claims['until'] || ! $this->features->find($claims['feature']) instanceof AiFeatureDefinition) {
                 continue;
             }
 
@@ -70,7 +71,7 @@ final readonly class DatabaseDisclosures implements AiDisclosures
         return $latest;
     }
 
-    /** @return array{feature: string, subject: string, fields: list<string>, provider: string, model: string, at: int}|null */
+    /** @return array{feature: string, subject: string, fields: list<string>, provider: string, model: string, at: int, until: int}|null */
     private function claims(string $token): ?array
     {
         try {
@@ -87,6 +88,8 @@ final readonly class DatabaseDisclosures implements AiDisclosures
         return [
             'feature' => $claims['feature'], 'subject' => $claims['subject'], 'fields' => array_values(array_filter($claims['fields'], is_string(...))),
             'provider' => $claims['provider'], 'model' => $claims['model'], 'at' => $claims['at'],
+            // Tokens made before tokens carried their own end are valid for a day.
+            'until' => is_int($claims['until'] ?? null) ? $claims['until'] : $claims['at'] + self::VALID_SECONDS,
         ];
     }
 }

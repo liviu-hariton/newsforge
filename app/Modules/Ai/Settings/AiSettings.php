@@ -38,6 +38,9 @@ final class AiSettings extends Settings
     /** How the newsroom writes, given to every feature that drafts text. */
     public string $style = '';
 
+    /** Terms and their translations, for AI translations of stories (see Content\\Support\\Glossary). */
+    public string $glossary = '';
+
     public static function group(): string
     {
         return 'ai';

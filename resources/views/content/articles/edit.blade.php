@@ -43,6 +43,7 @@
         </x-alert>
     @endif
     @if ($errors->any())<x-alert tone="danger">{{ $errors->first() }}</x-alert>@endif
+    @include('content.articles.translation-status')
 
     <script>window.nfEditorStrings = @js($strings);</script>
     @vite(['resources/js/admin/editor.js'])
@@ -211,7 +212,12 @@
                                 <div><a href="{{ route('admin.content.articles.edit', $translation) }}">{{ strtoupper($translation->locale) }} · {{ $translation->headline }}</a> <x-stage-badge :kind="$translation->status->stageKind()">{{ $translation->status->label() }}</x-stage-badge></div>
                             @endforeach
                             @foreach ($missingEditions as $edition)
-                                <button type="submit" form="translate-{{ $edition }}" class="btn btn-sm mt-2">{{ __('content.editor.translate_to', ['edition' => strtoupper($edition)]) }}</button>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <button type="submit" form="translate-{{ $edition }}" class="btn btn-sm">{{ __('content.editor.translate_to', ['edition' => strtoupper($edition)]) }}</button>
+                                    @if ($canAiTranslate)
+                                        <button type="submit" form="translate-ai-{{ $edition }}" class="btn btn-sm"><x-icon name="nf-ai" class="me-1" />{{ __('content.translate_ai.button', ['edition' => strtoupper($edition)]) }}</button>
+                                    @endif
+                                </div>
                             @endforeach
                         </div>
                     @endif
@@ -364,6 +370,7 @@
         <form method="POST" action="{{ route('admin.content.articles.unpublish', $article) }}" id="unpublish-form" class="d-none" data-confirm="{{ __('content.editor.confirm_unpublish') }}" data-confirm-button="{{ $published ? __('content.editor.unpublish') : __('content.editor.unschedule') }}">@csrf</form>
         @foreach ($missingEditions as $edition)
             <form method="POST" action="{{ route('admin.content.articles.translate', $article) }}" id="translate-{{ $edition }}" class="d-none">@csrf<input type="hidden" name="locale" value="{{ $edition }}"></form>
+            <form method="POST" action="{{ route('admin.content.articles.translate', $article) }}" id="translate-ai-{{ $edition }}" class="d-none">@csrf<input type="hidden" name="locale" value="{{ $edition }}"><input type="hidden" name="ai" value="1"></form>
         @endforeach
         @foreach ($revisions as $revision)
             <form method="POST" action="{{ route('admin.content.articles.restore', [$article, $revision]) }}" id="restore-{{ $revision->id }}" class="d-none" data-confirm="{{ __('content.revisions.confirm_restore', ['date' => $revision->created_at->timezone($timezone)->translatedFormat('j M, H:i')]) }}" data-confirm-button="{{ __('content.revisions.restore') }}">@csrf</form>

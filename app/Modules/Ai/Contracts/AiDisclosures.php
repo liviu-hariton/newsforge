@@ -16,11 +16,11 @@ use App\Modules\Ai\Data\AiAssist;
 interface AiDisclosures
 {
     /**
-     * A token for the suggestions of one answer, valid for a day, for these fields of this record only.
+     * A token for the suggestions of one answer, valid for a day (or $validSeconds), for these fields of this record only.
      *
      * @param  list<string>  $fields
      */
-    public function token(string $feature, string $subjectType, int $subjectId, array $fields, AiAnswer $answer, int $userId): string;
+    public function token(string $feature, string $subjectType, int $subjectId, array $fields, AiAnswer $answer, int $userId, ?int $validSeconds = null): string;
 
     /**
      * Records the fields saved with a valid token, as reviewed by $reviewerId. Invalid, expired or foreign tokens

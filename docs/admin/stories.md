@@ -28,7 +28,7 @@ After publication, a change readers should know about is a **correction** (an er
 
 Every save keeps a version. **Istoric** lists them with who saved and when; *Revino la această versiune* brings an earlier one back, and the history keeps the text in between.
 
-With several language editions, *Începe varianta EN* creates the story's English version as a draft with the text to translate. Once both are published, each links to the other for search engines (hreflang).
+With several language editions, *Începe varianta EN* creates the story's English version as a draft with the text to translate. Once both are published, each links to the other for search engines (hreflang). With the AI **Translation** feature on, *Translate into EN with AI* creates the same draft already translated, with your glossary; read it against the original before you publish (see [AI › Translation](ai.md#translation)).
 
 ## Authors and pages
 

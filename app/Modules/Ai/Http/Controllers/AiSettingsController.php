@@ -58,6 +58,7 @@ final readonly class AiSettingsController
             'prices' => $this->settings->prices,
             'currency' => $this->settings->currency,
             'style' => $this->settings->style,
+            'glossary' => $this->settings->glossary,
             'providers' => $this->assistant->providersInUse(),
             'integrations' => count($this->drivers->enabled(DriverFamily::Ai)),
             'currencies' => self::CURRENCIES,
@@ -69,6 +70,7 @@ final readonly class AiSettingsController
         $request->validate([
             'currency' => ['required', Rule::in(self::CURRENCIES)],
             'style' => ['nullable', 'string', 'max:4000'],
+            'glossary' => ['nullable', 'string', 'max:20000'],
             'prices' => ['array', 'max:100'],
             'prices.*.model' => ['nullable', 'string', 'max:120'],
             'prices.*.input' => ['nullable', 'string', 'max:20'],
@@ -103,6 +105,7 @@ final readonly class AiSettingsController
         $this->settings->prices = $prices;
         $this->settings->currency = $request->string('currency')->value();
         $this->settings->style = $request->string('style')->trim()->value();
+        $this->settings->glossary = $request->string('glossary')->trim()->value();
         $this->settings->save();
         activity('ai')->causedBy($request->user())->withProperties(['models' => array_keys($prices), 'currency' => $this->settings->currency])->log('ai_settings_saved');
 

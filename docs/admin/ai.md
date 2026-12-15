@@ -58,6 +58,18 @@ Four more features for the story editor, each switched on, routed and budgeted o
 
 Headlines, key points and alt text you keep are recorded like the search fields below; tags and copy-edit changes are your own work and are not.
 
+## Translation
+
+With the **Translation** feature on, the *Translations* box of a story's **Publish** tab has, next to *Create the EN version*, a **Translate into EN with AI** button. It starts the draft for that edition as usual, then sends the headline, subheadline, standfirst, key points and the text to your provider. Formatting, links, images, embeds, the category, the authors and the lead image stay as they are; only the words change.
+
+A long story takes the model a minute or two, so the work runs in the background: the draft's page says it is translating and opens the editor by itself when the text is in. The draft then carries a notice: read it against the original (the notice links to it) before you publish. The first editor to save it is recorded as the reviewer of the translated fields (AI Act, Article 50). A passage the model did not return keeps the original text, and the notice says how many.
+
+The translation never runs over a version someone started: it is offered only for editions the story does not have yet, and it stops if the draft is changed before the model begins. Stories over about 10,000 words are refused; translate them by hand.
+
+### Glossary
+
+**Settings → AI › Glossary** keeps your terms consistent: one entry a line, the term in one language, `=`, the term in the other (`Consiliul Județean Tulcea = Tulcea County Council`). A term alone on its line is never translated: a person's or a brand's name. Lines starting with `#` are notes. Each translation sends only the entries its story uses.
+
 ## AI Act, Article 50
 
 When you save a story with a field filled from a proposal, Newsforge records which field, the feature, the provider and model, **who saved it** and when. The SEO tab lists these records (*Written with AI*), and they stay with the story.

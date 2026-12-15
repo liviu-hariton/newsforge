@@ -34,6 +34,7 @@ final readonly class CreateTranslation
             'headline' => $article->headline,
             'subheadline' => $article->subheadline,
             'standfirst' => $article->standfirst,
+            'key_points' => $article->key_points ?? [],
             'body' => $article->body,
             'genre' => $article->genre->value,
             'genre_data' => $article->genre_data ?? [],

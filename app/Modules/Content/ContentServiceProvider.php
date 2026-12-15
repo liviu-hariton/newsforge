@@ -14,6 +14,7 @@ use App\Modules\Content\Ai\Headlines;
 use App\Modules\Content\Ai\KeyPoints;
 use App\Modules\Content\Ai\SeoFields;
 use App\Modules\Content\Ai\TagSuggestions;
+use App\Modules\Content\Ai\Translation;
 use App\Modules\Content\Api\ArticlesResource;
 use App\Modules\Content\Api\AuthorsResource;
 use App\Modules\Content\Api\PagesResource;
@@ -105,6 +106,7 @@ final class ContentServiceProvider extends ModuleServiceProvider
         $features->add(new AiFeatureDefinition(Headlines::KEY, 'content.aids.headlines.label', 'content.aids.headlines.help', AiFeatureDefinition::WRITING, Headlines::class, 11));
         $features->add(new AiFeatureDefinition(KeyPoints::KEY, 'content.aids.key_points.label', 'content.aids.key_points.help', AiFeatureDefinition::WRITING, KeyPoints::class, 12));
         $features->add(new AiFeatureDefinition(TagSuggestions::KEY, 'content.aids.tags.label', 'content.aids.tags.help', AiFeatureDefinition::QUICK, TagSuggestions::class, 13));
+        $features->add(new AiFeatureDefinition(Translation::KEY, 'content.translate_ai.label', 'content.translate_ai.help', AiFeatureDefinition::WRITING, Translation::class, 15));
         $features->add(new AiFeatureDefinition(CopyEdit::KEY, 'content.aids.copy_edit.label', 'content.aids.copy_edit.help', AiFeatureDefinition::WRITING, CopyEdit::class, 14));
 
         // Videos, posts and maps from other services set their own cookies: they load on a click, or at once with consent.

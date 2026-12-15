@@ -130,6 +130,7 @@
                     <button type="button" class="btn mb-4" x-on:click="added.push(next++)"><x-icon name="plus" class="me-1" />{{ __('ai.admin.prices.add') }}</button>
 
                     <x-form.field name="style" type="textarea" rows="4" :label="__('ai.admin.style.label')" :value="$style" maxlength="4000" :help="__('ai.admin.style.help')" />
+                    <x-form.field name="glossary" type="textarea" rows="5" class="font-monospace" :label="__('content.translate_ai.glossary')" :value="$glossary" maxlength="20000" :help="__('content.translate_ai.glossary_help')" />
                 </div>
                 <div class="card-footer d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary">{{ __('ai.admin.save') }}</button>

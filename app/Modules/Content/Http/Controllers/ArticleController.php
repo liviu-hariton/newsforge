@@ -13,8 +13,11 @@ use App\Modules\Content\Actions\PublishArticle;
 use App\Modules\Content\Actions\RecordRevision;
 use App\Modules\Content\Actions\RestoreRevision;
 use App\Modules\Content\Actions\SaveArticle;
+use App\Modules\Content\Actions\StartAiTranslation;
+use App\Modules\Content\Actions\TranslateArticle;
 use App\Modules\Content\Actions\UnpublishArticle;
 use App\Modules\Content\Ai\SeoFields;
+use App\Modules\Content\Ai\Translation;
 use App\Modules\Content\Body\Document;
 use App\Modules\Content\Contracts\EditLock;
 use App\Modules\Content\Contracts\EditorPanels;
@@ -25,6 +28,7 @@ use App\Modules\Content\Data\UpdateKind;
 use App\Modules\Content\Http\Requests\ArticleRequest;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\ArticleRevision;
+use App\Modules\Content\Models\ArticleTranslation;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
 use App\Modules\Content\Support\EditingAids;
@@ -112,6 +116,12 @@ final class ArticleController
     public function edit(Request $request, Article $article): View
     {
         abort_unless(ArticleRules::canEdit($this->user($request), $article) || ArticleRules::canCorrect($this->user($request)), 403);
+        $run = ArticleTranslation::query()->where('article_id', $article->id)->latest('id')->first();
+
+        // AI is still translating this draft: a page that opens the editor when it is done.
+        if ($run instanceof ArticleTranslation && $run->isWorking()) {
+            return view('content.articles.translating', ['article' => $article]);
+        }
 
         return $this->editor($article);
     }
@@ -209,6 +219,13 @@ final class ArticleController
         // Translating copies the story's text: only someone who may edit it may start one.
         abort_unless(ArticleRules::canEdit($this->user($request), $article), 403);
         $request->validate(['locale' => ['required', Rule::in($editions->enabled())]]);
+
+        if ($request->boolean('ai') && resolve(Assistant::class)->available(Translation::KEY)) {
+            $copy = resolve(StartAiTranslation::class)->handle($article, $request->string('locale')->value(), $this->user($request)->id);
+
+            return to_route('admin.content.articles.edit', $copy)->with('status', __('content.translate_ai.started'));
+        }
+
         $copy = $translate->handle($article, $request->string('locale')->value(), $this->user($request)->id);
 
         return to_route('admin.content.articles.edit', $copy)->with('status', __('content.translations.created'));
@@ -282,6 +299,9 @@ final class ArticleController
             'aiSuggest' => $exists && resolve(Assistant::class)->available(SeoFields::KEY),
             'aiAssists' => $exists ? resolve(AiDisclosures::class)->for(Article::TYPE, $article->id) : [],
             'aids' => $exists ? resolve(EditingAids::class)->available() : [],
+            'canAiTranslate' => $exists && auth()->user() instanceof User && ArticleRules::canEdit(auth()->user(), $article) && resolve(Assistant::class)->available(Translation::KEY),
+            'aiTranslation' => $aiTranslation = $exists ? ArticleTranslation::query()->where('article_id', $article->id)->latest('id')->first() : null,
+            'aiSource' => $aiTranslation instanceof ArticleTranslation && $aiTranslation->source_id !== null ? Article::query()->find($aiTranslation->source_id) : null,
         ]);
     }
 
@@ -303,7 +323,7 @@ final class ArticleController
         $sent = $request->input('ai_assist', []);
 
         foreach (is_array($sent) ? $sent : [] as $field => $token) {
-            if (! is_string($field) || ! is_string($token) || ! in_array($field, [...array_keys(SeoFields::FIELDS), ...EditingAids::fields()], true)) {
+            if (! is_string($field) || ! is_string($token) || ! in_array($field, [...array_keys(SeoFields::FIELDS), ...EditingAids::fields(), ...TranslateArticle::FIELDS], true)) {
                 continue;
             }
 
@@ -314,8 +334,16 @@ final class ArticleController
             }
         }
 
-        if ($tokens !== []) {
-            resolve(AiDisclosures::class)->record(Article::TYPE, $article->id, $tokens, $this->user($request)->id);
+        if ($tokens === []) {
+            return;
+        }
+
+        $recorded = resolve(AiDisclosures::class)->record(Article::TYPE, $article->id, $tokens, $this->user($request)->id);
+
+        // An AI translation is reviewed once: its first save records the editor, and the notice goes.
+        if (in_array('body', $recorded, true)) {
+            ArticleTranslation::query()->where('article_id', $article->id)->where('status', ArticleTranslation::DONE)->whereNull('reviewed_at')
+                ->update(['reviewed_by' => $this->user($request)->id, 'reviewed_at' => now()]);
         }
     }
 

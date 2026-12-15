@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **AI translation** (Settings → AI): *Translate into EN with AI* drafts a story's version for another edition in the background, with the newsroom's glossary of terms and names; formatting, links, images and embeds stay in place, and the draft waits for an editor to read it against the original, who is recorded as its reviewer (AI Act Art. 50).
 - **AI editing aids** (Settings → AI): headline variants, key points, tag suggestions and a copy-edit against the house style in a new AI tab of the story editor, and alt text proposed from the picture on the media page; each is its own feature with its own switch and budget, proposes only, and records the headlines, key points and alt text you keep (AI Act Art. 50).
 - **Key points**: an optional box of three to five short sentences at the top of a story, for readers in a hurry; also in the story's Markdown version.
 - **Group plans** (Members → Group plans): a company, school or library buys access for its people: seats for invited people (a one-use link, valid 30 days), anyone with a confirmed address at its e-mail domains, or everyone on its network (IP addresses or ranges, no sign-in); with dates, a seat limit and an off switch. Billing stays outside the checkout.
