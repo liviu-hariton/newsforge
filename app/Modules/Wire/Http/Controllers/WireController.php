@@ -41,7 +41,7 @@ final readonly class WireController
             });
         }
 
-        $items = $query->orderByDesc('published_at')->orderByDesc('id')->paginate(40)->withQueryString();
+        $items = $query->latest('published_at')->orderByDesc('id')->paginate(40)->withQueryString();
 
         return view('wire.index', [
             'items' => $items,
