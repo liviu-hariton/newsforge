@@ -48,6 +48,8 @@ return [
         'editorial.override' => 'Publish without the sign-offs the workflow asks for (kept in the history)',
         'trust.manage' => 'Manage the ownership and funding disclosure',
         'legal.manage' => 'Take stories down for legal reasons and keep the legal archive',
+        'wire.view' => 'Read the wire and write stories from it',
+        'wire.manage' => 'Manage wire sources and their keys',
         'taxonomy.manage' => 'Manage categories, tags and topics',
         'fronts.manage' => 'Arrange the front page, section pages, menus and the breaking-news banner',
         'media.upload' => 'Upload and use images from the library',

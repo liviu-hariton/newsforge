@@ -1320,6 +1320,16 @@ $stage-kinds: (
     white-space: pre-line;
 }
 
+// Wire copy: a reading measure on the item page, a scroll box beside the editor.
+.nf-wire-copy {
+    max-width: 68ch;
+}
+
+.nf-wire-panel {
+    max-height: 22rem;
+    overflow-y: auto;
+}
+
 // A nested choice in a list of checkboxes (subsections under their section).
 @for $depth from 1 through 4 {
     .nf-indent-#{$depth} {

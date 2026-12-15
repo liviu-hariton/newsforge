@@ -28,6 +28,7 @@ use App\Modules\Search\SearchServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Tips\TipsServiceProvider;
 use App\Modules\Trust\TrustServiceProvider;
+use App\Modules\Wire\WireServiceProvider;
 
 /**
  * The modules that make up Newsforge (PLAN › Architecture). Adding a module
@@ -62,6 +63,7 @@ final class Modules
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,
         TrustServiceProvider::class,
+        WireServiceProvider::class,
     ];
 
     /**

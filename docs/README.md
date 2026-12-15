@@ -28,6 +28,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [The newsroom's name, logos, time zone and languages](admin/newsroom.md)
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
+- [Wire](admin/wire.md): agency and partner feeds (RSS, Atom, ninjs, NewsML-G2) to rewrite from
 - [Writing and publishing stories](admin/stories.md): the editor, corrections, embargoes, taking a story down for a legal reason and the legal archive
 - [Desks and workflow](admin/desks-and-workflow.md): stages, sign-off, internal notes, who is editing
 - [Planning](admin/planning.md): ideas, the daily budget and assignments

@@ -48,6 +48,8 @@ return [
         'editorial.override' => 'Publică fără aprobările cerute de flux (rămâne în istoric)',
         'trust.manage' => 'Gestionează datele despre proprietari și finanțare',
         'legal.manage' => 'Retrage articole din motive legale și ține arhiva juridică',
+        'wire.view' => 'Citește fluxul agențiilor și scrie articole din el',
+        'wire.manage' => 'Gestionează sursele de agenție și cheile lor',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
         'fronts.manage' => 'Aranjează prima pagină, paginile de secțiune, meniurile și bannerul de ultimă oră',
         'media.upload' => 'Încarcă și folosește imagini din bibliotecă',
