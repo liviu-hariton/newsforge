@@ -96,6 +96,7 @@ return [
         'privacy' => 'Adresa de e-mail a cititorului se păstrează doar ca să afle răspunsul: se șterge după ce l-a primit sau după :days de zile. Atunci se șterg și întrebările lăsate deoparte.',
         'public' => [
             'title' => 'Întrebați redacția',
+            'footer' => 'Puneți-ne o întrebare',
             'intro' => 'Ce ar trebui să aflăm? Întrebați-ne orice despre orașul dvs., despre știri sau despre cum lucrăm. Citim fiecare întrebare; cele mai bune devin articole.',
             'story_title' => 'Ce ați mai vrea să aflați?',
             'story_text' => 'Întrebați-ne. Întrebarea ajunge la redacție, nu în comentarii.',

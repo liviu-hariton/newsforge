@@ -26,6 +26,7 @@ use App\Modules\Planning\PlanningServiceProvider;
 use App\Modules\Platform\PlatformServiceProvider;
 use App\Modules\Podcasts\PodcastsServiceProvider;
 use App\Modules\Search\SearchServiceProvider;
+use App\Modules\Submissions\SubmissionsServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Tips\TipsServiceProvider;
 use App\Modules\Trust\TrustServiceProvider;
@@ -61,6 +62,7 @@ final class Modules
         PlanningServiceProvider::class,
         PlatformServiceProvider::class,
         PodcastsServiceProvider::class,
+        SubmissionsServiceProvider::class,
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,

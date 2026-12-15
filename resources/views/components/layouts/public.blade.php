@@ -160,7 +160,7 @@
                     </nav>
                 @endif
                 @php($team = array_intersect_key($c['trust'], array_flip(['about', 'masthead', 'contact', 'terms', 'privacy'])))
-                @if ($team !== [] || $c['footerMenu'] !== [] || ($c['tips'] ?? null) || ($c['newsletters'] ?? null))
+                @if ($team !== [] || $c['footerMenu'] !== [] || ($c['tips'] ?? null) || ($c['questions'] ?? null) || ($c['photos'] ?? null) || ($c['newsletters'] ?? null))
                     <nav aria-labelledby="footer-newsroom">
                         <h2 class="nf-site-footer__heading" id="footer-newsroom">{{ __('public.newsroom') }}</h2>
                         <ul>
@@ -168,6 +168,8 @@
                             @foreach ($c['footerMenu'] as $link)<li><a href="{{ $link->url }}">{{ $link->label }}</a></li>@endforeach
                             @if ($c['newsletters'] ?? null)<li><a href="{{ $c['newsletters'] }}">{{ __('newsletters.public.footer') }}</a></li>@endif
                             @if ($c['tips'] ?? null)<li><a href="{{ $c['tips'] }}">{{ __('tips.footer') }}</a></li>@endif
+                            @if ($c['questions'] ?? null)<li><a href="{{ $c['questions'] }}">{{ __('engagement.questions.public.footer') }}</a></li>@endif
+                            @if ($c['photos'] ?? null)<li><a href="{{ $c['photos'] }}">{{ __('submissions.public.footer') }}</a></li>@endif
                         </ul>
                     </nav>
                 @endif

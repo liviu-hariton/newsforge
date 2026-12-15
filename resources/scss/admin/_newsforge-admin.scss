@@ -1342,3 +1342,16 @@ $stage-kinds: (
     flex: 0 0 6.5rem;
     width: 6.5rem;
 }
+
+// Reader photos: square-ish previews in the inbox, the full file on the review page.
+.nf-submission-thumb {
+    height: 11rem;
+    object-fit: cover;
+    background: var(--tblr-bg-surface-secondary);
+}
+
+.nf-submission-full {
+    max-height: 70vh;
+    object-fit: contain;
+    background: var(--tblr-bg-surface-secondary);
+}

@@ -61,6 +61,7 @@ enum Permission: string
     case CommentsManage = 'comments.manage';
     case PollsManage = 'polls.manage';
     case QuestionsManage = 'questions.manage';
+    case SubmissionsManage = 'submissions.manage';
     case ListingsModerate = 'listings.moderate';
     case ListingsManage = 'listings.manage';
     case AdsManage = 'ads.manage';
@@ -79,7 +80,7 @@ enum Permission: string
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage, self::AiManage => PermissionGroup::Settings,
             self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage, self::LegalManage, self::WireView, self::WireManage, self::PodcastsManage => PermissionGroup::Content,
-            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::QuestionsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
+            self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::QuestionsManage, self::SubmissionsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
             self::SystemView, self::ImportRun, self::ApiManage, self::SyndicationManage => PermissionGroup::System,
         };
     }
@@ -118,6 +119,7 @@ enum Permission: string
             self::AdsManage => [SystemRole::AdManager],
             self::AnalyticsView => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager, SystemRole::AdManager],
             self::PollsManage, self::QuestionsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager],
+            self::SubmissionsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::Photographer],
             self::ListingsModerate => [SystemRole::Moderator, SystemRole::EditorInChief, SystemRole::AudienceManager],
             self::ListingsManage => [SystemRole::EditorInChief, SystemRole::AudienceManager],
         };

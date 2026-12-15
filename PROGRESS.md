@@ -82,7 +82,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 ## 1.x
 
 - [x] Admin language per person (Account and security; e-mails and staff alerts follow it) — done 2026-12-13
-- [ ] Web push, ActivityPub, UGC submissions
+- [ ] Web push, ActivityPub
+- [x] UGC submissions — done 2026-12-15 (new Submissions module: /trimite-foto for signed-in readers, up to 5 files / 60 MB, licence version + time recorded, people-consent answer, credit choice; private disk; EXIF facts (camera, time, software, has-location) for verification; add to media library with credit; reader note under My photos; switch; prune 180 days; deleted with the reader account; `submissions.manage`)
 - [x] Reader questions — done 2026-12-15 (question page /intrebari and a form at the end of stories; inbox under Reader questions with send-to-planning (Planning `Pitches` contract), answered-by-story with one e-mail then the address erased, set aside; addresses erased after 180 days; `questions.manage`)
 - [x] Podcasts — done 2026-12-15 (shows and episodes; Apple/Spotify RSS with itunes:* and podcast:guid/locked; audio on the private disk with byte ranges, only from the episode's time; PodcastSeries/PodcastEpisode JSON-LD; sitemap; `podcasts.manage`)
 - [x] Wire and feed ingest — done 2026-12-15 (RSS/Atom, ninjs 1–3, NewsML-G2 text items, demo source; plain text only; wire desk; rewrite into a draft with the copy in a side panel; 30-day retention; `wire.view`, `wire.manage`)

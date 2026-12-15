@@ -17,6 +17,7 @@ use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Platform\Settings\SchedulerSettings;
 use App\Modules\Platform\Settings\StorageSettings;
 use App\Modules\Search\Settings\SearchSettings;
+use App\Modules\Submissions\Settings\SubmissionSettings;
 use App\Modules\Tips\Settings\TipSettings;
 use App\Modules\Trust\Settings\OwnershipSettings;
 use Spatie\LaravelData\Data;
@@ -50,6 +51,7 @@ return [
         AiSettings::class,
         ReaderSettings::class,
         QuestionSettings::class,
+        SubmissionSettings::class,
     ],
 
     /*
@@ -75,6 +77,7 @@ return [
         app_path('Modules/Ai/Database/Settings'),
         app_path('Modules/Audience/Database/Settings'),
         app_path('Modules/Engagement/Database/Settings'),
+        app_path('Modules/Submissions/Database/Settings'),
     ],
 
     /*

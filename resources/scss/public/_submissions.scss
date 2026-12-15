@@ -1,0 +1,94 @@
+// ---- Reader photos ------------------------------------------------------------------
+// The "send us photos" form (date and file fields beside the theme's text fields)
+// and the reader's own list under My account.
+
+.nf-submit-form {
+    .nf-field {
+        input[type='date'] {
+            width: 100%;
+            min-height: 2.75rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--nf-border-strong);
+            border-radius: $nf-radius-public;
+            background: var(--nf-surface);
+            color: var(--nf-text);
+            color-scheme: light dark;
+            font: 400 1rem/1.5 $nf-font-ui;
+        }
+
+        input[type='file'] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px dashed var(--nf-border-strong);
+            border-radius: $nf-radius-public;
+            background: var(--nf-surface-sunken);
+            color: var(--nf-text-secondary);
+            font: 400 0.9375rem/1.5 $nf-font-ui;
+            cursor: pointer;
+
+            &::file-selector-button {
+                margin-right: 0.75rem;
+                padding: 0.5rem 1rem;
+                border: 1px solid var(--nf-border-strong);
+                border-radius: $nf-radius-public;
+                background: var(--nf-surface);
+                color: var(--nf-text);
+                font: 600 0.9375rem/1.2 $nf-font-ui;
+                cursor: pointer;
+            }
+        }
+
+        input:focus-visible {
+            outline: 2px solid var(--nf-focus-ring);
+            outline-offset: 1px;
+        }
+    }
+
+    fieldset.nf-field {
+        min-width: 0;
+        margin: 0 0 1.25rem;
+        padding: 0;
+        border: 0;
+
+        legend {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .nf-check {
+            margin-bottom: 0.25rem;
+        }
+    }
+}
+
+.nf-submissions {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--nf-border);
+    }
+}
+
+.nf-submissions__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.nf-submissions__meta {
+    margin: 0;
+    color: var(--nf-text-muted);
+    font: 400 0.875rem/1.5 $nf-font-ui;
+}
+
+.nf-submissions__state {
+    margin: 0.375rem 0 0;
+    font: 400 0.9375rem/1.5 $nf-font-ui;
+
+    strong {
+        font-weight: 600;
+    }
+}

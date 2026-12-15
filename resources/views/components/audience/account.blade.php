@@ -12,6 +12,7 @@
                 <li><a href="{{ app(\App\Modules\Newsletters\Contracts\NewsletterPages::class)->account($locale) }}" @if ($section === 'newsletters') aria-current="page" @endif>{{ __('newsletters.account.title') }}</a></li>
                 <li><a href="{{ url(app(\App\Modules\Platform\Contracts\Editions::class)->prefix($locale).'/'.($locale === 'ro' ? 'cont/comentarii' : 'account/comments')) }}" @if ($section === 'comments') aria-current="page" @endif>{{ __('comments.account.title') }}</a></li>
                 <li><a href="{{ app(\App\Modules\Listings\Support\ListingPages::class)->url('account', $locale) }}" @if ($section === 'listings') aria-current="page" @endif>{{ __('listings.account.title') }}</a></li>
+                @if ($photos = app(\App\Modules\Submissions\Contracts\SubmissionPage::class)->url($locale, 'account'))<li><a href="{{ $photos }}" @if ($section === 'photos') aria-current="page" @endif>{{ __('submissions.account.title') }}</a></li>@endif
                 @foreach (['preferences', 'data'] as $page)
                     <li><a href="{{ $pages->url($page, $locale) }}" @if ($page === $section) aria-current="page" @endif>{{ __('audience.nav.'.$page) }}</a></li>
                 @endforeach

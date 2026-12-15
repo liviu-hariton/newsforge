@@ -96,6 +96,7 @@ return [
         'privacy' => 'A reader’s e-mail address is kept only to tell them the answer: it is erased once they are told, or after :days days. Set-aside questions are deleted then too.',
         'public' => [
             'title' => 'Ask the newsroom',
+            'footer' => 'Ask us a question',
             'intro' => 'What should we find out? Ask us anything about your town, the news or how we work. We read every question; the best become stories.',
             'story_title' => 'What do you still want to know?',
             'story_text' => 'Ask us. Your question goes to the newsroom, not to the comments.',

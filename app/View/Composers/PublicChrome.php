@@ -9,6 +9,7 @@ use App\Modules\Audience\Contracts\ReaderPages;
 use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Content\Contracts\Pages;
 use App\Modules\Distribution\Contracts\TdmPolicy;
+use App\Modules\Engagement\Contracts\QuestionPage;
 use App\Modules\Fronts\Contracts\SiteChrome;
 use App\Modules\Fronts\Data\MenuLink;
 use App\Modules\Listings\Contracts\Listings;
@@ -17,6 +18,7 @@ use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Search\Contracts\SearchPages;
+use App\Modules\Submissions\Contracts\SubmissionPage;
 use App\Modules\Taxonomy\Contracts\Terms;
 use App\Modules\Tips\Contracts\TipPage;
 use App\View\Components\ConsentBanner;
@@ -42,6 +44,8 @@ final class PublicChrome
         private readonly TdmPolicy $tdm,
         private readonly SearchPages $search,
         private readonly TipPage $tips,
+        private readonly QuestionPage $questions,
+        private readonly SubmissionPage $photos,
         private readonly ReaderAccounts $readers,
         private readonly ReaderPages $readerPages,
         private readonly NewsletterPages $newsletters,
@@ -82,6 +86,8 @@ final class PublicChrome
             'search' => $this->search->url($locale),
             'corrections' => $this->pages->correctionsUrl($locale),
             'tips' => $this->tips->url($locale),
+            'questions' => $this->questions->url($locale),
+            'photos' => $this->photos->url($locale),
             'listings' => $this->listings->sections($locale),
             // No sign-in link (and no account pages) while the newsroom has reader accounts off.
             'account' => $this->readers->enabled() ? $this->readerPages->url('account', $locale) : null,

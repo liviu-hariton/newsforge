@@ -129,6 +129,7 @@
         "send",
         "webhook",
         "microphone",
+        "camera",
         "message-question",
         "headphones"
     ],

@@ -8,8 +8,10 @@ use App\Enums\Permission;
 use App\Modules\Audience\Data\ReaderDeleted;
 use App\Modules\Engagement\Console\PruneQuestionsCommand;
 use App\Modules\Engagement\Contracts\Polls;
+use App\Modules\Engagement\Contracts\QuestionPage;
 use App\Modules\Engagement\Models\ReaderQuestion;
 use App\Modules\Engagement\Support\DatabasePolls;
+use App\Modules\Engagement\Support\QuestionPageUrl;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
@@ -31,6 +33,7 @@ final class EngagementServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->scoped(Polls::class, DatabasePolls::class);
+        $this->app->scoped(QuestionPage::class, QuestionPageUrl::class);
     }
 
     #[Override]
