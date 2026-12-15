@@ -126,6 +126,7 @@ final class ContentServiceProvider extends ModuleServiceProvider
 
         $menu = $this->app->make(AdminMenu::class);
         $menu->add(new MenuItem(label: 'content.menu.articles', route: 'admin.content.articles.index', icon: 'news', active: 'admin.content.articles.*', order: 10, permissions: [Permission::ContentCreate->value]));
+        $menu->add(new MenuItem(label: 'content.menu.legal', route: 'admin.content.legal.index', icon: 'archive', active: 'admin.content.legal.*', order: 55, permissions: [Permission::LegalManage->value]));
         $menu->add(new MenuItem(label: 'content.menu.authors', route: 'admin.content.authors.index', icon: 'user-edit', active: 'admin.content.authors.*', order: 50, permissions: [Permission::AuthorsManage->value]));
         $menu->add(new MenuItem(label: 'content.menu.pages', route: 'admin.content.pages.index', icon: 'file-text', active: 'admin.content.pages.*', order: 60, permissions: [Permission::PagesManage->value]));
     }

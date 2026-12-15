@@ -52,6 +52,7 @@ use Override;
  * @property CarbonImmutable|null $first_published_at
  * @property CarbonImmutable|null $content_updated_at dateModified: moves with typed updates only
  * @property CarbonImmutable|null $unpublished_at
+ * @property CarbonImmutable|null $legal_hold_at taken down for a legal reason: locked until lifted
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property-read User|null $creator
@@ -157,6 +158,7 @@ final class Article extends Model
             'first_published_at' => 'immutable_datetime',
             'content_updated_at' => 'immutable_datetime',
             'unpublished_at' => 'immutable_datetime',
+            'legal_hold_at' => 'immutable_datetime',
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',
         ];

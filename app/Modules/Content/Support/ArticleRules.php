@@ -30,18 +30,30 @@ final class ArticleRules
      */
     public static function canEdit(User $user, Article $article): bool
     {
+        if ($article->legal_hold_at !== null) {
+            return false;
+        }
+
         return $user->can(Permission::ContentEditAny->value)
             || ($user->can(Permission::ContentCreate->value) && self::owns($user, $article) && ! in_array($article->status, [ArticleStatus::Published, ArticleStatus::Scheduled], true));
     }
 
     public static function canPublish(User $user, Article $article): bool
     {
-        return $user->can(Permission::ContentPublish->value) || ($user->can(Permission::ContentPublishOwn->value) && self::owns($user, $article));
+        return $article->legal_hold_at === null
+            && ($user->can(Permission::ContentPublish->value) || ($user->can(Permission::ContentPublishOwn->value) && self::owns($user, $article)));
     }
 
     public static function canUnpublish(User $user, Article $article): bool
     {
-        return $user->can(Permission::ContentUnpublish->value) || ($user->can(Permission::ContentPublishOwn->value) && self::owns($user, $article));
+        return $article->legal_hold_at === null
+            && ($user->can(Permission::ContentUnpublish->value) || ($user->can(Permission::ContentPublishOwn->value) && self::owns($user, $article)));
+    }
+
+    /** Taking a story down for a legal reason: one that has been published and is not already held. */
+    public static function canTakeDown(User $user, Article $article): bool
+    {
+        return $user->can(Permission::LegalManage->value) && $article->first_published_at !== null && $article->legal_hold_at === null;
     }
 
     public static function canCorrect(User $user): bool

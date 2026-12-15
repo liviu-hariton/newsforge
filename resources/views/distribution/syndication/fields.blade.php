@@ -5,9 +5,9 @@
 <x-form.switch name="full_text" id="{{ $prefix }}-full-text" :label="__('distribution.syndication.full_text')" :checked="(bool) $partner?->full_text" :help="__('distribution.syndication.full_text_help')" />
 <fieldset class="mb-3">
     <legend class="form-label">{{ __('distribution.syndication.sections') }}</legend>
-    <div class="nf-check-columns">
+    <div>
         @foreach ($categories as ['term' => $category, 'depth' => $depth])
-            <label class="form-check" @if ($depth > 0) style="margin-inline-start: {{ $depth * 1.25 }}rem" @endif>
+            <label @class(['form-check', 'nf-indent-'.min($depth, 4) => $depth > 0])>
                 <input class="form-check-input" type="checkbox" name="category_ids[]" value="{{ $category->id }}" @checked(in_array($category->id, $partner?->category_ids ?? [], true))>
                 <span class="form-check-label">{{ $category->name }}</span>
             </label>

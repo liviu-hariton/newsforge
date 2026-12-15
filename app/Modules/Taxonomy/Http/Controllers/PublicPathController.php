@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Taxonomy\Http\Controllers;
 
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Taxonomy\Contracts\ExplainsGone;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
@@ -58,7 +59,12 @@ final class PublicPathController
         }
 
         if (! $match->isCurrent) {
-            abort_if($match->currentPath === null, 410);
+            if ($match->currentPath === null) {
+                $handler = $handlers->for($match->type);
+                $explained = $handler instanceof ExplainsGone ? $handler->gone($request, $match) : null;
+
+                return $explained ?? abort(410);
+            }
 
             $suffix = $feed ? '/feed' : ($request->attributes->get(SlugHandlers::MARKDOWN) === true ? '.md' : '');
 

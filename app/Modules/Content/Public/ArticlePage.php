@@ -16,6 +16,7 @@ use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
+use App\Modules\Content\Models\LegalTakedown;
 use App\Modules\Distribution\Contracts\PreferredSources;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Distribution\Data\ArticleMarkup;
@@ -25,6 +26,7 @@ use App\Modules\Live\Data\LivePostData;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Data\ArticleAccess;
+use App\Modules\Taxonomy\Contracts\ExplainsGone;
 use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugHandler;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
@@ -40,7 +42,7 @@ use Symfony\Component\HttpFoundation\Response;
  * The article page. Text, authors, dates and corrections are in the first
  * HTML; readers without access to a premium story get only its teaser.
  */
-final readonly class ArticlePage implements SlugHandler
+final readonly class ArticlePage implements ExplainsGone, SlugHandler
 {
     public function __construct(
         private Renderer $renderer,
@@ -149,6 +151,20 @@ final readonly class ArticlePage implements SlugHandler
         $this->access->remember($request, $response, $access, $decision);
 
         return $response;
+    }
+
+    /** A story taken down for a legal reason, with a notice: say so, and nothing about the story. */
+    public function gone(Request $request, SlugMatch $match): ?Response
+    {
+        $article = Article::query()->find($match->id, ['id', 'locale', 'status', 'legal_hold_at']);
+
+        if (! $article instanceof Article || $article->legal_hold_at === null || $article->status !== ArticleStatus::Unpublished) {
+            return null;
+        }
+
+        $takedown = LegalTakedown::query()->where('article_id', $article->id)->whereNull('lifted_at')->where('public_notice', true)->latest('id')->first();
+
+        return $takedown instanceof LegalTakedown ? response()->view('public.removed', ['date' => $takedown->created_at, 'locale' => $article->locale], 410) : null;
     }
 
     /** The same story as Markdown, through the same access decision. */

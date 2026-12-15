@@ -143,7 +143,7 @@ final class ArticleController
 
     public function correct(Request $request, AddArticleUpdate $add, Article $article): RedirectResponse
     {
-        abort_unless(ArticleRules::canCorrect($this->user($request)), 403);
+        abort_unless(ArticleRules::canCorrect($this->user($request)) && $article->legal_hold_at === null, 403);
         $request->validate([
             'kind' => ['required', Rule::enum(UpdateKind::class)],
             'note' => ['required', 'string', 'min:10', 'max:2000'],

@@ -6,6 +6,7 @@ use App\Enums\Permission;
 use App\Modules\Content\Http\Controllers\ArticleController;
 use App\Modules\Content\Http\Controllers\ArticleSuggestionController;
 use App\Modules\Content\Http\Controllers\AuthorController;
+use App\Modules\Content\Http\Controllers\LegalArchiveController;
 use App\Modules\Content\Http\Controllers\PageController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,13 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::get('articles/{article}/revisions/{revision}', [ArticleController::class, 'diff'])->name('articles.diff');
             Route::post('articles/{article}/translations', [ArticleController::class, 'translate'])->name('articles.translate');
             Route::post('articles/{article}/suggest', ArticleSuggestionController::class)->middleware('throttle:30,1')->name('articles.suggest');
+        });
+
+        Route::middleware('can:'.Permission::LegalManage->value)->group(static function (): void {
+            Route::get('legal', [LegalArchiveController::class, 'index'])->name('legal.index');
+            Route::get('legal/{takedown}', [LegalArchiveController::class, 'show'])->whereNumber('takedown')->name('legal.show');
+            Route::post('legal/{takedown}/lift', [LegalArchiveController::class, 'lift'])->whereNumber('takedown')->name('legal.lift');
+            Route::post('articles/{article}/takedown', [LegalArchiveController::class, 'store'])->name('articles.takedown');
         });
 
         Route::middleware('can:'.Permission::AuthorsManage->value)->group(static function (): void {

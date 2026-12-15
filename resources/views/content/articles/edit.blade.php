@@ -36,6 +36,12 @@
         {{ $user ? $extension->header($article->id, $user) : '' }}
     @endforeach
     @error('lock')<x-alert tone="warning">{{ $message }}</x-alert>@enderror
+    @if ($exists && $article->legal_hold_at !== null && ($hold = \App\Modules\Content\Models\LegalTakedown::query()->where('article_id', $article->id)->whereNull('lifted_at')->latest('id')->first()))
+        <x-alert tone="danger">
+            {{ __('content.takedown.held', ['date' => $hold->created_at->timezone($timezone)->translatedFormat('j M Y, H:i'), 'reason' => $hold->reason->label()]) }}
+            @can('legal.manage') <a href="{{ route('admin.content.legal.show', $hold) }}">{{ __('content.takedown.held_link') }}</a>@endcan
+        </x-alert>
+    @endif
     @if ($errors->any())<x-alert tone="danger">{{ $errors->first() }}</x-alert>@endif
 
     <script>window.nfEditorStrings = @js($strings);</script>
@@ -208,6 +214,9 @@
                     @if ($exists && $article->status !== \App\Modules\Content\Data\ArticleStatus::Draft && $article->status !== \App\Modules\Content\Data\ArticleStatus::Unpublished && $user && \App\Modules\Content\Support\ArticleRules::canUnpublish($user, $article))
                         <button type="submit" form="unpublish-form" class="btn btn-ghost-danger w-100 mt-2">{{ $published ? __('content.editor.unpublish') : __('content.editor.unschedule') }}</button>
                     @endif
+                    @if ($exists && $user && \App\Modules\Content\Support\ArticleRules::canTakeDown($user, $article))
+                        @include('content.legal.takedown-form')
+                    @endif
                 </div>
 
                 <div class="nf-panel__body" x-show="tab === 'seo'" x-cloak role="tabpanel">
@@ -348,6 +357,9 @@
         @foreach ($revisions as $revision)
             <form method="POST" action="{{ route('admin.content.articles.restore', [$article, $revision]) }}" id="restore-{{ $revision->id }}" class="d-none" data-confirm="{{ __('content.revisions.confirm_restore', ['date' => $revision->created_at->timezone($timezone)->translatedFormat('j M, H:i')]) }}" data-confirm-button="{{ __('content.revisions.restore') }}">@csrf</form>
         @endforeach
+        @if ($user && \App\Modules\Content\Support\ArticleRules::canTakeDown($user, $article))
+            <form method="POST" action="{{ route('admin.content.articles.takedown', $article) }}" id="takedown-form" class="d-none" data-confirm="{{ __('content.takedown.confirm') }}" data-confirm-button="{{ __('content.takedown.submit') }}">@csrf</form>
+        @endif
         @if ($article->first_published_at === null && $canEdit)
             <div class="mt-3 text-end">
                 <x-delete-button :action="route('admin.content.articles.destroy', $article)" :name="$heading" :question="__('content.articles.confirm_delete', ['headline' => $heading])" :confirm="__('content.articles.delete')" />

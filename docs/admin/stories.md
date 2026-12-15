@@ -43,3 +43,13 @@ A scheduled story is invisible until its time: it is not on the site, in search,
 
 **Take down automatically at** removes a published story at a set time, for example a notice with an end date. The address then answers *gone* (410), and search engines are told.
 
+
+## Taking a story down for a legal reason
+
+For a court order, a defamation or copyright claim, or a privacy request you must honour, people with *Take stories down for legal reasons* (the editor-in-chief by default) have **Take down for a legal reason…** in the editor's publishing tab. It asks for the reason, an optional reference (a case number, the date of a letter) and a note for the archive, and whether the story's address should say that it was removed for legal reasons.
+
+- The story leaves the site at once: its address answers *gone* (410), with the short notice *We removed this story on … for legal reasons* when you chose it, and nothing about the story itself. It leaves search, the feeds and the sitemaps as any taken-down story does.
+- A frozen copy of what readers saw (texts, authors, dates, address) goes to **Stories → Legal archive**, with the reason, the reference, the note and who took it down. It cannot be changed or deleted from the admin.
+- The story is locked: nobody can edit, correct, publish or delete it, until someone with the same right **lifts the takedown** in the archive, with a note on why. The story then stays off the site but can be edited and published again; the takedown and its copy stay in the archive.
+
+For an ordinary mistake, add a correction instead: a takedown is for when the law, not the newsroom, decides. Images are not removed with the story; if a request covers a photo too, remove it from the media library.

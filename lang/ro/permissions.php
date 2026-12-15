@@ -47,6 +47,7 @@ return [
         'desks.manage' => 'Configurează secțiile redacției și fluxurile de lucru',
         'editorial.override' => 'Publică fără aprobările cerute de flux (rămâne în istoric)',
         'trust.manage' => 'Gestionează datele despre proprietari și finanțare',
+        'legal.manage' => 'Retrage articole din motive legale și ține arhiva juridică',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
         'fronts.manage' => 'Aranjează prima pagină, paginile de secțiune, meniurile și bannerul de ultimă oră',
         'media.upload' => 'Încarcă și folosește imagini din bibliotecă',

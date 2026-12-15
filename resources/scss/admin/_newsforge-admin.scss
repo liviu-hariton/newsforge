@@ -1314,3 +1314,15 @@ $stage-kinds: (
         color: inherit;
     }
 }
+
+// Text a person typed with line breaks (notes in the legal archive).
+.nf-prewrap {
+    white-space: pre-line;
+}
+
+// A nested choice in a list of checkboxes (subsections under their section).
+@for $depth from 1 through 4 {
+    .nf-indent-#{$depth} {
+        margin-inline-start: #{$depth * 1.25}rem;
+    }
+}
