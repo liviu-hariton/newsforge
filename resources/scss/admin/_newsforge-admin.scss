@@ -1449,3 +1449,27 @@ button.nf-transcript__time {
     font-size: .8125rem;
     font-weight: 600;
 }
+
+// Social accounts in the story editor (Social): one line per account, the action at the end.
+.nf-social-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .5rem;
+    padding-block: .375rem;
+    border-bottom: 1px solid var(--tblr-border-color);
+
+    &:last-child {
+        border-bottom: 0;
+    }
+}
+
+.nf-social-list__error {
+    flex-basis: 100%;
+    color: var(--tblr-secondary);
+    overflow-wrap: anywhere;
+}
+
+.nf-social-list__action {
+    margin-inline-start: auto;
+}

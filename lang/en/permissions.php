@@ -52,6 +52,7 @@ return [
         'wire.manage' => 'Manage wire sources and their keys',
         'transcripts.use' => 'Transcribe interview recordings (their own)',
         'transcripts.manage' => 'See and delete everyone’s interview transcripts',
+        'social.post' => 'Post stories to social accounts',
         'podcasts.manage' => 'Manage podcasts and their episodes',
         'storylines.manage' => 'Manage storylines (developing-story timelines)',
         'questions.manage' => 'Manage reader questions',

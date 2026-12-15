@@ -28,6 +28,7 @@ use App\Modules\Platform\PlatformServiceProvider;
 use App\Modules\Podcasts\PodcastsServiceProvider;
 use App\Modules\Push\PushServiceProvider;
 use App\Modules\Search\SearchServiceProvider;
+use App\Modules\Social\SocialServiceProvider;
 use App\Modules\Storylines\StorylinesServiceProvider;
 use App\Modules\Submissions\SubmissionsServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
@@ -70,6 +71,7 @@ final class Modules
         StorylinesServiceProvider::class,
         PushServiceProvider::class,
         FediverseServiceProvider::class,
+        SocialServiceProvider::class,
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,

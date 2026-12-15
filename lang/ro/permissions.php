@@ -52,6 +52,7 @@ return [
         'wire.manage' => 'Gestionează sursele de agenție și cheile lor',
         'transcripts.use' => 'Transcrie înregistrări de interviuri (proprii)',
         'transcripts.manage' => 'Vede și șterge transcrierile tuturor',
+        'social.post' => 'Postează articole pe conturile sociale',
         'podcasts.manage' => 'Gestionează podcasturile și episoadele lor',
         'storylines.manage' => 'Gestionează cronologiile subiectelor în desfășurare',
         'questions.manage' => 'Gestionează întrebările cititorilor',

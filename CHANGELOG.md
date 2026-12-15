@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Social accounts**: connect the newsroom's Mastodon, Bluesky, Facebook Page and X accounts under Settings → Integrations; each account can post new stories by itself (once, at first publication, per edition), editors can use Post now with their own text in the story editor, and an unpublished story's posts are deleted.
 - **Fediverse**: under Settings → Fediverse, each edition gets an account (`@news@your-domain`) that people on Mastodon and other fediverse servers can follow; new stories appear there with their headline, standfirst and link (never the text), unpublished ones are deleted there, and nothing from other servers is shown on the site.
 - **Browser alerts for readers**: with Web Push switched on under Settings → Integrations (the newsroom's own keys, no outside account), the site footer offers breaking-news alerts; the breaking-news banner can also go out as an alert, and signed-in readers get new stories on the authors, topics, tags and sections they follow (once per story, at most one every 15 minutes).
 - **Listen to this story**: with a Text to speech service on (OpenAI, Gemini, Mistral, ElevenLabs or OpenRouter, under Settings → Integrations), every published story gets a spoken version of its headline, standfirst and text, remade when the text changes; the player sits under the byline, labelled *AI voice*, the MP3 carries the same note in its tags (AI Act Art. 50), and members-only stories keep their audio for members.
