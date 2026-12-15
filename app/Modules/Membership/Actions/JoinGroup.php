@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Membership\Actions;
 
 use App\Modules\Membership\Access\GroupAccess;
+use App\Modules\Membership\Models\Group;
 use App\Modules\Membership\Models\GroupInvite;
 use App\Modules\Membership\Models\GroupMember;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +35,8 @@ final readonly class JoinGroup
                 return self::INVALID;
             }
 
-            $group = $invite->group;
+            // Locked while the seats are counted, so two people cannot take the last seat at once.
+            $group = Group::query()->whereKey($invite->group_id)->lockForUpdate()->firstOrFail();
 
             if (GroupMember::query()->where('group_id', $group->id)->where('reader_id', $readerId)->exists()) {
                 $invite->forceFill(['accepted_at' => now(), 'reader_id' => $readerId])->save();

@@ -99,9 +99,13 @@ it('stops access when the plan is switched off, ends, or the seat is freed', fun
     $this->actingAs($staff)->put(route('admin.membership.groups.update', $group), ['name' => $group->name, 'seats' => 2, 'email_domains' => 'bibliotecatulcea.ro', 'ip_ranges' => '', 'starts_on' => now()->subMonth()->toDateString(), 'is_active' => '0']);
     $this->actingAs($ana, 'reader')->get('/'.$story->slug)->assertDontSee('Paragraful ascuns de paywall.');
 
+    // Without the domain on the plan, the domain seat goes; an invitation's seat stays until it is freed.
     $this->actingAs($staff)->put(route('admin.membership.groups.update', $group), ['name' => $group->name, 'seats' => 2, 'email_domains' => '', 'ip_ranges' => '', 'starts_on' => now()->subMonth()->toDateString(), 'is_active' => '1']);
+    $this->actingAs($ana, 'reader')->get('/'.$story->slug)->assertDontSee('Paragraful ascuns de paywall.');
+    expect(GroupMember::query()->count())->toBe(0);
+
+    $member = GroupMember::query()->create(['group_id' => $group->id, 'reader_id' => $ana->id, 'via' => 'invite', 'created_at' => now()]);
     $this->actingAs($ana, 'reader')->get('/'.$story->slug)->assertSee('Paragraful ascuns de paywall.');
-    $member = GroupMember::query()->sole();
     $this->actingAs($staff)->delete(route('admin.membership.groups.members.destroy', [$group, $member]))->assertRedirect();
     $this->actingAs($ana, 'reader')->get('/'.$story->slug)->assertDontSee('Paragraful ascuns de paywall.');
 });
@@ -118,4 +122,17 @@ it('checks the networks and keeps the page to people who manage memberships', fu
     $this->actingAs(adminUser(SystemRole::Owner))->post(route('admin.membership.groups.store'), ['name' => 'Școala Gimnazială nr. 1', 'starts_on' => now()->toDateString(), 'ip_ranges' => '0.0.0.0/0', 'is_active' => '1'])->assertSessionHasErrors('ip_ranges');
     $this->actingAs(adminUser(SystemRole::Owner))->post(route('admin.membership.groups.store'), ['name' => 'Școala Gimnazială nr. 1', 'starts_on' => now()->toDateString(), 'email_domains' => "@Scoala1.ro\nscoala1.ro", 'is_active' => '1'])->assertRedirect();
     expect(Group::query()->sole()->email_domains)->toBe(['scoala1.ro']);
+});
+
+it('frees a domain seat when the reader moves to another address', function (): void {
+    $story = lockedStory();
+    $group = library(['ip_ranges' => []]);
+    $ana = Reader::query()->create(['email' => 'ana@bibliotecatulcea.ro', 'name' => 'Ana', 'email_verified_at' => now()]);
+    $this->actingAs($ana, 'reader')->get('/'.$story->slug)->assertSee('Paragraful ascuns de paywall.');
+    expect(GroupMember::query()->where('group_id', $group->id)->count())->toBe(1);
+
+    $ana->forceFill(['email' => 'ana@gmail.com'])->save();
+    $this->flushSession();
+    $this->actingAs($ana->refresh(), 'reader')->get('/'.$story->slug)->assertDontSee('Paragraful ascuns de paywall.');
+    expect(GroupMember::query()->where('group_id', $group->id)->count())->toBe(0);
 });

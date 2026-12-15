@@ -89,7 +89,7 @@ The list shows, for each prompt, how many times it was **shown**, how many **cli
 A plan has dates (*From*, and optionally *Until*: the last day of access), and can be switched off at once without deleting it. People read members-only stories through it in three ways:
 
 - **Invitations**: list e-mail addresses (up to 200 at once). Each gets a link that works once, for 30 days; whoever opens it signed in takes a seat, with any account. Open invitations can be withdrawn.
-- **E-mail domains**: a reader whose *confirmed* address is at one of the plan's domains (e.g. `bibliotecatulcea.ro`) takes a seat the first time they open a members-only story.
+- **E-mail domains**: a reader whose *confirmed* address is at one of the plan's domains (e.g. `bibliotecatulcea.ro`) takes a seat the first time they open a members-only story. The seat goes back to the plan when their address moves to another domain, or the domain is removed from the plan.
 - **Networks**: everyone on the listed IP addresses or ranges (e.g. `193.231.20.0/24`) reads without signing in. Ranges wider than /16 (IPv4) or /48 (IPv6) are refused. Network readers do not use seats.
 
 *Seats* limits how many people can read through invitations and domains together (empty: no limit). The plan's page lists who holds a seat and how they got it; **Free the seat** gives it back. The organisation sees nothing of what its people read.

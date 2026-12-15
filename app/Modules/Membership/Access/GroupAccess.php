@@ -7,9 +7,9 @@ namespace App\Modules\Membership\Access;
 use App\Modules\Audience\Data\ReaderView;
 use App\Modules\Membership\Models\Group;
 use App\Modules\Membership\Models\GroupMember;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\IpUtils;
 
 /**
@@ -45,13 +45,19 @@ final readonly class GroupAccess
             return false;
         }
 
-        $ids = array_keys($groups);
+        $domain = $this->domain($reader);
 
-        if (GroupMember::query()->where('reader_id', $reader->id)->whereIn('group_id', $ids)->exists()) {
-            return true;
+        foreach (GroupMember::query()->where('reader_id', $reader->id)->whereIn('group_id', array_keys($groups))->get() as $seat) {
+            // An invitation's seat follows the reader; a domain's seat only while their confirmed address is still
+            // at one of the group's domains. A seat that no longer fits is freed for someone else.
+            if ($seat->via !== 'domain' || ($reader->verified && in_array($domain, $groups[$seat->group_id]['domains'], true))) {
+                return true;
+            }
+
+            $seat->delete();
         }
 
-        return $reader->verified && $this->joinByDomain($reader, $groups);
+        return $reader->verified && $domain !== '' && $this->joinByDomain($reader->id, $domain, $groups);
     }
 
     /** Forgets the cached list; called whenever a group changes. */
@@ -60,27 +66,40 @@ final readonly class GroupAccess
         Cache::forget(self::CACHE_KEY);
     }
 
-    /** @param  array<int, array{ranges: list<string>, domains: list<string>, seats: int|null}>  $groups */
-    private function joinByDomain(ReaderView $reader, array $groups): bool
+    /** The part of the reader's address after the @, in lower case. */
+    private function domain(ReaderView $reader): string
     {
-        $domain = mb_strtolower(substr(strrchr($reader->email, '@') ?: '', 1));
+        return mb_strtolower(substr(strrchr($reader->email, '@') ?: '', 1));
+    }
 
+    /**
+     * Takes a seat on the first group at the reader's domain that has one left. The group row is locked while the
+     * seats are counted, so two readers cannot take the last seat at once.
+     *
+     * @param  array<int, array{ranges: list<string>, domains: list<string>, seats: int|null}>  $groups
+     */
+    private function joinByDomain(int $readerId, string $domain, array $groups): bool
+    {
         foreach ($groups as $id => $group) {
-            if ($domain === '' || ! in_array($domain, $group['domains'], true)) {
+            if (! in_array($domain, $group['domains'], true)) {
                 continue;
             }
 
-            if ($group['seats'] !== null && GroupMember::query()->where('group_id', $id)->count() >= $group['seats']) {
-                continue;
-            }
+            $joined = DB::transaction(static function () use ($id, $group, $readerId): bool {
+                Group::query()->whereKey($id)->lockForUpdate()->first();
 
-            try {
-                GroupMember::query()->create(['group_id' => $id, 'reader_id' => $reader->id, 'via' => 'domain', 'created_at' => now()]);
-            } catch (UniqueConstraintViolationException) {
-                // Two first reads at once: the seat is already there.
-            }
+                if ($group['seats'] !== null && GroupMember::query()->where('group_id', $id)->count() >= $group['seats']) {
+                    return false;
+                }
 
-            return true;
+                GroupMember::query()->insertOrIgnore(['group_id' => $id, 'reader_id' => $readerId, 'via' => 'domain', 'created_at' => now()]);
+
+                return true;
+            });
+
+            if ($joined) {
+                return true;
+            }
         }
 
         return false;
