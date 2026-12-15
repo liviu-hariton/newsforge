@@ -4,6 +4,8 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+**Updating from 1.0:** deploy as usual (`composer install`, `php artisan migrate --force`, `php artisan permissions:sync`). One new package, `minishlink/web-push`, comes with `composer install`. The migrations add the tables and settings of the new features. Services that reach outside the site (fediverse, social accounts, browser alerts, text to speech, transcription, AI translation, team chat, wire sources, syndication partners) stay off until set up in Settings. **Reader questions and reader photos start on**, with links in the site footer: switch them off on their admin pages (*Where readers can ask*, *Where readers can send photos*) if you don't want them; reader photos also need reader accounts. Eleven new permissions (legal archive, wire, podcasts, storylines, reader questions, reader photos, syndication, transcripts, social posting) go to the system roles with `permissions:sync`. Browser alerts and the fediverse accounts make their own keys the first time they are used; nothing needs to go in `.env`. New reserved paths can no longer be slugs: `audio`, `push`, `activitypub`, `syndication`, `podcast`, `podcasts`, `intrebari`, `questions`, `trimite-foto`, `send-photos`, `cronologie`, `timeline`, `acces-grup`, `group-access`.
+
 ### Added
 
 - **Content Credentials (C2PA)**: images that arrive signed by a camera, an editing tool or an agency keep their original file exactly as uploaded; the image's page shows who signed it, the tool and the recorded steps, and images whose credentials say generative AI made them are marked as AI-generated.

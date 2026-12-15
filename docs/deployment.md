@@ -8,7 +8,8 @@ Newsforge is released with [Deployer](https://deployer.org) from a developer mac
 - PostgreSQL 16 or newer (18 recommended)
 - Redis 7
 - Node 22 and Composer 2 (assets are built on the server)
-- nginx with PHP-FPM, and TLS for the site's domain
+- nginx with PHP-FPM, and TLS for the site's domain. Requests to `/.well-known/webfinger` must reach Laravel (the stock `try_files … /index.php` location does this) for the fediverse accounts to be found.
+- Optional: PHP's `gmp` extension makes browser alerts faster to encrypt (`bcmath` works without it).
 - SSH access for the deploy user, and read access to the repository (a deploy key)
 
 ## One-time setup

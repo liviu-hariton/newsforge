@@ -17,17 +17,19 @@ One install runs one news agency or online newsroom. It is self-hosted, not SaaS
 
 - **Backend:** PHP 8.5, Laravel 13, PostgreSQL 16+ (18 recommended; `citext`, `unaccent`, `pg_trgm`, `ltree`), Redis with Horizon, Reverb for presence and live updates; search on PostgreSQL full-text or Typesense, with failover to PostgreSQL
 - **Frontend:** Blade, Livewire 4 and Alpine, a Tabler admin and a Bootstrap 5.3 public theme, built with Vite; Tiptap for the story editor
-- **Packages:** Fortify (two-factor authentication), Socialite, Sanctum, `laravel/ai`, Spatie permission, medialibrary, activitylog, settings and translatable, `brick/money`
+- **Packages:** Fortify (two-factor authentication), Socialite, Sanctum, `laravel/ai`, Spatie permission, medialibrary, activitylog, settings and translatable, `brick/money`, `minishlink/web-push`
 - **Quality:** Pest 4 with architecture tests and 100% type coverage, Larastan at max level, Pint, Rector, axe accessibility checks. A single `composer check` runs everything, before every push and every release.
 - **Architecture:** a modular monolith (`app/Modules/*`, boundaries enforced by tests), one Action class per use case, and external services behind driver contracts. Every driver ships with a fake and a demo driver.
 
 ## Features
 
-- **Newsroom workflow:** a planning board and daily budget; desks with their own workflow stages and sign-off checks; editing locks and presence over Reverb; embargoes and scheduled publishing; typed corrections, clarifications and updates; revisions; live coverage; confidential tips and a contacts directory; notifications in the app, by e-mail and in the browser.
-- **Publishing:** server-rendered pages, fronts and menus the editors arrange, multilingual editions, archive search, structured data from real values only, sitemaps, RSS, Markdown versions of every story and a policy for AI crawlers.
-- **Reader revenue:** optional reader accounts, memberships with a metered paywall and registration wall, one-off and monthly donations, invoices, newsletters, end-of-story prompts, and ads that load only after consent.
-- **Community:** moderated comments, polls, and listings for events, classifieds and jobs.
-- **API and integrations:** a REST API with signed webhooks (OpenAPI and Postman generated), a WordPress importer, and AI features that run on the newsroom's own provider keys. Each AI feature is off until switched on, has a budget, and a person confirms every write.
+- **Newsroom workflow:** a planning board and daily budget; desks with their own workflow stages and sign-off checks; editing locks and presence over Reverb; embargoes and scheduled publishing; typed corrections, clarifications and updates; revisions; live coverage; storylines for developing stories; a legal archive for takedowns; confidential tips and a contacts directory; interview transcripts; notifications in the app, by e-mail, in the browser and in Slack or Teams; the admin in Romanian or English, per person.
+- **Publishing:** server-rendered pages, fronts and menus the editors arrange, multilingual editions, archive search, structured data from real values only, IPTC Media Topics, sitemaps, RSS, Markdown versions of every story, headline tests, podcasts with their feeds, a spoken version of every story, and a policy for AI crawlers.
+- **Wire and distribution:** agency feeds (RSS, Atom, ninjs, NewsML-G2) into a wire desk; syndication to partners as ninjs or full-text RSS; browser alerts for readers; a fediverse account per edition that Mastodon users follow; posting to Mastodon, Bluesky, a Facebook Page and X.
+- **Images:** a media library with IPTC metadata, focal points, AVIF and WebP sizes, and Content Credentials (C2PA): signed originals are kept untouched and what they record is shown.
+- **Reader revenue:** optional reader accounts, memberships with a metered paywall and registration wall, gift links, group plans for companies and schools, one-off and monthly donations, invoices, newsletters, end-of-story prompts, and ads that load only after consent.
+- **Community:** moderated comments, polls, reader questions that feed the planning board, reader photos with a licence they agree to, and listings for events, classifieds and jobs.
+- **API and integrations:** a REST API with signed webhooks (OpenAPI and Postman generated), a WordPress importer, and AI features that run on the newsroom's own provider keys: SEO fields, headline variants, key points, tag suggestions, a copy-edit against the house style, alt text and translation with a glossary. Each AI feature is off until switched on, has a budget, and a person confirms every write.
 - **EU compliance:** EMFA ownership transparency, DSA notice-and-action with statements of reasons, AI Act Article 50 labels, a TDM rights reservation, accessibility (EAA) and GDPR (consent before tracking, opt-in reading history, tips that never reach a log or an AI provider).
 
 ## Screenshots
@@ -68,7 +70,7 @@ For development, `composer setup` then `composer dev` starts everything locally 
 
 ## Status
 
-Approaching 1.0. Publishing, the newsroom, readers and revenue, listings, the importer, the API and the AI gate are built. Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md). Changes per release are in the [changelog](CHANGELOG.md).
+Newsforge 1.0 was released on 13 December 2026. The 1.x features (wire, syndication, podcasts, reader contributions, the fediverse, social posting, browser alerts, AI editing aids and translation, transcripts, spoken stories, Content Credentials and more) are built and on main; they are listed under *Unreleased* in the [changelog](CHANGELOG.md). Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md).
 
 ## How it's built
 
