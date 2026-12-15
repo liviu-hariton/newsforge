@@ -29,6 +29,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Users and roles](admin/users-and-roles.md)
 - [Scheduled tasks](admin/scheduled-tasks.md)
 - [Podcasts](admin/podcasts.md): shows, episodes and the feed for Apple Podcasts and Spotify
+- [Storylines](admin/storylines.md): a timeline page for a developing story, and a box on each of its stories
 - [Reader questions](admin/reader-questions.md): what readers ask, sent to planning and answered by stories
 - [Reader photos](admin/reader-photos.md): photos and video readers send, with the rights they grant
 - [Wire](admin/wire.md): agency and partner feeds (RSS, Atom, ninjs, NewsML-G2) to rewrite from

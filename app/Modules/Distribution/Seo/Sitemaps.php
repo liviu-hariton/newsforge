@@ -15,13 +15,15 @@ use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
 use App\Modules\Podcasts\Contracts\PodcastPages;
 use App\Modules\Podcasts\Data\PodcastPage;
+use App\Modules\Storylines\Contracts\StorylinePages;
+use App\Modules\Storylines\Data\StorylinePage;
 use App\Modules\Taxonomy\Contracts\Terms;
 use Carbon\CarbonImmutable;
 
 /**
  * Sitemaps (PLAN › Distribution): an index, then per-edition files for
  * stories (with their lead images), sections (categories, tags, topics),
- * standing pages, published listings (events, classifieds, jobs) and podcasts, plus
+ * standing pages, published listings (events, classifieds, jobs), podcasts and storylines, plus
  * the Google News sitemap of the last 48 hours.
  * Embargoed and unpublished stories never appear: only live ones are read.
  */
@@ -38,6 +40,7 @@ final readonly class Sitemaps
         private Newsroom $newsroom,
         private Listings $listings,
         private PodcastPages $podcasts,
+        private StorylinePages $storylines,
     ) {}
 
     /** @return list<string> the files the index lists, e.g. "articles-ro-1.xml" */
@@ -56,6 +59,7 @@ final readonly class Sitemaps
             $files[] = 'pages-'.$locale.'-1.xml';
             $files[] = 'listings-'.$locale.'-1.xml';
             $files[] = 'podcasts-'.$locale.'-1.xml';
+            $files[] = 'storylines-'.$locale.'-1.xml';
         }
 
         return $files;
@@ -80,6 +84,7 @@ final readonly class Sitemaps
             'pages' => array_map(static fn (array $entry): array => ['loc' => $entry['url'], 'lastmod' => $entry['lastmod'], 'images' => []], $this->pages->standingUrls($locale)),
             'listings' => $page === 1 ? array_map(static fn (ListingLink $link): array => ['loc' => $link->url, 'lastmod' => $link->modifiedAt, 'images' => $link->images], $this->listings->published($locale)) : null,
             'podcasts' => $page === 1 ? array_map(static fn (PodcastPage $link): array => ['loc' => $link->url, 'lastmod' => $link->modifiedAt, 'images' => $link->images], $this->podcasts->published($locale)) : null,
+            'storylines' => $page === 1 ? array_map(static fn (StorylinePage $link): array => ['loc' => $link->url, 'lastmod' => $link->modifiedAt, 'images' => []], $this->storylines->published($locale)) : null,
             default => null,
         };
 

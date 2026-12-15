@@ -130,6 +130,7 @@
         "webhook",
         "microphone",
         "camera",
+        "timeline",
         "message-question",
         "headphones"
     ],

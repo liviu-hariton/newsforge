@@ -51,6 +51,7 @@ return [
         'wire.view' => 'Read the wire and write stories from it',
         'wire.manage' => 'Manage wire sources and their keys',
         'podcasts.manage' => 'Manage podcasts and their episodes',
+        'storylines.manage' => 'Manage storylines (developing-story timelines)',
         'questions.manage' => 'Manage reader questions',
         'submissions.manage' => 'Review photos and video sent by readers',
         'taxonomy.manage' => 'Manage categories, tags and topics',

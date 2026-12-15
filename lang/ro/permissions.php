@@ -51,6 +51,7 @@ return [
         'wire.view' => 'Citește fluxul agențiilor și scrie articole din el',
         'wire.manage' => 'Gestionează sursele de agenție și cheile lor',
         'podcasts.manage' => 'Gestionează podcasturile și episoadele lor',
+        'storylines.manage' => 'Gestionează cronologiile subiectelor în desfășurare',
         'questions.manage' => 'Gestionează întrebările cititorilor',
         'submissions.manage' => 'Verifică fotografiile și filmele trimise de cititori',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',

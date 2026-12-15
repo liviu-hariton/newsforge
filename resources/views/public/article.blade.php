@@ -72,6 +72,8 @@
 
             <x-ad slot="article" :category-id="$article->category_id" />
 
+            <x-storyline :article-id="$article->id" />
+
             <x-ask-question :article-id="$article->id" />
 
             <x-comments :article-id="$article->id" />

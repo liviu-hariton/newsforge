@@ -1,6 +1,6 @@
 @php($tz = config('app.timezone'))
 <x-layouts.admin :title="$submission->title">
-    <x-slot:pretitle><a href="{{ route('admin.submissions.index') }}">{{ __('submissions.admin.title') }}</a></x-slot:pretitle>
+    <x-slot:breadcrumbs><x-breadcrumbs :items="[__('submissions.admin.title') => route('admin.submissions.index'), $submission->title]" /></x-slot:breadcrumbs>
     <x-flash />
     @error('file')<div class="alert alert-danger" role="alert">{{ $message }}</div>@enderror
     <div class="row g-3">
