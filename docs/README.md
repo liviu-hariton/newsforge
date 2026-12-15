@@ -40,6 +40,7 @@ Written alongside the code; newsforge.eu publishes it for each release.
 - [Notifications](admin/notifications.md): the bell, e-mail and browser alerts
 - [Confidential tips](admin/tips.md): the tip page and the inbox
 - [Contacts](admin/contacts.md): sources and experts, linked to stories
+- [Interview transcripts](admin/transcripts.md): recordings turned into searchable text, private to the reporter
 - [Comments](admin/comments.md): moderation, reports, statements of reasons, the transparency report
 - [Audience](admin/analytics.md): page counts, most read, reports by section and author
 - [Ads](admin/ads.md): campaigns, slots, the ad server, sponsored stories

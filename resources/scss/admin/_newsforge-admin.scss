@@ -1408,3 +1408,44 @@ $stage-kinds: (
     object-fit: contain;
     background: var(--tblr-bg-surface-secondary);
 }
+
+// Interview transcripts: a time to play from, then who speaks and what they said.
+.nf-transcript {
+    display: grid;
+    gap: .875rem;
+}
+
+.nf-transcript__line {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: .75rem;
+    align-items: start;
+}
+
+.nf-transcript__time {
+    padding: .125rem .25rem;
+    border: 0;
+    border-radius: var(--tblr-border-radius-sm);
+    background: transparent;
+    color: var(--tblr-secondary);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    line-height: 1.5;
+}
+
+button.nf-transcript__time {
+    color: var(--tblr-primary);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+
+    &:hover {
+        background: var(--tblr-primary-lt);
+    }
+}
+
+.nf-transcript__speaker {
+    display: block;
+    font-size: .8125rem;
+    font-weight: 600;
+}

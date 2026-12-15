@@ -47,6 +47,8 @@ enum Permission: string
     case WireView = 'wire.view';
     case WireManage = 'wire.manage';
     case PodcastsManage = 'podcasts.manage';
+    case TranscriptsUse = 'transcripts.use';
+    case TranscriptsManage = 'transcripts.manage';
     case StorylinesManage = 'storylines.manage';
     case TaxonomyManage = 'taxonomy.manage';
     case FrontsManage = 'fronts.manage';
@@ -80,7 +82,7 @@ enum Permission: string
         return match ($this) {
             self::UsersManage, self::RolesManage => PermissionGroup::Access,
             self::SettingsManage, self::SchedulerManage, self::AiManage => PermissionGroup::Settings,
-            self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage, self::LegalManage, self::WireView, self::WireManage, self::PodcastsManage, self::StorylinesManage => PermissionGroup::Content,
+            self::TranscriptsUse, self::TranscriptsManage, self::ContentCreate, self::ContentEditAny, self::ContentPublish, self::ContentPublishOwn, self::ContentCorrect, self::ContentUnpublish, self::AuthorsManage, self::PagesManage, self::TrustManage, self::DesksManage, self::EditorialOverride, self::PlanningView, self::PlanningManage, self::LivePost, self::TipsRead, self::TipsManage, self::ContactsView, self::ContactsManage, self::TaxonomyManage, self::FrontsManage, self::MediaUpload, self::MediaManage, self::LegalManage, self::WireView, self::WireManage, self::PodcastsManage, self::StorylinesManage => PermissionGroup::Content,
             self::ReadersView, self::ReadersManage, self::NewslettersManage, self::NewslettersSend, self::MembershipManage, self::MembersView, self::CommentsModerate, self::CommentsManage, self::PollsManage, self::QuestionsManage, self::SubmissionsManage, self::ListingsModerate, self::ListingsManage, self::AdsManage, self::AnalyticsView => PermissionGroup::Readers,
             self::SystemView, self::ImportRun, self::ApiManage, self::SyndicationManage => PermissionGroup::System,
         };
@@ -121,6 +123,8 @@ enum Permission: string
             self::AnalyticsView => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager, SystemRole::AdManager],
             self::PollsManage, self::QuestionsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::AudienceManager],
             self::SubmissionsManage => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::Photographer],
+            self::TranscriptsUse => [SystemRole::EditorInChief, SystemRole::DeskEditor, SystemRole::CopyEditor, SystemRole::Reporter, SystemRole::Photographer],
+            self::TranscriptsManage => [SystemRole::EditorInChief],
             self::ListingsModerate => [SystemRole::Moderator, SystemRole::EditorInChief, SystemRole::AudienceManager],
             self::ListingsManage => [SystemRole::EditorInChief, SystemRole::AudienceManager],
         };

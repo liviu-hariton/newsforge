@@ -30,6 +30,7 @@ use App\Modules\Storylines\StorylinesServiceProvider;
 use App\Modules\Submissions\SubmissionsServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Tips\TipsServiceProvider;
+use App\Modules\Transcripts\TranscriptsServiceProvider;
 use App\Modules\Trust\TrustServiceProvider;
 use App\Modules\Wire\WireServiceProvider;
 
@@ -68,6 +69,7 @@ final class Modules
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,
+        TranscriptsServiceProvider::class,
         TrustServiceProvider::class,
         WireServiceProvider::class,
     ];

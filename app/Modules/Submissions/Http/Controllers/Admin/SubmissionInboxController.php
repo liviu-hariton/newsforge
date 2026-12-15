@@ -44,7 +44,7 @@ final readonly class SubmissionInboxController
     {
         abort_unless($file->submission_id === $submission->id && Storage::disk(Submit::DISK)->exists($file->path), 404);
 
-        return response()->file(Storage::disk(Submit::DISK)->path($file->path), ['Content-Type' => $file->mime, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff', 'Content-Security-Policy' => "default-src 'none'; img-src 'self'; media-src 'self'"]);
+        return response()->file(Storage::disk(Submit::DISK)->path($file->path), ['Content-Type' => $file->mime, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff', 'Content-Security-Policy' => "default-src 'none'; img-src 'self'; media-src 'self'"])->setPrivate();
     }
 
     public function library(Request $request, AddToLibrary $add, Submission $submission, SubmissionFile $file): RedirectResponse

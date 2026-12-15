@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Interview transcripts** (Transcripts): upload a recording and get searchable text with timed passages and speakers, through a Transcription service (OpenAI, Gemini, Mistral, Groq, ElevenLabs, OpenRouter) under Settings → Integrations; click a time to listen from there, name the speakers and correct the text. Private to the reporter; the recording is deleted after 30 days, the text stays.
 - **AI translation** (Settings → AI): *Translate into EN with AI* drafts a story's version for another edition in the background, with the newsroom's glossary of terms and names; formatting, links, images and embeds stay in place, and the draft waits for an editor to read it against the original, who is recorded as its reviewer (AI Act Art. 50).
 - **AI editing aids** (Settings → AI): headline variants, key points, tag suggestions and a copy-edit against the house style in a new AI tab of the story editor, and alt text proposed from the picture on the media page; each is its own feature with its own switch and budget, proposes only, and records the headlines, key points and alt text you keep (AI Act Art. 50).
 - **Key points**: an optional box of three to five short sentences at the top of a story, for readers in a hurry; also in the story's Markdown version.

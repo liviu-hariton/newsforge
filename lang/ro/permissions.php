@@ -50,6 +50,8 @@ return [
         'legal.manage' => 'Retrage articole din motive legale și ține arhiva juridică',
         'wire.view' => 'Citește fluxul agențiilor și scrie articole din el',
         'wire.manage' => 'Gestionează sursele de agenție și cheile lor',
+        'transcripts.use' => 'Transcrie înregistrări de interviuri (proprii)',
+        'transcripts.manage' => 'Vede și șterge transcrierile tuturor',
         'podcasts.manage' => 'Gestionează podcasturile și episoadele lor',
         'storylines.manage' => 'Gestionează cronologiile subiectelor în desfășurare',
         'questions.manage' => 'Gestionează întrebările cititorilor',

@@ -50,6 +50,8 @@ return [
         'legal.manage' => 'Take stories down for legal reasons and keep the legal archive',
         'wire.view' => 'Read the wire and write stories from it',
         'wire.manage' => 'Manage wire sources and their keys',
+        'transcripts.use' => 'Transcribe interview recordings (their own)',
+        'transcripts.manage' => 'See and delete everyone’s interview transcripts',
         'podcasts.manage' => 'Manage podcasts and their episodes',
         'storylines.manage' => 'Manage storylines (developing-story timelines)',
         'questions.manage' => 'Manage reader questions',
