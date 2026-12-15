@@ -12,7 +12,8 @@ Route::middleware('web')->group(static function (): void {
     $locales = implode('|', array_filter(config()->array('newsforge.editions.locales'), is_string(...))) ?: 'none';
 
     // "Listen to this story": the audio, behind the same access policy as the text.
-    Route::get('audio/{article}.mp3', ArticleAudioController::class)->whereNumber('article')->middleware('throttle:120,1')->name('content.audio');
+    // No .mp3 ending: the web server would look for a static file. The file name goes in Content-Disposition.
+    Route::get('audio/{article}', ArticleAudioController::class)->whereNumber('article')->middleware('throttle:120,1')->name('content.audio');
 
     Route::get('corecturi', CorrectionsController::class)->name('corrections');
     Route::get('corrections', CorrectionsController::class)->name('corrections.alias');

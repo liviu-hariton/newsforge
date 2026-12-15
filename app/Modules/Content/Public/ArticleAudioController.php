@@ -31,7 +31,7 @@ final readonly class ArticleAudioController
         $decision = $this->access->decide($request, new ArticleAccess($story->id, $story->is_premium, $story->category_id, $story->genre->value, $story->locale));
         abort_unless($decision->full, 403);
 
-        $response = response()->file(Storage::disk(ArticleAudio::DISK)->path((string) $audio->path), ['Content-Type' => 'audio/mpeg', 'X-Content-Type-Options' => 'nosniff', 'X-Robots-Tag' => 'noindex']);
+        $response = response()->file(Storage::disk(ArticleAudio::DISK)->path((string) $audio->path), ['Content-Type' => 'audio/mpeg', 'Content-Disposition' => 'inline; filename="'.$story->slug.'.mp3"', 'X-Content-Type-Options' => 'nosniff', 'X-Robots-Tag' => 'noindex']);
 
         // Free stories may be cached by the browser; members-only audio never leaves it for a shared cache.
         return $this->access->gated(new ArticleAccess($story->id, $story->is_premium, $story->category_id, $story->genre->value, $story->locale))

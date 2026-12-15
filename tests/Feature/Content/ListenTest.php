@@ -39,7 +39,7 @@ it('narrates a published story, shows the player with an AI label, and serves th
     $page = $this->get('/'.$article->slug)->assertOk();
     $page->assertSee(__('content.listen.title'))->assertSee(__('content.listen.ai_voice'));
 
-    $file = $this->get(route('content.audio', $article->id))->assertOk()->assertHeader('Content-Type', 'audio/mpeg');
+    $file = $this->get(route('content.audio', $article->id))->assertOk()->assertHeader('Content-Type', 'audio/mpeg')->assertHeader('Content-Disposition', 'inline; filename="'.$article->slug.'.mp3"');
     $bytes = $file->getFile()->getContent();
     expect(substr($bytes, 0, 3))->toBe('ID3')->and(str_contains($bytes, mb_convert_encoding('Synthetic voice', 'UTF-16LE', 'UTF-8')))->toBeTrue();
 });
