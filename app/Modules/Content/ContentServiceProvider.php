@@ -9,7 +9,11 @@ use App\Models\User;
 use App\Modules\Ai\Contracts\AiFeatures;
 use App\Modules\Ai\Data\AiFeatureDefinition;
 use App\Modules\Api\Contracts\ApiResources;
+use App\Modules\Content\Ai\CopyEdit;
+use App\Modules\Content\Ai\Headlines;
+use App\Modules\Content\Ai\KeyPoints;
 use App\Modules\Content\Ai\SeoFields;
+use App\Modules\Content\Ai\TagSuggestions;
 use App\Modules\Content\Api\ArticlesResource;
 use App\Modules\Content\Api\AuthorsResource;
 use App\Modules\Content\Api\PagesResource;
@@ -96,6 +100,12 @@ final class ContentServiceProvider extends ModuleServiceProvider
 
         // The first AI feature: search title, description and standfirst proposed for the editor (Settings → AI).
         $this->app->make(AiFeatures::class)->add(new AiFeatureDefinition(SeoFields::KEY, 'content.ai.feature.label', 'content.ai.feature.help', AiFeatureDefinition::QUICK, SeoFields::class, 10, 'content.ai.fields'));
+        // The editing aids of the editor's AI tab, each switched on and budgeted alone.
+        $features = $this->app->make(AiFeatures::class);
+        $features->add(new AiFeatureDefinition(Headlines::KEY, 'content.aids.headlines.label', 'content.aids.headlines.help', AiFeatureDefinition::WRITING, Headlines::class, 11));
+        $features->add(new AiFeatureDefinition(KeyPoints::KEY, 'content.aids.key_points.label', 'content.aids.key_points.help', AiFeatureDefinition::WRITING, KeyPoints::class, 12));
+        $features->add(new AiFeatureDefinition(TagSuggestions::KEY, 'content.aids.tags.label', 'content.aids.tags.help', AiFeatureDefinition::QUICK, TagSuggestions::class, 13));
+        $features->add(new AiFeatureDefinition(CopyEdit::KEY, 'content.aids.copy_edit.label', 'content.aids.copy_edit.help', AiFeatureDefinition::WRITING, CopyEdit::class, 14));
 
         // Videos, posts and maps from other services set their own cookies: they load on a click, or at once with consent.
         $this->app->make(Consent::class)->register(new ConsentPurpose('external', 'consent.purposes.external.label', 'consent.purposes.external.help', static fn (): bool => true, 30));

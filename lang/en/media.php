@@ -51,4 +51,16 @@ return [
     'back' => 'Back to the library',
     'pick' => 'Choose an image',
     'remove' => 'Remove the image',
+    'alt_ai' => [
+        'label' => 'Alt text',
+        'help_feature' => 'On an image’s page in the library, proposes alt text in each language from the picture itself, with its caption as context. Needs a model that reads images.',
+        'title' => 'Alt text from the picture',
+        'ask' => 'Suggest alt text',
+        'looking' => 'Looking at the picture…',
+        'help' => 'The picture and its caption go to your AI provider. Names come only from the caption; check every proposal before you keep it.',
+        'demo' => 'Demo provider: this is the caption, nothing was sent anywhere.',
+        'no_image' => 'This file cannot be sent: only JPEG, PNG, WebP or GIF pictures up to 4.5 MB, or with a web version.',
+        'assisted' => 'Alt text written with AI',
+        'fields' => ['alt' => 'Alt text (:locale)'],
+    ],
 ];

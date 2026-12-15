@@ -51,4 +51,16 @@ return [
     'back' => 'Înapoi la bibliotecă',
     'pick' => 'Alege o imagine',
     'remove' => 'Scoate imaginea',
+    'alt_ai' => [
+        'label' => 'Text alternativ',
+        'help_feature' => 'Pe pagina unei imagini din bibliotecă, propune textul alternativ în fiecare limbă din imaginea însăși, cu legenda ca context. Cere un model care citește imagini.',
+        'title' => 'Text alternativ din imagine',
+        'ask' => 'Propune text alternativ',
+        'looking' => 'Mă uit la imagine…',
+        'help' => 'Imaginea și legenda ei ajung la furnizorul dvs. de AI. Numele vin doar din legendă; verificați fiecare propunere înainte s-o păstrați.',
+        'demo' => 'Furnizor demo: aceasta este legenda, nu s-a trimis nimic nicăieri.',
+        'no_image' => 'Fișierul nu poate fi trimis: doar imagini JPEG, PNG, WebP sau GIF de până la 4,5 MB, sau cu o versiune pentru web.',
+        'assisted' => 'Text alternativ scris cu AI',
+        'fields' => ['alt' => 'Text alternativ (:locale)'],
+    ],
 ];

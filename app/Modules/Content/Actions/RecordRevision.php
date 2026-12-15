@@ -38,6 +38,7 @@ final readonly class RecordRevision
             'headline' => $article->headline,
             'subheadline' => $article->subheadline,
             'standfirst' => $article->standfirst,
+            'key_points' => $article->key_points,
             'body' => $article->body,
             'slug' => $article->slug,
             'genre' => $article->genre->value,

@@ -190,7 +190,7 @@ final readonly class GatedAssistant implements Assistant
     private function call(string $feature, array $routes, AiRequest $request, ?int $userId, bool $bench): AiAnswer
     {
         $instructions = trim(self::RULES."\n\n".$request->instructions.(trim($this->settings->style) !== '' ? "\n\nHow the newsroom writes:\n".trim($this->settings->style) : ''));
-        $prompt = new AiPrompt($instructions, self::prompt($request), $request->schema, $request->demo);
+        $prompt = new AiPrompt($instructions, self::prompt($request), $request->schema, $request->demo, $request->images);
 
         foreach ($routes as [$key, $model]) {
             $started = hrtime(true);

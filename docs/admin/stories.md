@@ -5,6 +5,7 @@
 ## The editor
 
 - **Headline**, with a counter that turns red past 90 characters, and a **standfirst**: one or two sentences on what happened and why it matters.
+- **Key points** (optional): three to five short sentences, one per line, shown in a box at the top of the story for readers in a hurry. Everyone sees them, members-only stories included, like the standfirst.
 - **The text.** Write as in any editor. The toolbar has bold, italic, links, section headings, lists and quotes; **Adaugă un bloc**, or typing **/** at the start of an empty line, adds an image, a gallery, external content (a video, a post, a map), a pull quote, a fact box, a table or a divider.
 - Images come from the media library; each keeps its caption and credit, and you can write a caption just for this story.
 - External content (YouTube, Vimeo, X, Facebook, Instagram, TikTok, Spotify, SoundCloud, Datawrapper, Flourish, maps) loads on the site only when the reader presses *Încarcă*, so nothing reaches those services before that.

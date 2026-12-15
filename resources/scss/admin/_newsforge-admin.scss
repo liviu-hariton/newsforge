@@ -365,6 +365,23 @@ $stage-kinds: (
     font: 400 1.125rem/1.45 nf.$nf-font-text;
 }
 
+// Key points: a quiet box under the standfirst, one point per line, named by a small label.
+.nf-canvas__label {
+    display: block;
+    margin-top: 1rem;
+    color: var(--secondary);
+    font: 600 0.6875rem/1.4 nf.$nf-font-ui;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.nf-canvas .nf-canvas__points {
+    margin-top: 0.25rem;
+    padding: 0.375rem 0 0.375rem 0.875rem;
+    border-inline-start: 3px solid var(--border-color);
+    font: 400 0.9375rem/1.5 nf.$nf-font-ui;
+}
+
 .nf-canvas__toolbar {
     position: sticky;
     top: 0;
@@ -1114,6 +1131,42 @@ $stage-kinds: (
 .nf-ai-suggest__text {
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+.nf-ai-suggest__points {
+    margin: .75rem 0;
+    padding-inline-start: 1.125rem;
+
+    li + li {
+        margin-top: .25rem;
+    }
+}
+
+.nf-ai-suggest__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin-top: .75rem;
+}
+
+// Copy-edit findings: the passage as written, struck through, then the proposed change.
+.nf-ai-suggest__issues {
+    margin: .75rem 0 0;
+    padding-inline-start: 1.25rem;
+
+    li + li {
+        margin-top: .625rem;
+    }
+
+    del {
+        color: var(--tblr-danger);
+    }
+
+    ins {
+        display: block;
+        color: var(--tblr-success);
+        text-decoration: none;
+    }
 }
 
 // Dashboard (AdminOps mockup): figures with their recent history as bars,

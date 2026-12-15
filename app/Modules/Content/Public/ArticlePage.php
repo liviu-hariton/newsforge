@@ -177,6 +177,14 @@ final readonly class ArticlePage implements ExplainsGone, SlugHandler
             $lines[] = '';
         }
 
+        foreach ($article->key_points ?? [] as $point) {
+            $lines[] = '- '.$point;
+        }
+
+        if (($article->key_points ?? []) !== []) {
+            $lines[] = '';
+        }
+
         $names = $article->authors->map(static fn (Author $a): string => $a->name)->all();
         $lines[] = trim(($names === [] ? '' : __('content.public.by').' '.implode(', ', $names).' · ').($article->published_at?->toIso8601String() ?? ''));
         $lines[] = '';

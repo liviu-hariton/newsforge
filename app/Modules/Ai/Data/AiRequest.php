@@ -18,6 +18,7 @@ final readonly class AiRequest
      * @param  array<string, string>  $data  label => text, sent inside <data> tags
      * @param  (Closure(JsonSchema): array<string, mixed>)|null  $schema
      * @param  (Closure(): (string|array<string, mixed>))|null  $demo
+     * @param  list<AiImage>  $images  pictures the model looks at (providers that read images only)
      */
     public function __construct(
         public string $task,
@@ -25,5 +26,6 @@ final readonly class AiRequest
         public string $instructions = '',
         public ?Closure $schema = null,
         public ?Closure $demo = null,
+        public array $images = [],
     ) {}
 }

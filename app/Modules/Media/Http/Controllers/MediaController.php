@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Modules\Media\Http\Controllers;
 
 use App\Enums\Permission;
+use App\Models\User;
+use App\Modules\Ai\Contracts\AiDisclosures;
+use App\Modules\Ai\Contracts\Assistant;
 use App\Modules\Media\Actions\DeleteMedia;
 use App\Modules\Media\Actions\UpdateMedia;
 use App\Modules\Media\Actions\UploadMedia;
+use App\Modules\Media\Ai\AltText;
 use App\Modules\Media\Contracts\MediaUsages;
 use App\Modules\Media\Http\Requests\MediaRequest;
 use App\Modules\Media\Http\Requests\MediaUploadRequest;
 use App\Modules\Media\Models\MediaItem;
+use App\Modules\Platform\Contracts\Editions;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -54,15 +59,23 @@ final class MediaController
         return to_route('admin.media.index')->with('status', trans_choice('media.uploaded', count($files), ['count' => count($files)]));
     }
 
-    public function edit(MediaItem $item, MediaUsages $usages): View
+    public function edit(MediaItem $item, MediaUsages $usages, Assistant $assistant, AiDisclosures $disclosures, Editions $editions): View
     {
-        return view('media.edit', ['item' => $item, 'uses' => $usages->usedBy($item->id)]);
+        return view('media.edit', [
+            'item' => $item,
+            'uses' => $usages->usedBy($item->id),
+            // Alt text from the picture (Settings → AI); what AI helped write is recorded per language.
+            'altAi' => $assistant->available(AltText::KEY),
+            'locales' => $editions->enabled(),
+            'aiAssists' => $disclosures->for(MediaItem::TYPE, $item->id),
+        ]);
     }
 
     public function update(MediaRequest $request, UpdateMedia $update, MediaItem $item): RedirectResponse
     {
         $this->authorizeChange($request, $item);
         $update->handle($item, $request->media());
+        $this->recordAiAssists($request, $item);
 
         return to_route('admin.media.edit', $item)->with('status', __('media.saved'));
     }
@@ -122,6 +135,31 @@ final class MediaController
     }
 
     /** Uploaders change their own images; others need media.manage. */
+    /** AI Act Art. 50: alt text saved with a proposal someone picked is recorded as AI-assisted, reviewed by them. */
+    private function recordAiAssists(Request $request, MediaItem $item): void
+    {
+        $tokens = [];
+        $sent = $request->input('ai_assist', []);
+
+        foreach (is_array($sent) ? $sent : [] as $field => $token) {
+            if (! is_string($field) || ! is_string($token) || preg_match('/^alt_([a-z]{2})$/', $field, $match) !== 1) {
+                continue;
+            }
+
+            $alt = $item->getTranslation('alt', $match[1], false);
+
+            if (is_string($alt) && trim($alt) !== '') {
+                $tokens[$field] = $token;
+            }
+        }
+
+        $user = $request->user();
+
+        if ($tokens !== [] && $user instanceof User) {
+            resolve(AiDisclosures::class)->record(MediaItem::TYPE, $item->id, $tokens, $user->id);
+        }
+    }
+
     private function authorizeChange(Request $request, MediaItem $item): void
     {
         $user = $request->user();

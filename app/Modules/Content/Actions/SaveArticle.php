@@ -33,7 +33,7 @@ final readonly class SaveArticle
     ) {}
 
     /**
-     * @param  array{headline: string, subheadline?: string|null, standfirst?: string|null, body?: array<mixed>|null, slug?: string|null, genre?: string, genre_data?: array<string, mixed>, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, social_title?: string|null, social_description?: string|null, media_topics?: list<string>, is_premium?: bool, locale?: string}  $data
+     * @param  array{headline: string, subheadline?: string|null, standfirst?: string|null, key_points?: list<string>, body?: array<mixed>|null, slug?: string|null, genre?: string, genre_data?: array<string, mixed>, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, social_title?: string|null, social_description?: string|null, media_topics?: list<string>, is_premium?: bool, locale?: string}  $data
      */
     public function handle(Article $article, array $data, ?int $userId = null): Article
     {
@@ -50,6 +50,8 @@ final readonly class SaveArticle
                 'headline' => Romanian::commas(trim($data['headline'])),
                 'subheadline' => Romanian::commasOrNull($data['subheadline'] ?? null),
                 'standfirst' => Romanian::commasOrNull($data['standfirst'] ?? null),
+                // Kept as they are when the caller does not send them (imports, translations, planning).
+                'key_points' => array_key_exists('key_points', $data) ? (array_map(Romanian::commas(...), $data['key_points']) ?: null) : $article->key_points,
                 'body' => $body,
                 'body_text' => $text,
                 'word_count' => $words,

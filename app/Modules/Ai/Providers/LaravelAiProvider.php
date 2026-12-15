@@ -7,11 +7,14 @@ namespace App\Modules\Ai\Providers;
 use App\Modules\Ai\Assistant\NewsroomAgent;
 use App\Modules\Ai\Assistant\StructuredNewsroomAgent;
 use App\Modules\Ai\Contracts\AiProvider;
+use App\Modules\Ai\Data\AiImage;
 use App\Modules\Ai\Data\AiPrompt;
 use App\Modules\Ai\Data\ProviderAnswer;
 use App\Modules\Platform\Data\DriverConfig;
 use Closure;
 use Laravel\Ai\Ai;
+use Laravel\Ai\Files\Base64Image;
+use Laravel\Ai\Files\Image;
 use Laravel\Ai\Responses\StructuredAgentResponse;
 use RuntimeException;
 
@@ -59,7 +62,8 @@ final readonly class LaravelAiProvider implements AiProvider
         ], static fn (string $value): bool => $value !== ''));
 
         $agent = $prompt->schema instanceof Closure ? new StructuredNewsroomAgent($prompt->instructions, $prompt->schema) : new NewsroomAgent($prompt->instructions);
-        $response = $agent->prompt($prompt->prompt, provider: $name, model: $model, timeout: self::TIMEOUT);
+        $attachments = array_map(static fn (AiImage $image): Base64Image => Image::fromBase64(base64_encode($image->bytes), $image->mime), $prompt->images);
+        $response = $agent->prompt($prompt->prompt, attachments: $attachments, provider: $name, model: $model, timeout: self::TIMEOUT);
 
         return new ProviderAnswer(
             $response->text,

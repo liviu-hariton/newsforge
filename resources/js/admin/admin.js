@@ -5,6 +5,7 @@ import '@tabler/core/js/src/bootstrap/collapse';
 import '@tabler/core/js/src/dropdown';
 import '@tabler/core/js/src/tooltip';
 
+import { aiAid } from './ai-aid';
 import { aiSuggest } from './ai-suggest';
 import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
@@ -23,6 +24,7 @@ initRefresh();
 document.addEventListener('alpine:init', () => {
     initAlerts(window.Alpine);
     window.Alpine.data('nfAiSuggest', aiSuggest);
+    window.Alpine.data('nfAiAid', aiAid);
     // A podcast episode's length, read from the chosen audio file before it is sent.
     window.Alpine.data('nfAudioDuration', () => ({
         read(event) {

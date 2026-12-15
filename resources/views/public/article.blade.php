@@ -20,6 +20,14 @@
                 </div>
                 <h1 class="nf-headline nf-article__headline">{{ $article->headline }}</h1>
                 @if ($article->standfirst)<p class="nf-article__standfirst">{{ $article->standfirst }}</p>@endif
+                @if ($article->key_points)
+                    <section class="nf-keypoints" aria-labelledby="keypoints-title">
+                        <h2 class="nf-keypoints__title" id="keypoints-title">{{ __('content.public.key_points') }}</h2>
+                        <ul class="nf-keypoints__list">
+                            @foreach ($article->key_points as $point)<li>{{ $point }}</li>@endforeach
+                        </ul>
+                    </section>
+                @endif
                 @if ($sponsor)<p class="nf-box--sponsored nf-article__sponsor">{{ __('content.public.sponsored_by', ['sponsor' => $sponsor]) }}</p>@endif
 
                 <div class="nf-byline">

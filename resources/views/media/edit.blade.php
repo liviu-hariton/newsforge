@@ -58,6 +58,9 @@
                     <div class="card-header"><h2 class="card-title" id="media-details">{{ __('media.details') }}</h2></div>
                     <div class="card-body">
                         @if ($item->is_private)<x-alert tone="warning">{{ __('media.private_help') }}</x-alert>@endif
+                        @if ($altAi && $item->file()?->type === 'image')
+                            @include('media.alt-ai')
+                        @endif
                         <x-form.translated name="alt" :label="__('media.alt')" :values="$item->getTranslations('alt')" maxlength="300" :help="__('media.alt_help')" />
                         <x-form.translated name="caption" type="textarea" rows="3" :label="__('media.caption')" :values="$item->getTranslations('caption')" />
                         <x-form.field name="credit" :label="__('media.credit')" :value="$item->credit" :help="__('media.credit_help')" />
@@ -66,6 +69,14 @@
                         <x-form.field name="licence_expires_on" type="date" :label="__('media.licence_expires_on')" :value="$item->licence_expires_on?->toDateString()" :help="__('media.licence_help')" />
                         <x-form.field name="title" :label="__('media.title_field')" :value="$item->title" />
                         <x-form.switch name="is_ai_generated" :label="__('media.ai_generated')" :checked="$item->is_ai_generated" :help="__('media.ai_help')" />
+                        @if ($aiAssists !== [])
+                            <h3 class="h5 mt-3"><x-icon name="nf-ai" class="me-1" />{{ __('media.alt_ai.assisted') }}</h3>
+                            <ul class="list-unstyled small text-secondary mb-0">
+                                @foreach ($aiAssists as $assist)
+                                    <li>{{ __('content.ai.assisted_line', ['field' => __('media.alt_ai.fields.alt', ['locale' => strtoupper(substr($assist->field, 4))]), 'feature' => $assist->featureLabel, 'model' => $assist->model, 'name' => $assist->reviewerName ?? __('content.ai.nobody'), 'date' => $assist->at->timezone(config('app.timezone'))->translatedFormat('j M Y, H:i')]) }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </div>
                 </section>
 

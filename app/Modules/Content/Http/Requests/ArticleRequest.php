@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Support\ArticleRules;
+use App\Modules\Content\Support\KeyPointList;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
@@ -26,6 +27,7 @@ final class ArticleRequest extends FormRequest
             'headline' => ['required', 'string', 'max:300'],
             'subheadline' => ['nullable', 'string', 'max:300'],
             'standfirst' => ['nullable', 'string', 'max:1000'],
+            'key_points' => ['nullable', 'string', 'max:1500'],
             'body' => ['nullable', 'json'],
             'slug' => ['nullable', 'string', 'max:160', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             'genre' => ['required', Rule::in(Genre::values())],
@@ -75,7 +77,7 @@ final class ArticleRequest extends FormRequest
     }
 
     /**
-     * @return array{headline: string, subheadline: string|null, standfirst: string|null, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, media_topics: list<string>, is_premium: bool, is_embargo?: bool, unpublish_at?: string|null, locale: string}
+     * @return array{headline: string, subheadline: string|null, standfirst: string|null, key_points: list<string>, body: array<mixed>|null, slug: string|null, genre: string, genre_data: array<string, mixed>, category_id: int|null, lead_media_id: int|null, tags: list<string>, topic_ids: list<int>, author_ids: list<int>, seo_title: string|null, seo_description: string|null, social_title: string|null, social_description: string|null, media_topics: list<string>, is_premium: bool, is_embargo?: bool, unpublish_at?: string|null, locale: string}
      */
     public function article(): array
     {
@@ -94,6 +96,7 @@ final class ArticleRequest extends FormRequest
             'headline' => $this->string('headline')->trim()->value(),
             'subheadline' => $optional('subheadline'),
             'standfirst' => $optional('standfirst'),
+            'key_points' => KeyPointList::parse($this->string('key_points')->value()),
             'body' => is_array($body) ? $body : null,
             'slug' => $optional('slug'),
             'genre' => $this->string('genre')->value(),

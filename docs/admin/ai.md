@@ -45,6 +45,19 @@ The first feature. In the story editor, the **SEO** tab has an **AI suggestions*
 
 **Folosește** (Use) puts a proposal in its field, where you can still change it. Nothing is kept until you save. Proposals you did not pick are forgotten.
 
+## Editing aids
+
+Four more features for the story editor, each switched on, routed and budgeted on its own in **Settings → AI**. When at least one is on, the editor's side panel has an **AI** tab with a section per aid. Each reads the last saved version of the story; nothing changes until you pick a proposal and save.
+
+- **Headline variants**: five headlines, made different on purpose (plain, leading with the consequence, short for phones, for search, with the most striking fact). **Folosește** puts one in the headline; you can also take one to a [headline test](fronts.md).
+- **Key points**: three to five short sentences with the story's main facts. **Folosește punctele** fills the *Key points* box under the standfirst, which you can edit like any text.
+- **Tag suggestions**: the people, places, organisations and subjects the story is about, your existing tags first. A click adds a tag to the story's tags.
+- **Copy-edit**: spelling, grammar, diacritics, consistency of names and numbers, and your rules from *How the newsroom writes*. It lists each passage struck through with the proposed change and the reason; you make the changes you agree with in the text. It never changes facts, names, numbers or quotes, and it changes nothing by itself.
+
+**Alt text** works on an image's page in the media library: **Propune text alternativ** sends the picture and its caption to the provider and proposes alt text in each language edition. Names come only from the caption, never from the face. It needs a model that reads images (most current models from Anthropic, OpenAI, Google and Mistral do). Pictures over 4.5 MB go as their 1024-pixel web version.
+
+Headlines, key points and alt text you keep are recorded like the search fields below; tags and copy-edit changes are your own work and are not.
+
 ## AI Act, Article 50
 
 When you save a story with a field filled from a proposal, Newsforge records which field, the feature, the provider and model, **who saved it** and when. The SEO tab lists these records (*Written with AI*), and they stay with the story.

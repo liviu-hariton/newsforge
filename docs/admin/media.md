@@ -10,7 +10,7 @@ Tick **Sub embargo** for images that must stay secret until a story is published
 
 ## Editing an image
 
-- **Alternative text**: what the image shows, for readers who cannot see it. One per language edition.
+- **Alternative text**: what the image shows, for readers who cannot see it. One per language edition. With the *Alt text* AI feature on, **Propune text alternativ** proposes it from the picture (see [AI features](ai.md#editing-aids)).
 - **Caption**, **credit**, **rights** and **source**, as shown under the image on the site.
 - **Licence ends on**: images whose licence has ended are flagged in the library; the filter *Licence ending within 30 days* lists those to replace soon.
 - **Generated or substantially altered with AI**: the site labels such images (EU AI Act, Article 50).

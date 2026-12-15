@@ -49,6 +49,9 @@ final class MediaItem extends Model implements HasMedia
     use HasTranslations;
     use InteractsWithMedia;
 
+    /** The subject type of its AI records (alt text written with AI). */
+    public const string TYPE = 'media';
+
     public const string COLLECTION = 'file';
 
     /** Custom property Platform's MediaDisks reads to keep an embargoed item's sizes private. */

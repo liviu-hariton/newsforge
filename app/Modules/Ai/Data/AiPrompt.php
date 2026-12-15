@@ -13,11 +13,13 @@ final readonly class AiPrompt
     /**
      * @param  (Closure(JsonSchema): array<string, mixed>)|null  $schema
      * @param  (Closure(): (string|array<string, mixed>))|null  $demo
+     * @param  list<AiImage>  $images
      */
     public function __construct(
         public string $instructions,
         public string $prompt,
         public ?Closure $schema = null,
         public ?Closure $demo = null,
+        public array $images = [],
     ) {}
 }

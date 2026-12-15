@@ -6,6 +6,7 @@ use App\Enums\Permission;
 use App\Modules\Content\Http\Controllers\ArticleController;
 use App\Modules\Content\Http\Controllers\ArticleSuggestionController;
 use App\Modules\Content\Http\Controllers\AuthorController;
+use App\Modules\Content\Http\Controllers\EditingAidController;
 use App\Modules\Content\Http\Controllers\LegalArchiveController;
 use App\Modules\Content\Http\Controllers\PageController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
@@ -27,6 +28,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])
             Route::get('articles/{article}/revisions/{revision}', [ArticleController::class, 'diff'])->name('articles.diff');
             Route::post('articles/{article}/translations', [ArticleController::class, 'translate'])->name('articles.translate');
             Route::post('articles/{article}/suggest', ArticleSuggestionController::class)->middleware('throttle:30,1')->name('articles.suggest');
+            Route::post('articles/{article}/aids/{aid}', EditingAidController::class)->where('aid', 'headlines|key_points|tags|copy_edit')->middleware('throttle:30,1')->name('articles.aids');
         });
 
         Route::middleware('can:'.Permission::LegalManage->value)->group(static function (): void {

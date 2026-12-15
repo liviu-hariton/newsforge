@@ -70,6 +70,11 @@
                     <textarea id="f-standfirst" name="standfirst" class="nf-canvas__standfirst" rows="2" maxlength="1000"
                               placeholder="{{ __('content.editor.standfirst_placeholder') }}" @readonly(! $canEdit)>{{ old('standfirst', $article->standfirst) }}</textarea>
 
+                    <label class="nf-canvas__label" for="f-key_points">{{ __('content.aids.key_points_label') }}</label>
+                    <textarea id="f-key_points" name="key_points" class="nf-canvas__points" rows="{{ max(2, count($article->key_points ?? [])) }}" maxlength="1500" aria-describedby="f-key_points-help"
+                              placeholder="{{ __('content.aids.key_points_placeholder') }}" @readonly(! $canEdit)>{{ old('key_points', implode(PHP_EOL, $article->key_points ?? [])) }}</textarea>
+                    <p class="visually-hidden" id="f-key_points-help">{{ __('content.aids.key_points_help') }}</p>
+
                     <div class="nf-canvas__toolbar" role="toolbar" aria-label="{{ __('content.editor.body') }}" aria-controls="nf-body">
                         @foreach (['bold' => 'bold', 'italic' => 'italic', 'link' => 'link', 'heading2' => 'h-2', 'heading3' => 'h-3', 'bulletList' => 'list', 'orderedList' => 'list-numbers', 'blockquote' => 'quote'] as $command => $icon)
                             <button type="button" class="btn btn-icon btn-ghost-secondary" :class="{ active: active.{{ $command }} }" :aria-pressed="active.{{ $command }} ? 'true' : 'false'"
@@ -124,7 +129,7 @@
                 </div>
 
                 <nav class="nav nav-underline nf-panel__tabs" role="tablist">
-                    @foreach (['publish', 'seo', 'history'] as $panel)
+                    @foreach (array_values(array_filter(['publish', 'seo', $aids !== [] && $canEdit ? 'aids' : null, 'history'])) as $panel)
                         <button type="button" class="nav-link" role="tab" :class="{ active: tab === '{{ $panel }}' }" :aria-selected="tab === '{{ $panel }}'" x-on:click="tab = '{{ $panel }}'">{{ __('content.editor.tabs.'.$panel) }}</button>
                     @endforeach
                 </nav>
@@ -287,6 +292,12 @@
                         </section>
                     @endif
                 </div>
+
+                @if ($aids !== [] && $canEdit)
+                    <div class="nf-panel__body" x-show="tab === 'aids'" x-cloak role="tabpanel">
+                        @include('content.articles.aids')
+                    </div>
+                @endif
 
                 <div class="nf-panel__body" x-show="tab === 'history'" x-cloak role="tabpanel">
                     @if ($exists && $published)

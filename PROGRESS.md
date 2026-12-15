@@ -91,7 +91,8 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Legal archive — done 2026-12-15 (takedown with reason, reference and note; frozen copy; 410 with optional notice; story locked until lifted; `legal.manage`)
 - [x] Syndication out — done 2026-12-15 (partners with their own keys in Settings → Syndication; ninjs 3.2 JSON and full-text RSS; sections, since, limit; members-only text only when allowed)
 - [x] IPTC Media Topics — done 2026-12-15 (full vocabulary shipped with Romanian labels for levels 1–2; one per category, up to three per story; JSON-LD `about`, API `media_topics`)
-- [ ] AI editing aids, translation, transcription, text-to-speech
+- [x] AI editing aids: headlines, key points (new story field), tags, copy-edit, alt text from the picture
+- [ ] Translation, transcription, text-to-speech
 - [x] Group plans: seats by invitation, e-mail domains and IP ranges, checked in the access policy (Members → Group plans)
 - [ ] C2PA preservation
 - [x] Gift links — done 2026-12-15 (members, N a month from Paywall settings, 30 days and 100 opens per link, outside the meter)

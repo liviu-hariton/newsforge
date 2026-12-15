@@ -6,6 +6,8 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **AI editing aids** (Settings → AI): headline variants, key points, tag suggestions and a copy-edit against the house style in a new AI tab of the story editor, and alt text proposed from the picture on the media page; each is its own feature with its own switch and budget, proposes only, and records the headlines, key points and alt text you keep (AI Act Art. 50).
+- **Key points**: an optional box of three to five short sentences at the top of a story, for readers in a hurry; also in the story's Markdown version.
 - **Group plans** (Members → Group plans): a company, school or library buys access for its people: seats for invited people (a one-use link, valid 30 days), anyone with a confirmed address at its e-mail domains, or everyone on its network (IP addresses or ranges, no sign-in); with dates, a seat limit and an off switch. Billing stays outside the checkout.
 - **Storylines**: gather the stories on a developing subject into a timeline page (`/cronologie/…`), newest first and grouped by day, with a “What we know” summary the desk keeps current; each story in it ends with the latest others and a link to the timeline. In the sitemap, with an old address redirecting when it changes.
 - **Reader photos**: signed-in readers send photos and video with a description, a credit of their choice and a plain-language non-exclusive licence they agree to; the photo desk sees what each file says about itself, adds a photo to the media library with the reader's credit, and leaves a note the reader reads under My photos. Files stay private; submissions not taken are deleted after 180 days. The site footer links to the question page and the photo page.

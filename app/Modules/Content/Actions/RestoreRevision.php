@@ -6,6 +6,7 @@ namespace App\Modules\Content\Actions;
 
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\ArticleRevision;
+use App\Modules\Content\Support\KeyPointList;
 use App\Modules\Taxonomy\Contracts\Terms;
 use App\Modules\Taxonomy\Data\TermData;
 
@@ -35,6 +36,7 @@ final readonly class RestoreRevision
             'headline' => $string('headline') ?? $article->headline,
             'subheadline' => $string('subheadline'),
             'standfirst' => $string('standfirst'),
+            'key_points' => KeyPointList::parse(is_array($s['key_points'] ?? null) ? implode("\n", array_filter($s['key_points'], is_string(...))) : ''),
             'body' => $body,
             'slug' => $string('slug'),
             'genre' => $string('genre') ?? $article->genre->value,

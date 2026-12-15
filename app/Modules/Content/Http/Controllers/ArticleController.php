@@ -27,6 +27,7 @@ use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\ArticleRevision;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Support\ArticleRules;
+use App\Modules\Content\Support\EditingAids;
 use App\Modules\Content\Support\TextDiff;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Editions;
@@ -280,6 +281,7 @@ final class ArticleController
             // AI proposes, the editor decides (PLAN › AI features); what AI helped write is recorded per field.
             'aiSuggest' => $exists && resolve(Assistant::class)->available(SeoFields::KEY),
             'aiAssists' => $exists ? resolve(AiDisclosures::class)->for(Article::TYPE, $article->id) : [],
+            'aids' => $exists ? resolve(EditingAids::class)->available() : [],
         ]);
     }
 
@@ -301,7 +303,13 @@ final class ArticleController
         $sent = $request->input('ai_assist', []);
 
         foreach (is_array($sent) ? $sent : [] as $field => $token) {
-            if (is_string($field) && is_string($token) && array_key_exists($field, SeoFields::FIELDS) && is_string($value = $article->getAttribute($field)) && trim($value) !== '') {
+            if (! is_string($field) || ! is_string($token) || ! in_array($field, [...array_keys(SeoFields::FIELDS), ...EditingAids::fields()], true)) {
+                continue;
+            }
+
+            $value = $article->getAttribute($field);
+
+            if ((is_string($value) && trim($value) !== '') || (is_array($value) && $value !== [])) {
                 $tokens[$field] = $token;
             }
         }

@@ -32,6 +32,7 @@ use Override;
  * @property string $headline
  * @property string|null $subheadline
  * @property string|null $standfirst
+ * @property list<string>|null $key_points shown in a box at the top of the story
  * @property array<string, mixed>|null $body TipTap document
  * @property string|null $body_text
  * @property string $slug
@@ -59,7 +60,7 @@ use Override;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['locale', 'translation_group', 'genre', 'status', 'headline', 'subheadline', 'standfirst', 'body', 'body_text', 'slug', 'category_id', 'lead_media_id', 'seo_title', 'seo_description', 'social_title', 'social_description', 'is_premium', 'is_embargo', 'unpublish_at', 'genre_data', 'media_topics', 'word_count', 'read_minutes', 'published_at', 'first_published_at', 'content_updated_at', 'unpublished_at', 'created_by', 'updated_by'])]
+#[Fillable(['locale', 'translation_group', 'genre', 'status', 'headline', 'subheadline', 'standfirst', 'key_points', 'body', 'body_text', 'slug', 'category_id', 'lead_media_id', 'seo_title', 'seo_description', 'social_title', 'social_description', 'is_premium', 'is_embargo', 'unpublish_at', 'genre_data', 'media_topics', 'word_count', 'read_minutes', 'published_at', 'first_published_at', 'content_updated_at', 'unpublished_at', 'created_by', 'updated_by'])]
 #[UseFactory(ArticleFactory::class)]
 final class Article extends Model
 {
@@ -148,6 +149,7 @@ final class Article extends Model
             'status' => ArticleStatus::class,
             'body' => 'array',
             'genre_data' => 'array',
+            'key_points' => 'array',
             'media_topics' => 'array',
             'is_premium' => 'boolean',
             'is_embargo' => 'boolean',
