@@ -23,6 +23,27 @@ initRefresh();
 document.addEventListener('alpine:init', () => {
     initAlerts(window.Alpine);
     window.Alpine.data('nfAiSuggest', aiSuggest);
+    // A podcast episode's length, read from the chosen audio file before it is sent.
+    window.Alpine.data('nfAudioDuration', () => ({
+        read(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const audio = new Audio();
+            audio.preload = 'metadata';
+            audio.addEventListener('loadedmetadata', () => {
+                const total = Math.round(audio.duration);
+                if (Number.isFinite(total) && total > 0) {
+                    const h = Math.floor(total / 3600);
+                    const m = Math.floor((total % 3600) / 60);
+                    const s = String(total % 60).padStart(2, '0');
+                    this.$refs.duration.value = h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+                }
+                URL.revokeObjectURL(url);
+            }, { once: true });
+            audio.src = url;
+        },
+    }));
     window.Alpine.data('nfStoryPicker', (config) => ({
         query: '',
         results: [],

@@ -127,7 +127,9 @@
         "world",
         "x",
         "send",
-        "webhook"
+        "webhook",
+        "microphone",
+        "headphones"
     ],
     "nf": [
         "nf-ai",

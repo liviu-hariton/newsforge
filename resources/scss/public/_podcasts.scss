@@ -1,0 +1,186 @@
+// ---- Podcasts ----------------------------------------------------------------
+// A show page, its episodes and an episode page. The players are the browser's
+// own (keyboard, screen readers, speed and download come with them).
+
+.nf-listing__intro {
+    margin: 0 0 2rem;
+    color: var(--nf-text-secondary);
+    font: 400 1.0625rem/1.55 $nf-font-text;
+}
+
+.nf-show-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--nf-border);
+
+    .nf-card__headline {
+        margin-bottom: 0.375rem;
+    }
+
+    .nf-card__standfirst {
+        margin-bottom: 0.375rem;
+    }
+}
+
+.nf-show-row__cover,
+.nf-show__cover,
+.nf-episode-page__cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-public;
+}
+
+.nf-show {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.nf-show--cover {
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: 12.5rem minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+.nf-show__cover {
+    max-width: 12.5rem;
+}
+
+.nf-show__eyebrow {
+    margin: 0 0 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    a {
+        color: var(--nf-text-secondary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--nf-accent);
+            text-decoration: underline;
+        }
+    }
+}
+
+.nf-show__author {
+    margin: 0 0 1rem;
+    color: var(--nf-text-secondary);
+    font-weight: 500;
+}
+
+.nf-show__description {
+    max-width: 40rem;
+    margin: 0 0 0.75rem;
+    font: 400 1.0625rem/1.6 $nf-font-text;
+}
+
+.nf-show__follow {
+    max-width: 40rem;
+    margin-top: 1.25rem;
+    padding: 1rem 1.125rem;
+    background: var(--nf-surface-sunken);
+    border-radius: $nf-radius-public;
+
+    > p {
+        margin: 0;
+    }
+
+    > .nf-show__feed {
+        margin-block: 0.375rem;
+    }
+}
+
+.nf-show__follow-title {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-weight: 600;
+}
+
+.nf-show__feed {
+    font: 400 0.875rem/1.4 $nf-font-mono;
+    overflow-wrap: anywhere;
+}
+
+.nf-episode {
+    gap: 0.875rem;
+}
+
+.nf-episode__meta {
+    font-variant-numeric: tabular-nums;
+}
+
+.nf-episode__player {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    height: 2.75rem;
+}
+
+.nf-episode-page {
+    max-width: 44rem;
+
+    .nf-episode__meta {
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+.nf-episode-page__player {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--nf-surface-sunken);
+    border-radius: $nf-radius-public;
+
+    &:not(:has(img)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.nf-episode-page__notes p {
+    margin: 0 0 1rem;
+    font: 400 1.125rem/1.65 $nf-font-text;
+}
+
+.nf-episode-page__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 2rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--nf-border);
+    list-style: none;
+}
+
+@include media-breakpoint-down(sm) {
+    .nf-show__cover {
+        max-width: 7.5rem;
+    }
+
+    .nf-show-row {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .nf-episode-page__player {
+        grid-template-columns: minmax(0, 1fr);
+
+        img {
+            display: none;
+        }
+    }
+}

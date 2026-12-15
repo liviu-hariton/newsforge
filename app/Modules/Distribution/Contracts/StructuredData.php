@@ -7,6 +7,7 @@ namespace App\Modules\Distribution\Contracts;
 use App\Modules\Distribution\Data\ArticleMarkup;
 use App\Modules\Distribution\Data\EventMarkup;
 use App\Modules\Distribution\Data\JobMarkup;
+use Carbon\CarbonImmutable;
 
 /**
  * The only source of JSON-LD (CLAUDE.md › SEO): each method returns the
@@ -37,6 +38,12 @@ interface StructuredData
 
     /** @return list<array<string, mixed>> a job listing: JobPosting and its breadcrumbs */
     public function jobPosting(JobMarkup $job): array;
+
+    /** @return list<array<string, mixed>> a podcast's page: PodcastSeries */
+    public function podcastSeries(string $name, string $url, ?string $description, ?string $image, string $author, string $feedUrl): array;
+
+    /** @return list<array<string, mixed>> an episode's page: PodcastEpisode with its audio */
+    public function podcastEpisode(string $name, string $url, ?string $description, ?CarbonImmutable $datePublished, ?int $durationSeconds, string $audioUrl, string $audioMime, string $seriesName, string $seriesUrl): array;
 
     /** @return array<string, mixed> the NewsMediaOrganization node */
     public function organization(?string $locale = null): array;

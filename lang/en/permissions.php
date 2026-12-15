@@ -50,6 +50,7 @@ return [
         'legal.manage' => 'Take stories down for legal reasons and keep the legal archive',
         'wire.view' => 'Read the wire and write stories from it',
         'wire.manage' => 'Manage wire sources and their keys',
+        'podcasts.manage' => 'Manage podcasts and their episodes',
         'taxonomy.manage' => 'Manage categories, tags and topics',
         'fronts.manage' => 'Arrange the front page, section pages, menus and the breaking-news banner',
         'media.upload' => 'Upload and use images from the library',

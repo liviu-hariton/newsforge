@@ -136,6 +136,39 @@ final readonly class SchemaBuilder implements StructuredData
         ]));
     }
 
+    public function podcastSeries(string $name, string $url, ?string $description, ?string $image, string $author, string $feedUrl): array
+    {
+        return [self::filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'PodcastSeries',
+            '@id' => $url.'#series',
+            'name' => $name,
+            'url' => $url,
+            'description' => $description,
+            'image' => $image,
+            'author' => ['@type' => 'Organization', 'name' => $author],
+            'publisher' => ['@id' => $this->organizationId()],
+            'webFeed' => $feedUrl,
+        ])];
+    }
+
+    public function podcastEpisode(string $name, string $url, ?string $description, ?CarbonImmutable $datePublished, ?int $durationSeconds, string $audioUrl, string $audioMime, string $seriesName, string $seriesUrl): array
+    {
+        return [self::filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'PodcastEpisode',
+            '@id' => $url.'#episode',
+            'name' => $name,
+            'url' => $url,
+            'description' => $description,
+            'datePublished' => $datePublished?->toAtomString(),
+            'timeRequired' => $durationSeconds === null ? null : 'PT'.$durationSeconds.'S',
+            'associatedMedia' => ['@type' => 'MediaObject', 'contentUrl' => $audioUrl, 'encodingFormat' => $audioMime],
+            'partOfSeries' => ['@type' => 'PodcastSeries', '@id' => $seriesUrl.'#series', 'name' => $seriesName, 'url' => $seriesUrl],
+            'publisher' => ['@id' => $this->organizationId()],
+        ])];
+    }
+
     public function person(string $name, string $url, ?string $jobTitle, ?string $description, ?string $image, array $sameAs, ?string $email): array
     {
         return [self::filter([

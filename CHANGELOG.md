@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Added
 
+- **Podcasts**: shows with episodes (MP3 or M4A), a page per show and per episode, and an RSS feed with the Apple Podcasts and Podcasting 2.0 tags; episodes can be drafts or scheduled, and their audio is unreachable until their time.
 - **Wire**: agency and partner feeds in RSS, Atom, ninjs or NewsML-G2, read on a schedule into a wire desk; write a story from an item with the wire copy beside it in the editor, or set it aside. Sources under Settings → Wire sources, with an encrypted key per feed.
 - **Legal archive**: take a story down for a legal reason (court order, defamation, privacy, copyright) with a reference and a note; the address answers 410 with an optional notice, the original is kept in Stories → Legal archive, and the story stays locked until the takedown is lifted.
 - **Syndication** (Settings → Syndication): partners take your stories from a ninjs 3.2 or full-text RSS feed with their own key, limited to the sections you choose; members-only stories stop at the paywall unless you allow the full text.

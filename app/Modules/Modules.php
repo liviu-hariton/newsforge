@@ -24,6 +24,7 @@ use App\Modules\Membership\MembershipServiceProvider;
 use App\Modules\Newsletters\NewslettersServiceProvider;
 use App\Modules\Planning\PlanningServiceProvider;
 use App\Modules\Platform\PlatformServiceProvider;
+use App\Modules\Podcasts\PodcastsServiceProvider;
 use App\Modules\Search\SearchServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Tips\TipsServiceProvider;
@@ -59,6 +60,7 @@ final class Modules
         NewslettersServiceProvider::class,
         PlanningServiceProvider::class,
         PlatformServiceProvider::class,
+        PodcastsServiceProvider::class,
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,
