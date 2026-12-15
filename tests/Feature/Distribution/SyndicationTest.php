@@ -65,6 +65,10 @@ it('keeps a partner to its sections and to what changed since a time', function 
 
     expect($this->withToken($key)->getJson('/syndication/ninjs?since='.urlencode(now()->addHour()->toIso8601String()))->json())->toBe([]);
     $this->withToken($key)->getJson('/syndication/ninjs?locale=xx')->assertNotFound();
+
+    // Its only section deleted: nothing, not every section.
+    [, $orphan] = partner(['name' => 'Fără secții', 'category_ids' => [999999]]);
+    expect($this->withToken($orphan)->getJson('/syndication/ninjs')->json())->toBe([]);
 });
 
 it('lets those who manage syndication add a partner, see the key once and replace it', function (): void {

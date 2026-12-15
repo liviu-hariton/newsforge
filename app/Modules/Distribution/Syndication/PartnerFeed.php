@@ -46,6 +46,11 @@ final readonly class PartnerFeed
             $categories = [...$categories, ...$this->terms->categoryWithDescendants($id)];
         }
 
+        // Sections chosen but all gone (deleted since): nothing, never every section.
+        if ($partner->category_ids !== null && $categories === []) {
+            return [];
+        }
+
         $stories = $since instanceof DateTimeInterface
             ? array_values(array_filter($this->articles->publishedSince($since, $locale, 500), static fn (ArticleSummary $story): bool => $categories === [] || in_array($story->categoryId, $categories, true)))
             : $this->articles->query(new ArticleQuery(locale: $locale, categoryIds: array_values(array_unique($categories)), limit: $limit));
