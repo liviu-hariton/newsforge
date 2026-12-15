@@ -6,6 +6,7 @@ use App\Modules\Ai\Settings\AiSettings;
 use App\Modules\Audience\Settings\ReaderSettings;
 use App\Modules\Comments\Settings\CommentSettings;
 use App\Modules\Distribution\Settings\DistributionSettings;
+use App\Modules\Engagement\Settings\QuestionSettings;
 use App\Modules\Listings\Settings\ListingSettings;
 use App\Modules\Membership\Settings\DonationSettings;
 use App\Modules\Membership\Settings\InvoiceSettings;
@@ -48,6 +49,7 @@ return [
         ListingSettings::class,
         AiSettings::class,
         ReaderSettings::class,
+        QuestionSettings::class,
     ],
 
     /*
@@ -72,6 +74,7 @@ return [
         app_path('Modules/Listings/Database/Settings'),
         app_path('Modules/Ai/Database/Settings'),
         app_path('Modules/Audience/Database/Settings'),
+        app_path('Modules/Engagement/Database/Settings'),
     ],
 
     /*

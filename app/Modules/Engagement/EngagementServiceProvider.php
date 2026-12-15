@@ -6,18 +6,24 @@ namespace App\Modules\Engagement;
 
 use App\Enums\Permission;
 use App\Modules\Audience\Data\ReaderDeleted;
+use App\Modules\Engagement\Console\PruneQuestionsCommand;
 use App\Modules\Engagement\Contracts\Polls;
+use App\Modules\Engagement\Models\ReaderQuestion;
 use App\Modules\Engagement\Support\DatabasePolls;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\MenuItem;
+use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Override;
 
 /**
  * Polls (PLAN › Engagement): single or multiple choice, embedded in stories,
- * one vote per reader account, results after voting or at close.
+ * one vote per reader account, results after voting or at close. Reader
+ * questions (PLAN › Reader questions): what readers want to know, sent to
+ * the planning board and answered by stories.
  */
 final class EngagementServiceProvider extends ModuleServiceProvider
 {
@@ -35,11 +41,19 @@ final class EngagementServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.admin.menu', route: 'admin.polls.index', icon: 'chart-bar', active: 'admin.polls.*', order: 62, permissions: [Permission::PollsManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.questions.menu', route: 'admin.questions.index', icon: 'message-question', active: 'admin.questions.*', order: 63, permissions: [Permission::QuestionsManage->value]));
+        $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('questions:prune', 'questions:prune', '20 3 * * *', 'engagement.questions.scheduler.group', 'engagement.questions.scheduler.label', 'engagement.questions.scheduler.help'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([PruneQuestionsCommand::class]);
+        }
 
         // An erased reader's votes stay in the counts, without the link to them.
         Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {
             DB::table('poll_votes')->where('reader_id', $event->readerId)->update(['reader_id' => null]);
             DB::table('poll_voters')->where('reader_id', $event->readerId)->delete();
+            // Their questions stay for the newsroom, without who asked.
+            ReaderQuestion::query()->where('reader_id', $event->readerId)->update(['reader_id' => null, 'name' => null, 'email' => null]);
         });
     }
 }

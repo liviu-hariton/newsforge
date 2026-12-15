@@ -51,6 +51,7 @@ return [
         'wire.view' => 'Read the wire and write stories from it',
         'wire.manage' => 'Manage wire sources and their keys',
         'podcasts.manage' => 'Manage podcasts and their episodes',
+        'questions.manage' => 'Manage reader questions',
         'taxonomy.manage' => 'Manage categories, tags and topics',
         'fronts.manage' => 'Arrange the front page, section pages, menus and the breaking-news banner',
         'media.upload' => 'Upload and use images from the library',

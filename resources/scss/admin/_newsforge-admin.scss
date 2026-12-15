@@ -1336,3 +1336,9 @@ $stage-kinds: (
         margin-inline-start: #{$depth * 1.25}rem;
     }
 }
+
+// Reader questions: the story-number box beside "Answered by story".
+.nf-answer-input {
+    flex: 0 0 6.5rem;
+    width: 6.5rem;
+}

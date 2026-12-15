@@ -51,6 +51,7 @@ return [
         'wire.view' => 'Citește fluxul agențiilor și scrie articole din el',
         'wire.manage' => 'Gestionează sursele de agenție și cheile lor',
         'podcasts.manage' => 'Gestionează podcasturile și episoadele lor',
+        'questions.manage' => 'Gestionează întrebările cititorilor',
         'taxonomy.manage' => 'Gestionează categoriile, etichetele și subiectele',
         'fronts.manage' => 'Aranjează prima pagină, paginile de secțiune, meniurile și bannerul de ultimă oră',
         'media.upload' => 'Încarcă și folosește imagini din bibliotecă',
