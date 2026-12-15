@@ -24,12 +24,24 @@ final readonly class WireController
         $source = $request->integer('source') ?: null;
         $q = trim($request->string('q')->value());
 
-        $items = WireItem::query()->with('source:id,name')
-            ->when($status !== 'all', static fn ($query) => $query->where('status', $status))
-            ->when($source !== null, static fn ($query) => $query->where('source_id', $source))
-            ->when($q !== '', static fn ($query) => $query->where(static fn (Builder $inner) => $inner->where('headline', 'ilike', '%'.addcslashes($q, '%_\\').'%')->orWhere('summary', 'ilike', '%'.addcslashes($q, '%_\\').'%')))
-            ->latest('published_at')->orderByDesc('id')
-            ->paginate(40)->withQueryString();
+        $query = WireItem::query()->with('source:id,name');
+
+        if ($status !== 'all') {
+            $query->where('status', $status);
+        }
+
+        if ($source !== null) {
+            $query->where('source_id', $source);
+        }
+
+        if ($q !== '') {
+            $like = '%'.addcslashes($q, '%_\\').'%';
+            $query->where(static function (Builder $inner) use ($like): void {
+                $inner->where('headline', 'ilike', $like)->orWhere('summary', 'ilike', $like);
+            });
+        }
+
+        $items = $query->orderByDesc('published_at')->orderByDesc('id')->paginate(40)->withQueryString();
 
         return view('wire.index', [
             'items' => $items,
