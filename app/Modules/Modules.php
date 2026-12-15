@@ -15,6 +15,7 @@ use App\Modules\Content\ContentServiceProvider;
 use App\Modules\Distribution\DistributionServiceProvider;
 use App\Modules\Editorial\EditorialServiceProvider;
 use App\Modules\Engagement\EngagementServiceProvider;
+use App\Modules\Fediverse\FediverseServiceProvider;
 use App\Modules\Fronts\FrontsServiceProvider;
 use App\Modules\Import\ImportServiceProvider;
 use App\Modules\Listings\ListingsServiceProvider;
@@ -68,6 +69,7 @@ final class Modules
         SubmissionsServiceProvider::class,
         StorylinesServiceProvider::class,
         PushServiceProvider::class,
+        FediverseServiceProvider::class,
         SearchServiceProvider::class,
         TaxonomyServiceProvider::class,
         TipsServiceProvider::class,
