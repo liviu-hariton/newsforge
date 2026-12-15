@@ -6,12 +6,16 @@ use App\Enums\SystemRole;
 use App\Modules\Content\Models\Article;
 use App\Modules\Platform\Contracts\PublicWeb;
 use App\Modules\Platform\Data\WebResponse;
+use App\Modules\Platform\Storage\PublicAddress;
+use App\Modules\Platform\Web\PinnedWeb;
 use App\Modules\Wire\Models\WireItem;
 use App\Modules\Wire\Models\WireSource;
 use App\Modules\Wire\Readers\FeedReader;
 use App\Modules\Wire\Readers\NewsmlReader;
 use App\Modules\Wire\Readers\NinjsReader;
 use App\Modules\Wire\Readers\UnreadableFeed;
+use Illuminate\Http\Client\Factory as HttpFactory;
+use Illuminate\Support\Facades\Http;
 
 /** A PublicWeb that answers every GET with the given body. */
 function wireWeb(string $body, int $status = 200): PublicWeb
@@ -158,4 +162,26 @@ it('keeps sources to wire.manage and refuses private addresses', function (): vo
 it('keeps only web links from a feed', function (): void {
     $items = (new FeedReader)->read('<?xml version="1.0"?><rss version="2.0"><channel><item><title>T</title><guid>g</guid><link>javascript:alert(1)</link></item></channel></rss>');
     expect($items[0]->url)->toBeNull();
+});
+
+it('never carries the feed key to another site on a redirect', function (): void {
+    Http::fake([
+        'https://agentia.example/feed' => Http::response('', 302, ['Location' => 'https://agentia.example/feed2']),
+        'https://agentia.example/feed2' => Http::response('', 302, ['Location' => 'https://elsewhere.example/x']),
+        'https://elsewhere.example/x' => Http::response(WIRE_RSS),
+    ]);
+    $web = new PinnedWeb(resolve(HttpFactory::class), new PublicAddress(static fn (string $host): array => ['93.184.215.14']));
+    $web->get('https://agentia.example/feed', 100_000, ['Authorization' => 'Bearer secret']);
+
+    $sent = collect(Http::recorded())->mapWithKeys(fn (array $pair): array => [$pair[0]->url() => $pair[0]->header('Authorization')[0] ?? null]);
+    expect($sent->all())->toBe(['https://agentia.example/feed' => 'Bearer secret', 'https://agentia.example/feed2' => 'Bearer secret', 'https://elsewhere.example/x' => null]);
+});
+
+it('keeps a rewritten item rewritten', function (): void {
+    $source = WireSource::query()->create(['name' => 'A', 'format' => 'demo', 'interval_minutes' => 15]);
+    $item = WireItem::query()->create(['source_id' => $source->id, 'guid' => 'u1', 'headline' => 'H', 'text' => '', 'status' => WireItem::USED, 'article_id' => 99, 'published_at' => now(), 'created_at' => now()->subDays(40)]);
+    $this->actingAs(adminUser(SystemRole::Reporter))->post(route('admin.wire.dismiss', $item))->assertStatus(409);
+    $item->forceFill(['status' => WireItem::DISMISSED])->save();
+    $this->artisan('wire:prune')->assertSuccessful();
+    expect(WireItem::query()->count())->toBe(1);
 });

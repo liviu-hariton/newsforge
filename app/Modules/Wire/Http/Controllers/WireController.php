@@ -59,6 +59,8 @@ final readonly class WireController
     public function dismiss(Request $request, WireItem $wireItem): RedirectResponse
     {
         $item = $wireItem;
+        // A story was written from it: it stays rewritten, with its link to the story.
+        abort_if($item->status === WireItem::USED || $item->article_id !== null, 409);
         $user = $request->user();
         $item->forceFill(['status' => $item->status === WireItem::DISMISSED ? WireItem::NEW : WireItem::DISMISSED, 'handled_by' => $user instanceof User ? $user->id : null])->save();
 

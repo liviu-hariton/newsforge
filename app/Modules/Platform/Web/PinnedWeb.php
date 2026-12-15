@@ -119,7 +119,14 @@ final readonly class PinnedWeb implements PublicWeb
             $location = $response->header('Location');
 
             if ($response->redirect() && $location !== '') {
-                $url = $this->absolute($location, $url);
+                $next = $this->absolute($location, $url);
+
+                // Credentials are for the origin they were given for: never carried to another one.
+                if ($this->origin($next) !== $this->origin($url)) {
+                    $headers = array_filter($headers, static fn (string $name): bool => ! in_array(strtolower($name), ['authorization', 'cookie', 'proxy-authorization'], true), ARRAY_FILTER_USE_KEY);
+                }
+
+                $url = $next;
 
                 continue;
             }
@@ -141,6 +148,15 @@ final readonly class PinnedWeb implements PublicWeb
         }
 
         return $headers;
+    }
+
+    /** scheme://host:port, the unit credentials belong to. */
+    private function origin(string $url): string
+    {
+        $parts = parse_url($url);
+        $scheme = strtolower(is_array($parts) ? ($parts['scheme'] ?? '') : '');
+
+        return $scheme.'://'.strtolower(is_array($parts) ? ($parts['host'] ?? '') : '').':'.(is_array($parts) ? ($parts['port'] ?? ($scheme === 'https' ? 443 : 80)) : 0);
     }
 
     /** A redirect's Location, made absolute against the address that sent it. */

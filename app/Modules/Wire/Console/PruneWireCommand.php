@@ -18,7 +18,7 @@ final class PruneWireCommand extends Command
 
     public function handle(): int
     {
-        $deleted = WireItem::query()->where('status', '!=', WireItem::USED)->where('created_at', '<', now()->subDays(self::DAYS))->delete();
+        $deleted = WireItem::query()->where('status', '!=', WireItem::USED)->whereNull('article_id')->where('created_at', '<', now()->subDays(self::DAYS))->delete();
         $this->info((is_int($deleted) ? $deleted : 0).' items deleted');
 
         return self::SUCCESS;
