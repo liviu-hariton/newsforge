@@ -4,6 +4,23 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
+A security release: it updates the packages Newsforge is built on to versions without known advisories. **Update soon if your site is public.** No features, settings or migrations change.
+
+**Updating from 1.1.0:** deploy as usual (`composer install --no-dev`, `npm ci --ignore-scripts`, `npm run build`), then restart the queue workers and Reverb so they load the new code.
+
+### Security
+
+- **Uploads**: Symfony 8.2.2 and Media Library 11.25.1 close a flaw where a crafted upload request could point at a file already on the server ([CVE-2026-149603](https://symfony.com/cve-2026-149603), [Media Library advisory](https://github.com/spatie/laravel-medialibrary/security/advisories/GHSA-3f3j-v7xc-j26j)). Newsforge accepts files from readers, for example photos on listings.
+- **Symfony 8.2.2** also fixes advisories in request handling, routing, e-mail and serialization.
+- **Fortify 1.45**: password confirmation is now limited to six attempts a minute, and the check against reusing a two-factor code is tied to each person's own secret.
+- **Guzzle 8.8.1, phpseclib 4.0.5, CommonMark 2.11.1, Pulse 1.12 and jmespath.php 2.11**, each for published advisories.
+
+### Changed
+
+- Laravel 13.48, the Typesense client 6.1.1 and Tabler 1.8.4, with better contrast and keyboard focus in the admin. The build and test tools are updated too.
+
 ## [1.1.0] - 2026-12-15
 
 Newsforge 1.1 brings the whole 1.x list: a wire desk, syndication, podcasts, storylines and a legal archive for the newsroom; browser alerts, a fediverse account per edition and posting to social accounts for reaching readers; reader questions, reader photos, gift links and group plans; AI editing aids, AI translation, interview transcripts and a spoken version of every story; Content Credentials for signed images; and the admin in each person's own language. Every outside service stays off until it is set up in Settings.
@@ -142,7 +159,8 @@ The first public release. Everything planned for 1.0 is built and runs in produc
 - The story editor told every editor that they themselves were "editing the story now", and the media picker showed its multi-select footer in single-select mode: Bootstrap's `!important` display utilities beat Alpine's `x-show`. An architecture test now keeps them apart.
 - Editing a menu failed with a server error; the scheduler warning misread the heartbeat Redis returns.
 
-[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/liviu-hariton/newsforge/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/liviu-hariton/newsforge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/liviu-hariton/newsforge/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/liviu-hariton/newsforge/releases/tag/v0.9.0

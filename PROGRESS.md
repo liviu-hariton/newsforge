@@ -2,7 +2,7 @@
 
 Plan: `_docs/PLAN.md` (Roadmap and Claude Code handoff sections). Tick items as they land; a phase is done only when its gate runs on a fresh install from `main`.
 
-**Release 1.1 done — v1.1.0 released 2026-12-15** with every 1.x item below, deployed to newsforge.eu and the demo. v1.0.0 released 2026-12-13, v0.9.0 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Next: the Later list in `_docs/PLAN.md`, when chosen.
+**Release 1.1 done — v1.1.0 released 2026-12-15** with every 1.x item below, deployed to newsforge.eu and the demo. v1.1.1, a security release of dependency updates, 2026-12-22. v1.0.0 released 2026-12-13, v0.9.0 2026-12-11; newsforge.eu live since 2026-12-10 and demo.newsforge.eu since 2026-12-11. Next: the Later list in `_docs/PLAN.md`, when chosen.
 
 ## Before the first session
 
