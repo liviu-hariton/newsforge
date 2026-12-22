@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Security
+
+- Staff sign-in attempts are counted against the account the typed e-mail belongs to (Fortify 1.45's key), not against the text that was typed.
+
 ## [1.1.1] - 2026-12-22
 
 A security release: it updates the packages Newsforge is built on to versions without known advisories. **Update soon if your site is public.** No features, settings or migrations change.

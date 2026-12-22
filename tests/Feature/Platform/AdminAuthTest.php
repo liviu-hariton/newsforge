@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Modules\Platform\Actions\Access\SyncPermissions;
+use Illuminate\Http\Request;
+use Illuminate\Testing\TestResponse;
+use Laravel\Fortify\LoginRateLimiter;
 
 beforeEach(function (): void {
     resolve(SyncPermissions::class)->handle();
@@ -27,6 +30,31 @@ it('explains a failed sign-in in Romanian', function (): void {
         ->assertSessionHasErrors(['email' => 'Adresa de e-mail sau parola nu se potrivesc.']);
 
     $this->assertGuest();
+});
+
+it('stops password guessing after five attempts, however the address is typed', function (): void {
+    $user = adminUser();
+    $other = adminUser();
+    $guess = fn (string $email): TestResponse => $this->post('/admin/login', ['email' => $email, 'password' => 'wrong-password-here']);
+
+    foreach ([$user->email, strtoupper($user->email), ucfirst($user->email), ' '.$user->email, $user->email.' '] as $email) {
+        $guess($email)->assertRedirect();
+    }
+
+    $guess($user->email)->assertTooManyRequests();
+    $guess(strtoupper($user->email))->assertTooManyRequests();
+
+    // The right password does not get past the limit, and nobody else is locked out.
+    $this->post('/admin/login', ['email' => $user->email, 'password' => 'a-long-staff-password'])->assertTooManyRequests();
+    $this->post('/admin/login', ['email' => $other->email, 'password' => 'a-long-staff-password'])->assertRedirect('/admin/two-factor-challenge');
+});
+
+it('counts sign-in attempts against the account, or the typed address when there is none', function (): void {
+    $user = adminUser();
+    $key = static fn (string $email): string => resolve(LoginRateLimiter::class)->throttleKeyFor(Request::create('/admin/login', 'POST', ['email' => $email]));
+
+    expect($key(strtoupper($user->email)))->toBe('user:'.$user->id.'|127.0.0.1')
+        ->and($key('Nobody@Example.ro'))->toBe('nobody@example.ro|127.0.0.1');
 });
 
 it('asks for the authenticator code, then opens the dashboard', function (): void {

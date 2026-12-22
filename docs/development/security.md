@@ -4,7 +4,7 @@ What protects what, and the risks Newsforge accepts on purpose. Read it before y
 
 ## Who is who
 
-- **Staff** sign in at `/admin` (Fortify, `web` guard), with two-factor authentication required (`RequireTwoFactor`) and a 12-character minimum password. Sign-in and the two-factor challenge are rate limited.
+- **Staff** sign in at `/admin` (Fortify, `web` guard), with two-factor authentication required (`RequireTwoFactor`) and a 12-character minimum password. Sign-in is limited to five attempts a minute per account and IP address, and the two-factor challenge and password confirmation are rate limited too.
 - **Readers** have their own guard (`reader`) and their own table: a reader session never opens the admin, and a staff session is never a reader.
 - **API keys** are Sanctum tokens that act as the staff member who made them, never as more (see [The REST API](api.md)).
 

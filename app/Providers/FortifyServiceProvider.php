@@ -16,10 +16,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\LoginRateLimiter;
 
 /**
  * Staff sign-in for the admin (routes under /admin, views in
@@ -56,11 +56,9 @@ final class FortifyServiceProvider extends ServiceProvider
             request()->session()->passwordConfirmed();
         });
 
-        RateLimiter::for('login', static function (Request $request): Limit {
-            $throttleKey = Str::transliterate($request->string(Fortify::username())->lower()->value().'|'.$request->ip());
-
-            return Limit::perMinute(5)->by($throttleKey);
-        });
+        // Counted per account and IP address: Fortify's key is the account the typed
+        // e-mail resolves to, so no spelling of it opens a fresh set of attempts.
+        RateLimiter::for('login', static fn (Request $request): Limit => Limit::perMinute(5)->by(resolve(LoginRateLimiter::class)->throttleKeyFor($request)));
 
         RateLimiter::for('two-factor', static fn (Request $request): Limit => Limit::perMinute(5)->by($request->session()->get('login.id')));
     }
