@@ -9367,16 +9367,16 @@
         },
         {
             "name": "symfony/filesystem",
-            "version": "v8.2.0",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/filesystem.git",
-                "reference": "3225b1890286c7f8f1b48aac013e8762b97679e7"
+                "reference": "600ad97ef5c2c8eebc200f0e962b049b1a1df43a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/3225b1890286c7f8f1b48aac013e8762b97679e7",
-                "reference": "3225b1890286c7f8f1b48aac013e8762b97679e7",
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/600ad97ef5c2c8eebc200f0e962b049b1a1df43a",
+                "reference": "600ad97ef5c2c8eebc200f0e962b049b1a1df43a",
                 "shasum": ""
             },
             "require": {
@@ -9414,7 +9414,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v8.2.0"
+                "source": "https://github.com/symfony/filesystem/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -9434,7 +9434,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T13:28:56+00:00"
+            "time": "2026-12-15T14:03:18+00:00"
         },
         {
             "name": "symfony/finder",
@@ -13168,16 +13168,16 @@
         },
         {
             "name": "captainhook/captainhook",
-            "version": "5.29.3",
+            "version": "5.29.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/captainhook-git/captainhook.git",
-                "reference": "a0221590e67b81be481ef91a0ff67ffb58bb7667"
+                "reference": "a4552a5dc3be19e6de1bd79507f961cc35993df6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/captainhook-git/captainhook/zipball/a0221590e67b81be481ef91a0ff67ffb58bb7667",
-                "reference": "a0221590e67b81be481ef91a0ff67ffb58bb7667",
+                "url": "https://api.github.com/repos/captainhook-git/captainhook/zipball/a4552a5dc3be19e6de1bd79507f961cc35993df6",
+                "reference": "a4552a5dc3be19e6de1bd79507f961cc35993df6",
                 "shasum": ""
             },
             "require": {
@@ -13240,7 +13240,7 @@
             ],
             "support": {
                 "issues": "https://github.com/captainhook-git/captainhook/issues",
-                "source": "https://github.com/captainhook-git/captainhook/tree/5.29.3"
+                "source": "https://github.com/captainhook-git/captainhook/tree/5.29.4"
             },
             "funding": [
                 {
@@ -13248,7 +13248,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-12T19:51:56+00:00"
+            "time": "2026-12-16T19:18:32+00:00"
         },
         {
             "name": "captainhook/secrets",
