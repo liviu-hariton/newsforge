@@ -147,8 +147,12 @@
                         <div class="card-body">
                             <dl class="row small mb-3">
                                 <dt class="col-5">{{ __('listings.admin.state') }}</dt><dd class="col-7"><x-status-badge :tone="$tone[$listing->status] ?? 'neutral'">{{ __('listings.statuses.'.$listing->status) }}</x-status-badge></dd>
-                                <dt class="col-5">{{ __('listings.admin.author') }}</dt><dd class="col-7">@if ($reader){{ $reader->name }}<br><span class="text-secondary">{{ $reader->email }}</span>@else{{ __('listings.admin.newsroom') }}@endif</dd>
-                                @if ($listing->fee > 0)<dt class="col-5">{{ __('listings.admin.fee') }}</dt><dd class="col-7">{{ MoneyFormat::format($listing->due()) }} · {{ $listing->paid_at ? __('listings.admin.paid_on', ['date' => $listing->paid_at->timezone($tz)->translatedFormat('j M Y')]) : __('listings.admin.unpaid') }}</dd>@endif
+                                <dt class="col-5">{{ __('listings.admin.author') }}</dt><dd class="col-7">@if ($reader){{ $reader->name }}<br><span class="text-secondary">{{ $reader->email }}</span>@elseif ($listing->isGuest()){{ $listing->contact_name }}<br><span class="text-secondary">{{ $listing->author_email }}<br>{{ __('listings.admin.no_account') }}</span>@else{{ __('listings.admin.newsroom') }}@endif</dd>
+                                @if ($listing->plan)<dt class="col-5">{{ __('listings.admin.plan') }}</dt><dd class="col-7">{{ $listing->plan->nameIn(app()->getLocale()) }}</dd>@endif
+                                @foreach ($listing->orders as $order)
+                                    <dt class="col-5">{{ __($order->renewal ? 'listings.admin.renewal_order' : 'listings.admin.order') }}</dt>
+                                    <dd class="col-7">{{ $order->plan_name }}, {{ MoneyFormat::format($order->money()) }}<br><span class="text-secondary">{{ $order->number() }} · {{ match (true) { $order->paid_at !== null => __('listings.admin.paid_on', ['date' => $order->paid_at->timezone($tz)->translatedFormat('j M Y')]), $order->cancelled_at !== null => __('listings.admin.order_cancelled'), default => __('listings.admin.unpaid') } }}</span></dd>
+                                @endforeach
                                 @if ($listing->published_at)<dt class="col-5">{{ __('listings.public.published') }}</dt><dd class="col-7 nf-num">{{ $listing->published_at->timezone($tz)->translatedFormat('j M Y, H:i') }}</dd>@endif
                                 @if ($listing->expires_at)<dt class="col-5">{{ __('listings.admin.until') }}</dt><dd class="col-7 nf-num">{{ $listing->expires_at->timezone($tz)->translatedFormat('j M Y, H:i') }}</dd>@endif
                                 @if ($listing->isFeatured())<dt class="col-5">{{ __('listings.public.featured') }}</dt><dd class="col-7 nf-num">{{ __('listings.admin.featured_until', ['date' => $listing->featured_until?->timezone($tz)->translatedFormat('j M Y')]) }}</dd>@endif
@@ -157,7 +161,7 @@
                             @if ($canModerate)
                                 <div class="d-grid gap-2">
                                     @if ($listing->status === 'pending')
-                                        <form method="POST" action="{{ route('admin.listings.approve', $listing) }}">@csrf<button type="submit" class="btn btn-success w-100">{{ $listing->fee > 0 && ! $listing->paid_at ? __('listings.admin.approve_pay') : __('listings.admin.approve') }}</button></form>
+                                        <form method="POST" action="{{ route('admin.listings.approve', $listing) }}">@csrf<button type="submit" class="btn btn-success w-100">{{ $listing->unpaidPosting() ? __('listings.admin.approve_pay') : __('listings.admin.approve') }}</button></form>
                                     @endif
                                     @if (in_array($listing->status, ['removed', 'rejected'], true))
                                         <form method="POST" action="{{ route('admin.listings.restore', $listing) }}">@csrf<button type="submit" class="btn w-100">{{ __('listings.admin.restore') }}</button></form>

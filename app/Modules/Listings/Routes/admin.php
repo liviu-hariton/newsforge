@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Permission;
 use App\Modules\Listings\Http\Controllers\Admin\CategoryController;
 use App\Modules\Listings\Http\Controllers\Admin\ListingController;
+use App\Modules\Listings\Http\Controllers\Admin\PlanController;
 use App\Modules\Listings\Http\Controllers\Admin\ReportsController;
 use App\Modules\Listings\Http\Controllers\Admin\SettingsController;
 use App\Modules\Platform\Http\Middleware\RequireTwoFactor;
@@ -23,6 +24,7 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class])->prefix('admin/listi
         Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
         Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+        Route::resource('plans', PlanController::class)->except('show')->parameters(['plans' => 'listingPlan'])->names('plans');
         Route::get('settings', [SettingsController::class, 'edit'])->name('settings');
         Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
     });

@@ -8,6 +8,8 @@ use App\Modules\Listings\Actions\Publication;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingCategory;
 use App\Modules\Listings\Models\ListingDecision;
+use App\Modules\Listings\Models\ListingOrder;
+use App\Modules\Listings\Models\ListingPlan;
 use App\Modules\Listings\Models\ListingReport;
 use App\Modules\Listings\Notifications\ListingMessage;
 use App\Modules\Listings\Notifications\ListingNotice;
@@ -27,8 +29,8 @@ use Illuminate\Support\Facades\Storage;
 
 /*
 | Listings (PLAN › Listings): events, classifieds and jobs sent by readers,
-| approved before they go up (and paid for after approval when the newsroom
-| charges), expired by the scheduler, reported by anyone (DSA Art. 16) with
+| approved before they go up (and paid for after approval when their plan
+| costs something), expired by the scheduler, reported by anyone (DSA Art. 16) with
 | statements of reasons (Art. 17), and marked up for search (Event, JobPosting).
 */
 beforeEach(function (): void {
@@ -37,7 +39,7 @@ beforeEach(function (): void {
     Notification::fake();
 });
 
-function listingFees(array $values): void
+function listingSettings(array $values): void
 {
     $settings = resolve(ListingSettings::class);
 
@@ -138,12 +140,12 @@ it('refuses ads from unconfirmed accounts', function (): void {
 });
 
 it('approves a paid job first, then publishes it once paid, and invoices the payment', function (): void {
-    listingFees(['fees' => ['event' => 0, 'classified' => 0, 'job' => 5000]]);
+    ListingPlan::query()->where('type', 'job')->sole()->update(['name' => ['ro' => 'Standard', 'en' => 'Standard'], 'price' => 5000]);
     Integration::query()->create(['family' => DriverFamily::Payment, 'driver' => 'demo', 'is_enabled' => true, 'is_default' => true, 'credentials' => []]);
     Integration::query()->create(['family' => DriverFamily::Invoice, 'driver' => 'demo', 'is_enabled' => true, 'is_default' => true, 'credentials' => []]);
     $reader = poster();
 
-    $this->actingAs($reader, 'reader')->get('/cont/anunturi/new/job')->assertSee('Publicarea costă 50 lei');
+    $this->actingAs($reader, 'reader')->get('/cont/anunturi/new/job')->assertSee('50 lei')->assertSee(__('listings.form.start_now'));
     $this->post('/cont/anunturi/new/job', [
         'title' => 'Operator linie de producție',
         'body' => 'Fabrica angajează pentru sezonul de toamnă, fără experiență.',
@@ -156,10 +158,12 @@ it('approves a paid job first, then publishes it once paid, and invoices the pay
         'contact_name' => 'Ana Vasile',
         'contact_email' => 'hr@fabrica.test',
         'rules' => '1',
+        'start_now' => '1',
         'billing' => ['company' => 'Fabrica SRL', 'tax_id' => 'RO123'],
     ])->assertSessionHas('reader_status');
     $listing = Listing::query()->sole();
-    expect($listing->fee)->toBe(5000);
+    $order = ListingOrder::query()->sole();
+    expect($order->amount)->toBe(5000)->and($order->listing_id)->toBe($listing->id)->and($order->start_consent_at)->not->toBeNull();
 
     $this->actingAs(adminUser(SystemRole::Moderator))->post(route('admin.listings.approve', $listing));
     expect($listing->refresh()->status)->toBe('awaiting_payment');
@@ -172,7 +176,7 @@ it('approves a paid job first, then publishes it once paid, and invoices the pay
     $back = $this->post(html_entity_decode($action[1]), ['outcome' => 'paid']);
     $this->get((string) $back->headers->get('Location'));
 
-    expect($listing->refresh()->status)->toBe('published')->and($listing->paid_at)->not->toBeNull()
+    expect($listing->refresh()->status)->toBe('published')->and($order->refresh()->paid_at)->not->toBeNull()
         ->and(Invoice::query()->count())->toBe(1)->and(Invoice::query()->sole()->reader_id)->toBe($reader->id);
 
     $this->flushSession();
@@ -248,7 +252,8 @@ it('lists events by date with Event markup, a calendar file and a month view, an
 });
 
 it('reminds before an ad expires, expires it, and renews it for another period', function (): void {
-    listingFees(['durations' => ['classified' => 10, 'job' => 30], 'remind_days' => 3]);
+    ListingPlan::query()->where('type', 'classified')->update(['days' => 10]);
+    listingSettings(['durations' => ['classified' => 10, 'job' => 30], 'remind_days' => 3]);
     $reader = poster();
     $ad = liveListing('classified', ['reader_id' => $reader->id]);
 
@@ -304,7 +309,7 @@ it('sends an edited listing back to moderation and lets the author withdraw it',
     $this->actingAs(poster('alt@example.ro'), 'reader')->get('/cont/anunturi/'.$ad->id.'/edit')->assertNotFound();
 });
 
-it('lets the newsroom publish directly, manage categories and the fees', function (): void {
+it('lets the newsroom publish directly, manage categories and the settings', function (): void {
     $chief = adminUser(SystemRole::EditorInChief);
     $this->actingAs($chief)->get(route('admin.listings.create', 'event'))->assertOk()->assertSee('Eveniment nou');
     $this->post(route('admin.listings.store', 'event'), [
@@ -319,17 +324,17 @@ it('lets the newsroom publish directly, manage categories and the fees', functio
         'contact_email' => 'redactia@example.ro',
     ])->assertRedirect();
     $event = Listing::query()->sole();
-    expect($event->status)->toBe('published')->and($event->price)->toBe(0)->and($event->fee)->toBe(0);
+    expect($event->status)->toBe('published')->and($event->price)->toBe(0)->and($event->orders)->toBeEmpty();
     Notification::assertNothingSent();
 
     $this->get(route('admin.listings.categories'))->assertOk();
     $this->post(route('admin.listings.categories.store'), ['type' => 'job', 'name' => ['ro' => 'Turism']])->assertRedirect();
     expect(ListingCategory::query()->sole()->slug)->toBe('turism');
 
-    $this->get(route('admin.listings.settings'))->assertOk()->assertSee('Taxă de publicare');
-    $this->put(route('admin.listings.settings.update'), ['types' => ['event', 'job'], 'reader_types' => ['job'], 'fees' => ['event' => '0', 'classified' => '0', 'job' => '49.99'], 'featured_fees' => ['job' => '20'], 'featured_days' => 7, 'durations' => ['classified' => 30, 'job' => 45], 'max_photos' => 4, 'remind_days' => 3])->assertRedirect();
+    $this->get(route('admin.listings.settings'))->assertOk()->assertSee('Cine poate publica');
+    $this->put(route('admin.listings.settings.update'), ['types' => ['event', 'job'], 'posting' => ['event' => 'nobody', 'classified' => 'accounts', 'job' => 'everyone'], 'trusted_after' => 5, 'durations' => ['classified' => 30, 'job' => 45], 'max_photos' => 4, 'remind_days' => 3])->assertRedirect();
     $settings = resolve(ListingSettings::class);
-    expect($settings->fees['job'])->toBe(4999)->and($settings->durations['job'])->toBe(45)->and($settings->shows('classified'))->toBeFalse();
+    expect($settings->posting('job'))->toBe('everyone')->and($settings->posting('classified'))->toBe('nobody')->and($settings->trusted_after)->toBe(5)->and($settings->durations['job'])->toBe(45)->and($settings->shows('classified'))->toBeFalse();
     $this->get('/anunturi')->assertNotFound();
 
     $this->actingAs(adminUser(SystemRole::Reporter))->get(route('admin.listings.index'))->assertForbidden();

@@ -20,6 +20,7 @@ use App\Modules\Listings\Support\Calendar;
 use App\Modules\Listings\Support\ListingPages;
 use App\Modules\Listings\Support\Occurrences;
 use App\Modules\Listings\Support\Photos;
+use App\Modules\Listings\Support\Plans;
 use App\Modules\Listings\Support\Text;
 use App\Modules\Planning\Contracts\EventCoverage;
 use App\Modules\Platform\Contracts\Editions;
@@ -41,7 +42,7 @@ final readonly class BrowseController
 {
     public const int PER_PAGE = 20;
 
-    public function __construct(private ListingPages $pages, private ListingSettings $settings, private Editions $editions, private ReaderAccounts $readers) {}
+    public function __construct(private ListingPages $pages, private ListingSettings $settings, private Editions $editions, private Plans $plans) {}
 
     public function index(Request $request): Response
     {
@@ -110,7 +111,7 @@ final readonly class BrowseController
             'canonical' => $filters === [] ? $canonical : null,
             'robots' => $filters === [] ? null : 'noindex, follow',
             'alternates' => $filters === [] && $page === 1 ? $alternates : [],
-            'submit' => $this->settings->readersMay($type) && $this->readers->enabled() ? $this->pages->url('account', $locale, 'new/'.$type) : null,
+            'submit' => $this->plans->postUrl($type, $locale),
             'jsonLd' => resolve(StructuredData::class)->collection($title, $base, (string) __('listings.public.intros.'.$type)),
         ]);
     }
@@ -130,7 +131,8 @@ final readonly class BrowseController
 
         $reader = $request->hasSession() ? $readers->current() : null;
         $staff = auth('web')->user();
-        $preview = ! $listing->isLive() && (($reader instanceof ReaderView && $reader->id === $listing->reader_id) || ($staff instanceof User && $staff->canAny([Permission::ListingsModerate->value, Permission::ListingsManage->value])));
+        $guest = $listing->isGuest() && $request->hasSession() && $request->session()->get('listing_preview.'.$listing->id) === true;
+        $preview = ! $listing->isLive() && ($guest || ($reader instanceof ReaderView && $reader->id === $listing->reader_id) || ($staff instanceof User && $staff->canAny([Permission::ListingsModerate->value, Permission::ListingsManage->value])));
         $ended = $listing->type === 'event' && $listing->status === 'expired';
 
         if (! $listing->isLive() && ! $ended && ! $preview) {

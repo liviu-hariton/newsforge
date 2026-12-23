@@ -8,16 +8,17 @@ use App\Enums\Permission;
 use App\Models\User;
 use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\Audience\Data\ReaderDeleted;
-use App\Modules\Listings\Actions\Publication;
+use App\Modules\Listings\Actions\SettleOrder;
 use App\Modules\Listings\Api\ListingsResource;
 use App\Modules\Listings\Console\SweepListingsCommand;
 use App\Modules\Listings\Contracts\Listings;
 use App\Modules\Listings\Dashboard\ListingsDashboard;
 use App\Modules\Listings\Models\Listing;
+use App\Modules\Listings\Models\ListingOrder;
 use App\Modules\Listings\Models\ListingReport;
 use App\Modules\Listings\Support\Directory;
+use App\Modules\Listings\Support\OrderInvoice;
 use App\Modules\Membership\Contracts\Invoiceables;
-use App\Modules\Membership\Data\InvoiceParty;
 use App\Modules\Membership\Data\InvoiceSubject;
 use App\Modules\Membership\Data\PaymentSettled;
 use App\Modules\ModuleServiceProvider;
@@ -27,14 +28,15 @@ use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Event;
 use Override;
 
 /**
  * Listings (PLAN › Listings): events, classifieds and jobs, sent by readers
- * or written by staff, approved by a moderator before they go up, paid for
- * when the newsroom asks a fee, taken down when their time is up. Anyone can
+ * (or, where the newsroom allows it, by anyone who confirms an address) or
+ * written by staff, approved before they go up, paid for when their plan
+ * costs something, taken down when their time is up. Anyone can
  * report one (DSA Art. 16); a refusal or removal says why (Art. 17).
  */
 final class ListingsServiceProvider extends ModuleServiceProvider
@@ -69,61 +71,27 @@ final class ListingsServiceProvider extends ModuleServiceProvider
 
         // Paid: an approved listing goes up, a renewal runs on.
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
-            if ($payment->payableType !== Listing::PAYABLE) {
-                return;
-            }
+            resolve(SettleOrder::class)->handle($payment);
+        });
 
-            $listing = DB::transaction(static function () use ($payment): ?Listing {
-                $listing = Listing::query()->whereKey($payment->payableId)->lockForUpdate()->first();
+        // What is paid for a listing is invoiced like a membership, to the company the author gave or to them by name.
+        foreach ([ListingOrder::PAYABLE, ListingOrder::LEGACY_PAYABLE] as $payable) {
+            $this->app->make(Invoiceables::class)->register($payable, static function (int $id) use ($payable): ?InvoiceSubject {
+                $order = ListingOrder::behind($payable, $id);
 
-                if (! $listing instanceof Listing || $listing->paid_at !== null) {
-                    return null;
-                }
-
-                $listing->update(['paid_at' => now(), 'payment_reference' => (string) $payment->paymentId]);
-
-                return $listing->status === 'awaiting_payment' ? $listing : null;
+                return $order instanceof ListingOrder ? OrderInvoice::subject($order) : null;
             });
+        }
 
-            if ($listing instanceof Listing) {
-                $publication = resolve(Publication::class);
-                $listing->renewals > 0 && $listing->published_at !== null ? $publication->extend($listing) : $publication->publish($listing);
-            }
-        });
-
-        // A paid listing is invoiced like a membership, to the company the author gave or to them by name.
-        $this->app->make(Invoiceables::class)->register(Listing::PAYABLE, static function (int $id): ?InvoiceSubject {
-            $listing = Listing::query()->find($id);
-
-            if (! $listing instanceof Listing) {
-                return null;
-            }
-
-            $billing = is_array($listing->billing) ? $listing->billing : [];
-            $text = static fn (string $key): ?string => isset($billing[$key]) && trim($billing[$key]) !== '' ? trim($billing[$key]) : null;
-            $buyer = $text('company') === null ? null : new InvoiceParty(
-                name: $text('company'),
-                company: $text('company'),
-                taxId: $text('tax_id'),
-                registration: $text('registration'),
-                street: $text('street') ?? '-',
-                locality: $text('locality') ?? '-',
-                county: $text('county') ?? '-',
-                postalCode: null,
-                email: $listing->contact_email,
-            );
-
-            return new InvoiceSubject('L-'.$listing->id, 'Anunț L-'.$listing->id, (string) __('listings.invoice_line.'.$listing->type, ['title' => mb_strimwidth($listing->title, 0, 120, '…')], 'ro'), $buyer);
-        });
-
-        // An erased reader's listings go, photos and all; the notices about them stay, without the link.
+        // An erased reader's listings go, photos and all, with those sent from the same confirmed address without
+        // signing in; the notices about them stay, without the link.
         Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {
-            foreach (Listing::query()->where('reader_id', $event->readerId)->get() as $listing) {
+            foreach (Listing::query()->where('reader_id', $event->readerId)
+                ->when($event->verified, static fn (Builder $q): Builder => $q->orWhere(static fn (Builder $q): Builder => $q->whereNull('reader_id')->where('author_email', mb_strtolower($event->email))))->get() as $listing) {
                 $listing->delete();
             }
 
             ListingReport::query()->where('reader_id', $event->readerId)->update(['reader_id' => null]);
         });
-
     }
 }

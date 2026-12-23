@@ -849,7 +849,9 @@ fieldset.nf-field {
     list-style: none;
     font-size: 0.9375rem;
 
-    li {
+    // Inside a label (a listing's plan) the lines are spans: a list cannot go there.
+    li,
+    > span {
         display: flex;
         gap: 0.625rem;
         align-items: baseline;

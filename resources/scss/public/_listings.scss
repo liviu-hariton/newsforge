@@ -797,6 +797,91 @@ img.nf-lcard__logo {
     align-items: center;
 }
 
+// --- Choosing a plan ---------------------------------------------------------
+.nf-lform .nf-plans {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--nf-border);
+
+    legend {
+        // Bootstrap floats legends, which makes this one a cell of the grid: give it the whole row.
+        grid-column: 1 / -1;
+        margin-bottom: 0.375rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+}
+
+.nf-lform__group > .nf-field__help {
+    margin-bottom: 1rem;
+}
+
+// The author already has as many listings on it as it allows.
+.nf-plan--off {
+    border-color: var(--nf-border);
+    background: transparent;
+    color: var(--nf-text-secondary);
+    cursor: not-allowed;
+}
+
+// The invoice and the consent are asked for only while a plan with a price is chosen.
+.nf-lform:not(:has([data-paid]:checked)) .nf-lform__pay {
+    display: none;
+}
+
+// --- Posting without an account ----------------------------------------------
+.nf-guest {
+    max-width: calc(40rem + 2rem);
+    padding-block: 2rem 4rem;
+}
+
+.nf-guest__listing {
+    margin-bottom: 2rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--nf-border);
+    border-radius: $nf-radius-public;
+    background: var(--nf-surface);
+
+    .nf-mylisting__actions:not(:has(*)) {
+        display: none;
+    }
+}
+
+.nf-guest__heading {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.nf-guest__orders {
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 0.625rem 0;
+        border-bottom: 1px solid var(--nf-border);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.nf-guest__lost {
+    margin-top: 2.5rem;
+
+    summary {
+        padding-block: 0.625rem;
+        cursor: pointer;
+    }
+
+    form {
+        max-width: 28rem;
+        margin-top: 0.75rem;
+    }
+}
+
 // --- The reader's listings ---------------------------------------------------
 .nf-mylistings__new {
     display: flex;

@@ -7,36 +7,35 @@ namespace App\Modules\Listings\Http\Controllers;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderPages;
 use App\Modules\Audience\Data\ReaderView;
+use App\Modules\Listings\Actions\PayOrder;
 use App\Modules\Listings\Actions\Publication;
+use App\Modules\Listings\Actions\RenewListing;
+use App\Modules\Listings\Actions\ReviseListing;
+use App\Modules\Listings\Actions\SubmitListing;
+use App\Modules\Listings\Actions\WithdrawListing;
+use App\Modules\Listings\Http\ListingInput;
 use App\Modules\Listings\Models\Listing;
+use App\Modules\Listings\Models\ListingOrder;
 use App\Modules\Listings\Settings\ListingSettings;
 use App\Modules\Listings\Support\ListingForm;
 use App\Modules\Listings\Support\ListingPages;
 use App\Modules\Listings\Support\Photos;
-use App\Modules\Membership\Contracts\Payments;
-use App\Modules\Membership\Data\PaymentOrder;
-use App\Modules\Platform\Contracts\Newsroom;
+use App\Modules\Listings\Support\Plans;
 use App\Support\MoneyFormat;
-use Brick\Money\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use RuntimeException;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * My account → Listings (PLAN › Readers: "my articles and media"): what the
- * reader sent and where it stands, sending a new one, editing (it goes back
- * to the moderator), paying once approved, renewing, taking it down.
+ * reader sent and where it stands, sending a new one on a plan they choose,
+ * editing (it goes back to the moderator), paying once approved, renewing,
+ * taking it down.
  */
 final readonly class AccountController
 {
-    /** States the author may still edit; an edit sends it back to the moderator. */
-    private const array EDITABLE = ['pending', 'awaiting_payment', 'published', 'rejected'];
-
-    public function __construct(private ListingPages $pages, private ReaderAccounts $readers, private ReaderPages $readerPages, private ListingSettings $settings) {}
+    public function __construct(private ListingPages $pages, private ReaderAccounts $readers, private ReaderPages $readerPages, private ListingSettings $settings, private Plans $plans) {}
 
     public function index(Request $request, Publication $publication): Response|RedirectResponse
     {
@@ -47,7 +46,12 @@ final readonly class AccountController
             return $reader;
         }
 
-        $listings = Listing::query()->where('reader_id', $reader->id)->with(['decisions', 'media'])->latest('id')->limit(200)->get();
+        // Sent earlier from the same address, before there was an account or without signing in: theirs, once both are confirmed.
+        if ($reader->verified) {
+            Listing::query()->whereNull('reader_id')->where('author_email', mb_strtolower($reader->email))->whereNotNull('confirmed_at')->update(['reader_id' => $reader->id]);
+        }
+
+        $listings = Listing::query()->where('reader_id', $reader->id)->with(['decisions', 'orders', 'media'])->latest('id')->limit(200)->get();
 
         return response()->view('listings.public.account', [
             'locale' => $locale,
@@ -59,7 +63,6 @@ final readonly class AccountController
             'listings' => $listings,
             'renewable' => $listings->filter($publication->renewable(...))->modelKeys(),
             'types' => array_values(array_filter(Listing::TYPES, $this->settings->readersMay(...))),
-            'editable' => self::EDITABLE,
         ])->header('Cache-Control', 'no-store');
     }
 
@@ -72,7 +75,7 @@ final readonly class AccountController
         return $reader instanceof RedirectResponse ? $reader : $this->form($locale, $reader, new Listing(['type' => $type, 'locale' => $locale, 'contact_name' => $reader->name, 'contact_email' => $reader->email, 'country' => 'RO']));
     }
 
-    public function store(Request $request, Photos $photos): RedirectResponse
+    public function store(Request $request, SubmitListing $submit): RedirectResponse
     {
         $locale = $this->pages->locale($request);
         $type = $this->type($request);
@@ -83,28 +86,16 @@ final readonly class AccountController
         }
 
         abort_unless($reader->verified, 403);
-        $this->validate($request, $type, 0);
-        $featured = $request->boolean('featured') && $this->settings->featuredFee($type)->isPositive();
-        $fee = $this->settings->fee($type)->plus($featured ? $this->settings->featuredFee($type) : Money::zero(config()->string('newsforge.currency')));
+        $author = $this->plans->author($reader);
+        $offer = ListingInput::offer($request, $this->plans->offers($type, $author, $locale));
+        ListingInput::listing($request, $type, $offer->terms->photos);
+        $listing = $submit->handle($type, $locale, $author, $offer, ListingForm::values($request, $type), (array) $request->file('photos', []), $offer->isPaid() ? ListingInput::billing($request) : null);
 
-        $listing = DB::transaction(function () use ($request, $type, $locale, $reader, $featured, $fee, $photos): Listing {
-            $listing = Listing::query()->create([
-                ...ListingForm::values($request, $type),
-                'type' => $type,
-                'status' => 'pending',
-                'locale' => $locale,
-                'reader_id' => $reader->id,
-                'fee' => $fee->getMinorAmount()->toInt(),
-                'featured_days' => $featured ? $this->settings->featured_days : 0,
-                'billing' => $this->billing($request),
-                'submitted_at' => now(),
-            ]);
-            $photos->add($listing, (array) $request->file('photos', []));
-
-            return $listing;
-        });
-
-        return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __($listing->fee > 0 ? 'listings.account.sent_paid' : 'listings.account.sent', ['amount' => MoneyFormat::format($listing->due(), $locale)]));
+        return $this->back($locale, match ($listing->status) {
+            'published' => 'listings.account.published_now',
+            'awaiting_payment' => 'listings.account.pay_now',
+            default => $offer->isPaid() ? 'listings.account.sent_paid' : 'listings.account.sent',
+        }, ['amount' => MoneyFormat::format($offer->price, $locale)]);
     }
 
     public function edit(Request $request): Response|RedirectResponse
@@ -112,10 +103,10 @@ final readonly class AccountController
         $locale = $this->pages->locale($request);
         $reader = $this->reader($request, $locale);
 
-        return $reader instanceof RedirectResponse ? $reader : $this->form($locale, $reader, $this->own($request, $reader, self::EDITABLE));
+        return $reader instanceof RedirectResponse ? $reader : $this->form($locale, $reader, $this->own($request, $reader, ReviseListing::EDITABLE));
     }
 
-    public function update(Request $request, Photos $photos): RedirectResponse
+    public function update(Request $request, ReviseListing $revise): RedirectResponse
     {
         $locale = $this->pages->locale($request);
         $reader = $this->reader($request, $locale);
@@ -124,20 +115,18 @@ final readonly class AccountController
             return $reader;
         }
 
-        $listing = $this->own($request, $reader, self::EDITABLE);
-        $kept = $listing->getMedia(Listing::PHOTOS)->reject(static fn (Media $m): bool => in_array((string) $m->id, array_map(static fn (mixed $id): string => is_scalar($id) ? (string) $id : '', (array) $request->input('remove_photos', [])), true))->count();
-        $this->validate($request, $listing->type, $kept);
+        $listing = $this->own($request, $reader, ReviseListing::EDITABLE);
+        ListingInput::listing($request, $listing->type, ($listing->photo_limit ?? $this->settings->photos($listing->type)) - ListingInput::kept($request, $listing));
+        $revise->handle($listing, ListingForm::values($request, $listing->type), (array) $request->file('photos', []), (array) $request->input('remove_photos', []));
 
-        DB::transaction(static function () use ($request, $listing, $photos): void {
-            $listing->update([...ListingForm::values($request, $listing->type), 'status' => 'pending', 'submitted_at' => now()]);
-            $photos->remove($listing, (array) $request->input('remove_photos', []));
-            $photos->add($listing, (array) $request->file('photos', []));
+        return $this->back($locale, match ($listing->status) {
+            'published' => 'listings.account.edited_live',
+            'awaiting_payment' => 'listings.account.pay_now',
+            default => 'listings.account.edited',
         });
-
-        return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __('listings.account.edited'));
     }
 
-    public function pay(Request $request, Payments $payments, Newsroom $newsroom): RedirectResponse|Response
+    public function pay(Request $request, PayOrder $pay): RedirectResponse|Response
     {
         $locale = $this->pages->locale($request);
         $reader = $this->reader($request, $locale);
@@ -146,28 +135,13 @@ final readonly class AccountController
             return $reader;
         }
 
-        $listing = $this->own($request, $reader, ['awaiting_payment']);
+        $order = $this->own($request, $reader, ['awaiting_payment', 'published', 'expired'])->toPay();
+        abort_unless($order instanceof ListingOrder, 409);
 
-        try {
-            $start = $payments->start(new PaymentOrder(
-                payableType: Listing::PAYABLE,
-                payableId: $listing->id,
-                amount: $listing->due(),
-                description: (string) __('listings.payment.description', ['number' => 'L-'.$listing->id, 'site' => $newsroom->identity()->name], $locale),
-                email: $reader->email,
-                name: $reader->name,
-                locale: $locale,
-                returnTo: $this->pages->url('account', $locale),
-                readerId: $reader->id,
-            ));
-        } catch (RuntimeException) {
-            return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __('listings.payment.not_started'));
-        }
-
-        return $start->redirectUrl !== null ? redirect()->away($start->redirectUrl) : response((string) $start->html)->header('Cache-Control', 'no-store');
+        return $this->start($pay, $order, $reader, $locale);
     }
 
-    public function renew(Request $request, Publication $publication): RedirectResponse
+    public function renewal(Request $request, Publication $publication): Response|RedirectResponse
     {
         $locale = $this->pages->locale($request);
         $reader = $this->reader($request, $locale);
@@ -178,12 +152,22 @@ final readonly class AccountController
 
         $listing = $this->own($request, $reader, ['published', 'expired']);
         abort_unless($publication->renewable($listing), 409);
-        $publication->renew($listing);
 
-        return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __($listing->status === 'awaiting_payment' ? 'listings.account.renew_pay' : 'listings.account.renewed'));
+        return response()->view('listings.public.renew', [
+            'locale' => $locale,
+            'pages' => $this->readerPages,
+            'reader' => $reader,
+            'section' => 'listings',
+            'title' => __('listings.renew.title'),
+            'listing' => $listing,
+            'type' => $listing->type,
+            'offers' => $this->plans->offers($listing->type, $this->plans->author($reader), $locale, $listing),
+            'action' => $this->pages->url('account', $locale, $listing->id.'/renew'),
+            'back' => $this->pages->url('account', $locale),
+        ])->header('Cache-Control', 'no-store');
     }
 
-    public function withdraw(Request $request): RedirectResponse
+    public function renew(Request $request, Publication $publication, RenewListing $renew, PayOrder $pay): Response|RedirectResponse
     {
         $locale = $this->pages->locale($request);
         $reader = $this->reader($request, $locale);
@@ -192,9 +176,43 @@ final readonly class AccountController
             return $reader;
         }
 
-        $this->own($request, $reader, ['pending', 'awaiting_payment', 'published'])->update(['status' => 'withdrawn', 'featured_until' => null]);
+        $listing = $this->own($request, $reader, ['published', 'expired']);
+        abort_unless($publication->renewable($listing), 409);
+        $offer = ListingInput::offer($request, $this->plans->offers($listing->type, $this->plans->author($reader), $locale, $listing));
+        $order = $renew->handle($listing, $offer, $offer->isPaid() ? ListingInput::billing($request) : null);
 
-        return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __('listings.account.withdrawn'));
+        return $order instanceof ListingOrder ? $this->start($pay, $order, $reader, $locale) : $this->back($locale, 'listings.account.renewed');
+    }
+
+    public function withdraw(Request $request, WithdrawListing $withdraw): RedirectResponse
+    {
+        $locale = $this->pages->locale($request);
+        $reader = $this->reader($request, $locale);
+
+        if ($reader instanceof RedirectResponse) {
+            return $reader;
+        }
+
+        $withdraw->handle($this->own($request, $reader, WithdrawListing::WITHDRAWABLE));
+
+        return $this->back($locale, 'listings.account.withdrawn');
+    }
+
+    private function start(PayOrder $pay, ListingOrder $order, ReaderView $reader, string $locale): RedirectResponse|Response
+    {
+        try {
+            $start = $pay->handle($order, $this->plans->author($reader), $locale, $this->pages->url('account', $locale));
+        } catch (RuntimeException) {
+            return $this->back($locale, 'listings.payment.not_started');
+        }
+
+        return $start->redirectUrl !== null ? redirect()->away($start->redirectUrl) : response((string) $start->html)->header('Cache-Control', 'no-store');
+    }
+
+    /** @param array<string, string> $replace */
+    private function back(string $locale, string $message, array $replace = []): RedirectResponse
+    {
+        return redirect()->to($this->pages->url('account', $locale))->with('reader_status', __($message, $replace));
     }
 
     private function form(string $locale, ReaderView $reader, Listing $listing): Response
@@ -211,48 +229,11 @@ final readonly class AccountController
             'type' => $type,
             'categories' => ListingForm::categories($type, $locale),
             'photos' => $listing->exists ? Photos::of($listing) : [],
-            'maxPhotos' => $this->maxPhotos($type),
-            'fee' => $this->settings->fee($type),
-            'featuredFee' => $this->settings->featuredFee($type),
-            'featuredDays' => $this->settings->featured_days,
-            'duration' => $this->settings->duration($type),
+            'photoLimit' => $listing->photo_limit ?? $this->settings->photos($type),
+            'offers' => $listing->exists ? [] : $this->plans->offers($type, $this->plans->author($reader), $locale),
             'action' => $listing->exists ? $this->pages->url('account', $locale, (string) $listing->id) : $this->pages->url('account', $locale, 'new/'.$type),
             'back' => $this->pages->url('account', $locale),
         ])->header('Cache-Control', 'no-store');
-    }
-
-    private function validate(Request $request, string $type, int $kept): void
-    {
-        $max = $this->maxPhotos($type);
-        $request->validate([
-            ...ListingForm::rules($type),
-            'photos' => ['nullable', 'array', 'max:'.max(0, $max - $kept)],
-            'photos.*' => ['image', 'mimes:jpeg,png,webp', 'max:8192', 'dimensions:min_width=200,min_height=200,max_width=8000,max_height=8000'],
-            'remove_photos' => ['nullable', 'array'],
-            'featured' => ['boolean'],
-            'billing' => ['nullable', 'array'],
-            'billing.*' => ['nullable', 'string', 'max:200'],
-            'billing.tax_id' => ['nullable', 'required_with:billing.company', 'string', 'max:20'],
-            'billing.company' => ['nullable', 'required_with:billing.tax_id', 'string', 'max:200'],
-            'rules' => ['accepted'],
-        ], [], [...ListingForm::attributes(), 'photos' => mb_strtolower((string) __('listings.fields.photos')), 'rules' => mb_strtolower((string) __('listings.form.rules_short'))]);
-
-        if ($request->filled('website')) {
-            throw ValidationException::withMessages(['title' => __('listings.form.refused')]);
-        }
-    }
-
-    /** @return array<string, string>|null */
-    private function billing(Request $request): ?array
-    {
-        $billing = array_filter(array_map(static fn (mixed $v): ?string => is_string($v) && trim($v) !== '' ? trim($v) : null, array_intersect_key((array) $request->input('billing', []), array_flip(['company', 'tax_id', 'registration', 'street', 'locality', 'county']))));
-
-        return isset($billing['company']) ? $billing : null;
-    }
-
-    private function maxPhotos(string $type): int
-    {
-        return $type === 'classified' ? max(1, $this->settings->max_photos) : 1;
     }
 
     private function type(Request $request): string

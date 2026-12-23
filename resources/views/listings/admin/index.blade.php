@@ -8,6 +8,7 @@
         @can('listings.moderate')<a href="{{ route('admin.listings.reports') }}" class="btn">{{ __('listings.admin.reports') }}@if ($openReports > 0) <span class="badge bg-danger text-white ms-1">{{ $openReports }}</span>@endif</a>@endcan
         @if ($canManage)
             <a href="{{ route('admin.listings.categories') }}" class="btn">{{ __('listings.admin.categories') }}</a>
+            <a href="{{ route('admin.listings.plans.index') }}" class="btn">{{ __('listings.admin.plans') }}</a>
             <a href="{{ route('admin.listings.settings') }}" class="btn">{{ __('listings.admin.settings') }}</a>
             <div class="dropdown">
                 <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><x-icon name="plus" class="me-1" />{{ __('listings.admin.new') }}</button>
@@ -47,9 +48,9 @@
                     <tbody>
                         @foreach ($listings as $listing)
                             <tr>
-                                <td><a href="{{ route('admin.listings.edit', $listing) }}">{{ $listing->title }}</a>@if ($listing->isFeatured()) <span class="badge bg-primary-lt ms-1">{{ __('listings.public.featured') }}</span>@endif<div class="small text-secondary">L-{{ $listing->id }}@if ($listing->category) · {{ $listing->category->nameIn(app()->getLocale()) }}@endif @if ($listing->fee > 0) · {{ \App\Support\MoneyFormat::format($listing->due()) }}{{ $listing->paid_at ? ' · '.__('listings.admin.paid') : ' · '.__('listings.admin.unpaid') }}@endif</div></td>
+                                <td><a href="{{ route('admin.listings.edit', $listing) }}">{{ $listing->title }}</a>@if ($listing->isFeatured()) <span class="badge bg-primary-lt ms-1">{{ __('listings.public.featured') }}</span>@endif<div class="small text-secondary">L-{{ $listing->id }}@if ($listing->category) · {{ $listing->category->nameIn(app()->getLocale()) }}@endif @if ($order = $listing->orders->first(fn ($o) => $o->cancelled_at === null)) · {{ $order->plan_name }}, {{ \App\Support\MoneyFormat::format($order->money()) }}, {{ __($order->paid_at ? 'listings.admin.paid' : 'listings.admin.unpaid') }}@endif</div></td>
                                 <td>{{ __('listings.types.'.$listing->type) }}</td>
-                                <td class="text-secondary">{{ $listing->reader_id ? $listing->contact_name : __('listings.admin.newsroom') }}</td>
+                                <td class="text-secondary">@if ($listing->reader_id){{ $listing->contact_name }}@elseif ($listing->isGuest()){{ $listing->contact_name }} <span class="badge bg-secondary-lt">{{ __('listings.admin.guest') }}</span>@else{{ __('listings.admin.newsroom') }}@endif</td>
                                 <td><x-status-badge :tone="$tone[$listing->status] ?? 'neutral'">{{ __('listings.statuses.'.$listing->status) }}</x-status-badge></td>
                                 <td class="text-secondary nf-num">{{ ($tab === 'pending' ? $listing->submitted_at : $listing->expires_at)?->timezone($tz)->translatedFormat('j M, H:i') ?? '—' }}</td>
                             </tr>

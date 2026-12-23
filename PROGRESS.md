@@ -102,3 +102,7 @@ Design: the brief for Claude Design is in `_docs/DESIGN-BRIEF.md`; the approved 
 - [x] Gift links — done 2026-12-15 (members, N a month from Paywall settings, 30 days and 100 opens per link, outside the meter)
 - [x] Headline tests — done 2026-12-15 (story editor panel, A/B drawn per front view, clicks via `?ht=`, z-test confidence, keep B retitles without an update note)
 - [x] Slack/Teams notifications — done 2026-12-15 (Team chat driver family: Slack incoming webhook, Teams Workflows webhook with an Adaptive Card; each chat chooses its alert kinds)
+
+## After 1.1 — not released yet
+
+- [x] Listing plans and posting without an account — done 2026-12-23 (per type: nobody, accounts or everyone; free and paid plans with member prices, audience and limits; orders per posting and renewal; confirmation and private page by e-mail; invoices without an account; trusted authors; `listings.manage`)

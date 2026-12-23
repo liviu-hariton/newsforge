@@ -16,8 +16,8 @@ use Illuminate\Http\Request;
 final readonly class ListingPages
 {
     public const array WORDS = [
-        'ro' => ['event' => 'evenimente', 'classified' => 'anunturi', 'job' => 'joburi', 'account' => 'cont/anunturi'],
-        'en' => ['event' => 'events', 'classified' => 'classifieds', 'job' => 'jobs', 'account' => 'account/listings'],
+        'ro' => ['event' => 'evenimente', 'classified' => 'anunturi', 'job' => 'joburi', 'account' => 'cont/anunturi', 'new' => 'adauga'],
+        'en' => ['event' => 'events', 'classified' => 'classifieds', 'job' => 'jobs', 'account' => 'account/listings', 'new' => 'new'],
     ];
 
     public function __construct(private Editions $editions) {}
@@ -25,6 +25,12 @@ final readonly class ListingPages
     public function url(string $page, string $locale, string $tail = ''): string
     {
         return url($this->editions->prefix($locale).'/'.self::words($locale)[$page].($tail === '' ? '' : '/'.ltrim($tail, '/')));
+    }
+
+    /** Posting without an account: "/evenimente/adauga". */
+    public function guestForm(string $type, string $locale): string
+    {
+        return $this->url($type, $locale, self::words($locale)['new']);
     }
 
     public function show(Listing $listing, string $suffix = ''): string

@@ -7,6 +7,7 @@ namespace App\Support\Demo;
 use App\Modules\Listings\Actions\Publication;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingCategory;
+use App\Modules\Listings\Models\ListingPlan;
 use App\Modules\Listings\Support\Photos;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
@@ -40,6 +41,16 @@ final readonly class GazetaDelteiListings
         ],
     ];
 
+    /** @var list<array<string, mixed>> what an author can choose from, per type */
+    private const array PLANS = [
+        ['type' => 'event', 'name' => ['ro' => 'Gratuit', 'en' => 'Free'], 'price' => 0, 'photos' => 1, 'position' => 0],
+        ['type' => 'event', 'name' => ['ro' => 'Promovat', 'en' => 'Promoted'], 'description' => ['ro' => 'Pentru evenimente cu bilete.', 'en' => 'For events with tickets.'], 'price' => 4900, 'member_price' => 2900, 'photos' => 3, 'featured_days' => 7, 'position' => 1],
+        ['type' => 'classified', 'name' => ['ro' => 'Gratuit', 'en' => 'Free'], 'price' => 0, 'days' => 30, 'photos' => 3, 'max_active' => 3, 'position' => 0],
+        ['type' => 'classified', 'name' => ['ro' => 'Extins', 'en' => 'Extended'], 'price' => 2500, 'member_price' => 0, 'days' => 60, 'photos' => 10, 'featured_days' => 7, 'position' => 1],
+        ['type' => 'job', 'name' => ['ro' => 'Standard', 'en' => 'Standard'], 'price' => 9900, 'days' => 30, 'photos' => 1, 'is_featured' => true, 'position' => 0],
+        ['type' => 'job', 'name' => ['ro' => 'Promovat', 'en' => 'Promoted'], 'price' => 19900, 'days' => 45, 'photos' => 1, 'featured_days' => 14, 'position' => 1],
+    ];
+
     public function __construct(private Publication $publication, private Photos $photos) {}
 
     /** @return int how many listings were built */
@@ -51,6 +62,12 @@ final readonly class GazetaDelteiListings
             foreach (array_keys($names) as $position => $slug) {
                 $categories[$type][$slug] = ListingCategory::query()->create(['type' => $type, 'name' => $names[$slug], 'slug' => $slug, 'position' => $position])->id;
             }
+        }
+
+        ListingPlan::query()->delete();
+
+        foreach (self::PLANS as $plan) {
+            ListingPlan::query()->create($plan);
         }
 
         $today = CarbonImmutable::now(config()->string('app.timezone'))->startOfDay();

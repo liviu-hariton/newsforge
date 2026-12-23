@@ -186,7 +186,7 @@ final readonly class WebsiteBuilder
 
         $listings = resolve(ListingSettings::class);
         $listings->types = [];
-        $listings->reader_types = [];
+        $listings->posting = [];
         $listings->save();
 
         $editions = resolve(EditionSettings::class);

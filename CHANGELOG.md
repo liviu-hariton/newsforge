@@ -4,9 +4,25 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+**Updating:** run the migrations. The posting and promotion fees in Listings → Settings become plans in Listings → Plans, and what was paid or is still due on each listing becomes an order. Check the new plans after updating. Who can post does not change.
+
+### Added
+
+- **Listing plans**: for events, classifieds and jobs you offer the plans you want, free or paid, each with its price, period, photos and days of promotion. A plan can have another price for members (also free), be only for accounts or members, and limit how many listings one person has at once.
+- **Posting without an account**: for each kind of listing you choose who can post: the newsroom only, readers with an account, or everyone. People without an account confirm their e-mail address first, a moderator always approves their listing, and they edit, pay, renew and withdraw it from a private link.
+- **Trusted authors**: readers with an account can skip moderation after a number of approved listings (off by default).
+
 ### Changed
 
+- Paid listings ask the author for consent to start before the 14-day withdrawal period ends, and keep the time it was given.
 - The admin menu is grouped by the work the pages are for: Newsroom, Site, Community, and Readership and revenue, with the dashboard above and Settings below. Groups open and close, and the browser remembers which. Podcasts, Listings, and Categories and tags have new icons, so no two entries share one.
+
+### Fixed
+
+- Renewing a paid listing no longer takes it off the site until the payment arrives; the new period is added to the days it has left.
+- Listings that cost money can no longer be sent while no card processor is on, when nobody could pay for them.
+- A job can no longer be renewed after its application deadline.
+- The refusal e-mail no longer says nothing was charged when the listing had been paid for earlier.
 
 ### Security
 

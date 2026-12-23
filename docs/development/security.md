@@ -38,6 +38,7 @@ Drivers call their provider's own host, set in config or by an administrator. On
 
 ## Files
 
+- People without an account manage a monthly donation or a listing from a link in their e-mails: an HMAC of the record's id and their address with `APP_KEY`. The page is `noindex` and `no-store`; a listing's also sends `Referrer-Policy: no-referrer`. Opening the link changes nothing (mail scanners open links): every action is a POST. Rotating `APP_KEY` ends all such links.
 - Uploads are checked by content type and size: images (JPEG, PNG, WebP, AVIF, GIF; no SVG) for media and listings, PDF and office documents for CVs (sent on by e-mail, never stored). Tip files may be anything; they are encrypted on the private disk and only ever downloaded as `application/octet-stream` with `nosniff`.
 - The private disks (`local`, `private`) are never served over HTTP: embargoed media, tips and exports stay there until code hands them out.
 - A WordPress export with a DOCTYPE or an entity declaration is refused (no XXE).

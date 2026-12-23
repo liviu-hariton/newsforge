@@ -93,3 +93,7 @@ A plan has dates (*From*, and optionally *Until*: the last day of access), and c
 - **Networks**: everyone on the listed IP addresses or ranges (e.g. `193.231.20.0/24`) reads without signing in. Ranges wider than /16 (IPv4) or /48 (IPv6) are refused. Network readers do not use seats.
 
 *Seats* limits how many people can read through invitations and domains together (empty: no limit). The plan's page lists who holds a seat and how they got it; **Free the seat** gives it back. The organisation sees nothing of what its people read.
+
+## Listings for members
+
+A listing plan can have its own price for members, also 0, or be open to members only: for example, a free ad a month as a benefit of the membership. Set it in **Listings → Plans** (see [Listings](listings.md#plans)).

@@ -15,6 +15,7 @@ use App\Modules\Membership\Console\RenewMembershipsCommand;
 use App\Modules\Membership\Contracts\AccessPolicy;
 use App\Modules\Membership\Contracts\GiftLinks;
 use App\Modules\Membership\Contracts\Invoiceables;
+use App\Modules\Membership\Contracts\Invoices;
 use App\Modules\Membership\Contracts\Memberships;
 use App\Modules\Membership\Contracts\Payments;
 use App\Modules\Membership\Contracts\Prompts;
@@ -26,6 +27,7 @@ use App\Modules\Membership\Engine\DatabasePrompts;
 use App\Modules\Membership\Engine\Donations;
 use App\Modules\Membership\Engine\Lifecycle;
 use App\Modules\Membership\Engine\WelcomeMember;
+use App\Modules\Membership\Invoices\DatabaseInvoices;
 use App\Modules\Membership\Invoices\Drivers\DemoInvoiceDriver;
 use App\Modules\Membership\Invoices\Drivers\Fgo\FgoDriver;
 use App\Modules\Membership\Invoices\Drivers\Oblio\OblioDriver;
@@ -75,6 +77,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         $this->app->scoped(Crawlers::class);
         $this->app->singleton(Payments::class, DatabasePayments::class);
         $this->app->singleton(Invoiceables::class, InvoiceableRegistry::class);
+        $this->app->singleton(Invoices::class, DatabaseInvoices::class);
         $this->app->scoped(Memberships::class, DatabaseMemberships::class);
         $this->app->scoped(Prompts::class, DatabasePrompts::class);
     }

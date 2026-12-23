@@ -21,7 +21,7 @@ Editions: `Platform\Contracts\Editions` (`default()`, `enabled()`, `prefix()`, `
 
 ## Module sections under reserved words
 
-Some modules own a whole section under a reserved first segment instead of claiming slugs: listings answer at `/evenimente`, `/anunturi`, `/joburi` (and `/events`, `/classifieds`, `/jobs`, per interface language, in every edition) through their own routes (`Listings\Support\ListingPages`). A listing's path is `{section}/{id}-{slug}`: the id finds it, and any other slug redirects (301) to the current one, so a title change needs no slug history. An expired or removed listing answers 410.
+Some modules own a whole section under a reserved first segment instead of claiming slugs: listings answer at `/evenimente`, `/anunturi`, `/joburi` (and `/events`, `/classifieds`, `/jobs`, per interface language, in every edition) through their own routes (`Listings\Support\ListingPages`). A listing's path is `{section}/{id}-{slug}`: the id finds it, and any other slug redirects (301) to the current one, so a title change needs no slug history. An expired or removed listing answers 410. Posting without an account is at `{section}/adauga` (`/new`), and the private page of such a listing at `/listings/manage/{id}/{hash}`, the same in every language.
 
 ## Feeds and Markdown versions
 

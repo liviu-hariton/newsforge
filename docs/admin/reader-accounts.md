@@ -22,7 +22,7 @@ Some newsrooms want no reader accounts at all. **Settings → Readers** has one 
 - The *Save* and *Follow* buttons disappear.
 - No memberships are sold, and the plans page answers "not found". The meter and the registration wall do not apply. Members-only stories stay locked for everyone: mark them free if they should be read.
 - Donations still work, once or monthly. A monthly donor stops their gift from the link in its e-mail (see [Memberships](memberships.md#donations)).
-- Only the newsroom posts events, classifieds and jobs.
+- Events, classifieds and jobs are posted by the newsroom, and by everyone for the kinds you open to people without an account (see [Listings](listings.md#posting)).
 - Newsletter sign-up, tips and reporting a comment work as before.
 
 Nothing is deleted. Accounts, saved stories and follows come back when the switch is turned on again, and **Readers** in the admin still lists the accounts.

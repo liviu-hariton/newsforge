@@ -26,7 +26,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  *
  * @property int $id
  * @property string $type event, classified, job
- * @property string $status pending, awaiting_payment, published, rejected, expired, removed, withdrawn
+ * @property string $status unconfirmed, pending, awaiting_payment, published, rejected, expired, removed, withdrawn
  * @property string $locale
  * @property int|null $category_id
  * @property string $title
@@ -66,12 +66,13 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property string|null $employment
  * @property string|null $apply_url
  * @property CarbonImmutable|null $deadline
- * @property int $fee
+ * @property int|null $plan_id
+ * @property int|null $days how long its plan keeps it up; null: an event, or one of the newsroom's own
+ * @property int|null $photo_limit
  * @property int $featured_days
  * @property CarbonImmutable|null $featured_until
- * @property CarbonImmutable|null $paid_at
- * @property string|null $payment_reference
- * @property array<string, string>|null $billing
+ * @property string|null $author_email the confirmed address of an author without an account; never shown
+ * @property CarbonImmutable|null $confirmed_at
  * @property CarbonImmutable|null $submitted_at
  * @property CarbonImmutable|null $published_at
  * @property CarbonImmutable|null $expires_at
@@ -80,6 +81,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
  * @property-read ListingCategory|null $category
+ * @property-read ListingPlan|null $plan
+ * @property-read Collection<int, ListingOrder> $orders
  * @property-read Collection<int, ListingDecision> $decisions
  */
 #[Fillable([
@@ -89,7 +92,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
     'starts_at', 'ends_at', 'all_day', 'recurrence', 'recurrence_until', 'organiser', 'organiser_url', 'ticket_url',
     'price', 'price_max', 'currency', 'price_unit', 'negotiable', 'offer', 'seller',
     'employer', 'employer_url', 'employment', 'apply_url', 'deadline',
-    'fee', 'featured_days', 'featured_until', 'paid_at', 'payment_reference', 'billing',
+    'plan_id', 'days', 'photo_limit', 'featured_days', 'featured_until', 'author_email', 'confirmed_at',
     'submitted_at', 'published_at', 'expires_at', 'reminded_at', 'renewals',
 ])]
 final class Listing extends Model implements HasMedia
@@ -98,7 +101,7 @@ final class Listing extends Model implements HasMedia
 
     public const array TYPES = ['event', 'classified', 'job'];
 
-    public const array STATUSES = ['pending', 'awaiting_payment', 'published', 'rejected', 'expired', 'removed', 'withdrawn'];
+    public const array STATUSES = ['unconfirmed', 'pending', 'awaiting_payment', 'published', 'rejected', 'expired', 'removed', 'withdrawn'];
 
     public const array OFFERS = ['sale', 'wanted', 'rent', 'service', 'free'];
 
@@ -109,9 +112,6 @@ final class Listing extends Model implements HasMedia
     public const array SALARY_UNITS = ['hour', 'month', 'year'];
 
     public const array RECURRENCES = ['weekly', 'monthly'];
-
-    /** What the payments module tells when a listing is paid (PaymentSettled). */
-    public const string PAYABLE = 'listing';
 
     public const string PHOTOS = 'photos';
 
@@ -133,6 +133,18 @@ final class Listing extends Model implements HasMedia
         return $this->belongsTo(ListingCategory::class);
     }
 
+    /** @return BelongsTo<ListingPlan, $this> */
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(ListingPlan::class);
+    }
+
+    /** @return HasMany<ListingOrder, $this> */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(ListingOrder::class)->latest('id');
+    }
+
     /** @return HasMany<ListingDecision, $this> */
     public function decisions(): HasMany
     {
@@ -149,10 +161,26 @@ final class Listing extends Model implements HasMedia
         return $this->featured_until !== null && $this->featured_until->isFuture();
     }
 
-    /** What is still to pay before it goes up: the fee and, when asked for, the featured placement. */
-    public function due(): Money
+    /** Sent by someone without an account, who manages it from the link in their e-mails. */
+    public function isGuest(): bool
     {
-        return Money::ofMinor($this->fee, $this->currency ?? config()->string('newsforge.currency'));
+        return $this->reader_id === null && $this->author_email !== null;
+    }
+
+    /** The order for posting it that is not paid yet: once approved, it waits for this. */
+    public function unpaidPosting(): ?ListingOrder
+    {
+        return $this->orders->first(static fn (ListingOrder $order): bool => $order->isOpen() && ! $order->renewal);
+    }
+
+    /** What its author can pay now: posting it, once approved; or the renewal they asked for. */
+    public function toPay(): ?ListingOrder
+    {
+        return match ($this->status) {
+            'awaiting_payment' => $this->unpaidPosting(),
+            'published', 'expired' => $this->orders->first(static fn (ListingOrder $order): bool => $order->isOpen() && $order->renewal),
+            default => null,
+        };
     }
 
     public function money(?int $minor): ?Money
@@ -183,16 +211,16 @@ final class Listing extends Model implements HasMedia
             'negotiable' => 'boolean',
             'price' => 'integer',
             'price_max' => 'integer',
-            'fee' => 'integer',
+            'days' => 'integer',
+            'photo_limit' => 'integer',
             'featured_days' => 'integer',
             'renewals' => 'integer',
-            'billing' => 'array',
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
             'recurrence_until' => 'immutable_date',
             'deadline' => 'immutable_date',
             'featured_until' => 'immutable_datetime',
-            'paid_at' => 'immutable_datetime',
+            'confirmed_at' => 'immutable_datetime',
             'submitted_at' => 'immutable_datetime',
             'published_at' => 'immutable_datetime',
             'expires_at' => 'immutable_datetime',

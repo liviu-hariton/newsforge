@@ -44,7 +44,9 @@ final class ListingController
         $type = in_array($request->string('type')->value(), Listing::TYPES, true) ? $request->string('type')->value() : null;
         $search = $request->filled('q') ? $request->string('q')->trim()->value() : null;
 
-        $listings = Listing::query()->with('category')
+        $listings = Listing::query()->with(['category', 'orders'])
+            // Waiting for its author to confirm an address: nobody's yet, and deleted after two days.
+            ->where('status', '!=', 'unconfirmed')
             ->when($tab === 'ended', static fn (Builder $q): Builder => $q->whereIn('status', ['rejected', 'expired', 'removed', 'withdrawn']))
             ->unless(in_array($tab, ['ended', 'all'], true), static fn (Builder $q): Builder => $q->where('status', $tab))
             ->when($type !== null, static fn (Builder $q): Builder => $q->where('type', $type))
@@ -73,7 +75,7 @@ final class ListingController
     public function store(Request $request, Photos $photos, Publication $publication): RedirectResponse
     {
         $type = (string) $request->route('type');
-        $this->validate($request, $type, 0);
+        $this->validate($request, $type, resolve(ListingSettings::class)->photos($type));
         $user = $this->user($request);
 
         $listing = DB::transaction(static function () use ($request, $type, $user, $photos): Listing {
@@ -99,14 +101,14 @@ final class ListingController
     {
         $this->allow($request);
 
-        return $this->form($listing->load(['decisions', 'category']), $settings, $request);
+        return $this->form($listing->load(['decisions', 'category', 'orders', 'plan']), $settings, $request);
     }
 
     public function update(Request $request, Listing $listing, Photos $photos): RedirectResponse
     {
         $this->allow($request);
         $kept = $listing->getMedia(Listing::PHOTOS)->reject(static fn (Media $m): bool => in_array((string) $m->id, array_map(static fn (mixed $id): string => is_scalar($id) ? (string) $id : '', (array) $request->input('remove_photos', [])), true))->count();
-        $this->validate($request, $listing->type, $kept);
+        $this->validate($request, $listing->type, ($listing->photo_limit ?? resolve(ListingSettings::class)->photos($listing->type)) - $kept);
 
         DB::transaction(static function () use ($request, $listing, $photos): void {
             $listing->update([...ListingForm::values($request, $listing->type), 'locale' => $request->string('locale')->value()]);
@@ -153,7 +155,7 @@ final class ListingController
         abort_unless(in_array($listing->status, ['removed', 'rejected'], true), 409);
         $moderate->restore($listing, $this->user($request)->id);
 
-        return back()->with('status', __('listings.admin.restored'));
+        return back()->with('status', __($listing->status === 'awaiting_payment' ? 'listings.admin.approved_pay' : 'listings.admin.restored'));
     }
 
     /** Featured on top of its list for a number of days, or no longer. */
@@ -175,7 +177,7 @@ final class ListingController
             'type' => $listing->type,
             'categories' => ListingForm::categories($listing->type, $listing->locale),
             'photos' => $listing->exists ? Photos::of($listing) : [],
-            'maxPhotos' => $listing->type === 'classified' ? max(1, $settings->max_photos) : 1,
+            'maxPhotos' => $listing->photo_limit ?? $settings->photos($listing->type),
             'reader' => $reader,
             'reports' => $listing->exists ? ListingReport::query()->where('listing_id', $listing->id)->latest('id')->get() : collect(),
             'categoriesOfDecision' => ListingDecision::CATEGORIES,
@@ -185,12 +187,12 @@ final class ListingController
         ]);
     }
 
-    private function validate(Request $request, string $type, int $kept): void
+    /** @param int $photos how many more photos it may take */
+    private function validate(Request $request, string $type, int $photos): void
     {
-        $max = $type === 'classified' ? max(1, resolve(ListingSettings::class)->max_photos) : 1;
         $request->validate([
             ...ListingForm::rules($type, staff: true),
-            'photos' => ['nullable', 'array', 'max:'.max(0, $max - $kept)],
+            'photos' => ['nullable', 'array', 'max:'.max(0, $photos)],
             'photos.*' => ['image', 'mimes:jpeg,png,webp', 'max:8192'],
             'remove_photos' => ['nullable', 'array'],
             'featured_days' => ['nullable', 'integer', 'min:0', 'max:90'],

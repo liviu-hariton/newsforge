@@ -1,6 +1,6 @@
 # Listings: events, classifieds and jobs
 
-Readers with a confirmed account post events, classified ads and jobs from **My account → Listings**; the newsroom can post them too. Nothing a reader sends goes up before a moderator approves it.
+Readers post events, classified ads and jobs; the newsroom can post them too. For each kind you decide who may post: the newsroom only, readers with an account, or everyone, also without an account. Authors choose a **plan**, free or paid, that says what the listing costs and how long it stays up. A moderator approves listings before they go up.
 
 On the site each kind has its own section, in every edition: **/evenimente**, **/anunturi** and **/joburi** (in English **/events**, **/classifieds**, **/jobs**). Each listing has its own page, for example `/evenimente/12-concert-caritabil`; if its title changes, the old address redirects to the new one.
 
@@ -16,11 +16,40 @@ Contact details stay private: a reader writes to the organiser, seller or employ
 
 ## Posting
 
-**My account → Listings → Post an ad** (or *Add an event*, *Post a job*): the details for that kind, the place, the price or salary, photos (classifieds: up to the number set in *Settings*; events and jobs: one image) and the contact details, then **Send for approval**. The author confirms the listing follows the rules and the law.
+**With an account**: **My account → Listings → Post an ad** (or *Add an event*, *Post a job*). The author chooses a plan, fills in the details for that kind, the place, the price or salary, photos (as many as the plan takes; jobs: the employer's logo) and the contact details, then **Send for approval**. The author confirms the listing follows the rules and the law.
 
-When the newsroom charges for a kind of listing, the form shows the price, and the option to **promote** it. The reader pays **only after approval**, from their account, through the newsroom's card processor; a refused listing is never charged. A company invoice can be asked for on the form. Each payment is invoiced through the invoicing service in *Integrations*, like memberships.
+From their account, authors can **Edit** a listing (it goes back to moderation and is off the site until approved again), **Withdraw** it, **Pay**, and **Renew** an ad or job that is about to expire or has expired.
 
-From their account, authors can **Edit** a listing (it goes back to moderation and is off the site until approved again), **Withdraw** it, **Pay**, and **Renew** an ad or job that is about to expire or has expired (paid again when listings cost money).
+**Without an account**, when *Settings* allows everyone to post: the button on the section's page opens the same form at `/anunturi/adauga` (in English `/classifieds/new`), and signed-in readers are taken to their account.
+
+1. The author sends the form and gets an e-mail with a private link. Nothing they typed is repeated in that e-mail, so the form cannot be used to write to strangers.
+2. On the listing's private page they press **Send for approval**. Only then does the listing reach the moderators. One nobody confirms is deleted after 48 hours.
+3. From the same page they later edit, pay, download the invoice, renew and withdraw. The link is in every e-mail about the listing; whoever lost it can ask for it again under the form.
+
+One address can send three listings an hour. The contact e-mail stays the confirmed one. If the author later opens an account with the same address and confirms it, their listings move into the account.
+
+## Plans
+
+**Listings → Plans** (*Manage listings*). Each kind has its own plans; with none, only the newsroom can post that kind. A plan has:
+
+- a **price** (0 means free) and, if you want, a **price for members**: 0 makes the plan a benefit of the [membership](memberships.md);
+- how long the listing **stays up** (events stay up until they end), how many **photos** it takes, and for how many days it is **promoted** at the top of its list;
+- **who can choose it**: all authors, readers with an account only, or members only;
+- a **limit per person**: how many listings one person can have on it at once, for example one free ad at a time.
+
+*Already chosen on the form* selects a plan beforehand. A change to a plan applies to new listings only: those already sent keep the price and the terms they were sent with. Turn off *Can be chosen* to retire a plan.
+
+Plans with a price are offered only while a card processor is on in **Settings → Integrations**; the page warns you when none is.
+
+### Payment
+
+The author pays **only after approval**, so a refused listing is never charged. The listing goes up as soon as the payment arrives. A company invoice can be asked for on the form. Each payment is invoiced through the invoicing service in *Integrations*, like memberships.
+
+A **renewal** is paid at once, because the content has already been approved. The listing stays as it is while the payment is awaited, and the new period is added to the days it has left. A renewal nobody pays for is dropped after 30 days.
+
+Before paying, the author asks for the publication to start at once and acknowledges what that means for the 14-day right of withdrawal that consumers have. The time of this consent is kept with the order. Ask your lawyer to check the wording, and your terms, for your country.
+
+A payment that arrives for a listing refused, removed or withdrawn in the meantime is recorded on the listing's page in the admin and does not put it back up. Refund it from the processor's own panel if it is due.
 
 ## Moderation
 
@@ -28,7 +57,11 @@ From their account, authors can **Edit** a listing (it goes back to moderation a
 
 - **Approve and publish**, or, for a paid listing, **Approve; publish once paid**: the author is told by e-mail.
 - **Do not approve** (before it is up) or **Remove** (once it is up), with the ground (the listing rules, or the law), the reason (spam, scam, goods that may not be advertised, misleading, duplicate, discrimination, personal data, illegal content) and what you found. The author gets a **statement of reasons** by e-mail (DSA Art. 17) and sees the decision in their account.
-- **Put back** a refused or removed listing, and **Promote** a published one for some days.
+- **Put back** a refused or removed listing, and **Promote** a published one for some days. A listing on a paid plan that was refused before it was paid for goes to *Waiting for payment* when you put it back.
+
+The listing shows who sent it (*No account, address confirmed* for people without one), its plan, and each order with its payment.
+
+**Trusted authors**: in *Settings* you can let readers with an account skip moderation after a number of approved listings (0, the default, means never). It applies only while none of their listings was refused or removed in the last year, and never to people without an account. These approvals are marked as automatic in the records.
 
 The newsroom's own listings (**Add**, with *Manage listings*) go up at once and are never charged.
 
@@ -40,9 +73,11 @@ Every listing has **Report this listing**, for anyone. **Listings → Reports** 
 
 The scheduled task **Expire listings** runs every hour: ads and jobs come down when their time is up (or, for jobs, after the application deadline), past events leave the lists, and authors get a reminder with a renew link a few days before an ad or job expires. An expired ad or job answers *no longer up* (HTTP 410); an ended event stays readable, with a note, but leaves search engines' index.
 
+The same task deletes what is no longer needed from people without an account: listings nobody confirmed after 48 hours, and ended listings after 180 days. An ended event stays, without the author's name, e-mail and phone.
+
 ## Settings
 
-**Listings → Settings** (*Manage listings*): which sections are on the site and which readers can post to, the posting and promotion fees per kind (0 means free), how long ads and jobs stay up, how long a promotion lasts, the number of photos per ad, and how many days before expiry the reminder goes. **Listings → Categories**: the categories per kind, with a name per edition language.
+**Listings → Settings** (*Manage listings*): which sections are on the site and who can post to each, after how many approved listings an account skips moderation, how many days before expiry the reminder goes, and how long the newsroom's own ads and jobs stay up and how many photos its ads take. What posting costs is in **Listings → Plans**. **Listings → Categories**: the categories per kind, with a name per edition language.
 
 ## Search engines
 
