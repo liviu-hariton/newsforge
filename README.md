@@ -70,7 +70,7 @@ For development, `composer setup` then `composer dev` starts everything locally 
 
 ## Status
 
-Newsforge 1.1 was released on 15 December 2026, after 1.0 on 13 December. It adds the 1.x features: wire, syndication, podcasts, reader contributions, the fediverse, social posting, browser alerts, AI editing aids and translation, transcripts, spoken stories, Content Credentials and more (see the [changelog](CHANGELOG.md)). Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md).
+Newsforge 1.2 was released on 23 December 2026. It adds free and paid plans for listings, and posting them without an account. Version 1.1, on 15 December, added the 1.x features: wire, syndication, podcasts, reader contributions, the fediverse, social posting, browser alerts, AI editing aids and translation, transcripts, spoken stories, Content Credentials and more (see the [changelog](CHANGELOG.md)). Progress is in [PROGRESS.md](PROGRESS.md) and the plan in [_docs/PLAN.md](_docs/PLAN.md).
 
 ## How it's built
 

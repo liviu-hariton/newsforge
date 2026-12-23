@@ -4,7 +4,11 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
-**Updating:** run the migrations. The posting and promotion fees in Listings → Settings become plans in Listings → Plans, and what was paid or is still due on each listing becomes an order. Check the new plans after updating. Who can post does not change.
+## [1.2.0] - 2026-12-23
+
+Newsforge 1.2 opens events, classifieds and jobs to everyone the newsroom chooses, on free and paid plans it sets, also for people without an account. The admin menu is grouped by the work the pages are for.
+
+**Updating from 1.1:** deploy as usual (`composer install --no-dev`, `npm ci --ignore-scripts`, `npm run build`, `php artisan migrate --force`), then restart the queue workers. There are no new packages or permissions. The posting and promotion fees in Listings → Settings become plans in Listings → Plans, and what was paid or is still due on each listing becomes an order. Check the new plans after updating. Who can post does not change: posting without an account stays off until you allow it in Listings → Settings.
 
 ### Added
 
@@ -28,6 +32,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 ### Security
 
 - Staff sign-in attempts are counted against the account the typed e-mail belongs to (Fortify 1.45's key), not against the text that was typed.
+- **pki-framework 1.6.5**, which sign-in with passkeys and security keys depends on: a crafted certificate chain could keep the server busy for seconds ([advisory](https://github.com/Spomky-Labs/pki-framework/security/advisories/GHSA-p4fv-3wh4-fgcj)).
 
 ## [1.1.1] - 2026-12-22
 
@@ -184,7 +189,8 @@ The first public release. Everything planned for 1.0 is built and runs in produc
 - The story editor told every editor that they themselves were "editing the story now", and the media picker showed its multi-select footer in single-select mode: Bootstrap's `!important` display utilities beat Alpine's `x-show`. An architecture test now keeps them apart.
 - Editing a menu failed with a server error; the scheduler warning misread the heartbeat Redis returns.
 
-[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/liviu-hariton/newsforge/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/liviu-hariton/newsforge/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/liviu-hariton/newsforge/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/liviu-hariton/newsforge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/liviu-hariton/newsforge/compare/v0.9.0...v1.0.0
