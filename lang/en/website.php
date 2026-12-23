@@ -46,7 +46,7 @@ return [
                 ['title' => 'Plan', 'text' => 'Ideas, the day’s budget and assignments, each with a reporter and a deadline.', 'link' => 'Planning guide', 'href' => '/docs/admin/planning'],
                 ['title' => 'Edit together', 'text' => 'Desks with their own stages and sign-off. Everyone sees who is editing, and nobody overwrites anybody.', 'link' => 'Desks and workflow', 'href' => '/docs/admin/desks-and-workflow'],
                 ['title' => 'Publish', 'text' => 'Fronts the editors arrange, live coverage, typed corrections and editions in more than one language.', 'link' => 'Publishing stories', 'href' => '/docs/admin/stories'],
-                ['title' => 'Fund', 'text' => 'Reader accounts, memberships with a metered paywall, donations, newsletters, and ads only after consent.', 'link' => 'Memberships', 'href' => '/docs/admin/memberships'],
+                ['title' => 'Fund', 'text' => 'Reader accounts, memberships with a metered paywall, donations, paid listings, newsletters, and ads only after consent.', 'link' => 'Memberships', 'href' => '/docs/admin/memberships'],
             ],
         ],
 
@@ -83,6 +83,7 @@ return [
             'points' => [
                 'Plans, renewals, failed payments and cancelling',
                 'Donations through the same payment processors',
+                'Free and paid plans for events, classifieds and jobs, with a better price for members if you want one',
                 'Newsletters with double opt-in and one-click unsubscribe',
             ],
             'link' => 'Memberships and the paywall',

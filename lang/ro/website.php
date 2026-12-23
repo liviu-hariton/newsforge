@@ -45,7 +45,7 @@ return [
                 ['title' => 'Planifici', 'text' => 'Idei, bugetul zilei și sarcini, fiecare cu un reporter și un termen.', 'link' => 'Ghidul planificării', 'href' => '/docs/admin/planning'],
                 ['title' => 'Editezi împreună', 'text' => 'Departamente cu etapele și aprobările lor. Toată lumea vede cine editează, iar nimeni nu suprascrie munca altcuiva.', 'link' => 'Departamente și flux de lucru', 'href' => '/docs/admin/desks-and-workflow'],
                 ['title' => 'Publici', 'text' => 'Prima pagină aranjată de editori, transmisii live, corecturi marcate și ediții în mai multe limbi.', 'link' => 'Publicarea articolelor', 'href' => '/docs/admin/stories'],
-                ['title' => 'Câștigi', 'text' => 'Conturi de cititor, abonamente cu paywall contorizat, donații, newslettere și reclame doar după acord.', 'link' => 'Abonamente', 'href' => '/docs/admin/memberships'],
+                ['title' => 'Câștigi', 'text' => 'Conturi de cititor, abonamente cu paywall contorizat, donații, anunțuri plătite, newslettere și reclame doar după acord.', 'link' => 'Abonamente', 'href' => '/docs/admin/memberships'],
             ],
         ],
 
@@ -82,6 +82,7 @@ return [
             'points' => [
                 'Planuri, reînnoiri, plăți eșuate și renunțare',
                 'Donații prin aceiași procesatori de plăți',
+                'Planuri gratuite și cu plată pentru evenimente, mica publicitate și locuri de muncă, cu preț mai bun pentru membri, dacă vrei',
                 'Newslettere cu dublă confirmare și dezabonare dintr-un clic',
             ],
             'link' => 'Abonamente și paywall',
