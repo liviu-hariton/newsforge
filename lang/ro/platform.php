@@ -44,6 +44,12 @@ return [
         'kit' => 'Componente',
         'dashboard' => 'Panou',
         'settings' => 'Setări',
+        'groups' => [
+            'newsroom' => 'Redacție',
+            'site' => 'Site',
+            'community' => 'Comunitate',
+            'readership' => 'Public și venituri',
+        ],
     ],
     'kit' => [
         'title' => 'Componente',

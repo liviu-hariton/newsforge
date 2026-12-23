@@ -2,6 +2,19 @@
 
 The dashboard is the first page after signing in (**Panou** in Romanian). It shows the day in figures, what needs attention now, and the lists each person works from. Everyone sees only what their permissions reach: a contributor sees their own stories, a moderator the moderation queue, the owner everything.
 
+## The menu
+
+The menu at the side is grouped by the work the pages are for. Everyone sees only the entries their permissions reach, and a group with none of them is left out.
+
+| Group | What is in it |
+| --- | --- |
+| **Newsroom** (**Redacție**) | Stories, Planning, Wire, Tips, Contacts, Media, Transcripts, Legal archive |
+| **Site** | Front page, Categories and tags, Storylines, Podcasts, Pages, Authors, Ownership and funding |
+| **Community** (**Comunitate**) | Comments, Reader questions, Reader photos, Polls, Listings |
+| **Readership and revenue** (**Public și venituri**) | Audience, Readers, Newsletters, Members, Ads |
+
+The dashboard stays above the groups and **Settings** below them. Select a group's name to open or close it; the browser remembers your choice. The group of the page you are on is always open when the page loads. If your menu is short, every group starts open.
+
 ## Figures
 
 A row of figures, each with bars for the last days (or weeks) under it. Selecting a figure opens the full list.

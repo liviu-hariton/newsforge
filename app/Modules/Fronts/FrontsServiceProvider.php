@@ -14,6 +14,7 @@ use App\Modules\Fronts\Public\TermPage;
 use App\Modules\Fronts\Support\EloquentSiteChrome;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
 use App\Modules\Taxonomy\Contracts\Terms;
@@ -53,8 +54,9 @@ final class FrontsServiceProvider extends ModuleServiceProvider
             route: 'admin.fronts.index',
             icon: 'layout-grid',
             active: 'admin.fronts.*',
-            order: 20,
+            order: 10,
             permissions: [Permission::FrontsManage->value],
+            group: MenuGroup::Site,
         ));
     }
 }

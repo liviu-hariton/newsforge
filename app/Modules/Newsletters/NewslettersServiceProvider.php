@@ -24,6 +24,7 @@ use App\Modules\Platform\Contracts\WebhookHandlers;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Illuminate\Contracts\Foundation\Application;
@@ -76,7 +77,7 @@ final class NewslettersServiceProvider extends ModuleServiceProvider
         ]));
         $this->app->make(WebhookHandlers::class)->register(DriverFamily::Mail, MailWebhooks::class);
 
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'newsletters.admin.menu', route: 'admin.newsletters.issues.index', icon: 'mail', active: 'admin.newsletters.*', order: 65, permissions: [Permission::NewslettersSend->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'newsletters.admin.menu', route: 'admin.newsletters.issues.index', icon: 'mail', active: 'admin.newsletters.*', order: 30, permissions: [Permission::NewslettersSend->value], group: MenuGroup::Readership));
 
         if ($this->app->runningInConsole()) {
             $this->commands([SendNewslettersCommand::class]);

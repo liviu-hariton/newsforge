@@ -8,6 +8,7 @@ use App\Enums\Permission;
 use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Taxonomy\Api\CategoriesResource;
 use App\Modules\Taxonomy\Api\TagsResource;
@@ -67,10 +68,11 @@ final class TaxonomyServiceProvider extends ModuleServiceProvider
         $this->app->make(AdminMenu::class)->add(new MenuItem(
             label: 'taxonomy.menu',
             route: 'admin.taxonomy.categories.index',
-            icon: 'category',
+            icon: 'tags',
             active: 'admin.taxonomy.*',
-            order: 30,
+            order: 20,
             permissions: [Permission::TaxonomyManage->value],
+            group: MenuGroup::Site,
         ));
     }
 }

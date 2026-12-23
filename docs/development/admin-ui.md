@@ -68,5 +68,19 @@ $this->app->make(AdminMenu::class)->add(new MenuItem(
     icon: 'news',
     active: 'admin.articles.*',
     order: 20,
+    group: MenuGroup::Newsroom,
 ));
 ```
+
+`group` (`App\Modules\Platform\Data\MenuGroup`) is the part of the sidebar the entry belongs to, and `order` is its place in that group. Choose the group by the work the page is for, not by the module it comes from:
+
+| Group | Holds |
+|---|---|
+| `Top` | The dashboard, above the groups |
+| `Newsroom` | Getting a story from an idea or a source to published |
+| `Site` | What readers find on the site around the stories, and how it is arranged |
+| `Community` | What readers send, say and vote |
+| `Readership` | Who reads, and what pays for the newsroom |
+| `Bottom` | Settings, below the groups. An entry without a group lands here |
+
+Give each entry an icon no other entry uses (a test checks it). A menu of up to 12 entries is shown whole. A longer one opens **Newsroom** and the current page's group; the groups someone opens or closes are kept in the browser (`localStorage`, key `nf-menu`).

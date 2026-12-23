@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- The admin menu is grouped by the work the pages are for: Newsroom, Site, Community, and Readership and revenue, with the dashboard above and Settings below. Groups open and close, and the browser remembers which. Podcasts, Listings, and Categories and tags have new icons, so no two entries share one.
+
 ### Security
 
 - Staff sign-in attempts are counted against the account the typed e-mail belongs to (Fortify 1.45's key), not against the text that was typed.

@@ -10,6 +10,7 @@ use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Contracts\SettingsSections;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -38,7 +39,7 @@ final class WireServiceProvider extends ModuleServiceProvider
         }
 
         $this->app->make(EditorPanels::class)->add(WirePanel::class);
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'wire.menu', route: 'admin.wire.index', icon: 'rss', active: 'admin.wire.index', order: 16, permissions: [Permission::WireView->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'wire.menu', route: 'admin.wire.index', icon: 'rss', active: 'admin.wire.index', order: 30, permissions: [Permission::WireView->value], group: MenuGroup::Newsroom));
         $this->app->make(SettingsSections::class)->add(new SettingsSection('wire.sources.title', 'wire.sources.section_text', 'admin.wire.sources.index', 'rss', Permission::WireManage->value, 45));
 
         $tasks = $this->app->make(ScheduledTaskRegistry::class);

@@ -9,6 +9,7 @@ use App\Modules\Contacts\Panels\ContactsPanel;
 use App\Modules\Content\Contracts\EditorPanels;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use Override;
 
@@ -26,6 +27,6 @@ final class ContactsServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(ContactsPanel::class);
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'contacts.menu', route: 'admin.contacts.index', icon: 'users', active: 'admin.contacts.*', order: 55, permissions: [Permission::ContactsView->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'contacts.menu', route: 'admin.contacts.index', icon: 'users', active: 'admin.contacts.*', order: 50, permissions: [Permission::ContactsView->value], group: MenuGroup::Newsroom));
     }
 }

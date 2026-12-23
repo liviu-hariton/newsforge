@@ -17,6 +17,7 @@ use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\DashboardPanel;
 use App\Modules\Platform\Data\DashboardTile;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Override;
@@ -58,6 +59,6 @@ final class AnalyticsServiceProvider extends ModuleServiceProvider
             label: 'analytics.scheduler.most_read.label',
             help: 'analytics.scheduler.most_read.help',
         ));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'analytics.menu', route: 'admin.analytics.index', icon: 'chart-line', active: 'admin.analytics.*', order: 75, permissions: [Permission::AnalyticsView->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'analytics.menu', route: 'admin.analytics.index', icon: 'chart-line', active: 'admin.analytics.*', order: 10, permissions: [Permission::AnalyticsView->value], group: MenuGroup::Readership));
     }
 }

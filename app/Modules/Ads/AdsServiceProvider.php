@@ -17,6 +17,7 @@ use App\Modules\Platform\Data\ConsentPurpose;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use Override;
 
@@ -41,7 +42,7 @@ final class AdsServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'ads.admin.menu', route: 'admin.ads.index', icon: 'speakerphone', active: 'admin.ads.*', order: 70, permissions: [Permission::AdsManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'ads.admin.menu', route: 'admin.ads.index', icon: 'speakerphone', active: 'admin.ads.*', order: 50, permissions: [Permission::AdsManage->value], group: MenuGroup::Readership));
 
         $drivers = $this->app->make(Drivers::class);
         $drivers->register(new DriverDefinition(DriverFamily::Ads, DemoAdServer::KEY, 'Demo', DemoAdServer::class, demo: true));

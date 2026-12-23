@@ -54,6 +54,7 @@ use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Illuminate\Support\Facades\Event;
@@ -98,7 +99,7 @@ final class MembershipServiceProvider extends ModuleServiceProvider
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('memberships:renew', 'memberships:renew', '15 * * * *', 'membership.scheduler.group', 'membership.scheduler.renew.label', 'membership.scheduler.renew.help'));
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('donations:renew', 'donations:renew', '20 * * * *', 'membership.scheduler.group', 'membership.scheduler.donations.label', 'membership.scheduler.donations.help'));
         $menu = $this->app->make(AdminMenu::class);
-        $menu->add(new MenuItem(label: 'membership.admin.menu', route: 'admin.membership.members.index', icon: 'star', active: 'admin.membership.*', order: 68, permissions: [Permission::MembersView->value]));
+        $menu->add(new MenuItem(label: 'membership.admin.menu', route: 'admin.membership.members.index', icon: 'star', active: 'admin.membership.*', order: 40, permissions: [Permission::MembersView->value], group: MenuGroup::Readership));
 
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {
             resolve(Lifecycle::class)->paid($payment);

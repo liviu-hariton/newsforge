@@ -10,6 +10,7 @@ import { aiSuggest } from './ai-suggest';
 import { initAlerts } from './alerts';
 import { initConfirm } from './confirm';
 import { initCopy } from './copy';
+import { initMenuGroups } from './menu-groups';
 import { initRefresh } from './refresh';
 import { initSearchShortcut } from './search-shortcut';
 import { initThemeSwitch } from './theme';
@@ -19,6 +20,7 @@ initSearchShortcut();
 initConfirm();
 initCopy();
 initRefresh();
+initMenuGroups();
 
 // Pinning stories on a front: search published stories, keep an ordered list.
 document.addEventListener('alpine:init', () => {

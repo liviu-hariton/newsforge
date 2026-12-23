@@ -8,6 +8,7 @@ use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Tips\Console\PurgeTipsCommand;
@@ -40,7 +41,7 @@ final class TipsServiceProvider extends ModuleServiceProvider
             $this->commands([PurgeTipsCommand::class]);
         }
 
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'tips.menu', route: 'admin.tips.index', icon: 'inbox', active: 'admin.tips.*', order: 70, permissions: [Permission::TipsRead->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'tips.menu', route: 'admin.tips.index', icon: 'inbox', active: 'admin.tips.*', order: 40, permissions: [Permission::TipsRead->value], group: MenuGroup::Newsroom));
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('tips:purge', 'tips:purge', '0 3 * * *', 'tips.scheduler.group', 'tips.scheduler.purge.label', 'tips.scheduler.purge.help'));
     }
 }

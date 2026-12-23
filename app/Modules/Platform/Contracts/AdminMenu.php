@@ -11,7 +11,7 @@ interface AdminMenu
     public function add(MenuItem $item): void;
 
     /**
-     * Entries in sidebar order.
+     * Entries in sidebar order: by group, then by their order in it.
      *
      * @return list<MenuItem>
      */

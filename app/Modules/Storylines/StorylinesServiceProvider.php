@@ -7,6 +7,7 @@ namespace App\Modules\Storylines;
 use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Storylines\Contracts\StorylinePages;
 use App\Modules\Storylines\Contracts\Storylines;
@@ -34,6 +35,6 @@ final class StorylinesServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'storylines.menu', route: 'admin.storylines.index', icon: 'timeline', active: 'admin.storylines.*', order: 14, permissions: [Permission::StorylinesManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'storylines.menu', route: 'admin.storylines.index', icon: 'timeline', active: 'admin.storylines.*', order: 30, permissions: [Permission::StorylinesManage->value], group: MenuGroup::Site));
     }
 }

@@ -66,6 +66,7 @@ use App\Modules\Platform\Data\DashboardPanel;
 use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Taxonomy\Contracts\SlugHandlers;
@@ -148,10 +149,10 @@ final class ContentServiceProvider extends ModuleServiceProvider
         ));
 
         $menu = $this->app->make(AdminMenu::class);
-        $menu->add(new MenuItem(label: 'content.menu.articles', route: 'admin.content.articles.index', icon: 'news', active: 'admin.content.articles.*', order: 10, permissions: [Permission::ContentCreate->value]));
-        $menu->add(new MenuItem(label: 'content.menu.legal', route: 'admin.content.legal.index', icon: 'archive', active: 'admin.content.legal.*', order: 55, permissions: [Permission::LegalManage->value]));
-        $menu->add(new MenuItem(label: 'content.menu.authors', route: 'admin.content.authors.index', icon: 'user-edit', active: 'admin.content.authors.*', order: 50, permissions: [Permission::AuthorsManage->value]));
-        $menu->add(new MenuItem(label: 'content.menu.pages', route: 'admin.content.pages.index', icon: 'file-text', active: 'admin.content.pages.*', order: 60, permissions: [Permission::PagesManage->value]));
+        $menu->add(new MenuItem(label: 'content.menu.articles', route: 'admin.content.articles.index', icon: 'news', active: 'admin.content.articles.*', order: 10, permissions: [Permission::ContentCreate->value], group: MenuGroup::Newsroom));
+        $menu->add(new MenuItem(label: 'content.menu.legal', route: 'admin.content.legal.index', icon: 'archive', active: 'admin.content.legal.*', order: 80, permissions: [Permission::LegalManage->value], group: MenuGroup::Newsroom));
+        $menu->add(new MenuItem(label: 'content.menu.authors', route: 'admin.content.authors.index', icon: 'user-edit', active: 'admin.content.authors.*', order: 60, permissions: [Permission::AuthorsManage->value], group: MenuGroup::Site));
+        $menu->add(new MenuItem(label: 'content.menu.pages', route: 'admin.content.pages.index', icon: 'file-text', active: 'admin.content.pages.*', order: 50, permissions: [Permission::PagesManage->value], group: MenuGroup::Site));
 
         // "Listen to this story": the TextToSpeech integration being on is the switch.
         $drivers = $this->app->make(Drivers::class);

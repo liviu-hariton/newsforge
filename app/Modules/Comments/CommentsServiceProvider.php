@@ -19,6 +19,7 @@ use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Data\DashboardTile;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -51,7 +52,7 @@ final class CommentsServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(CommentsPanel::class);
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'comments.admin.menu', route: 'admin.comments.index', icon: 'message-circle', active: 'admin.comments.*', order: 60, permissions: [Permission::CommentsModerate->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'comments.admin.menu', route: 'admin.comments.index', icon: 'message-circle', active: 'admin.comments.*', order: 10, permissions: [Permission::CommentsModerate->value], group: MenuGroup::Community));
 
         // An erased reader's comments go: their words, their reactions; a note stays where others replied.
         Event::listen(ReaderDeleted::class, static function (ReaderDeleted $event): void {

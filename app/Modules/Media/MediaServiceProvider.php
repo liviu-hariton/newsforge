@@ -19,6 +19,7 @@ use App\Modules\Media\Library\UsageRegistry;
 use App\Modules\Media\Models\MediaItem;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use Illuminate\Support\Facades\Route;
 use Override;
@@ -54,8 +55,9 @@ final class MediaServiceProvider extends ModuleServiceProvider
             route: 'admin.media.index',
             icon: 'photo',
             active: 'admin.media.*',
-            order: 40,
+            order: 60,
             permissions: [Permission::MediaUpload->value],
+            group: MenuGroup::Newsroom,
         ));
     }
 }

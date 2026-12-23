@@ -20,7 +20,7 @@ final class Menu implements AdminMenu
     public function items(): array
     {
         $items = $this->items;
-        usort($items, static fn (MenuItem $a, MenuItem $b): int => $a->order <=> $b->order);
+        usort($items, static fn (MenuItem $a, MenuItem $b): int => [$a->group->position(), $a->order] <=> [$b->group->position(), $b->order]);
 
         return $items;
     }

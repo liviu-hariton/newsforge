@@ -24,6 +24,7 @@ use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Illuminate\Support\Facades\DB;
@@ -64,7 +65,7 @@ final class ListingsServiceProvider extends ModuleServiceProvider
         }
 
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('listings:sweep', 'listings:sweep', '5 * * * *', 'listings.scheduler.group', 'listings.scheduler.sweep.label', 'listings.scheduler.sweep.help'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'listings.admin.menu', route: 'admin.listings.index', icon: 'speakerphone', active: 'admin.listings.*', order: 64, permissions: [Permission::ListingsModerate->value, Permission::ListingsManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'listings.admin.menu', route: 'admin.listings.index', icon: 'list-details', active: 'admin.listings.*', order: 50, permissions: [Permission::ListingsModerate->value, Permission::ListingsManage->value], group: MenuGroup::Community));
 
         // Paid: an approved listing goes up, a renewal runs on.
         Event::listen(PaymentSettled::class, static function (PaymentSettled $payment): void {

@@ -44,6 +44,12 @@ return [
         'kit' => 'Components',
         'dashboard' => 'Dashboard',
         'settings' => 'Settings',
+        'groups' => [
+            'newsroom' => 'Newsroom',
+            'site' => 'Site',
+            'community' => 'Community',
+            'readership' => 'Readership and revenue',
+        ],
     ],
     'kit' => [
         'title' => 'Components',

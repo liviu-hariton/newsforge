@@ -15,6 +15,7 @@ use App\Modules\Engagement\Support\QuestionPageUrl;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use Illuminate\Support\Facades\DB;
@@ -43,8 +44,8 @@ final class EngagementServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.admin.menu', route: 'admin.polls.index', icon: 'chart-bar', active: 'admin.polls.*', order: 62, permissions: [Permission::PollsManage->value]));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.questions.menu', route: 'admin.questions.index', icon: 'message-question', active: 'admin.questions.*', order: 63, permissions: [Permission::QuestionsManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.admin.menu', route: 'admin.polls.index', icon: 'chart-bar', active: 'admin.polls.*', order: 40, permissions: [Permission::PollsManage->value], group: MenuGroup::Community));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'engagement.questions.menu', route: 'admin.questions.index', icon: 'message-question', active: 'admin.questions.*', order: 20, permissions: [Permission::QuestionsManage->value], group: MenuGroup::Community));
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('questions:prune', 'questions:prune', '20 3 * * *', 'engagement.questions.scheduler.group', 'engagement.questions.scheduler.label', 'engagement.questions.scheduler.help'));
 
         if ($this->app->runningInConsole()) {

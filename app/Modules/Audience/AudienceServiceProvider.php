@@ -22,6 +22,7 @@ use App\Modules\Platform\Contracts\SettingsSections;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\SettingsSection;
 use Illuminate\Routing\Router;
@@ -51,7 +52,7 @@ final class AudienceServiceProvider extends ModuleServiceProvider
         $this->app->make(Router::class)->aliasMiddleware(ReaderAccountsOn::ALIAS, ReaderAccountsOn::class);
         $this->loadRoutesFrom($this->path('Routes/public.php'));
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'audience.admin.menu', route: 'admin.readers.index', icon: 'user-circle', active: 'admin.readers.*', order: 70, permissions: [Permission::ReadersView->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'audience.admin.menu', route: 'admin.readers.index', icon: 'user-circle', active: 'admin.readers.*', order: 20, permissions: [Permission::ReadersView->value], group: MenuGroup::Readership));
 
         $this->app->make(SettingsSections::class)->add(new SettingsSection('audience.settings.title', 'audience.settings.section_text', 'admin.settings.readers.edit', 'user-circle', Permission::SettingsManage->value, 6));
 

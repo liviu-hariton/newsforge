@@ -93,6 +93,66 @@ a {
     .nav-item.active > .nav-link {
         font-weight: 600;
     }
+
+    // Rows are 36 px for a mouse; touch keeps Tabler's 44 px.
+    @media (min-width: 992px) and (pointer: fine) {
+        .navbar-nav {
+            --sidebar-nav-padding-y: 0.5rem;
+        }
+
+        .nav-link {
+            min-height: 0;
+        }
+    }
+}
+
+// A menu group: a heading that opens and closes its entries. It lines up with
+// their icons and stays quieter than they are.
+.nf-menu-group {
+    margin-top: 0.5rem;
+
+    + .nav-item {
+        margin-top: 0.5rem;
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: var(--sidebar-nav-padding-y) var(--sidebar-nav-padding-x);
+        padding-inline-start: calc(var(--sidebar-nav-padding-x) + 0.25rem); // the icon's drawn edge, inside its 24 px column
+        border-radius: var(--border-radius);
+        color: light-dark(#{nf.$nf-text-muted}, #{nf.$nf-text-muted-dark});
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            color: light-dark(#{nf.$nf-text}, #{nf.$nf-text-dark});
+        }
+
+        .icon {
+            flex: none;
+            transform: rotate(-90deg);
+            transition: transform nf.$nf-dur-fast nf.$nf-ease;
+        }
+    }
+
+    details[open] > summary .icon {
+        transform: none;
+    }
+
+    // Closed over the current page: the heading says where you are.
+    details[data-nf-here]:not([open]) > summary {
+        color: light-dark(#{nf.$nf-accent-hover}, #{nf.$nf-accent-hover-dark});
+        background: light-dark(#{nf.$nf-accent-subtle}, #{nf.$nf-accent-subtle-dark});
+    }
 }
 
 // Sign-in and install screens sit on the paper background.

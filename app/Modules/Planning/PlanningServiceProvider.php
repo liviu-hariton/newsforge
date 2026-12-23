@@ -19,6 +19,7 @@ use App\Modules\Planning\Support\PlannedCoverage;
 use App\Modules\Platform\Contracts\AdminMenu;
 use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Data\DashboardPanel;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use Illuminate\Support\Facades\Event;
 use Override;
@@ -48,6 +49,6 @@ final class PlanningServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
         $this->app->make(EditorPanels::class)->add(PlanningPanel::class);
         Event::listen(ItemAssigned::class, NotifyAssignment::class);
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'planning.menu', route: 'admin.planning.board', icon: 'calendar-event', active: 'admin.planning.*', order: 15, permissions: [Permission::PlanningView->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'planning.menu', route: 'admin.planning.board', icon: 'calendar-event', active: 'admin.planning.*', order: 20, permissions: [Permission::PlanningView->value], group: MenuGroup::Newsroom));
     }
 }

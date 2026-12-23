@@ -7,6 +7,7 @@ namespace App\Modules\Trust;
 use App\Enums\Permission;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Trust\Contracts\Ownership;
 use App\Modules\Trust\Library\DatabaseOwnership;
@@ -29,6 +30,6 @@ final class TrustServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->loadRoutesFrom($this->path('Routes/admin.php'));
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'trust.menu.ownership', route: 'admin.trust.ownership.edit', icon: 'shield-check', active: 'admin.trust.*', order: 65, permissions: [Permission::TrustManage->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'trust.menu.ownership', route: 'admin.trust.ownership.edit', icon: 'shield-check', active: 'admin.trust.*', order: 70, permissions: [Permission::TrustManage->value], group: MenuGroup::Site));
     }
 }

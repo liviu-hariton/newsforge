@@ -12,6 +12,7 @@ use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Transcripts\Console\PruneTranscriptAudioCommand;
@@ -46,7 +47,7 @@ final class TranscriptsServiceProvider extends ModuleServiceProvider
             ]));
         }
 
-        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'transcripts.menu', route: 'admin.transcripts.index', icon: 'microphone', active: 'admin.transcripts.*', order: 56, permissions: [Permission::TranscriptsUse->value]));
+        $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'transcripts.menu', route: 'admin.transcripts.index', icon: 'microphone', active: 'admin.transcripts.*', order: 70, permissions: [Permission::TranscriptsUse->value], group: MenuGroup::Newsroom));
         $this->app->make(ScheduledTaskRegistry::class)->add(new ScheduledTaskDefinition('transcripts:prune', 'transcripts:prune', '50 3 * * *', 'transcripts.scheduler.group', 'transcripts.scheduler.label', 'transcripts.scheduler.help'));
     }
 }

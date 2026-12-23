@@ -42,6 +42,7 @@ use App\Modules\Platform\Data\AlertType;
 use App\Modules\Platform\Data\CredentialField;
 use App\Modules\Platform\Data\DriverDefinition;
 use App\Modules\Platform\Data\DriverFamily;
+use App\Modules\Platform\Data\MenuGroup;
 use App\Modules\Platform\Data\MenuItem;
 use App\Modules\Platform\Data\ScheduledTaskDefinition;
 use App\Modules\Platform\Data\SettingsSection;
@@ -164,14 +165,16 @@ final class PlatformServiceProvider extends ModuleServiceProvider
             icon: 'home',
             active: 'admin.dashboard',
             order: 0,
+            group: MenuGroup::Top,
         ));
         $this->app->make(AdminMenu::class)->add(new MenuItem(
             label: 'platform.menu.settings',
             route: 'admin.settings',
             icon: 'settings',
             active: 'admin.settings*',
-            order: 900,
+            order: 10,
             permissions: [Permission::UsersManage->value, Permission::RolesManage->value, Permission::SettingsManage->value, Permission::SchedulerManage->value],
+            group: MenuGroup::Bottom,
         ));
 
         if ($this->componentKitEnabled()) {
@@ -181,7 +184,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
                 route: 'admin.kit',
                 icon: 'layout-dashboard',
                 active: 'admin.kit',
-                order: 1000,
+                order: 20,
+                group: MenuGroup::Bottom,
             ));
         }
     }
