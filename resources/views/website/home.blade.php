@@ -4,7 +4,7 @@
     demo newsroom (SiteCopy::DEMO), and say so. Words: lang/{en,ro}/website.php › home.
 --}}
 @php
-    $demo = \App\Website\Content\SiteCopy::DEMO;
+    $demo = \App\Website\Content\SiteCopy::DEMO[app()->getLocale() === 'ro' ? 'ro' : 'en'];
     $h = fn (string $key) => __('website.home.'.$key);
     $features = $prefix.'/'.__('website.home.features');
 @endphp
@@ -34,10 +34,10 @@
         <figure class="nf-home-figure nf-home-hero__board">
             <div class="nf-shot" data-bs-theme="dark" aria-hidden="true">
                 <div class="nf-shot__bar"><span class="nf-shot__title">{{ $h('board.label') }}</span></div>
-                <div class="nf-board" lang="ro">
+                <div class="nf-board">
                     @foreach ($h('board.columns') as $column)
                         <div class="nf-board__column">
-                            <span class="nf-board__heading" lang="{{ app()->getLocale() }}">{{ $column }} <span class="nf-board__count">{{ count($demo['board'][$loop->index]) }}</span></span>
+                            <span class="nf-board__heading">{{ $column }} <span class="nf-board__count">{{ count($demo['board'][$loop->index]) }}</span></span>
                             @foreach ($demo['board'][$loop->index] as $card)
                                 <div @class(['nf-board__card', 'nf-board__card--filed' => $loop->parent->last])>
                                     <span class="nf-board__slug">{{ $card['slug'] }}</span>
@@ -83,7 +83,7 @@
                 <div class="nf-shot nf-editor" data-bs-theme="dark">
                     <div class="nf-shot__bar"><span class="nf-presence"><span class="nf-presence__avatar">IM</span>{{ $h('editor.ui.editing') }}</span></div>
                     <div class="nf-editor__body">
-                        <div class="nf-editor__page" lang="ro">
+                        <div class="nf-editor__page">
                             <p class="nf-editor__headline">{{ $demo['story']['headline'] }}</p>
                             <p class="nf-editor__standfirst">{{ $demo['story']['standfirst'] }}</p>
                             <span class="nf-editor__line"></span><span class="nf-editor__line"></span><span class="nf-editor__line nf-editor__line--short"></span>
@@ -120,9 +120,9 @@
                         <span class="nf-label nf-label--live">{{ $h('live.ui.live') }}</span>
                         <span class="nf-liveblog__count">{{ $h('live.ui.count') }}</span>
                     </div>
-                    <p class="nf-liveblog__headline" lang="ro">{{ $demo['live']['headline'] }}</p>
+                    <p class="nf-liveblog__headline">{{ $demo['live']['headline'] }}</p>
                     <span class="nf-liveblog__pill"><x-icon name="arrow-up" :size="16" />{{ $h('live.ui.new') }}</span>
-                    <ol class="nf-liveblog__posts" lang="ro">
+                    <ol class="nf-liveblog__posts">
                         @foreach ($demo['live']['posts'] as $post)
                             <li><time>{{ $post['time'] }}</time><span>{{ $post['text'] }}</span></li>
                         @endforeach
@@ -139,9 +139,9 @@
                 <a class="nf-home-more" href="{{ $h('revenue.href') }}">{{ $h('revenue.link') }}<x-icon name="arrow-right" :size="16" /></a>
             </div>
             <div class="nf-home-figure" aria-hidden="true">
-                <div class="nf-shot nf-join" lang="ro">
+                <div class="nf-shot nf-join">
                     <p class="nf-join__pitch">{{ $demo['paywall']['pitch'] }}</p>
-                    <span class="nf-join__plans" lang="{{ app()->getLocale() }}"><span class="is-on">{{ $h('revenue.ui.monthly') }}</span><span>{{ $h('revenue.ui.yearly') }}</span></span>
+                    <span class="nf-join__plans"><span class="is-on">{{ $h('revenue.ui.monthly') }}</span><span>{{ $h('revenue.ui.yearly') }}</span></span>
                     <span class="nf-join__button">{{ $demo['paywall']['join'] }}</span>
                     <span class="nf-join__meter">
                         <span class="nf-join__squares">@for ($i = 1; $i <= $demo['paywall']['free']; $i++)<span @class(['is-read' => $i <= $demo['paywall']['read']])></span>@endfor</span>
@@ -156,7 +156,7 @@
     <section class="nf-home-demo" aria-labelledby="demo-title">
         <div class="nf-container nf-home-demo__inner">
             <figure class="nf-home-figure nf-home-demo__figure">
-                <div class="nf-shot nf-paper" aria-hidden="true" lang="ro">
+                <div class="nf-shot nf-paper" aria-hidden="true">
                     <div class="nf-paper__banner"><span class="nf-paper__label">Demo</span>{{ $demo['front']['banner'] }}</div>
                     <div class="nf-paper__masthead">Gazeta Deltei</div>
                     <div class="nf-paper__nav">@foreach ($demo['front']['sections'] as $section)<span>{{ $section }}</span>@endforeach</div>

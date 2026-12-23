@@ -82,8 +82,11 @@ it('opens the site with its own front page, in each edition', function (): void 
         ->assertSee('href="/docs/installation"', false)
         ->assertSee(config('newsforge.website.repository'))
         ->assertSee('The planning board of Gazeta Deltei, the demo newsroom. Its stories and people are invented.')
-        ->assertSee('href="/features"', false);
+        ->assertSee('href="/features"', false)
+        // The drawings speak the edition's language.
+        ->assertSee('The Danube rose by 40 cm overnight')->assertSee('Become a member')->assertDontSee('Apele Dunării');
     $this->get('/ro')->assertOk()
+        ->assertSee('Apele Dunării au crescut cu 40 cm într-o noapte')->assertDontSee('The Danube rose')
         ->assertSeeInOrder(['Planifici', 'Editezi', 'Publici', 'Câștigi'])
         ->assertSee('href="/ro/instalare"', false);
 });

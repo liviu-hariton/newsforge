@@ -23,43 +23,80 @@ final class SiteCopy
 
     /**
      * What the front page's drawings of the admin show: Gazeta Deltei, the invented demo newsroom
-     * (docs/installation.md › The demo newsroom). Romanian in both editions, as the newsroom writes.
+     * (docs/installation.md › The demo newsroom), in each edition's language.
      *
-     * @var array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}, front: array{banner: string, sections: list<string>, lead: string, more: list<string>}}
+     * @var array{en: array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}, front: array{banner: string, sections: list<string>, lead: string, more: list<string>}}, ro: array{board: list<list<array{slug: string, who: string, time: string}>>, story: array{headline: string, standfirst: string, embargo: string}, live: array{headline: string, posts: list<array{time: string, text: string}>}, paywall: array{pitch: string, join: string, meter: string, read: int, free: int}, front: array{banner: string, sections: list<string>, lead: string, more: list<string>}}}
      */
     public const array DEMO = [
-        'board' => [
-            [['slug' => 'Pescuitul la Sfiștofca după prohibiție', 'who' => '', 'time' => ''], ['slug' => 'Școala din Crișan, la un an după renovare', 'who' => '', 'time' => '']],
-            [['slug' => 'Ședința Consiliului Județean', 'who' => 'AP', 'time' => '13:00'], ['slug' => 'Galerie: pelicanii s-au întors', 'who' => 'RV', 'time' => '16:00']],
-            [['slug' => 'Apele Dunării au crescut cu 40 cm', 'who' => 'IM', 'time' => '11:30'], ['slug' => 'Prețul pâinii în Sulina', 'who' => 'DS', 'time' => '15:00']],
-            [['slug' => 'Bacul Tulcea–Galați, program nou', 'who' => 'AP', 'time' => '09:40']],
-        ],
-        'story' => [
-            'headline' => 'Apele Dunării au crescut cu 40 cm într-o noapte',
-            'standfirst' => 'Pompierii au început evacuarea preventivă la Mila 23 și Crișan.',
-            'embargo' => '06:00',
-        ],
-        'live' => [
-            'headline' => 'Inundații în Delta Dunării',
-            'posts' => [
-                ['time' => '14:32', 'text' => 'Drumul spre Mila 23 este închis; bacul pleacă la ora 16.'],
-                ['time' => '14:18', 'text' => 'Primarul a anunțat deschiderea a două centre de cazare.'],
-                ['time' => '13:51', 'text' => 'Cota apei la Tulcea: 4,12 m, cu 18 cm peste pragul de atenție.'],
+        'en' => [
+            'board' => [
+                [['slug' => 'Fishing at Sfiștofca after the ban', 'who' => '', 'time' => ''], ['slug' => 'Crișan school, a year after the repairs', 'who' => '', 'time' => '']],
+                [['slug' => 'County council meeting', 'who' => 'AP', 'time' => '13:00'], ['slug' => 'Gallery: the pelicans are back', 'who' => 'RV', 'time' => '16:00']],
+                [['slug' => 'The Danube rose by 40 cm', 'who' => 'IM', 'time' => '11:30'], ['slug' => 'The price of bread in Sulina', 'who' => 'DS', 'time' => '15:00']],
+                [['slug' => 'Tulcea–Galați ferry, new timetable', 'who' => 'AP', 'time' => '09:40']],
+            ],
+            'story' => [
+                'headline' => 'The Danube rose by 40 cm overnight',
+                'standfirst' => 'Firefighters have begun moving people out of Mila 23 and Crișan as a precaution.',
+                'embargo' => '06:00',
+            ],
+            'live' => [
+                'headline' => 'Floods in the Danube Delta',
+                'posts' => [
+                    ['time' => '14:32', 'text' => 'The road to Mila 23 is closed; the ferry leaves at 16:00.'],
+                    ['time' => '14:18', 'text' => 'The mayor says two shelters are opening.'],
+                    ['time' => '13:51', 'text' => 'Water level at Tulcea: 4.12 m, 18 cm above the alert level.'],
+                ],
+            ],
+            'paywall' => [
+                'pitch' => 'Our members make this investigation possible.',
+                'join' => 'Become a member',
+                'meter' => 'You have read 3 of 5 free stories this month.',
+                'read' => 3,
+                'free' => 5,
+            ],
+            // The demo's own front page, as demo.newsforge.eu shows it (App\Support\Demo\GazetaDeltei).
+            'front' => [
+                'banner' => 'Gazeta Deltei is an invented newsroom.',
+                'sections' => ['The Delta', 'Local', 'Environment', 'Economy', 'Politics', 'Sport'],
+                'lead' => 'The Danube rose by 40 centimetres overnight on the Sulina branch',
+                'more' => ['In Mila 23, people raise their houses by a metre every decade', 'Firefighters move 60 families out of Crișan as a precaution'],
             ],
         ],
-        'paywall' => [
-            'pitch' => 'Această anchetă există datorită membrilor noștri.',
-            'join' => 'Devino membru',
-            'meter' => 'Ai citit 3 din 5 articole gratuite luna aceasta.',
-            'read' => 3,
-            'free' => 5,
-        ],
-        // The demo's own front page, as demo.newsforge.eu shows it (App\Support\Demo\GazetaDeltei).
-        'front' => [
-            'banner' => 'Gazeta Deltei este o redacție inventată.',
-            'sections' => ['Delta', 'Local', 'Mediu', 'Economie', 'Politică', 'Sport'],
-            'lead' => 'Apele Dunării au crescut cu 40 de centimetri într‑o noapte pe brațul Sulina', // a non-breaking hyphen keeps „într‑o” whole
-            'more' => ['La Mila 23, oamenii își mută casele cu un metru mai sus în fiecare deceniu', 'Pompierii au evacuat preventiv 60 de familii din Crișan'],
+        'ro' => [
+            'board' => [
+                [['slug' => 'Pescuitul la Sfiștofca după prohibiție', 'who' => '', 'time' => ''], ['slug' => 'Școala din Crișan, la un an după renovare', 'who' => '', 'time' => '']],
+                [['slug' => 'Ședința Consiliului Județean', 'who' => 'AP', 'time' => '13:00'], ['slug' => 'Galerie: pelicanii s-au întors', 'who' => 'RV', 'time' => '16:00']],
+                [['slug' => 'Apele Dunării au crescut cu 40 cm', 'who' => 'IM', 'time' => '11:30'], ['slug' => 'Prețul pâinii în Sulina', 'who' => 'DS', 'time' => '15:00']],
+                [['slug' => 'Bacul Tulcea–Galați, program nou', 'who' => 'AP', 'time' => '09:40']],
+            ],
+            'story' => [
+                'headline' => 'Apele Dunării au crescut cu 40 cm într-o noapte',
+                'standfirst' => 'Pompierii au început evacuarea preventivă la Mila 23 și Crișan.',
+                'embargo' => '06:00',
+            ],
+            'live' => [
+                'headline' => 'Inundații în Delta Dunării',
+                'posts' => [
+                    ['time' => '14:32', 'text' => 'Drumul spre Mila 23 este închis; bacul pleacă la ora 16.'],
+                    ['time' => '14:18', 'text' => 'Primarul a anunțat deschiderea a două centre de cazare.'],
+                    ['time' => '13:51', 'text' => 'Cota apei la Tulcea: 4,12 m, cu 18 cm peste pragul de atenție.'],
+                ],
+            ],
+            'paywall' => [
+                'pitch' => 'Această anchetă există datorită membrilor noștri.',
+                'join' => 'Devino membru',
+                'meter' => 'Ai citit 3 din 5 articole gratuite luna aceasta.',
+                'read' => 3,
+                'free' => 5,
+            ],
+            // The demo's own front page, as demo.newsforge.eu/ro shows it.
+            'front' => [
+                'banner' => 'Gazeta Deltei este o redacție inventată.',
+                'sections' => ['Delta', 'Local', 'Mediu', 'Economie', 'Politică', 'Sport'],
+                'lead' => 'Apele Dunării au crescut cu 40 de centimetri într‑o noapte pe brațul Sulina', // a non-breaking hyphen keeps „într‑o” whole
+                'more' => ['La Mila 23, oamenii își mută casele cu un metru mai sus în fiecare deceniu', 'Pompierii au evacuat preventiv 60 de familii din Crișan'],
+            ],
         ],
     ];
 
