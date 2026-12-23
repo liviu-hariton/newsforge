@@ -96,7 +96,7 @@ return [
             'text' => 'Gazeta Deltei is an invented newspaper from the Danube Delta, running the latest Newsforge with its features switched on. Read it, or open its newsroom as the owner and change whatever you like: it is all built again every night at 03:00.',
             'paper' => [
                 'title' => 'The newspaper',
-                'text' => 'Fronts, stories, live coverage, the paywall, listings and comments, in Romanian and English. Sign in as the reader to save, follow and comment.',
+                'text' => 'Fronts, stories, live coverage, the paywall, listings and comments, in English and Romanian. Sign in as the reader to save, follow and comment.',
                 'link' => 'Open Gazeta Deltei',
             ],
             'newsroom' => [

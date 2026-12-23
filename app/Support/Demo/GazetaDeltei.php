@@ -43,7 +43,7 @@ use Illuminate\Support\Str;
  */
 final readonly class GazetaDeltei
 {
-    private const string CREDIT = 'Ilustrație: Gazeta Deltei (demo)';
+    private const array CREDIT = ['ro' => 'Ilustrație: Gazeta Deltei (demo)', 'en' => 'Illustration: Gazeta Deltei (demo)'];
 
     /** @var array<string, array{ro: string, en: string}> */
     private const array SECTIONS = [
@@ -71,12 +71,12 @@ final readonly class GazetaDeltei
 
     /** @var array<string, array{name: string, ro: string, en: string, bio: string}> */
     private const array PEOPLE = [
-        'ana' => ['name' => 'Ana Lungu', 'ro' => 'Redactor-șef', 'en' => 'Editor-in-chief', 'bio' => 'Conduce redacția din 2021. Înainte a fost reporter de investigații zece ani.'],
-        'ioana' => ['name' => 'Ioana Marin', 'ro' => 'Reporter, Delta', 'en' => 'Delta reporter', 'bio' => 'Scrie despre satele din Delta și despre oamenii care trăiesc din apă.'],
-        'radu' => ['name' => 'Radu Pavel', 'ro' => 'Reporter și fotoreporter', 'en' => 'Reporter and photographer', 'bio' => 'Acoperă orașul, transportul și situațiile de urgență.'],
-        'mihai' => ['name' => 'Mihai Dobre', 'ro' => 'Reporter, economie', 'en' => 'Economy reporter', 'bio' => 'Urmărește bugetele publice, agricultura și pescuitul.'],
-        'elena' => ['name' => 'Elena Stoica', 'ro' => 'Editorialist și critic', 'en' => 'Columnist and critic', 'bio' => 'Scrie despre cultură și despre ce rămâne nespus în dezbaterile publice.'],
-        'victor' => ['name' => 'Victor Neagu', 'ro' => 'Reporter, sport', 'en' => 'Sports reporter', 'bio' => 'Urmărește fotbalul local și canotajul.'],
+        'ana' => ['name' => 'Ana Lungu', 'ro' => 'Redactor-șef', 'en' => 'Editor-in-chief', 'bio' => 'Conduce redacția din 2021. Înainte a fost reporter de investigații zece ani.', 'bio_en' => 'Has led the newsroom since 2021. Before that, an investigative reporter for ten years.'],
+        'ioana' => ['name' => 'Ioana Marin', 'ro' => 'Reporter, Delta', 'en' => 'Delta reporter', 'bio' => 'Scrie despre satele din Delta și despre oamenii care trăiesc din apă.', 'bio_en' => 'Writes about the Delta villages and the people who live from the water.'],
+        'radu' => ['name' => 'Radu Pavel', 'ro' => 'Reporter și fotoreporter', 'en' => 'Reporter and photographer', 'bio' => 'Acoperă orașul, transportul și situațiile de urgență.', 'bio_en' => 'Covers the town, transport and emergencies.'],
+        'mihai' => ['name' => 'Mihai Dobre', 'ro' => 'Reporter, economie', 'en' => 'Economy reporter', 'bio' => 'Urmărește bugetele publice, agricultura și pescuitul.', 'bio_en' => 'Follows public budgets, farming and fishing.'],
+        'elena' => ['name' => 'Elena Stoica', 'ro' => 'Editorialist și critic', 'en' => 'Columnist and critic', 'bio' => 'Scrie despre cultură și despre ce rămâne nespus în dezbaterile publice.', 'bio_en' => 'Writes about culture and about what goes unsaid in public debate.'],
+        'victor' => ['name' => 'Victor Neagu', 'ro' => 'Reporter, sport', 'en' => 'Sports reporter', 'bio' => 'Urmărește fotbalul local și canotajul.', 'bio_en' => 'Follows local football and rowing.'],
     ];
 
     public function __construct(
@@ -94,12 +94,13 @@ final readonly class GazetaDeltei
         private GazetaDelteiListings $listings,
         private GazetaDelteiPlanning $planning,
         private SlugRegistry $slugs,
+        private EditionSettings $settings,
     ) {}
 
     /** @return array{articles: int, pages: int, authors: int, listings: int, planning: int} what was built */
     public function build(?int $userId = null): array
     {
-        $this->identity();
+        $main = $this->identity();
 
         $sections = [];
 
@@ -125,12 +126,12 @@ final readonly class GazetaDeltei
         $seed = 0;
 
         foreach (self::PEOPLE as $key => $person) {
-            $photo = $this->image(SampleImages::portrait($seed++), 'portret-'.$key.'.jpg', $person['name'], null);
+            $photo = $this->image(SampleImages::portrait($seed++), 'portret-'.$key.'.jpg', ['ro' => $person['name'], 'en' => $person['name']], null);
             $people[$key] = $this->authors->handle(new Author, [
                 'name' => $person['name'],
                 'photo_media_id' => $photo->id,
                 'job_title' => ['ro' => $person['ro'], 'en' => $person['en']],
-                'bio' => ['ro' => $person['bio']],
+                'bio' => ['ro' => $person['bio'], 'en' => $person['bio_en']],
                 'email' => explode(' ', mb_strtolower($person['name']))[0].'@gazeta-deltei.test',
             ])->id;
         }
@@ -140,7 +141,7 @@ final readonly class GazetaDeltei
 
         foreach (GazetaDelteiStories::all() as $story) {
             $translation = GazetaDelteiStories::english()[$story['key']] ?? null;
-            $media = $this->image(SampleImages::scene($story['scene'], $story['seed']), $story['key'].'.jpg', $story['alt'], ['ro' => $story['caption'], 'en' => $translation['caption'] ?? null]);
+            $media = $this->image(SampleImages::scene($story['scene'], $story['seed']), $story['key'].'.jpg', ['ro' => $story['alt'], 'en' => $translation['alt'] ?? null], ['ro' => $story['caption'], 'en' => $translation['caption'] ?? null]);
             $article = $this->save->handle(new Article, [
                 'headline' => $story['headline'],
                 'standfirst' => $story['standfirst'],
@@ -171,8 +172,8 @@ final readonly class GazetaDeltei
                     'genre_data' => $story['genre_data'] ?? [],
                     'category_id' => $sections[$story['section']],
                     'lead_media_id' => $media->id,
-                    'tags' => [],
-                    'topic_ids' => [],
+                    'tags' => $translation['tags'],
+                    'topic_ids' => array_map(static fn (string $topic): int => $topics[$topic], $story['topics'] ?? []),
                     'author_ids' => array_map(static fn (string $person): int => $people[$person], $story['authors']),
                     'is_premium' => $story['premium'] ?? false,
                     'locale' => 'en',
@@ -202,11 +203,11 @@ final readonly class GazetaDeltei
         }
 
         $pages = $this->trustPages($userId);
-        $this->disclosure();
+        $this->disclosure($main);
         $listings = $this->listings->build($userId);
         // The planning board needs someone to pitch and move stories: only with an owner account.
         $owner = $userId !== null ? User::query()->find($userId) : null;
-        $planning = $owner instanceof User ? $this->planning->build($owner, $sections, $people, $stories['ape-sulina']) : 0;
+        $planning = $owner instanceof User ? $this->planning->build($owner, $sections, $people, $main, ($main === 'en' ? $english : $stories)['ape-sulina']) : 0;
         $this->search->handle();
 
         return ['articles' => Article::query()->count(), 'pages' => $pages, 'authors' => count($people), 'listings' => $listings, 'planning' => $planning];
@@ -239,7 +240,13 @@ final readonly class GazetaDeltei
         return ['type' => 'doc', 'content' => $content];
     }
 
-    private function identity(): void
+    /**
+     * Both editions, under the main one the install chose (APP_LOCALE after a
+     * reset): what exists once, like the planning board, is in that language.
+     *
+     * @return 'ro'|'en'
+     */
+    private function identity(): string
     {
         $newsroom = resolve(NewsroomSettings::class);
         $newsroom->name = 'Gazeta Deltei';
@@ -254,10 +261,13 @@ final readonly class GazetaDeltei
         $newsroom->founding_year = 2019;
         $newsroom->save();
 
-        $editions = resolve(EditionSettings::class);
-        $editions->default_locale = 'ro';
-        $editions->locales = ['ro', 'en'];
+        $editions = $this->settings;
+        $main = $editions->default_locale === 'en' ? 'en' : 'ro';
+        $editions->default_locale = $main;
+        $editions->locales = $main === 'en' ? ['en', 'ro'] : ['ro', 'en'];
         $editions->save();
+
+        return $main;
     }
 
     private function trustPages(?int $userId): int
@@ -286,32 +296,39 @@ final readonly class GazetaDeltei
         return count($pages);
     }
 
-    private function disclosure(): void
+    /** @param 'ro'|'en' $main */
+    private function disclosure(string $main): void
     {
+        $say = static fn (string $ro, string $en): string => $main === 'en' ? $en : $ro;
         $this->ownership->handle([
-            ['kind' => 'direct', 'name' => 'Ana Lungu', 'entity' => 'person', 'country' => 'RO', 'share' => '51', 'note' => 'redactor-șef'],
-            ['kind' => 'direct', 'name' => 'Asociația Prietenii Presei Locale (demo)', 'entity' => 'other', 'country' => 'RO', 'share' => '49'],
-            ['kind' => 'beneficial', 'name' => 'Ana Lungu', 'entity' => 'person', 'country' => 'RO', 'note' => 'deține 51% din părțile sociale'],
+            ['kind' => 'direct', 'name' => 'Ana Lungu', 'entity' => 'person', 'country' => 'RO', 'share' => '51', 'note' => $say('redactor-șef', 'editor-in-chief')],
+            ['kind' => 'direct', 'name' => $say('Asociația Prietenii Presei Locale (demo)', 'Friends of the Local Press Association (demo)'), 'entity' => 'other', 'country' => 'RO', 'share' => '49'],
+            ['kind' => 'beneficial', 'name' => 'Ana Lungu', 'entity' => 'person', 'country' => 'RO', 'note' => $say('deține 51% din părțile sociale', 'holds 51% of the shares')],
         ], [
-            ['year' => (string) ((int) date('Y') - 1), 'source' => 'state_advertising', 'payer' => 'O autoritate locală (exemplu)', 'amount' => '8400', 'currency' => 'RON'],
+            ['year' => (string) ((int) date('Y') - 1), 'source' => 'state_advertising', 'payer' => $say('O autoritate locală (exemplu)', 'A local authority (example)'), 'amount' => '8400', 'currency' => 'RON'],
             ['year' => (string) ((int) date('Y') - 1), 'source' => 'third_country_advertising', 'payer' => null, 'amount' => '0', 'currency' => 'RON'],
             ['year' => (string) ((int) date('Y') - 2), 'source' => 'state_advertising', 'payer' => null, 'amount' => '0', 'currency' => 'RON'],
             ['year' => (string) ((int) date('Y') - 2), 'source' => 'third_country_advertising', 'payer' => null, 'amount' => '0', 'currency' => 'RON'],
         ], ['registration_number' => 'J36/0000/2019 (demo)', 'tax_id' => null, 'registry_url' => null, 'reviewed_on' => CarbonImmutable::now()->subDays(10)->toDateString()]);
     }
 
-    /** @param array{ro: string, en: string|null}|null $caption */
-    private function image(string $bytes, string $name, string $alt, ?array $caption): MediaItem
+    /**
+     * @param  array{ro: string, en: string|null}  $alt
+     * @param  array{ro: string, en: string|null}|null  $caption
+     */
+    private function image(string $bytes, string $name, array $alt, ?array $caption): MediaItem
     {
         $path = sys_get_temp_dir().'/nf-demo-'.bin2hex(random_bytes(8)).'.jpg';
         file_put_contents($path, $bytes);
         $media = $this->upload->handle(new UploadedFile($path, $name, 'image/jpeg', null, true));
-        $media->credit = self::CREDIT;
-        $media->setTranslation('alt', 'ro', $alt);
+        // One credit for every edition: the main one's.
+        $media->credit = self::CREDIT[$this->settings->default_locale === 'en' ? 'en' : 'ro'];
 
-        foreach ($caption ?? [] as $locale => $text) {
-            if (is_string($text)) {
-                $media->setTranslation('caption', $locale, $text);
+        foreach (['alt' => $alt, 'caption' => $caption ?? []] as $field => $texts) {
+            foreach ($texts as $locale => $text) {
+                if (is_string($text)) {
+                    $media->setTranslation($field, $locale, $text);
+                }
             }
         }
 

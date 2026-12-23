@@ -51,6 +51,48 @@ final readonly class GazetaDelteiListings
         ['type' => 'job', 'name' => ['ro' => 'Promovat', 'en' => 'Promoted'], 'price' => 19900, 'days' => 45, 'photos' => 1, 'featured_days' => 14, 'position' => 1],
     ];
 
+    /** The same listings in the English edition: the words, over each row's own dates and prices. */
+    private const array ENGLISH = [
+        'event' => [
+            ['title' => 'Charity concert for the families of Crișan', 'venue' => 'Tulcea House of Culture', 'organiser' => 'Delta Unită Association',
+                'body' => "Bands from Tulcea and Sulina play for the families who lost their homes to this spring’s high water.\n\nEntry is free, with a collection at the door. The association passes the money to the 14 families in Crișan and publishes what was spent."],
+            ['title' => 'Fish and local produce market', 'venue' => 'The Danube promenade', 'organiser' => 'Tulcea Town Hall',
+                'body' => "Fishermen and growers from the Delta sell directly: fresh and smoked fish, honey, cheese and jams.\n\nThe market is held every week, except on days with a weather warning."],
+            ['title' => 'Birdwatching trip to Lake Fortuna', 'venue' => 'Maliuc landing stage', 'organiser' => 'Delta Ornithology Club',
+                'body' => "A morning by boat along the channels to Lake Fortuna, with a guide from the club. Places for 12 people; binoculars can be borrowed.\n\nDress in layers: mornings on the water are cold even in the warm season."],
+            ['title' => 'Public meeting: the flood defence plan', 'venue' => 'The village hall', 'organiser' => 'Crișan Local Council',
+                'body' => 'The town hall presents its plan for the dykes in the area and answers questions. Residents can hand in written proposals until the meeting.'],
+            ['title' => 'An evening of Lipovan music', 'venue' => 'The Old Believers’ church, in the yard', 'organiser' => 'The Lipovan Russian Community of Jurilovca',
+                'body' => 'The community choir sings traditional songs, followed by a meal of fishermen’s dishes. The ticket includes the meal.'],
+            ['title' => 'Online workshop: how to claim compensation after a flood',
+                'body' => 'A lawyer explains the steps for insurance and for state aid, which papers to keep, and the deadlines. Ask your questions in the chat.'],
+        ],
+        'classified' => [
+            ['title' => 'House with a pontoon, Murighiol, 80 m²',
+                'body' => "Brick house, renovated in 2022, with three rooms, a kitchen and a bathroom. Its own pontoon on the channel, and a 600 m² yard.\n\nPapers in order, entered in the land register. Viewings at weekends."],
+            ['title' => 'Fishing boat, 4.5 m, with a 25 HP engine',
+                'body' => "Fibreglass boat with a four-stroke engine serviced this year. Sold with a trailer and two oars.\n\nCan be seen on the water, in Sulina."],
+            ['title' => 'Firewood, dry acacia',
+                'body' => 'Acacia, cut and split, dried for a year. The price is for one stacked cubic metre; free delivery in Tulcea from three metres.'],
+            ['title' => 'Two-room flat to rent, near the promenade',
+                'body' => "Third floor of four, furnished, with its own boiler. Contract for at least a year, one month’s deposit.\n\nNo pets."],
+            ['title' => 'Free to collect: kitchen units',
+                'body' => 'Kitchen units in good condition, to be collected from my home by the end of the month.'],
+            ['title' => 'Wanted: boat trailer',
+                'body' => 'Looking for a registered trailer for a 5 m boat. I can pay up to the amount above, depending on condition.'],
+        ],
+        'job' => [
+            ['title' => 'Production line operator (80 positions)', 'employer' => 'Babadag Cannery',
+                'body' => "The cannery is hiring for the autumn season and for permanent posts. No experience needed; training is given at the start.\n\nWe offer transport from Tulcea and the villages around, a hot meal and production bonuses."],
+            ['title' => 'Boat tour guide, 2027 season', 'employer' => 'Lotca Guesthouse',
+                'body' => "We are looking for two guides for our boat tours, from April to October. A boat licence is required; English is an advantage.\n\nAccommodation is provided at the guesthouse."],
+            ['title' => 'Nurse, village clinic', 'employer' => 'Crișan Town Hall',
+                'body' => 'A competition for one post of general nurse. Applications are handed in at the town hall registry; the full conditions are in the official notice.'],
+            ['title' => 'Cook for a fish restaurant', 'employer' => 'Cherhana Restaurant',
+                'body' => 'A fish restaurant is looking for a weekend cook. Working days are Friday to Sunday.'],
+        ],
+    ];
+
     public function __construct(private Publication $publication, private Photos $photos) {}
 
     /** @return int how many listings were built */
@@ -71,17 +113,23 @@ final readonly class GazetaDelteiListings
         }
 
         $today = CarbonImmutable::now(config()->string('app.timezone'))->startOfDay();
-        $rows = [
-            ...array_map(static fn (array $row): array => ['event', $row], $this->events($today)),
-            ...array_map(static fn (array $row): array => ['classified', $row], $this->classifieds()),
-            ...array_map(static fn (array $row): array => ['job', $row], $this->jobs($today)),
-        ];
+        $seed = 0;
+        $built = 0;
 
-        foreach ($rows as $seed => [$type, $row]) {
-            $this->make($type, $categories[$type] ?? [], $row, $userId, $seed);
+        foreach (['event' => $this->events($today), 'classified' => $this->classifieds(), 'job' => $this->jobs($today)] as $type => $rows) {
+            foreach ($rows as $index => $row) {
+                $english = [...$row, ...self::ENGLISH[$type][$index], 'locale' => 'en', 'contact_name' => 'Gazeta Deltei newsroom'];
+
+                foreach ([$row, $english] as $listing) {
+                    $this->make($type, $categories[$type], $listing, $userId, $seed);
+                    $built++;
+                }
+
+                $seed++;
+            }
         }
 
-        return count($rows);
+        return $built;
     }
 
     /**

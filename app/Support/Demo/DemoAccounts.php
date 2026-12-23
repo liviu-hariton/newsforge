@@ -7,6 +7,7 @@ namespace App\Support\Demo;
 use App\Enums\SystemRole;
 use App\Models\User;
 use App\Modules\Audience\Models\Reader;
+use App\Modules\Platform\Settings\EditionSettings;
 use Illuminate\Contracts\Config\Repository as Config;
 
 /**
@@ -17,7 +18,7 @@ use Illuminate\Contracts\Config\Repository as Config;
  */
 final readonly class DemoAccounts
 {
-    public function __construct(private Config $config) {}
+    public function __construct(private Config $config, private EditionSettings $editions) {}
 
     public function enabled(): bool
     {
@@ -31,12 +32,14 @@ final readonly class DemoAccounts
      */
     public function ensure(): array
     {
+        // They speak the demo's main language.
+        $main = $this->editions->default_locale;
         $owner = User::query()->firstOrNew(['email' => $this->email('owner')]);
-        $owner->forceFill(['name' => __('demo.accounts.owner_name', [], 'ro'), 'password' => $this->password('owner'), 'email_verified_at' => now()])->save();
+        $owner->forceFill(['name' => __('demo.accounts.owner_name', [], $main), 'password' => $this->password('owner'), 'email_verified_at' => now()])->save();
         $owner->syncRoles([SystemRole::Owner->value]);
 
         $reader = Reader::query()->firstOrNew(['email' => $this->email('reader')]);
-        $reader->forceFill(['name' => __('demo.accounts.reader_name', [], 'ro'), 'password' => $this->password('reader'), 'locale' => 'ro', 'email_verified_at' => now(), 'banned_at' => null])->save();
+        $reader->forceFill(['name' => __('demo.accounts.reader_name', [], $main), 'password' => $this->password('reader'), 'locale' => $main, 'email_verified_at' => now(), 'banned_at' => null])->save();
 
         return ['owner' => $owner->id, 'reader' => $reader->id];
     }

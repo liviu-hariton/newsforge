@@ -239,7 +239,7 @@ final class GazetaDelteiStories
     /**
      * English versions of every story, for the second edition.
      *
-     * @return array<string, array{headline: string, standfirst: string, caption: string, body: list<string>}>
+     * @return array<string, array{headline: string, standfirst: string, caption: string, alt: string, tags: list<string>, body: list<string>}>
      */
     public static function english(): array
     {
@@ -248,6 +248,8 @@ final class GazetaDelteiStories
                 'headline' => 'In Mila 23, people raise their houses by a metre every decade',
                 'standfirst' => 'The fishing village has lived with water at the door for a century. We spent a week with the families who will not leave.',
                 'caption' => 'Gheorghe Ivanov, 71, on the pontoon he has raised three times.',
+                'alt' => 'A wooden house on stilts at the water’s edge, among reeds',
+                'tags' => ['Mila 23', 'Danube Delta', 'Climate change'],
                 'body' => [
                     'p:In the morning, the water in Mila 23 is so still that the houses seem to stand on a mirror. Gheorghe Ivanov drinks his coffee on the pontoon and counts the planks he will replace before winter.',
                     'p:Over the past fifty years the average water level here has risen steadily, and families have adapted as they could: new stilts, higher thresholds, gardens moved onto pontoons.',
@@ -262,6 +264,8 @@ final class GazetaDelteiStories
                 'headline' => 'The Danube rose by 40 centimetres overnight on the Sulina branch',
                 'standfirst' => 'Hydrologists expect the river to keep rising until the weekend. The authorities have raised a yellow warning.',
                 'caption' => 'The quay in Sulina on Thursday morning, with the water level with the pontoons.',
+                'alt' => 'Ships moored at a quay, with the water very close to its edge',
+                'tags' => ['Sulina', 'Floods', 'Danube Delta'],
                 'body' => [
                     'p:The Danube at Sulina rose by 40 centimetres between Wednesday night and Thursday morning, according to the gauge in the port. It is the fastest rise this spring.',
                     'p:Hydrologists say the flow will keep increasing until Sunday after heavy rain upstream. The alert level could be passed at the weekend.',
@@ -274,6 +278,8 @@ final class GazetaDelteiStories
                 'headline' => 'Firefighters move 60 families out of Crișan as a precaution',
                 'standfirst' => 'People were taken to the village school and to relatives. Nobody was hurt.',
                 'caption' => 'Fire service boats on the main canal in Crișan.',
+                'alt' => 'Tall reeds on the bank of a channel, with a house in the distance',
+                'tags' => ['Crișan', 'Floods'],
                 'body' => [
                     'p:Sixty families in Crișan left their homes on Thursday afternoon on the advice of the fire service, after the water covered the road between the village and the landing stage.',
                     'p:Most are staying with relatives in neighbouring villages. For the rest, the town hall has set up the school sports hall with beds, water and hot meals.',
@@ -285,6 +291,8 @@ final class GazetaDelteiStories
                 'headline' => 'Alert level, flood level, danger level: what each one means',
                 'standfirst' => 'Three thresholds, three warning colours. What hydrologists watch, and what you should do at each.',
                 'caption' => 'The water gauge in Tulcea harbour.',
+                'alt' => 'A port with cranes and ships under a clear sky',
+                'tags' => ['Floods', 'Guide'],
                 'body' => [
                     'p:Hydrologists measure the water level at fixed gauges along the river. Each gauge has three thresholds, set from the history of floods in the area.',
                     'h:Alert level',
@@ -300,6 +308,8 @@ final class GazetaDelteiStories
                 'headline' => 'The council approves the 2027 budget: roads take a third of the money',
                 'standfirst' => 'The plan passed by 15 votes to 6 after a four-hour meeting.',
                 'caption' => 'Tuesday evening’s council meeting.',
+                'alt' => 'Councillors at a long table, in front of a screen',
+                'tags' => ['Budget', 'Local council'],
                 'body' => [
                     'p:Local councillors approved the town’s 2027 budget on Tuesday evening, after a four-hour meeting in which the opposition asked, without success, for more money for the hospital.',
                     'p:Of the 410 million lei, almost a third goes to road repairs and two new bridges over the canal. Education gets 18% and health 7%.',
@@ -311,6 +321,8 @@ final class GazetaDelteiStories
                 'headline' => 'The revised budget: where the money goes, and who loses',
                 'standfirst' => 'We compared January’s budget with the revised one, line by line. Three programmes lost almost everything.',
                 'caption' => 'The budget papers at the town hall’s registry.',
+                'alt' => 'A meeting room with people around a table',
+                'tags' => ['Budget', 'Public money'],
                 'body' => [
                     'p:Last month’s budget revision moved 38 million lei between headings. At first sight the total hardly changed. The difference is in the detail.',
                     'p:Under the freedom of information law, we asked the town hall for its spending in the first nine months and compared it with both versions of the budget.',
@@ -325,6 +337,8 @@ final class GazetaDelteiStories
                 'headline' => 'Delta fishermen ask for a shorter fishing ban',
                 'standfirst' => 'Their associations say 60 days without fishing leaves them without income. Biologists warn that fish stocks are falling.',
                 'caption' => 'Fishing boats pulled up on the shore in Jurilovca.',
+                'alt' => 'Colourful boats at a quay',
+                'tags' => ['Fishing', 'Danube Delta'],
                 'body' => [
                     'p:Three fishermen’s associations have asked the ministry to cut the spring fishing ban from 60 to 45 days, citing their losses over the past two years.',
                     'p:In the same week, a report by the biologists who monitor the Delta found that pike and carp populations have fallen by almost a fifth in ten years.',
@@ -336,6 +350,8 @@ final class GazetaDelteiStories
                 'headline' => 'The port welcomes the season’s first cruise ship',
                 'standfirst' => 'More than 180 tourists came ashore on the promenade. The town hall hopes for 40 calls by October.',
                 'caption' => 'The cruise ship moored at the promenade on Monday morning.',
+                'alt' => 'A white ship moored beside other vessels in a port',
+                'tags' => ['Tourism', 'Port'],
                 'body' => [
                     'p:The season’s first cruise ship moored at the Tulcea promenade on Monday morning, with 186 tourists from Germany, Austria and the Netherlands.',
                     'p:Most chose day trips into the Delta by boat; the rest visited the town and the ethnography museum.',
@@ -346,6 +362,8 @@ final class GazetaDelteiStories
                 'headline' => '“I learned to read the water from my grandfather”',
                 'standfirst' => 'Vasile Popa is 82 and has fished all his life. He says the Delta has changed more in the past ten years than in the sixty before.',
                 'caption' => 'Vasile Popa on the bench in front of his house.',
+                'alt' => 'A house on stilts at the water’s edge, under a warm sky',
+                'tags' => ['Danube Delta', 'People'],
                 'body' => [
                     'h:How did you become a fisherman?',
                     'p:I did not become one, I was born one. My grandfather took me out in the boat when I was five. He would not let me touch the oars; he made me watch the water. He said the water tells you everything, if you know how to listen.',
@@ -360,6 +378,8 @@ final class GazetaDelteiStories
                 'headline' => 'Delta Tulcea win the derby 2-1 with a goal in stoppage time',
                 'standfirst' => 'The winner came in the 93rd minute. The team move up to third in the table.',
                 'caption' => 'The players celebrate the stoppage-time goal.',
+                'alt' => 'A full stadium with a striped pitch and colourful stands',
+                'tags' => ['Football', 'Liga III'],
                 'body' => [
                     'p:More than four thousand spectators watched one of the best games of the season on Saturday evening, which ended in a 2-1 win for the home side.',
                     'p:The visitors went ahead from a penalty in the 31st minute. The home side equalised with a header after the break, and the winner came from a set piece in the 93rd minute.',
@@ -370,6 +390,8 @@ final class GazetaDelteiStories
                 'headline' => 'Sulina film festival announces its programme: 42 films in five days',
                 'standfirst' => 'Open-air screenings on the promenade stay free. Tickets for the cinema go on sale on Monday.',
                 'caption' => 'The Sulina promenade, where the screen is being put up.',
+                'alt' => 'Colourful houses with red roofs on a street by the water',
+                'tags' => ['Film', 'Sulina', 'Festival'],
                 'body' => [
                     'p:The sixth Sulina film festival runs from 20 to 24 August, with 42 films, 15 of them documentaries about communities that live on the water.',
                     'p:The evening screenings on the promenade screen are free. Tickets for the cinema screenings cost 20 lei.',
@@ -380,6 +402,8 @@ final class GazetaDelteiStories
                 'headline' => 'A poor wheat harvest in the north of the county after the summer drought',
                 'standfirst' => 'Farmers report yields 30% below average. Some are asking for compensation.',
                 'caption' => 'A harvested wheat field near Babadag.',
+                'alt' => 'Yellow and green fields under a clear sky',
+                'tags' => ['Farming', 'Drought'],
                 'body' => [
                     'p:The wheat harvest in the north of the county has ended with an average of 3.2 tonnes a hectare, almost a third below the average of the past five years.',
                     'p:Farmers blame the drought in June and July, when it hardly rained for six weeks.',
@@ -390,6 +414,8 @@ final class GazetaDelteiStories
                 'headline' => '“The House on the Water”, a novel about villages slowly going under',
                 'standfirst' => 'A short novel, written with a fisherman’s patience. The best book about the Delta in years.',
                 'caption' => 'The Delta in October, the season in which the novel is set.',
+                'alt' => 'A wooden house among reeds, at sunset',
+                'tags' => ['Books', 'Review'],
                 'body' => [
                     'p:The novel follows a family in an imaginary Delta village through a single year, from the January ice to the high water of the following spring.',
                     'p:Not much happens, and that is the book’s strength. The author takes the time to describe how a net is mended, how fish are smoked, how a house is raised by another half metre.',
@@ -400,6 +426,8 @@ final class GazetaDelteiStories
                 'headline' => 'Farmers get their subsidies sooner this year',
                 'standfirst' => 'Advance payments start on 16 October, a month earlier than last year.',
                 'caption' => 'Autumn field work in the north of the county.',
+                'alt' => 'A ploughed field, its rows fading into the horizon',
+                'tags' => ['Farming', 'Public money'],
                 'body' => [
                     'p:Farmers will receive the advance on their area subsidies from 16 October, a month earlier than last year, the payments agency has announced.',
                     'p:The advance is 70% of the total. The rest will be paid by the end of June, after checks in the field.',
@@ -409,6 +437,8 @@ final class GazetaDelteiStories
                 'headline' => 'A new bus line links the estates to the hospital every 15 minutes',
                 'standfirst' => 'Line 7 runs from 1 November, between 5:30 and 23:00. The fare stays the same.',
                 'caption' => 'The stop by the county hospital.',
+                'alt' => 'A street with colourful buildings and large windows',
+                'tags' => ['Transport', 'Tulcea'],
                 'body' => [
                     'p:From 1 November, a new bus line links the town’s three large housing estates to the county hospital, with a bus every 15 minutes.',
                     'p:Until now, people in the northern estates had to change buses twice to reach the hospital. The journey took almost an hour.',
@@ -419,6 +449,8 @@ final class GazetaDelteiStories
                 'headline' => 'The Delta does not need more concrete, but people who stay',
                 'standfirst' => 'Every flood brings promises of new dykes. Nobody promises a school that will not close.',
                 'caption' => 'Caraorman at sunset.',
+                'alt' => 'Sunset over the water, with reeds in the foreground',
+                'tags' => ['Danube Delta', 'Community'],
                 'body' => [
                     'p:Every time the water rises, we talk about dykes: how many kilometres, how much money, how high. It is a necessary conversation, but an incomplete one.',
                     'p:Villages in the Delta are not emptying because of the water. They are emptying because the last school closed, because the doctor comes once a month, and because a young person cannot make a living without fishing.',

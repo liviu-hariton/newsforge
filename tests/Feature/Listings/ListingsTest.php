@@ -357,9 +357,10 @@ it('puts live listings in the sitemap and links an event to the coverage planned
     $this->actingAs($editor)->get(route('admin.planning.create'))->assertOk()->assertSee('Concert caritabil la Tulcea');
 });
 
-it('builds the demo listings', function (): void {
-    expect(resolve(GazetaDelteiListings::class)->build())->toBe(16)
-        ->and(Listing::query()->where('status', 'published')->count())->toBe(16);
+it('builds the demo listings, each in both editions', function (): void {
+    expect(resolve(GazetaDelteiListings::class)->build())->toBe(32)
+        ->and(Listing::query()->where('status', 'published')->where('locale', 'ro')->count())->toBe(16)
+        ->and(Listing::query()->where('status', 'published')->where('locale', 'en')->count())->toBe(16);
     $this->get('/evenimente')->assertOk()->assertSee('Concert caritabil pentru familiile din Crișan');
     $this->get('/joburi')->assertOk()->assertSee('Operator linie de producție (80 de posturi)');
 });

@@ -49,9 +49,10 @@ final readonly class GazetaDelteiPlanning
     /**
      * @param  array<string, int>  $sections  section key => category id
      * @param  array<string, int>  $authors  person key => author id
+     * @param  'ro'|'en'  $main  the language the newsroom works in
      * @return int the planning items made
      */
-    public function build(User $owner, array $sections, array $authors, ?Article $published = null): int
+    public function build(User $owner, array $sections, array $authors, string $main, ?Article $published = null): int
     {
         $desk = Desk::query()->oldest('id')->first();
 
@@ -59,6 +60,7 @@ final readonly class GazetaDelteiPlanning
             return 0;
         }
 
+        $say = static fn (string $ro, string $en): string => $main === 'en' ? $en : $ro;
         $staff = $this->staff();
         $desk->members()->syncWithoutDetaching(array_map(static fn (User $user): int => $user->id, $staff));
 
@@ -67,36 +69,36 @@ final readonly class GazetaDelteiPlanning
         $due = static fn (string $time): string => $today->toDateString().' '.$time;
 
         // Ideas, not yet anyone's.
-        $this->plan($owner, $desk, $today, 'Programul de iarnă al navelor de pasageri Tulcea–Sulina', ['angle' => 'Ce se schimbă pentru navetiști și pentru elevii din Delta']);
-        $this->plan($owner, $desk, $today, 'Școala din Crișan se redeschide după inundație', ['format' => 'photo', 'needs_photo' => true, 'photo_note' => 'Copiii la sosire, lumina de dimineață']);
-        $this->plan($owner, $desk, $today, 'Ultimul constructor de bărci din Mila 23', ['format' => 'video', 'angle' => 'Un reportaj video de trei minute, în atelier']);
+        $this->plan($owner, $desk, $today, $say('Programul de iarnă al navelor de pasageri Tulcea–Sulina', 'The winter timetable of the Tulcea–Sulina passenger boats'), ['angle' => $say('Ce se schimbă pentru navetiști și pentru elevii din Delta', 'What changes for commuters and for pupils in the Delta')]);
+        $this->plan($owner, $desk, $today, $say('Școala din Crișan se redeschide după inundație', 'Crișan school reopens after the flood'), ['format' => 'photo', 'needs_photo' => true, 'photo_note' => $say('Copiii la sosire, lumina de dimineață', 'Children arriving, in the morning light')]);
+        $this->plan($owner, $desk, $today, $say('Ultimul constructor de bărci din Mila 23', 'The last boat builder in Mila 23'), ['format' => 'video', 'angle' => $say('Un reportaj video de trei minute, în atelier', 'A three-minute video report from the workshop')]);
 
         // Assigned, not started.
-        $this->plan($owner, $desk, $today, 'Votul pentru licitația podului peste canal', ['assignee_id' => $staff['ana']->id, 'due_at' => $due('16:00'), 'length' => '600 de cuvinte']);
-        $this->plan($owner, $desk, $today, 'Pescarii protestează față de noile cote', ['assignee_id' => $staff['radu']->id, 'photographer_id' => $staff['dan']->id, 'needs_photo' => true, 'due_at' => $due('18:00'), 'length' => '500 de cuvinte']);
+        $this->plan($owner, $desk, $today, $say('Votul pentru licitația podului peste canal', 'The vote on the tender for the canal bridge'), ['assignee_id' => $staff['ana']->id, 'due_at' => $due('16:00'), 'length' => $say('600 de cuvinte', '600 words')]);
+        $this->plan($owner, $desk, $today, $say('Pescarii protestează față de noile cote', 'Fishermen protest against the new quotas'), ['assignee_id' => $staff['radu']->id, 'photographer_id' => $staff['dan']->id, 'needs_photo' => true, 'due_at' => $due('18:00'), 'length' => $say('500 de cuvinte', '500 words')]);
 
         // Started: being written, edited, or waiting for the desk editor's sign-off.
         $stories = [
-            ['Cota apei la Sulina: ce arată mirele în seara asta', 'ioana', StageKind::Writing, '17:00', 'mediu', null],
-            ['Familiile evacuate din Crișan se întorc acasă', 'radu', StageKind::Editing, '15:30', 'delta', [
-                'p:Primele familii evacuate joi din Crișan s-au întors acasă duminică dimineață, după ce apa a scăzut sub cota de atenție.',
-                'p:Pompierii au verificat casele una câte una înainte să le permită oamenilor să intre. În trei gospodării, beciurile sunt încă pline de apă.',
+            [$say('Cota apei la Sulina: ce arată mirele în seara asta', 'The water level at Sulina: what the gauges show tonight'), 'ioana', StageKind::Writing, '17:00', 'mediu', null],
+            [$say('Familiile evacuate din Crișan se întorc acasă', 'Families evacuated from Crișan return home'), 'radu', StageKind::Editing, '15:30', 'delta', [
+                $say('p:Primele familii evacuate joi din Crișan s-au întors acasă duminică dimineață, după ce apa a scăzut sub cota de atenție.', 'p:The first families evacuated from Crișan on Thursday went home on Sunday morning, after the water fell below the warning level.'),
+                $say('p:Pompierii au verificat casele una câte una înainte să le permită oamenilor să intre. În trei gospodării, beciurile sunt încă pline de apă.', 'p:Firefighters checked the houses one by one before letting people in. In three homes the cellars are still full of water.'),
             ]],
-            ['Delta Tulcea aduce un portar nou înaintea derbiului', 'victor', StageKind::Signoff, '14:00', 'sport', [
-                'p:Delta Tulcea a semnat luni cu un portar de 24 de ani, venit de la o echipă din Liga a II-a, cu o săptămână înaintea derbiului.',
-                'p:Antrenorul spune că transferul era pregătit din vară și că noul portar va fi titular de sâmbătă.',
+            [$say('Delta Tulcea aduce un portar nou înaintea derbiului', 'Delta Tulcea sign a new goalkeeper before the derby'), 'victor', StageKind::Signoff, '14:00', 'sport', [
+                $say('p:Delta Tulcea a semnat luni cu un portar de 24 de ani, venit de la o echipă din Liga a II-a, cu o săptămână înaintea derbiului.', 'p:Delta Tulcea signed a 24-year-old goalkeeper from a Liga II side on Monday, a week before the derby.'),
+                $say('p:Antrenorul spune că transferul era pregătit din vară și că noul portar va fi titular de sâmbătă.', 'p:The coach says the transfer had been planned since the summer and that the new goalkeeper will start from Saturday.'),
             ]],
-            ['Votul pe buget, linie cu linie', 'mihai', StageKind::Signoff, '13:00', 'politica', [
-                'p:Consiliul județean a aprobat joi seară bugetul pe 2027 cu 19 voturi pentru și 12 împotrivă, după o dezbatere de patru ore.',
-                'p:Drumurile și podurile primesc 31% din bani, cea mai mare parte din ultimii zece ani.',
-                'h:Unde se duc banii',
-                'f:Bugetul pe 2027|Drumuri și poduri: 31%|Școli: 22%|Spitalul județean: 18%|Iluminat și transport: 9%',
-                'q:Construim drumuri spre sate care se golesc.|un consilier al opoziției',
+            [$say('Votul pe buget, linie cu linie', 'The budget vote, line by line'), 'mihai', StageKind::Signoff, '13:00', 'politica', [
+                $say('p:Consiliul județean a aprobat joi seară bugetul pe 2027 cu 19 voturi pentru și 12 împotrivă, după o dezbatere de patru ore.', 'p:The county council passed the 2027 budget on Thursday evening by 19 votes to 12, after a four-hour debate.'),
+                $say('p:Drumurile și podurile primesc 31% din bani, cea mai mare parte din ultimii zece ani.', 'p:Roads and bridges get 31% of the money, the largest share in ten years.'),
+                $say('h:Unde se duc banii', 'h:Where the money goes'),
+                $say('f:Bugetul pe 2027|Drumuri și poduri: 31%|Școli: 22%|Spitalul județean: 18%|Iluminat și transport: 9%', 'f:The 2027 budget|Roads and bridges: 31%|Schools: 22%|The county hospital: 18%|Lighting and transport: 9%'),
+                $say('q:Construim drumuri spre sate care se golesc.|un consilier al opoziției', 'q:We are building roads to villages that are emptying.|an opposition councillor'),
             ]],
         ];
 
         foreach ($stories as [$title, $who, $stage, $time, $section, $body]) {
-            $planned = $this->plan($owner, $desk, $today, $title, ['assignee_id' => $staff[$who]->id, 'due_at' => $due($time), 'length' => '500 de cuvinte']);
+            $planned = $this->plan($owner, $desk, $today, $title, ['assignee_id' => $staff[$who]->id, 'due_at' => $due($time), 'length' => $say('500 de cuvinte', '500 words')]);
             $articleId = $this->start->handle($planned, $owner->id);
 
             if ($body !== null) {
@@ -116,13 +118,13 @@ final readonly class GazetaDelteiPlanning
 
         // Already out: the board counts it as published.
         if ($published instanceof Article) {
-            $this->plan($owner, $desk, $today, 'Apele Dunării la Sulina', ['assignee_id' => $staff['mihai']->id, 'due_at' => $due('08:00')])
+            $this->plan($owner, $desk, $today, $say('Apele Dunării la Sulina', 'The Danube at Sulina'), ['assignee_id' => $staff['mihai']->id, 'due_at' => $due('08:00')])
                 ->forceFill(['article_id' => $published->id, 'status' => ItemStatus::Started])->save();
         }
 
         // Tomorrow's ideas.
-        $this->plan($owner, $desk, $today, 'Festivalul de film: ce merită văzut în prima seară', ['day' => $tomorrow->toDateString()]);
-        $this->plan($owner, $desk, $today, 'Cât costă o casă pe piloni', ['angle' => 'Prețurile lemnului și ale manoperei, comparate cu acum zece ani', 'day' => $tomorrow->toDateString(), 'assignee_id' => $staff['ioana']->id]);
+        $this->plan($owner, $desk, $today, $say('Festivalul de film: ce merită văzut în prima seară', 'The film festival: what to see on the first night'), ['day' => $tomorrow->toDateString()]);
+        $this->plan($owner, $desk, $today, $say('Cât costă o casă pe piloni', 'What a house on stilts costs'), ['angle' => $say('Prețurile lemnului și ale manoperei, comparate cu acum zece ani', 'The price of timber and labour, compared with ten years ago'), 'day' => $tomorrow->toDateString(), 'assignee_id' => $staff['ioana']->id]);
 
         return PlanningItem::query()->count();
     }

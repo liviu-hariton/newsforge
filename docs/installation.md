@@ -67,6 +67,7 @@ On a site that is already installed, `php artisan newsforge:install --force` run
 
 - In the wizard, choose **The demo newsroom** at the last step.
 - From the command line: `php artisan newsforge:install --demo`, or `php artisan newsforge:demo` on an installed newsroom that has no stories or sections yet (it refuses otherwise, so it can never mix with real content).
+- It has both editions, English and Romanian, under the main language the newsroom was installed with.
 - On the public demo site only (`NEWSFORGE_DEMO=true`), `php artisan newsforge:demo --reset` wipes the database and builds it again; the scheduled task *Rebuild the demo newsroom* does it every night at 03:00.
 
 ## Checking a running site

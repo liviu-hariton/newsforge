@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- The demo newsroom follows the main language you install with: in English, its front page, planning board and shared accounts are in English and the Romanian edition is under `/ro`. Its events, classifieds, jobs, tags, topics, image descriptions and biographies are in both languages.
+
 ## [1.2.0] - 2026-12-23
 
 Newsforge 1.2 opens events, classifieds and jobs to everyone the newsroom chooses, on free and paid plans it sets, also for people without an account. The admin menu is grouped by the work the pages are for.

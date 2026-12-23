@@ -95,7 +95,7 @@ return [
             'text' => 'Gazeta Deltei este un ziar inventat din Delta Dunării, care rulează cea mai nouă versiune Newsforge cu funcțiile pornite. Citește-l sau intră în redacția lui ca proprietar și schimbă ce vrei: totul se construiește din nou în fiecare noapte la 03:00.',
             'paper' => [
                 'title' => 'Ziarul',
-                'text' => 'Prima pagină, articole, relatări live, paywall-ul, anunțuri și comentarii, în română și engleză. Intră cu contul de cititor ca să salvezi, să urmărești și să comentezi.',
+                'text' => 'Prima pagină, articole, relatări live, paywall-ul, anunțuri și comentarii, în engleză și română. Intră cu contul de cititor ca să salvezi, să urmărești și să comentezi.',
                 'link' => 'Deschide Gazeta Deltei',
             ],
             'newsroom' => [

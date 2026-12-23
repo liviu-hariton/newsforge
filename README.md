@@ -43,7 +43,7 @@ One install runs one news agency or online newsroom. It is self-hosted, not SaaS
 
 ## Try the demo
 
-[demo.newsforge.eu](https://demo.newsforge.eu) runs *Gazeta Deltei*, an invented newspaper from the Danube Delta, on the latest Newsforge, in Romanian and English. Read it as a reader, or open its newsroom as the owner and change whatever you like: it is rebuilt every night at 03:00 (Bucharest time).
+[demo.newsforge.eu](https://demo.newsforge.eu) runs *Gazeta Deltei*, an invented newspaper from the Danube Delta, on the latest Newsforge, in English and Romanian. Read it as a reader, or open its newsroom as the owner and change whatever you like: it is rebuilt every night at 03:00 (Bucharest time).
 
 | Account | E-mail | Password | Where |
 |---|---|---|---|
