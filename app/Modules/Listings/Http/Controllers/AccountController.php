@@ -7,6 +7,7 @@ namespace App\Modules\Listings\Http\Controllers;
 use App\Modules\Audience\Contracts\ReaderAccounts;
 use App\Modules\Audience\Contracts\ReaderPages;
 use App\Modules\Audience\Data\ReaderView;
+use App\Modules\Listings\Actions\ClaimListings;
 use App\Modules\Listings\Actions\PayOrder;
 use App\Modules\Listings\Actions\Publication;
 use App\Modules\Listings\Actions\RenewListing;
@@ -35,7 +36,7 @@ use RuntimeException;
  */
 final readonly class AccountController
 {
-    public function __construct(private ListingPages $pages, private ReaderAccounts $readers, private ReaderPages $readerPages, private ListingSettings $settings, private Plans $plans) {}
+    public function __construct(private ListingPages $pages, private ReaderAccounts $readers, private ReaderPages $readerPages, private ListingSettings $settings, private Plans $plans, private ClaimListings $claim) {}
 
     public function index(Request $request, Publication $publication): Response|RedirectResponse
     {
@@ -44,11 +45,6 @@ final readonly class AccountController
 
         if ($reader instanceof RedirectResponse) {
             return $reader;
-        }
-
-        // Sent earlier from the same address, before there was an account or without signing in: theirs, once both are confirmed.
-        if ($reader->verified) {
-            Listing::query()->whereNull('reader_id')->where('author_email', mb_strtolower($reader->email))->whereNotNull('confirmed_at')->update(['reader_id' => $reader->id]);
         }
 
         $listings = Listing::query()->where('reader_id', $reader->id)->with(['decisions', 'orders', 'media'])->latest('id')->limit(200)->get();
@@ -122,6 +118,7 @@ final readonly class AccountController
         return $this->back($locale, match ($listing->status) {
             'published' => 'listings.account.edited_live',
             'awaiting_payment' => 'listings.account.pay_now',
+            'expired' => 'listings.account.edited_ended',
             default => 'listings.account.edited',
         });
     }
@@ -260,6 +257,9 @@ final readonly class AccountController
         $reader = $this->readers->current();
 
         if ($reader instanceof ReaderView) {
+            // Sent earlier from the same address without signing in: theirs, before anything is decided about them here.
+            $this->claim->handle($reader);
+
             return $reader;
         }
 

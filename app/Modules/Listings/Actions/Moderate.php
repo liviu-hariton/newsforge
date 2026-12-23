@@ -65,7 +65,7 @@ final readonly class Moderate
             return;
         }
 
-        $this->publication->publish($listing);
+        $this->publication->publish($listing, afresh: true);
     }
 
     /** Nobody is asked to pay for more time on a listing that is not coming back. The order for posting it stays, for when it is corrected. */

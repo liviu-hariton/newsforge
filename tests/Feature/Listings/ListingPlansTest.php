@@ -368,6 +368,47 @@ it('moves earlier listings into the account of the reader who confirms the same 
     $this->get($manage)->assertRedirect('/cont/anunturi');
 });
 
+it('counts a refusal of a listing sent without an account once its author signs in, so an edit cannot skip the moderator', function (): void {
+    openPosting(['classified' => 'everyone'], trustedAfter: 1);
+    $reader = adAuthor('ion@example.ro');
+    $moderator = adminUser(SystemRole::Moderator);
+    resolve(Moderate::class)->approve(ownAd(['reader_id' => $reader->id]), $moderator->id);
+    $refused = guestAd(['title' => 'Medicamente fără rețetă']);
+    resolve(Moderate::class)->reject($refused, 'illegal', 'prohibited', null, $moderator->id);
+
+    // Straight to the form, without opening the list first.
+    $this->actingAs($reader, 'reader')->put('/cont/anunturi/'.$refused->id, adInput(['title' => 'Medicamente fără rețetă']))->assertSessionHas('reader_status', __('listings.account.edited'));
+    expect($refused->refresh()->status)->toBe('pending')->and($refused->reader_id)->toBe($reader->id);
+    $this->post('/cont/anunturi/new/classified', adInput(['title' => 'Trotinetă electrică']))->assertSessionHas('reader_status', __('listings.account.sent'));
+
+    // Even after a year, that listing itself goes to a person.
+    $this->travel(400)->days();
+    $this->put('/cont/anunturi/'.$refused->id, adInput(['title' => 'Medicamente fără rețetă']));
+    expect($refused->refresh()->status)->toBe('pending');
+});
+
+it('gives no new period for an edit made as the time runs out, only for a renewal or a moderator putting it back', function (): void {
+    openPosting([], trustedAfter: 1);
+    $reader = adAuthor();
+    $moderator = adminUser(SystemRole::Moderator);
+    $ad = ownAd(['reader_id' => $reader->id]);
+    resolve(Moderate::class)->approve($ad, $moderator->id);
+    // Over, but the hourly task has not taken it down yet.
+    $this->travelTo($ad->refresh()->expires_at?->addMinutes(5));
+
+    $this->actingAs($reader, 'reader')->put('/cont/anunturi/'.$ad->id, adInput())->assertSessionHas('reader_status', __('listings.account.edited_ended'));
+    expect($ad->refresh()->status)->toBe('expired')->and($ad->expires_at?->isPast())->toBeTrue();
+    noticeSent('ended', 'ana@example.ro');
+
+    $ad->update(['status' => 'pending']);
+    $this->actingAs($moderator)->post(route('admin.listings.approve', $ad))->assertSessionHas('status', __('listings.admin.approved_ended'));
+    expect($ad->refresh()->status)->toBe('expired');
+
+    $ad->update(['status' => 'removed']);
+    $this->post(route('admin.listings.restore', $ad));
+    expect($ad->refresh()->status)->toBe('published')->and($ad->expires_at?->isFuture())->toBeTrue();
+});
+
 it('deletes what nobody confirmed, and the details of people without an account once their listing is long over', function (): void {
     $draft = guestAd(['status' => 'unconfirmed', 'confirmed_at' => null]);
     $fresh = guestAd();

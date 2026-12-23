@@ -29,9 +29,9 @@ final class ListingNotice extends Notification
 {
     use Queueable;
 
-    private const array KINDS = ['confirm', 'link', 'published', 'approved_pay', 'expiring', 'renewed', 'rejected', 'removed'];
+    private const array KINDS = ['confirm', 'link', 'published', 'approved_pay', 'expiring', 'ended', 'renewed', 'rejected', 'removed'];
 
-    /** @param 'confirm'|'link'|'published'|'approved_pay'|'expiring'|'renewed'|'rejected'|'removed' $kind */
+    /** @param 'confirm'|'link'|'published'|'approved_pay'|'expiring'|'ended'|'renewed'|'rejected'|'removed' $kind */
     public function __construct(
         public readonly string $kind,
         public readonly string $title,

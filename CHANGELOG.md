@@ -22,6 +22,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 - Renewing a paid listing no longer takes it off the site until the payment arrives; the new period is added to the days it has left.
 - Listings that cost money can no longer be sent while no card processor is on, when nobody could pay for them.
 - A job can no longer be renewed after its application deadline.
+- Editing an ad or job as its time runs out no longer gives it a new period for free.
 - The refusal e-mail no longer says nothing was charged when the listing had been paid for earlier.
 
 ### Security

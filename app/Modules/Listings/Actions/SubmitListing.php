@@ -53,7 +53,7 @@ final readonly class SubmitListing
 
         if ($guest) {
             ListingNotice::send($listing, 'confirm');
-        } elseif ($this->trust->covers($listing->reader_id)) {
+        } elseif ($this->trust->covers($listing)) {
             $this->moderate->approve($listing, null, automated: true);
         }
 

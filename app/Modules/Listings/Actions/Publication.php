@@ -17,15 +17,25 @@ use Illuminate\Database\Eloquent\Builder;
  * something, paid; a classified or a job stays up for its plan's days, or for
  * the period in the settings when the newsroom wrote it (a job also until its
  * deadline), an event until its last date is over. An edit that goes back to
- * the moderator keeps the period already running; only a renewal adds to it.
+ * the moderator keeps the period already running; only a renewal adds to it,
+ * so one whose time ran out meanwhile comes back ended, to be renewed.
  */
 final readonly class Publication
 {
     public function __construct(private ListingSettings $settings) {}
 
-    public function publish(Listing $listing): void
+    /** @param bool $afresh a moderator puts it back after a mistake: a new period if the old one ended meanwhile */
+    public function publish(Listing $listing, bool $afresh = false): void
     {
         $now = CarbonImmutable::now();
+
+        if (! $afresh && $listing->type !== 'event' && $listing->published_at !== null && $listing->expires_at !== null && $listing->expires_at->isPast()) {
+            $listing->update(['status' => 'expired']);
+            ListingNotice::send($listing, 'ended');
+
+            return;
+        }
+
         $running = $listing->expires_at !== null && $listing->expires_at->isFuture() && $listing->published_at !== null;
 
         $listing->update([

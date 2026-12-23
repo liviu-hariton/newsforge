@@ -129,7 +129,11 @@ final class ListingController
         abort_unless($listing->status === 'pending', 409);
         $moderate->approve($listing, $this->user($request)->id);
 
-        return to_route('admin.listings.index', ['tab' => 'pending'])->with('status', __($listing->status === 'awaiting_payment' ? 'listings.admin.approved_pay' : 'listings.admin.approved'));
+        return to_route('admin.listings.index', ['tab' => 'pending'])->with('status', __(match ($listing->status) {
+            'awaiting_payment' => 'listings.admin.approved_pay',
+            'expired' => 'listings.admin.approved_ended',
+            default => 'listings.admin.approved',
+        }));
     }
 
     public function reject(Request $request, Listing $listing, Moderate $moderate): RedirectResponse

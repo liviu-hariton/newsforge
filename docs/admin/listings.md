@@ -18,7 +18,7 @@ Contact details stay private: a reader writes to the organiser, seller or employ
 
 **With an account**: **My account → Listings → Post an ad** (or *Add an event*, *Post a job*). The author chooses a plan, fills in the details for that kind, the place, the price or salary, photos (as many as the plan takes; jobs: the employer's logo) and the contact details, then **Send for approval**. The author confirms the listing follows the rules and the law.
 
-From their account, authors can **Edit** a listing (it goes back to moderation and is off the site until approved again), **Withdraw** it, **Pay**, and **Renew** an ad or job that is about to expire or has expired.
+From their account, authors can **Edit** a listing (it goes back to moderation and is off the site until approved again), **Withdraw** it, **Pay**, and **Renew** an ad or job that is about to expire or has expired. An edit does not add time: if the period ends while the changes wait for approval, the author is told to renew.
 
 **Without an account**, when *Settings* allows everyone to post: the button on the section's page opens the same form at `/anunturi/adauga` (in English `/classifieds/new`), and signed-in readers are taken to their account.
 
@@ -26,7 +26,7 @@ From their account, authors can **Edit** a listing (it goes back to moderation a
 2. On the listing's private page they press **Send for approval**. Only then does the listing reach the moderators. One nobody confirms is deleted after 48 hours.
 3. From the same page they later edit, pay, download the invoice, renew and withdraw. The link is in every e-mail about the listing; whoever lost it can ask for it again under the form.
 
-One address can send three listings an hour. The contact e-mail stays the confirmed one. If the author later opens an account with the same address and confirms it, their listings move into the account.
+One address can send three listings an hour. The contact e-mail stays the confirmed one. If the author later opens an account with the same address and confirms it, their listings move into the account, with the moderators' decisions about them.
 
 ## Plans
 
@@ -61,7 +61,7 @@ A payment that arrives for a listing refused, removed or withdrawn in the meanti
 
 The listing shows who sent it (*No account, address confirmed* for people without one), its plan, and each order with its payment.
 
-**Trusted authors**: in *Settings* you can let readers with an account skip moderation after a number of approved listings (0, the default, means never). It applies only while none of their listings was refused or removed in the last year, and never to people without an account. These approvals are marked as automatic in the records.
+**Trusted authors**: in *Settings* you can let readers with an account skip moderation after a number of approved listings (0, the default, means never). It applies only while none of their listings was refused or removed in the last year (counting those sent from the same address without an account), and never to people without an account. These approvals are marked as automatic in the records.
 
 The newsroom's own listings (**Add**, with *Manage listings*) go up at once and are never charged.
 

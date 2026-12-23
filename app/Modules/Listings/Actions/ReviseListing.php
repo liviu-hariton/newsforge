@@ -31,7 +31,7 @@ final readonly class ReviseListing
             $this->photos->add($listing, $files);
         });
 
-        if ($this->trust->covers($listing->reader_id)) {
+        if ($this->trust->covers($listing)) {
             $this->moderate->approve($listing, null, automated: true);
         }
     }
